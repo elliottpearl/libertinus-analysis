@@ -254,6 +254,38 @@ The evidence, figures, dates and rejected alternatives behind the anchor model a
 %one mark-to-mark LookupList table, index 5.
 
 \clearpage
+\subsection*{Patch build pipeline}
+
+The patched fonts are built entirely by script, from the Libertinus 7.051 sources, with \verb|run_patch_font.py|.
+Nothing is edited by hand in a font editor; human decisions are in data files that the scripts read.
+
+\begin{enumerate}
+	\item \textbf{Build the original font.}
+	The SFD sources and feature files are compiled with Libertinus's own build script, and hinted with \verb|psautohint|, as the release was.
+	The result matches the released fonts in outlines, metrics, anchors, kerning, substitutions and hints
+	(except the points of semibold f\kern0pt f\kern0pt j, whose shape is the same).
+	\item \textbf{Clean up the anchors.}
+	Semibold's second above class is merged into the first, and wrong anchors are deleted.
+	\item \textbf{Add and correct glyphs.}
+	Missing letters and combining marks are added; some outlines are corrected (dots, the semibold rings, a few letters).
+	\item \textbf{Set the anchors.}
+	First the mark anchors: capital forms, and the axis of symmetric marks.
+	Then the base anchors: the designer's are normalized in height, gaps are filled with candidates from the anchor model,
+	anchors curated by hand overrule both, and letters with a central stem get their $X$ from the stem's axis.
+	Derived and precomposed letters then inherit from their base letters, but never over a curated anchor;
+	precomposed letters only fill gaps.
+	A second lookup places the dots above and below on certain letters.
+	\item \textbf{Rebuild the substitutions (GSUB).}
+	All of Libertinus's features are kept; only \verb|ccmp| (dot removal, capital forms of marks) is replaced by the patch's own version.
+	\item \textbf{Hint and save.}
+	Glyphs that the patch added or redrew are hinted; the others keep the release's hints.
+	The font is saved under its own family name, Libertinus Serif Patch.
+\end{enumerate}
+
+The steps edit the compiled font in memory; the SFD sources are read but not changed.
+The stages are described in \verb|CLAUDE.md| in the repository.
+
+\clearpage
 \subsection*{Mark outline zones}
 
 Figures \ref{fig:mark-zones-regular}, \ref{fig:mark-zones-italic}, \ref{fig:mark-zones-semibold} and \ref{fig:mark-zones-semibold-italic}

@@ -12,13 +12,12 @@
 
 import json
 import math
-from fontTools.ttLib import TTFont
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.transformPen import TransformPen
 
 from .config import FONTMETRICS_DIR
 from .font_context import extract_mark_attachment_data
-from .font_context import FONTS
+from .font_source import open_original
 
 from data.ipa.ipa_unicode import (
     BASE_COVERAGE,
@@ -108,9 +107,7 @@ def build_glyph_entry(ttfont, glyph_set, anchorsByGlyph, gname):
 # ------------------------------------------------------------
 
 def extract_fontmetrics(font_key, lookup_index):
-    font_path = FONTS[font_key]["path"]
-
-    ttfont = TTFont(font_path)
+    ttfont = open_original(font_key)
     glyph_set = ttfont.getGlyphSet()
     cmap = ttfont.getBestCmap()
 

@@ -25,7 +25,8 @@ Stages, in order (each is its own module):
      9. precomposed inheritance       font_patching_precomposed_anchors
     10. GSUB ccmp                     font_patching_gsub
     11. sort mark-to-base coverage   font_patching_sortcoverage
-    12. save
+    12. hint the glyphs without hints  font_hinting
+    13. save
 
 Glyphs come first, because every later stage may give them anchors. The
 scripted anchor stages (4-6) come before the human-curated anchors, so that
@@ -45,7 +46,7 @@ stage 5, and curated anchors (stage 7) overrule its candidates.
 import json
 from pathlib import Path
 
-from .font_context import FontContext, FONTS
+from .font_context import FONTS
 from .font_patching_addglyphs import add_custom_glyphs
 from .font_patching_drafts import add_draft_glyphs
 from .font_patching_dotoutlines import patch_dot_outlines
@@ -66,7 +67,9 @@ from .font_patching_mergeclasses import merge_anchor_classes
 from .font_patching_normalizeanchors import normalize_anchor_y
 from .font_patching_precomposed_anchors import patch_precomposed_anchors
 from .font_patching_sortcoverage import sort_mark_to_base_coverage
+from .font_hinting import hint_new_glyphs
 from .font_naming import save_renamed
+from .font_source import get_source, open_original
 
 # --- Future modules (commented out) ---
 
@@ -152,15 +155,9 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset()) -> 
     if output_path is None:
         output_path = input_path.with_name(f"{input_path.stem}-patch{input_path.suffix}")
 
-    # Load font context WITHOUT curated anchors
-    ctx = FontContext.from_path(
-        path=input_path,
-        lookup_index=lookup_index,
-        font_key=None,      # prevents FontContext from loading curated anchors
-        label=meta.get("label", font_key),
-    )
-
-    ttfont = ctx.ttfont
+    # The released OTF, or the same font built from its SFD (font_source.py).
+    ttfont = open_original(font_key)
+    print(f"[{font_key}] source: {get_source()}")
 
     # ------------------------------------------------------------
     # 1. Clean up the lookup
@@ -212,8 +209,7 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset()) -> 
         print(f"[{font_key}] {line}")
 
     # Refresh cmap after glyph additions
-    ctx.cmap = ttfont.getBestCmap()
-    cmap = ctx.cmap
+    cmap = ttfont.getBestCmap()
     cmap_reverse = {g: u for u, g in cmap.items()}
 
     # ------------------------------------------------------------
@@ -324,7 +320,14 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset()) -> 
         print(f"[{font_key}] {line}")
 
     # ------------------------------------------------------------
-    # 12. Save patched font
+    # 12. Hint the glyphs that have no hints: those the patch added
+    #     or redrew. The others keep the release's hints.
+    # ------------------------------------------------------------
+    ttfont, hinted = hint_new_glyphs(ttfont)
+    print(f"[{font_key}] hinted {len(hinted)} glyphs that had no hints")
+
+    # ------------------------------------------------------------
+    # 13. Save patched font
     # ------------------------------------------------------------
     save_renamed(ttfont, output_path)
     print(f"Patched font saved to {output_path}")

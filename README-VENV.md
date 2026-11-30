@@ -1,6 +1,6 @@
 # Python Development Environments
 
-This project uses **two separate Python virtual environments**, because the system FontForge module is compiled for **Python 3.11**, while the rest of the project uses **modern Python (3.12+)** and modern versions of `fonttools`, `uharfbuzz`, and other dependencies.
+This project uses **three separate Python virtual environments** (the third, for psautohint, is in section 4), because the system FontForge module is compiled for **Python 3.11**, while the rest of the project uses **modern Python (3.12+)** and modern versions of `fonttools`, `uharfbuzz`, and other dependencies.
 
 Both environments install dependencies from **`pyproject.toml`**, ensuring consistent versions across the project.
 
@@ -112,4 +112,17 @@ source .venv-fontforge/bin/activate
 deactivate
 
 source .venv/bin/activate
+```
+
+---
+
+# 4. psautohint Environment
+
+The patch hints glyphs with **psautohint 2.4.0**, the tool the Libertinus 7.051 release was hinted with.
+It has been superseded by `otfautohint` (in AFDKO), which gives different hints. It installs from source and
+is kept apart with an older fontTools. No need to activate it: `font_hinting.py` calls `.venv-psautohint/bin/psautohint`.
+
+```bash
+python3.11 -m venv .venv-psautohint
+.venv-psautohint/bin/pip install 'setuptools<70' wheel 'psautohint==2.4.0' 'fonttools==4.53.1'
 ```

@@ -29,6 +29,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
 from .font_context import FONTS
+from .font_source import open_original
 from .font_patching_redraw import _replace_outline
 from .font_naming import save_renamed
 
@@ -138,7 +139,7 @@ def ring(cx, cy, rx, ry, sx, sy, t):
 def light_stroke(style):
     """(sides, top/bottom) of the light style's U+030A, de-slanted at its own slant.
     Read from the original light font (the patch does not change its rings)."""
-    tt = TTFont(str(FONTS[LIGHT[style]]["path"]))
+    tt = open_original(LIGHT[style])
     gs = tt.getGlyphSet()
     t = SLANT[style]
     cs, rings = find_rings(gs, tt.getBestCmap()[RING_MARK], (176, 170), t)
@@ -203,7 +204,7 @@ def designer_rings_font(style, out_path=None):
     """The patched font of `style` with the designer's rings put back (the original
     font's outlines of every ring glyph), for the draft sheet's comparisons."""
     tt = TTFont(str(FONTS[style + "_patch"]["path"]))
-    orig = TTFont(str(FONTS[style]["path"]))
+    orig = open_original(style)
     ogs = orig.getGlyphSet()
     for name in ring_glyphs(tt):
         pen = DecomposingRecordingPen(ogs)

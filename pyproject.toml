@@ -10,7 +10,13 @@ authors = [{ name = "Elliott Pearl" }]
 dependencies = [
     "fonttools[ufo,lxml]",
     "uharfbuzz",
-    "skia-pathops"
+    "skia-pathops",
+    # building the original fonts from their SFDs (font_source.py)
+    "ufo2ft",
+    "ufoLib2",
+    "sfdLib",
+    "pcpp",
+    "cffsubr"
 ]
 
 [tool.setuptools.packages.find]

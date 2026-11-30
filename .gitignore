@@ -1,6 +1,7 @@
 # Virtual environment
 .venv/
 .venv-fontforge/
+.venv-psautohint/
 
 # Python cache
 __pycache__/

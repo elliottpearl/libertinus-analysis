@@ -1,0 +1,6 @@
+The LangscitinusSerif-* files in this directory are unmodified copies from
+https://github.com/langsci/langscitinus, written by update_langscitinus.sh.
+
+commit:  411619790acdfd6f3ef5bc89bb8967dd13944e4e
+date:    2026-11-30
+subject: Reg: built the five IPA tone symbols (Ponsonnet)

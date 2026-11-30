@@ -62,6 +62,7 @@ from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables.otTables import Anchor, GlyphClassDef, MarkRecord
 
 from .font_context import FONTS
+from .font_source import open_original
 
 # Style whose outlines are copied, and the style whose anchors are used.
 OUTLINE_SOURCE = {"semibold": "regular", "semibold_italic": "italic"}
@@ -471,10 +472,10 @@ def add_missing_marks(ttfont, font_key):
         return []
 
     source_key = OUTLINE_SOURCE[font_key]
-    source = TTFont(FONTS[source_key]["path"])
+    source = open_original(source_key)
     source_glyphs = source.getGlyphSet()
     source_cmap = source.getBestCmap()
-    anchors = TTFont(FONTS[ANCHOR_SOURCE]["path"])
+    anchors = open_original(ANCHOR_SOURCE)
     anchors_cmap = anchors.getBestCmap()
     anchors_lookup = FONTS[ANCHOR_SOURCE]["lookup_index"]
 

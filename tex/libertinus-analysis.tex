@@ -144,6 +144,7 @@ Long term:
 		\item copies that could be references;
 		\item consistency of dots, rings, commas and horns.
 	\end{itemize}
+	\item Fix errors in the Libertinus SFD sources in the patch, whether or not they concern anchors: stray points, specks, doubled parts.
 	\item Add missing glyphs, phase 2: coverage as broad as Langscitinus, toward Gentium Plus.
 	\item Revise the fat slab serifs of semibold and semibold italic ɑ ɒ ʊ ʠ, then redraft {\LibertinusSerifPatch ꭤ}.
 	\item Decide whether the geometric modifiers (˹ ˺ ˻ ˼ ˽ ˾ ˿, …) are upright in the italics.
@@ -263,7 +264,7 @@ Nothing is edited by hand in a font editor; human decisions are in data files th
 	\item \textbf{Build the original font.}
 	The SFD sources and feature files are compiled with Libertinus's own build script, and hinted with \verb|psautohint|, as the release was.
 	The result matches the released fonts in outlines, metrics, anchors, kerning, substitutions and hints
-	(except the points of semibold f\kern0pt f\kern0pt j, whose shape is the same).
+	(except the starting point of one contour of semibold f\kern0pt f\kern0pt j, whose outline is the same).
 	\item \textbf{Clean up the anchors.}
 	Semibold's second above class is merged into the first, and wrong anchors are deleted.
 	\item \textbf{Add and correct glyphs.}

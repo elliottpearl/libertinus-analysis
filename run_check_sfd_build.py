@@ -4,8 +4,9 @@ Compare the fonts built from the SFDs (font_source.py) with the released OTFs, t
 Writes nothing.
 
 Expected: the same outlines, metrics and character map, and the same mark placement and kerning.
-GPOS numbers its kerning classes differently, so it is compared by effect, not as XML. Known differences:
-the points of semibold f_f_j (overlap removal), and a few hint masks.
+GPOS numbers its kerning classes differently, so it is compared by effect, not as XML. Known difference:
+one contour of semibold f_f_j starts at another point (the same contour; its SFD has a stray point there),
+which also changes its hint mask.
 """
 
 import io

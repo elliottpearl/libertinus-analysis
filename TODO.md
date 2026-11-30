@@ -129,6 +129,39 @@ Every ring of semibold and semibold italic is redrawn in stage 2 (`font_patching
 - After a base letter, HarfBuzz shapes U+0343 as U+0313, its canonical equivalent, so a koronis on a letter shows the style's comma above. That comma's weight matters more than the koronis glyph.
 - Options: embolden the combining commas (as stage 3's `embolden()` does for the marks it copies), or derive them from the style's own comma; make U+0343 the style's U+0313.
 
+## Long term: fix errors in the Libertinus SFD sources
+
+Errors in the designers' SFDs (release 7.051) that the patch may fix even where they have nothing to do with anchors. Fixes go in the patch (stage 2), not in the SFDs. Found 2026-11-30 by a scan of the four SFDs for single-point contours, open contours, tiny contours (up to 4 × 4 units) and identical references, checked against the released fonts; it is not a full audit. No open contour was found. Consistency of components (dots, rings, commas, horns) is the section above.
+
+Visible in the released fonts, if only just:
+- [ ] **∦ (U+2226), semibold italic:** the slash is drawn twice, in two slightly different positions, so it is too long and heavy. The glyph also references ∥ twice (harmless). Keep one slash.
+- [ ] **Specks:** a contour about 1–2 units across, which overlap removal did not delete. Remove it.
+  - semibold italic: β (359, 402), ₨ U+20A8 (289, 550), Ⅽ U+216D (612, 542), `f_t` (457, 58)
+  - semibold: ₨ U+20A8 (177, 550)
+  - italic: ℵ U+2135 (403, 207)
+  - regular: `uniE3ED` (188, 116)
+- [ ] **ṇ (U+1E47), regular:** references n twice and both the dot above (lowered) and the combining dot below, so its two dots overlap (also under "Dots, in letters and marks" above).
+
+In the sources only (the build drops them, so the fonts do not show them; worth reporting upstream):
+- [ ] **Stray single points** (a contour of one point).
+  - semibold: `f_f_j` (757, 444), which is why the released font and the patch start one of its contours at different points; & (−33, −84)
+  - italic: `longs_h`, `longs_i`, `longs_j`, `longs_l` (463, 698), `longs_longs_i`, `longs_longs_j` (721, 698), `longs_longs_l` (711, 698)
+  - regular: `uniE3EB` (280, 447)
+  - semibold italic: ↂ U+2182 (718, 412)
+- [ ] **Tiny contours** that the build removes: regular `uniE13B` (1923, 282), `uniE3EA` (285, 453).
+
+To check (not known to be errors):
+- [ ] `dotaccent.cap` in regular and semibold has an advance of 291, though it is a mark; every other mark has none. HarfBuzz ignores a mark's advance, so shaping is not affected.
+- [ ] Alignment zones (BlueValues, used for hinting): italic's baseline zone ends at 1 in BlueValues but at 0 in FamilyBlues; semibold italic has a zone one unit tall (580–581), and its baseline zone is the only one that starts at −20 (−12 in the others).
+- [ ] The SFDs' version fields are old (5.3.0, 5.1.6, 5.1.2), though the fonts are released as 7.051.
+
+Already fixed in the patch (stages 2 and 3):
+- italic ɍ (U+024D): a stray reference to Ĳ and to two acutes
+- semibold ɭ (U+026D): a regular-weight stem
+- semibold U+0358–U+0363: copies of the capital accents
+- U+0323, U+0324, ṃ: dots unlike the precomposed letters' dots; italic and semibold italic ỵ: the dot's position
+- the rings of semibold and semibold italic: no heavier than the light style's
+
 ## Missing glyphs, phase 2: coverage as broad as Langscitinus, toward Gentium Plus
 
 Survey of 2026-11-14. Coverage was counted per Unicode block with Unicode 14 data (Python's `unicodedata`), so characters added in Unicode 15 and 16 are not counted.

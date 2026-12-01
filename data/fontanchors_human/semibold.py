@@ -228,6 +228,9 @@ anchors = {
         0x0307: { # dot above
             0: (-168, 661), # 2026-11-12: mark-zone consistency across styles: dot above at +30 relative to the style's above marks (the precomposed dots are loose in regular, tight in the other styles); was (-168, 678); 2026-11-12: X on the mark's axis, mark-axis rule at threshold 0, was -169; was (-169, 699); Delta y -21 (ċ ė ġ ż ȧ ȯ ṁ ṅ …, -20 to -23)
         },
+        0x0309: { # hook above
+            0: (-162, 765), # 2026-12-01: 13 higher on the page, as in the other styles (492-661 on o) and 4 above the precomposed letters as there; was (-162, 778), from the top_punkt merge (682 + 96), which put it 9 below the precomposed letters
+        },
 
         # Half rings above (2026-11-08): the designer's anchors were class 1 (top_punkt, y 547, 549), raised 96 by
         # stage 1, so they sat 156-158 above the mark's bottom against regular's 126-136, and the marks landed

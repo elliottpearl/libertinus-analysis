@@ -321,6 +321,37 @@ In semibold italic the above marks lie well to the right of the blue dot, becaus
 \end{figure}
 
 \clearpage
+Figures \ref{fig:mark-zones-cap-regular}, \ref{fig:mark-zones-cap-italic}, \ref{fig:mark-zones-cap-semibold} and \ref{fig:mark-zones-cap-semibold-italic}
+show the twelve capital alternates (\verb|grave.cap|, \verb|acute.cap|, \ldots; see ``Capital alternates''), which the figures above do not include, 
+on a solid O, at the same scale and placed in the same way.
+The grave, acute, circumflex and tilde are black outlines; the other eight are gray.
+Marks without a capital form (macron, ring, \ldots) are not shown.
+
+\begin{figure}[htbp]
+	\captionsetup{justification=raggedright, singlelinecheck=false}
+	\begin{minipage}[t]{0.245\textwidth}
+		\input{input/mark_zones_cap_regular.tex}
+		\caption{Capital alternate zones, regular.}
+		\label{fig:mark-zones-cap-regular}
+	\end{minipage}\hfill
+	\begin{minipage}[t]{0.245\textwidth}
+		\input{input/mark_zones_cap_italic.tex}
+		\caption{Capital alternate zones, italic.}
+		\label{fig:mark-zones-cap-italic}
+	\end{minipage}\hfill
+	\begin{minipage}[t]{0.245\textwidth}
+		\input{input/mark_zones_cap_semibold.tex}
+		\caption{Capital alternate zones, semibold.}
+		\label{fig:mark-zones-cap-semibold}
+	\end{minipage}\hfill
+	\begin{minipage}[t]{0.245\textwidth}
+		\input{input/mark_zones_cap_semibold_italic.tex}
+		\caption{Capital alternate zones, semibold italic.}
+		\label{fig:mark-zones-cap-semibold-italic}
+	\end{minipage}
+\end{figure}
+
+\clearpage
 \subsection*{Font metrics per glyph}
 
 See above- and below-anchor coordinates for A--Z, a--z, and IPA letters for Libertinus serif fonts 

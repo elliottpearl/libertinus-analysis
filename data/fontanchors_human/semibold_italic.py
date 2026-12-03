@@ -31,13 +31,13 @@ anchors = {
             0: (291, 850), # on the bisector of the upper arms, as italic V, U, Y (2026-11-07): shaped marks land on it
             2: (277, -110) # italic lane
         },
-        0x0062: {  # b: above and below at the middle of the bowl: the mean of its two strokes' centres between y 120 and 320, on the slanted axis (less K above, plus 12 below); all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01).
-                   # the candidate (bbox middle) takes in the stem; ḅ ḇ put the dot and macron below about 25 left of the bowl's middle in regular, italic and semibold
+        0x0062: {  # b: above and below on the counter axis: midway between the centres of the stem and the bowl's far stroke, median over y 120-320, measured and carried at the style's slant (less K above, plus 12 below); all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01).
+                   # the candidate (bbox middle) takes in the stem; ḅ ḇ put the dot and macron below about 25 left of the counter axis in regular, italic and semibold
             0: (308, 890),  # was (290, 890), the candidate
             2: (267, -110),  # was (248, -110), the candidate
         },
-        0x0064: {  # d: above and below at the middle of the bowl: the mean of its two strokes' centres between y 120 and 320, on the slanted axis (less K above, plus 12 below); all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01).
-                   # the candidate (bbox middle) takes in the stem; regular's ḍ ḏ put the dot and macron below at the bowl's middle (235)
+        0x0064: {  # d: above and below on the counter axis: midway between the centres of the stem and the bowl's far stroke, median over y 120-320, measured and carried at the style's slant (less K above, plus 12 below); all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01).
+                   # the candidate (bbox middle) takes in the stem; regular's ḍ ḏ put the dot and macron below on the counter axis (235)
             0: (275, 890),  # was (309, 890), the candidate
             2: (233, -110),  # was (221, -110), the designer's (regular's copy)
         },

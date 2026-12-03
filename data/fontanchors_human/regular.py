@@ -41,13 +41,13 @@ anchors = {
                             # semibold has no designer anchor, and the candidate 350 sits well
             2: (339, -110), # centre between the serif feet, 115.5 and 562.5; Ạ has 338; the designer's 308 is left of it
         },
-        0x0062: {  # b: above and below at the middle of the bowl: the mean of its two strokes' centres between y 120 and 320, on the slanted axis; all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01).
-                   # the candidate (bbox middle) takes in the stem; ḅ ḇ put the dot and macron below about 25 left of the bowl's middle in regular, italic and semibold
+        0x0062: {  # b: above and below on the counter axis: midway between the centres of the stem and the bowl's far stroke, median over y 120-320, measured and carried at the style's slant; all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01).
+                   # the candidate (bbox middle) takes in the stem; ḅ ḇ put the dot and macron below about 25 left of the counter axis in regular, italic and semibold
             0: (263, 885),  # was (279, 885), curated at the top of the arch
             2: (263, -110),  # was (234, -110), the designer's
         },
-        0x0064: {  # d: above and below at the middle of the bowl: the mean of its two strokes' centres between y 120 and 320, on the slanted axis; all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01).
-                   # the candidate (bbox middle) takes in the stem; regular's ḍ ḏ put the dot and macron below at the bowl's middle (235)
+        0x0064: {  # d: above and below on the counter axis: midway between the centres of the stem and the bowl's far stroke, median over y 120-320, measured and carried at the style's slant; all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01).
+                   # the candidate (bbox middle) takes in the stem; regular's ḍ ḏ put the dot and macron below on the counter axis (235)
             0: (235, 885),  # was (235, 885), curated, the same
             2: (235, -110),  # was (235, -110), curated, the same; the designer's was (221, -110)
         },

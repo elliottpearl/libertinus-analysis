@@ -29,7 +29,7 @@ Left over from the curated-anchor reviews of 2026-10-29 and 2026-11-07 (the rest
 ## Decide the remaining letters of the dot lookup (stage 9b, started 2026-11-20)
 
 `data/dot_letters.py` lists the letters whose dot above / below is placed at the x-height / baseline reference (`ANCHOR-HEURISTICS.md` §3, "Dots"). Decided 2026-11-21 (`ANCHOR-MODEL-HISTORY.md`, "The dot lookup"): ȡ ɖ above and ʠ ƥ ỿ below added, a derived letter's inherited dot under MIN_GAP now pushed sideways like a model dot; excluded f ð ʄ ẜ ƀ ƙ ɓ ƥ ɮ above and ɉ ẜ ẝ below. To decide on `tex/dot_lookup_test_sheet.pdf` (`run_dot_lookup_sheet.py`):
-- The open group, clear in all four styles but undecided: đ ħ ꝥ above.
+- The open group, clear in all four styles but undecided: đ ħ ꝥ above; below, since the sheet's candidates include every below anchor lowered past the baseline reference (2026-12-03; before, only those at the descender), the tail letters whose dot below hangs under the tail: ȡ ȴ ȵ ȶ ɕ ɖ ɻ ʇ ʐ ʑ ⱨ ⱪ ⱬ, and the mildly lowered ø ȼ ɇ ɞ ɺ ʖ ⱥ ⱦ. Clear in some styles only: ƫ ɣ ɸ ʂ ʝ.
 - Left out by the sheet's rule, to confirm or exclude with a reason: ɦ above (clear in some styles only), ɸ below (no clear position in any style).
 - ỿ in the other styles: it inherits from y once drafted (see "ỿ (U+1EFF) and Ỿ" under the missing glyphs).
 - Italic f below: the dot lookup could restore the designer's baseline position beside the stem for the dot only (italic f's original anchor was (222, −110), as in Gentium Plus and Junicode), keeping the other marks under the curl (curated (30, −319), as in Charis SIL and Noto Serif). At 222 the dot is 10 from the stem; it clears MIN_GAP at 278 (semibold italic 290).
@@ -140,6 +140,7 @@ Visible in the released fonts, if only just:
   - semibold: ₨ U+20A8 (177, 550)
   - italic: ℵ U+2135 (403, 207)
   - regular: `uniE3ED` (188, 116)
+- [ ] **ƌ (U+018C), semibold and semibold italic** (found 2026-12-03, for later consideration): (1) jogs in the counter where the stem meets the bowl: the counter's curve ends at (319, 95) and a line goes back to (312, 92), a spike about 7 units into the corner, visible as a notch at high zoom; near the top (312, 348) steps to (315, 346) (semibold italic: (341, 95)→(333, 92), (393, 348)→(396, 346)); d, and ƌ in regular and italic, close cleanly. (2) An unbracketed foot: d runs from stem to serif in one curve, (444, 115) to (508, 59); ƌ comes down almost to a square corner in two curves, the last going a unit back, (434, 64)→(433, 60), and the serif top rises from 60 to 65 toward its end, 73 past the stem (d: 64). (3) Semibold italic ƌ is semibold ƌ slanted, with the roman flat foot serif, where semibold italic d has a cursive exit stroke (so ƌ below fits d only 57%). The release hints of semibold ƌ have no hstem for the foot serif (d: 28–59), which matters only at small sizes. Possible fix (stage 2): clean the jogs and bracket the foot as d's; optionally give semibold italic ƌ d's exit stroke.
 - [ ] **ṇ (U+1E47), regular:** references n twice and both the dot above (lowered) and the combining dot below, so its two dots overlap (also under "Dots, in letters and marks" above).
 
 In the sources only (the build drops them, so the fonts do not show them; worth reporting upstream):

@@ -45,15 +45,39 @@ anchors = {
             0: (356, 645),  # 2026-11-18: where the combining marks match the precomposed letters (median over à á â ã ä å ā ă ǎ ȁ ȃ ả),
                             # a compromise between the designer's (341, 645) and the candidate (380, 645)
         },
-        0x0062: {  # b: above and below at the middle of the bowl: the mean of its two strokes' centres between y 120 and 320, on the slanted axis; all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01).
-                   # the candidate (bbox middle) takes in the stem; ḅ ḇ put the dot and macron below about 25 left of the bowl's middle in regular, italic and semibold
+        0x0062: {  # b: above and below on the counter axis: midway between the centres of the stem and the bowl's far stroke, median over y 120-320, measured and carried at the style's slant; all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01).
+                   # the candidate (bbox middle) takes in the stem; ḅ ḇ put the dot and macron below about 25 left of the counter axis in regular, italic and semibold
             0: (442, 890),  # was (428, 890), the candidate
             2: (229, -110),  # was (214, -110), the designer's
         },
-        0x0064: {  # d: above and below at the middle of the bowl: the mean of its two strokes' centres between y 120 and 320, on the slanted axis; all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01).
-                   # the candidate (bbox middle) takes in the stem; regular's ḍ ḏ put the dot and macron below at the bowl's middle (235)
+        0x0064: {  # d: above and below on the counter axis: midway between the centres of the stem and the bowl's far stroke, median over y 120-320, measured and carried at the style's slant; all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01).
+                   # the candidate (bbox middle) takes in the stem; regular's ḍ ḏ put the dot and macron below on the counter axis (235)
             0: (408, 890),  # was (434, 890), the candidate
             2: (195, -110),  # was (221, -110), the designer's
+        },
+        # Letters built on b and d: italic draws them apart from b and d (ƀ's stem 28 further left, ƃ 30 and ƌ 21
+        # narrower, the bowls 0-16 apart on the slanted axis), so stage 8 fits under 80% (ƀ ƃ ƌ) or matches the stems
+        # only (ȡ ɖ, whose tail rule then took the candidate, 44-87 right of the counter axis). The other styles inherit b's
+        # and d's counter axis; here each is on its own counter axis, measured as for b and d (2026-12-03,
+        # tex/bd_anchor_test_sheet.pdf, part 2). Y unchanged. ƃ and ƌ above keep stage 6's candidate, which takes in
+        # the top bar (by choice, 2026-12-03; axis 224 and 234, counter axis 237 and 217).
+        0x0180: {  # ƀ: counter axis 259 on the slanted axis
+            0: (448, 890),  # was (428, 890), the candidate
+            2: (236, -110),  # was (216, -110), the candidate
+        },
+        0x0183: {  # ƃ: counter axis 237 on the slanted axis
+            2: (214, -110),  # was (230, -110), the designer's
+        },
+        0x018C: {  # ƌ: counter axis 217 on the slanted axis
+            2: (194, -110),  # was (212, -110), the designer's
+        },
+        0x0221: {  # ȡ: counter axis 231 on the slanted axis; below keeps stage 8's tail-rule Y (regular's ȡ: -210)
+            0: (420, 890),  # was (507, 890), the candidate
+            2: (187, -205),  # was (274, -205), stage 8's candidate under the curl
+        },
+        0x0256: {  # ɖ: counter axis 229 on the slanted axis; below keeps stage 8's tail-rule Y (as regular's ɖ)
+            0: (420, 899),  # was (440, 899), curated from d's old candidate (2026-11-06); Y = 890 + 9 (ascender 707, d 698)
+            2: (171, -273),  # was (215, -273), stage 8's candidate under the tail
         },
         0x0066: { # f
             2: (30, -319),  # below anchor
@@ -164,11 +188,6 @@ anchors = {
         },
         0x0251: { # ɑ alpha
             2: (197, -110),  # below under the lowest point of the bowl, as ə (2026-11-07)
-        },
-        0x0256: { # ɖ d with tail: redrawn wider than d (bowl 16 left, stem 21 right; stem match 4%), so not inherited (2026-11-06).
-                  # X = d's ascender candidate 434 + 4 (centre of bowl and stem) + 2 (slant to Y); Y = 890 + 9 (ascender 707, d 698).
-                  # The candidate (465, 899) is pulled right by the wider advance width.
-            0: (440, 899),
         },
         0x0258: { # reversed e
             0: (356, 645), # italic anchor model

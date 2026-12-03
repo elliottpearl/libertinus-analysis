@@ -5,8 +5,8 @@ tex/dot_lookup_test_sheet.tex, run by run_dot_lookup_sheet.py after
 run_patch_font.py.
 
 Candidates: every lowercase letter of BASE_LATIN ∪ BASE_IPA whose main
-above anchor is at the ascender reference, or below anchor at the descender
-reference, in some style, plus the letters listed in data/dot_letters.py.
+above anchor is at the ascender reference, or below anchor lowered past the
+baseline reference (BELOW_LOWERED), in some style, plus the letters listed in data/dot_letters.py.
 For each, in every style, the sheet sets the dot and the vertical line
 (U+0307 / U+030D above, U+0323 / U+0329 below) with CGJ, as the main lookup
 places them and as the dot lookup would, with the gap of each mark to the
@@ -36,6 +36,12 @@ SHAPE = {"regular": "", "italic": r"\itshape", "semibold": r"\bfseries", "semibo
 OUT = Path("tex/dot_lookup_test_sheet.tex")
 
 
+# Below: every anchor lowered past the baseline reference (-110), not only those at the descender
+# reference: the bottom-tail letters of stage 8 (ȡ ɖ ʂ ʐ ɕ …) have their below anchor between the two
+# (-130 to -297), where the dot would hang far under the letter (2026-12-03; was y <= -300).
+BELOW_LOWERED = -125
+
+
 def _candidates():
     """{side: [codepoints]}: lowercase letters with a main anchor at the ascender / descender reference."""
     import sys
@@ -56,7 +62,7 @@ def _candidates():
             if g not in bc:
                 continue
             rec = sub.BaseArray.BaseRecord[bc.index(g)].BaseAnchor
-            for side, test in ((0, lambda y: y >= 860), (2, lambda y: y <= -300)):
+            for side, test in ((0, lambda y: y >= 860), (2, lambda y: y < BELOW_LOWERED)):
                 a = rec[side] if side < len(rec) else None
                 if a is not None and test(a.YCoordinate):
                     out[side].add(c)
@@ -171,7 +177,7 @@ For the letters in data/dot\_letters.py the dot lookup puts the dot above (U+030
 $X$ is the designer's, from the precomposed letter (\emph{precomposed}); the base letter's, for a derived letter (\emph{derived}); or the centre of the letter's x-height body, pushed sideways until the dot is at least MIN\_GAP from the letter (\emph{model}), MIN\_GAP being the gap of the designer's closest dot in ḃ ḋ ḣ.
 A letter is added only if its dot is clear in all four styles (gap at least MIN\_GAP$-$6, or the designer's own position) and sits over the letter's body.
 
-\emph{What to look at.} Section 1: every candidate (a lowercase Latin or IPA letter whose main anchor is at the ascender or descender reference in some style), in groups; only the group \emph{Open} needs a decision, and red gaps are the tight cases. Section 2: the letters with a hook, above and below, for decisions consistent across them. Section 3: what the patched font does. All samples use CGJ, so that no precomposed letter replaces them.
+\emph{What to look at.} Section 1: every candidate (a lowercase Latin or IPA letter whose main anchor is at the ascender reference, or below the baseline reference, in some style), in groups; only the group \emph{Open} needs a decision, and red gaps are the tight cases. Section 2: the letters with a hook, above and below, for decisions consistent across them. Section 3: what the patched font does. All samples use CGJ, so that no precomposed letter replaces them.
 """]
 
     L.append(r"\section*{1. The candidates, by group}")
@@ -225,7 +231,7 @@ A letter is added only if its dot is clear in all four styles (gap at least MIN\
     L.append(r"Every candidate whose Unicode name has HOOK, so that the decisions on them can be made together. "
              r"Each letter has two rows, above and below, with its status on that side: "
              r"\emph{in} (in the dot lookup), \emph{excluded}, \emph{some} (clear in some styles only), \emph{open}, \emph{none} (no clear position), "
-             r"or \emph{--} (not a candidate on that side: its main anchor is not at the ascender or descender reference).\par")
+             r"or \emph{--} (not a candidate on that side: its main anchor is not at the ascender reference, or below the baseline reference).\par")
     L.append(r"\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.4cm} p{6cm} p{6cm} p{6cm} p{6cm}@{}}")
     L.append(r"letter & Regular & Italic & Semibold & Semibold italic \\ \hline \endhead")
     for cp in hooked:

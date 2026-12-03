@@ -1,12 +1,16 @@
 # bd_anchor_sheet.py
 """
+Status: resolved, no open issues (2026-12-03); kept as the record of the decisions.
+
 Test sheet for the above and below anchors of b and d: tex/bd_anchor_test_sheet.tex,
 run by run_bd_anchor_sheet.py after run_patch_font.py.
 
 Two rules are compared with the patched fonts' anchors, in all four styles:
-    bowl mid   the middle of the bowl, between y 120 and 320: the mean of the centres
-               of its two strokes (the counter's middle and the outer edges' middle
-               agree with it within 4 units);
+    counter axis  midway between the centre of the stem and the centre of the bowl's
+               far stroke, on each horizontal cut at y 120, 140, ... 320, median over the
+               cuts (the counter's middle and the outer edges' middle agree with it within
+               4 units); measured and carried at the style's slant, not the counter's own
+               lean (italic 17-18°, semibold italic 14-15°);
     extremum   above: the top of the bowl's arch (the middle of the bowl's ink at the
                first height below the x-height where the bowl appears beside the stem);
                below: the lowest point of the bowl (the same, from the bottom up).
@@ -14,7 +18,7 @@ Positions are taken on the slanted axis (x - y tan) and carried to the anchor's 
 (unchanged), less K in semibold italic. Each rule is written to its own fonts,
 fonts/*-patch-bdmid.otf and fonts/*-patch-bdext.otf, copies of the patched fonts with only
 the anchors of b and d changed; the bdmid fonts also put the letters built on b and d that
-italic does not inherit from them (DERIVED) at their own bowl mid, for part 2 of the sheet.
+italic does not inherit from them (DERIVED) on their own counter axis, for part 2 of the sheet.
 """
 
 import statistics
@@ -34,7 +38,7 @@ SHAPE = {"regular": "", "italic": r"\itshape", "semibold": r"\bfseries", "semibo
 # Dots are left out: the dot lookup (stage 9b) places U+0307 and U+0323 on b and d.
 MARKS = {0: [0x0304, 0x0302, 0x030C, 0x0308, 0x0303],
          2: [0x0331, 0x032D, 0x0325, 0x0330, 0x0324]}
-VARIANTS = {"bdmid": "bowl mid", "bdext": "extremum"}
+VARIANTS = {"bdmid": "counter axis", "bdext": "extremum"}
 OUT = Path("tex/bd_anchor_test_sheet.tex")
 
 
@@ -52,7 +56,7 @@ def _slice(glyphset, glyph, y, slope):
 def measure(glyphset, letter, slope, stem_left=None):
     """
     {rule: axis position} for b or d, or a letter built on one (glyph name; stem_left says which):
-    bowl mid; arch top; lowest point of the bowl (None where not found).
+    counter axis; arch top; lowest point of the bowl (None where not found).
     """
     if stem_left is None:
         stem_left = letter == "b"
@@ -105,7 +109,7 @@ def write_bd_anchor_sheet():
                 rows[(st, letter, c)] = {v: (round(axis[v] + y * t - K[c]), y, round(axis[v])) for v in axis}
                 for v, f in fonts.items():
                     _record(f, meta["lookup_index"], letter)[c].XCoordinate = rows[(st, letter, c)][v][0]
-        # The letters built on b and d: their own bowl mid in the bdmid fonts (the bdext fonts keep the patch's)
+        # The letters built on b and d: their own counter axis in the bdmid fonts (the bdext fonts keep the patch's)
         import json
         prov = json.loads(Path(f"data/anchor_provenance/{st}.json").read_text(encoding="utf-8"))
         for cp, (bl, g) in DERIVED.items():
@@ -140,19 +144,21 @@ def write_bd_anchor_sheet():
                  rf"ItalicFont={fs['italic']}, BoldItalicFont={fs['semibold_italic']}]{{Libertinus {key}}}")
     L.append(r"""\begin{document}
 \section*{Test sheet: the above and below anchors of b and d}
-Decided 2026-12-01: the middle of the bowl, above and below, in all four styles (now in the patch, so its column equals ``bowl mid''). Part 2 (last pages): the letters built on b and d that italic does not inherit from them.
+\textbf{Status: resolved, no open issues (2026-12-03).} Part 1 was decided on 2026-12-01 (b and d on the counter axis, above and below, in all four styles); part 2 on 2026-12-03 (italic \char"0180\ \char"0183\ \char"018C\ \char"0221\ \char"0256\ curated on their own counter axis, except \char"0183\ \char"018C\ above, which keep stage 6's candidate). The sheet is kept as the record of those decisions.
 
-Part 1. The two questions were: (1) above b and d, the middle of the bowl or the top of its arch; (2) below b, the middle of the bowl or its lowest point
-(where the designer's \char"1E05\ \char"1E07\ put the dot and macron in three styles). Below d is shown too: the designer's \char"1E0D\ \char"1E0F\ in regular put the marks at the middle of the bowl.
+Decided 2026-12-01: the counter axis, above and below, in all four styles (now in the patch, so its column equals ``counter axis''; called ``bowl mid'' until 2026-12-03). Part 2 (last pages): the letters built on b and d that italic does not inherit from them.
+
+Part 1. The two questions were: (1) above b and d, the counter axis or the top of the bowl's arch; (2) below b, the counter axis or the bowl's lowest point
+(where the designer's \char"1E05\ \char"1E07\ put the dot and macron in three styles). Below d is shown too: the designer's \char"1E0D\ \char"1E0F\ in regular put the marks on the counter axis.
 One table per letter and side, one row per style; the marks are composed with CGJ (U+0307 and U+0323 are left out: the dot lookup places them):
 \begin{description}\setlength{\itemsep}{0pt}
 \item[patch] the patched font now;
-\item[bowl mid] the anchor X at the middle of the bowl (y 120--320), above and below;
+\item[counter axis] the anchor X on the counter's axis, above and below: on each horizontal cut at y 120, 140, \dots\ 320, the point midway between the centre of the stem and the centre of the bowl's far stroke; the median over the cuts, measured on the style's slanted axis and carried at that slant to the anchor's height (the centre of the x-height body, as on o; serifs, ascender and sidebearings do not count);
 \item[extremum] above: the top of the bowl's arch; below: the lowest point of the bowl;
 \item[precomposed] below only: the designer's precomposed letters, each in the position of the composed mark it matches, then the dot below, \char"1E05\ \char"1E0D, last (\char"1E07\ \char"1E0F: macron below; \char"1E13: circumflex below, which the designer places differently and is weak evidence). Above there are none: \char"1E03\ \char"1E0B\ have the dot at the x-height beside the ascender.
 \end{description}
 Under each sample: the anchor's (x, y) and its position on the slanted axis (with K added back in semibold italic), which is what the three rows compare.
-In the variant fonts only b and d change in part 1; in part 2 the bowl-mid fonts also put \char"0180\ \char"0183\ \char"018C\ \char"0221\ \char"0256\ at their own bowl mid.
+In the variant fonts only b and d change in part 1; in part 2 the counter-axis fonts also put \char"0180\ \char"0183\ \char"018C\ \char"0221\ \char"0256\ on their own counter axis.
 """)
     def sample(fam, st, letter, marks, precomposed=False):
         out = ""
@@ -165,7 +171,7 @@ In the variant fonts only b and d change in part 1; in part 2 the bowl-mid fonts
             out += rf"\makebox[1.2em][c]{{{s}}}"
         return rf"{{{fam}{SHAPE[st]}\fontsize{{20}}{{26}}\selectfont {out}}}"
 
-    COLS = (("patch", r"\FPatch", "patch"), ("bdmid", r"\FMid", "bowl mid"), ("bdext", r"\FExt", "extremum"))
+    COLS = (("patch", r"\FPatch", "patch"), ("bdmid", r"\FMid", "counter axis"), ("bdext", r"\FExt", "extremum"))
     for letter in "bd":
         for c in (0, 2):
             side = "above" if c == 0 else "below"
@@ -173,7 +179,7 @@ In the variant fonts only b and d change in part 1; in part 2 the bowl-mid fonts
             L.append(rf"\section*{{{letter} {side}}}")
             spec = (r"@{}p{2.4cm} p{6.3cm} p{6.3cm} p{6.3cm}@{}" if c == 0 else r"@{}p{2.2cm} p{5.8cm} p{5.8cm} p{5.8cm} p{5.3cm}@{}")
             L.append(r"\begin{longtable}{" + spec + "}")
-            L.append(rf" & patch & bowl mid & {ext}" + (r" & precomposed" if c == 2 else "") + r" \\ \hline \endhead")
+            L.append(rf" & patch & counter axis & {ext}" + (r" & precomposed" if c == 2 else "") + r" \\ \hline \endhead")
             for st in STYLES:
                 r = rows[(st, letter, c)]
                 mm = meas[(st, letter)]
@@ -183,22 +189,22 @@ In the variant fonts only b and d change in part 1; in part 2 the bowl-mid fonts
                     cells.append(sample(fam, st, letter, MARKS[c]) + rf"\newline{{\scriptsize ({x}, {y}) \textcolor{{dim}}{{axis {ax}}}}}")
                 if c == 2:
                     cells.append(sample(r"\FPatch", st, letter, MARKS[c] + [0x0323], precomposed=True))
-                head = (rf"{LABEL[st]}\newline{{\tiny\color{{dim}} axis: bowl mid {mm['mid']:.0f}, "
+                head = (rf"{LABEL[st]}\newline{{\tiny\color{{dim}} axis: counter axis {mm['mid']:.0f}, "
                         rf"arch top {mm['top']:.0f}, lowest point {mm['low']:.0f}}}")
                 L.append(head + " & " + " & ".join(cells) + r" \\[6pt]")
             L.append(r"\end{longtable}")
     # Part 2: the letters built on b and d
     L.append(r"""\clearpage\section*{Part 2: letters built on b and d}
-In regular, semibold and semibold italic these letters inherit b's or d's anchor (stage 8: derived), moved by the fit of b or d inside them, so they now follow its bowl mid.
-In italic the fit falls short (under 80\%), so stage 6 gives the candidate (the bbox or lane middle, pulled by the stem, bar or tail), the designer's anchor stays (normalized), or, for \char"0256\ above, a curated anchor made from d's old candidate.
-Columns: the patch now, with the anchor's owner; the letter's own bowl mid (y 120--320, on the slanted axis), as for b and d; and the base letter in the patch, for comparison.
+In regular, semibold and semibold italic these letters inherit b's or d's anchor (stage 8: derived), moved by the fit of b or d inside them, so they now follow its counter axis.
+In italic, which draws them apart from b and d, the fit falls short (under 80\%; \char"0221\ \char"0256\ below: a stem match, whose tail rule took the candidate), so since 2026-12-03 each is curated on its own counter axis, except \char"0183\ \char"018C\ above, which keep stage 6's candidate (the lane middle, which takes in the top bar).
+Columns: the patch now, with the anchor's owner; the letter's own counter axis (y 120--320, on the slanted axis), as for b and d; and the base letter in the patch, for comparison.
 All four styles are shown, so that italic can be compared with the styles that inherit.""")
     for cp, (bl, g) in DERIVED.items():
         for c in (0, 2):
             side = "above" if c == 0 else "below"
             L.append(rf'\subsection*{{\char"{cp:04X}\ {side} (on {bl})}}')
             L.append(r"\begin{longtable}{@{}p{2.4cm} p{6.3cm} p{6.3cm} p{6.3cm}@{}}")
-            L.append(rf" & patch & bowl mid & {bl} (patch) \\ \hline \endhead")
+            L.append(rf" & patch & counter axis & {bl} (patch) \\ \hline \endhead")
             for st in STYLES:
                 rr = rows[(st, g, c)]
                 cells = []
@@ -208,7 +214,7 @@ All four styles are shown, so that italic can be compared with the styles that i
                     cells.append(sample(fam, st, chr(cp), MARKS[c]) + rf"\newline{{\scriptsize ({x}, {y}) \textcolor{{dim}}{{axis {ax}{own}}}}}")
                 bx, by, bax = rows[(st, bl, c)]["patch"]
                 cells.append(sample(r"\FPatch", st, bl, MARKS[c]) + rf"\newline{{\scriptsize ({bx}, {by}) \textcolor{{dim}}{{axis {bax}}}}}")
-                head = rf"{LABEL[st]}\newline{{\tiny\color{{dim}} axis: bowl mid {meas[(st, g)]['mid']:.0f}}}"
+                head = rf"{LABEL[st]}\newline{{\tiny\color{{dim}} axis: counter axis {meas[(st, g)]['mid']:.0f}}}"
                 L.append(head + " & " + " & ".join(cells) + r" \\[6pt]")
             L.append(r"\end{longtable}")
     L.append(r"\end{document}")

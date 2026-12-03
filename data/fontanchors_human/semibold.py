@@ -12,49 +12,31 @@ anchors = {
         0x0268: { # ɨ
             0: (156, 837), # was (152, 818)
         },
-        0x0041: { # A
-            # 2: (330, -110), # centre between the serif feet, 109 and 551.5; bbox midpoint 350 is too far right  # removed 2026-11-07: the candidate (350) is nearer the precomposed glyphs (349)
-        },
         0x0042: { # B: no designer anchors. Above at the centroid of the ink above y 330 (2026-11-06),
                   # where regular's designer B, P, R sit (within 4); the bbox midpoint (300) ignores the
-                  # narrower upper bowl
+                  # narrower upper bowl. Only semibold needs curation (all styles checked by eye, 2026-12-01): the
+                  # candidate is bad because it takes in the lower bowl, and the designer's anchors are good in
+                  # regular (267), italic (447) and semibold italic (267); semibold has none
             0: (283, 850),
         },
         0x004C: { # L: above on the stem's axis (2026-11-07), where the designer centred the acute of Ĺ (8 left)
             0: (161, 850),
         },
-        0x004F: { # O
-            # 0 : (363, 850), # normalize ay  # removed 2026-11-24: the designer's anchor, moved to 850 by stage 5
-        },
-        0x0053: { # S
-            # 0: (252, 850),  # S, normalize 850  # removed 2026-11-07: the candidate (238) is nearer the precomposed glyphs (233)
-        },
-        # 0x0059: { # Y
-            # 2: (316, -110) # Z normalize by  # removed 2026-10-29: designer's anchor is (316, -109)
-        # },
-        0x005A: { # Z
-            # 0: (321, 850), # normalize ay  # removed 2026-11-24: the designer's anchor, moved to 850 by stage 5
-            # 2: (308, -110) # normalize by  # removed 2026-11-07: within 1 of the candidate
-        },
         0x0061: {  # a
             0: (219, 645),  # x scaled from regular
-            # 2: (205, -110),  # removed 2026-11-07: the candidate (255) is nearer the precomposed glyphs (232)
+        },
+        0x0062: {  # b: above and below at the middle of the bowl: the mean of its two strokes' centres between y 120 and 320, on the slanted axis; all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01).
+                   # the candidate (bbox middle) takes in the stem; ḅ ḇ put the dot and macron below about 25 left of the bowl's middle in regular, italic and semibold
+            0: (268, 885),  # was (236, 885), the candidate
+            2: (268, -121),  # was (236, -121), the candidate (Y kept)
+        },
+        0x0064: {  # d: above and below at the middle of the bowl: the mean of its two strokes' centres between y 120 and 320, on the slanted axis; all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01).
+                   # the candidate (bbox middle) takes in the stem; regular's ḍ ḏ put the dot and macron below at the bowl's middle (235)
+            0: (244, 885),  # was (274, 885), the candidate
+            2: (244, -110),  # was (274, -110), the candidate
         },
         0x0065: {  # e
             0: (249, 645),  # x of ymax
-        },
-        0x0069: { # i: above on the stem's axis. Only marks that skip the ccmp dotless swap use it (U+033F), so it clears the dot: Y is the candidate's
-                  # (dot top + clearance; U+033F then sits 55-60 above the dot, 69-74 above o). (2026-11-07)
-            # 0: (156, 837),  # removed 2026-11-24: the candidate (stem X by stage 7b, dot-top Y) with the designer's deleted (overrides.py)
-        },
-        0x006A: { # j: above on the stem's axis (the candidate's X is pulled left by the hook). Only marks that skip the ccmp dotless swap use it (U+033F), so it clears the dot: Y is the candidate's
-                  # (dot top + clearance; U+033F then sits 55-60 above the dot, 69-74 above o). (2026-11-07)
-            # 0: (162, 837),  # removed 2026-11-24: reproduced exactly by the designer's anchor after stage 7b
-        },
-        0x006C: { # l: above and below on the stem's midline, as regular (2026-11-07); the designer's (142, 885) was 8 left; (135, -110) was regular's.
-                  # ɫ ɬ ɭ ɮ inherit from it
-            # 0: (150, 885),  # removed 2026-11-24: reproduced exactly by the stem-axis rule (7b)
-            # 2: (150, -110),  # removed 2026-11-24: reproduced exactly by the stem-axis rule (7b)
         },
         0x0072: { # r: below under the stem, as r in the other styles; the designer's (212, -110) was 60 right of it (2026-11-07)
             2: (152, -110),
@@ -100,15 +82,11 @@ anchors = {
         },
         0x018F: { # Schwa
             0: (331, 850), # centre of the top of the arc (was 353, bbox x mid, 22 right)
-            # 2: (343,-110) # ymin  # removed 2026-11-07: within 10 of the candidate
         },
         0x0192: { # f with hook (florin); no designer anchors, stem ~7 deg
             0: (336, 885),  # apex, as regular f: 10 left of the apex centre (346)
             2: (104, -255), # Y: candidate (tail ends at -170); 37% from foot (73) to stem (156), as italic f
         },
-        # 0x19F: { # O middle tilde
-            # 0 : (363, 850), # O  # removed 2026-10-29: inherited from O (stage 8): (363, 802)
-        # },
         0x01A9: { # Esh
             0: (283, 850), # xm above
             2: (298, -110) # xm below
@@ -121,17 +99,10 @@ anchors = {
             0: (369, 850), # xm above
             2: (324, -110) # ymin
         },
-        # 0x01B3: { # Y hook
-        #     0: (295, 850), # Y
-        #     2: (295, -110) # Y
-        # },  # removed 2026-11-11: regular's numbers, 78 left of the stem; stage 8 puts it on the stem (stem_axis)
         0x01B5: { # Z stroke
             0: (316, 850), # Z
             2: (316, -110) # Z
         },
-        # 0x01B7: { # Ezh
-            # 0: (321, 850), # xm above  # removed 2026-10-29: candidate (stage 6) gives (316, 850)
-        # },
         0x0251: { # ɑ: above at the centre from the bowl's outer edge to the stem's outer edge (2026-11-07), as regular's
                   # designer ɑ (228 on 230) and d; the candidate (276) is pulled right by the stem's foot
             0: (238, 645),
@@ -146,10 +117,6 @@ anchors = {
         0x025C: { # ɜ reversed open e
             2: (204, -110),  # below under the lowest point of the bowl, as ə (2026-11-07)
         },
-        # 0x026D: { # ɭ l with retroflex hook
-            # 0: (150, 885),  # above over the stem midline; not inherited (stem match 0%), the candidate (194) was 44 right (2026-11-07)
-            #                 # removed 2026-11-08: ɭ is rebuilt from l (stage 2), so stage 8 inherits l's anchors
-        # },
         0x026E: { # ɮ: below ʒ's below anchor (193) + the shift of the ezh (+90), as regular (2026-11-07)
             2: (283, -319),
         },
@@ -179,15 +146,8 @@ anchors = {
         0x0283: { # ʃ: below under the stem, at the descender reference (2026-11-07)
             2: (141, -319),
         },
-        # 0x028A: { # upsilon
-            # 0: (267, 645), # xm  # removed 2026-10-29: designer's anchor is (266, 645)
-            # 2: (267, -110), # xm  # removed 2026-10-29: candidate (stage 6) gives (267, -110)
-        # },
         0x028C: { # ʌ: below centre of the gap between the feet, as regular (2026-11-07)
             2: (209, -110),
-        },
-        0x028D: { # ʍ turned w: below centred on the middle foot, not the bbox midpoint
-            # 2: (366, -110),  # removed 2026-11-07: within 10 of the candidate
         },
         0x028E: { # ʎ turned y: X at the centre of the turned V: midpoint of the feet's outer edges at the baseline (across the slant), carried at the slant to the anchor's height (2026-11-21; above was 230, below the candidate 243)
             0: (243, 885),  # ascender reference

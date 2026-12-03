@@ -57,7 +57,8 @@ from .font_patching_rings import patch_rings
 from .font_patching_anchors import load_human_anchors, patch_anchors_human
 from .font_patching_capmarks import patch_cap_mark_anchors
 from .font_patching_markaxis import patch_mark_axis
-from .font_patching_deleteanchors import delete_bad_anchors
+from .font_patching_checkdeletions import check_deletions
+from .font_patching_deleteanchors import anchors_to_delete, delete_bad_anchors
 from .font_patching_derivedanchors import patch_derived_anchors
 from .font_patching_dotanchors import patch_dot_lookup
 from .font_patching_gsub import patch_gsub_ccmp
@@ -170,9 +171,12 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset()) -> 
     for line in merge_anchor_classes(ttfont, font_key, lookup_index):
         print(f"[{font_key}] {line}")
 
+    before_deletion = _base_anchors(ttfont, lookup_index)
+    deleted = set()
     for glyph_name, classIndex, xy in delete_bad_anchors(
         ttfont, font_key, lookup_index, use_audit=DELETE_BAD_ANCHORS, extra=extra_deletions
     ):
+        deleted.add((glyph_name, classIndex))
         print(f"[{font_key}] {glyph_name}: deleted anchor class {classIndex} {xy}")
     snapshots = [("designer", _base_anchors(ttfont, lookup_index))]
 
@@ -288,6 +292,11 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset()) -> 
 
     PROVENANCE_DIR.mkdir(exist_ok=True)
     owners = _owners(snapshots, {"curated": _curated_bases(font_key, cmap), "derived": derived_set})
+    # Every anchor stage 1 deleted must have been set again by some stage.
+    for line in check_deletions(before_deletion, deleted, anchors_to_delete(font_key, DELETE_BAD_ANCHORS),
+                                _base_anchors(ttfont, lookup_index), owners, _curated_bases(font_key, cmap), cmap):
+        print(f"[{font_key}] {line}")
+
     lines = [f"{json.dumps(glyph)}: {json.dumps(classes)}" for glyph, classes in owners.items()]
     (PROVENANCE_DIR / f"{font_key}.json").write_text(
         "{\n" + ",\n".join(lines) + "\n}\n", encoding="utf-8")

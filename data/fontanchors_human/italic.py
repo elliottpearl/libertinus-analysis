@@ -28,7 +28,6 @@ anchors = {
         0x04F: { # O
             0: (493, 850), # above: median accent centre of the precomposed Ò Ó Ô Õ Ö Ō Ŏ … (479-502); the designer's 515 was 22 right,
                            # exposed by the top of the bowl; Ø inherits it (2026-11-07)
-            # 2: (310, -110) # normalize by  # removed 2026-11-24: the designer's (310, -109), snapped by stage 5
         },
         0x0055: { # U: above at the median accent centre of the precomposed Ù Ú Û Ü Ũ Ū Ŭ … (497-511), like O (2026-11-07);
                   # on its stems' midline it was 494
@@ -42,28 +41,25 @@ anchors = {
                   # on its arms' bisector it was 424
             0: (441, 850),
         },
-        # 0x0059: { # Y
-             # 2: (270, -110) # Y normalize  # removed 2026-10-29: designer's anchor is (270, -109)
-        # },
         0x0061: { # a
             0: (356, 645),  # 2026-11-18: where the combining marks match the precomposed letters (median over à á â ã ä å ā ă ǎ ȁ ȃ ả),
                             # a compromise between the designer's (341, 645) and the candidate (380, 645)
-            # 2: (251, -110),  # was (174, -108). x-mid of (78,175.5) to (423.5,75.5) on right edge  # removed 2026-11-07: the candidate (220) is nearer the precomposed glyphs (181)
+        },
+        0x0062: {  # b: above and below at the middle of the bowl: the mean of its two strokes' centres between y 120 and 320, on the slanted axis; all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01).
+                   # the candidate (bbox middle) takes in the stem; ḅ ḇ put the dot and macron below about 25 left of the bowl's middle in regular, italic and semibold
+            0: (442, 890),  # was (428, 890), the candidate
+            2: (229, -110),  # was (214, -110), the designer's
+        },
+        0x0064: {  # d: above and below at the middle of the bowl: the mean of its two strokes' centres between y 120 and 320, on the slanted axis; all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01).
+                   # the candidate (bbox middle) takes in the stem; regular's ḍ ḏ put the dot and macron below at the bowl's middle (235)
+            0: (408, 890),  # was (434, 890), the candidate
+            2: (195, -110),  # was (221, -110), the designer's
         },
         0x0066: { # f
             2: (30, -319),  # below anchor
         },
-        0x0069: { # i: above on the stem's axis. Only marks that skip the ccmp dotless swap use it (U+033F), so it clears the dot: Y is the candidate's
-                  # (dot top + clearance; U+033F then sits 55-60 above the dot, 69-74 above o). (2026-11-07)
-            # 0: (300, 810),  # 2026-11-12: X over the centre of the dot (stem-axis rule, stage 7b, which sets it over this value), was 312  # removed 2026-11-24: reproduced exactly by the designer's anchor after stage 7b
-        },
-        0x006A: { # j: above on the stem's axis (the candidate's X is pulled left by the hook). Only marks that skip the ccmp dotless swap use it (U+033F), so it clears the dot: Y is the candidate's
-                  # (dot top + clearance; U+033F then sits 55-60 above the dot, 69-74 above o). (2026-11-07)
-            # 0: (305, 810),  # 2026-11-12: X over the centre of the dot (stem-axis rule, stage 7b, which sets it over this value), was 318  # removed 2026-11-24: reproduced exactly by the designer's anchor after stage 7b
-        },
         0x006C: { # l: above and below on the stem's midline, as regular (2026-11-07); the designer's (292, 890) was 20 left, (115, -110) 16 right.
                   # ɫ ɬ ɭ ɮ inherit from it
-            # 0: (313, 890),  # 2026-11-12: X on the stem's axis (stem-axis rule, stage 7b, which sets it over this value), was 312  # removed 2026-11-24: reproduced exactly by the stem-axis rule (7b)
             2: (99, -110),  # NOT RELIABLE, to curate (2026-11-12): the curl foot pulls the optical centre right of the stem's axis; stage 7b leaves this anchor out of the rule. Pre-2026-11-12 value
         },
         0x0071: { # q: below at the descender reference, under the stem (2026-11-07), as regular's curated q (386, -319).
@@ -127,10 +123,6 @@ anchors = {
             0: (525, 890),  # mark axis 10 left of the apex centre (494) at the apex
             2: (35, -257),  # Y: candidate (tail ends at -172); mark axis 37% from foot (22) to stem (106), as italic f
         },
-        # 0x19F: { # O middle tilde
-            # 0: (515, 850), # O  # removed 2026-10-29: inherited from O (stage 8): (515, 850)
-            # 2: (310, -110) # O  # removed 2026-10-29: inherited from O (stage 8): (311, -110)
-        # },
         0x01B1: { # Upsilon
             0: (513, 850), # italic lane
             2: (310, -110), # italic lane
@@ -139,10 +131,6 @@ anchors = {
             0: (506, 850), # italic lane
             2: (302, -110), # italic lane
         },
-        # 0x01B3: { # Y hook
-        #     0: (511, 850), # italic lane of stem
-        #     2: (342, -110), # italic lane of stem
-        # },  # removed 2026-11-11: stage 8 reproduces it within 4 (stem_axis)
         0x01B5: { # Z stroke
             0: (489, 850), # italic lane
             2: (286, -110), # italic lane
@@ -187,7 +175,6 @@ anchors = {
             2: (202, -110),  # below under the lowest point of the bowl, as ə (2026-11-07)
         },
         0x0259: { # schwa
-            # 0: (356, 645), # italic anchor model  # removed 2026-10-29: candidate (stage 6) gives (356, 645)
             2: (169, -110), # mark axis through the centre of the bottom of the bowl; designer's (212, -114) was 45 right
         },
         0x025A: { # ɚ schwa with hook
@@ -230,10 +217,6 @@ anchors = {
         },
         0x0283: { # ʃ: below under the stem, at the descender reference (2026-11-07)
             2: (61, -319),
-        },
-        0x028A: { # upsilon
-            # 0: (358, 645), # italic lane  # removed 2026-11-07: old italic-lane value; the candidate implements the italic model
-            # 2: (267, -110), # italic lane  # removed 2026-11-07: old italic-lane value; the candidate implements the italic model
         },
         0x028C: { # ʌ: below centre of the gap between the feet, as regular (2026-11-07)
             2: (210, -110),
@@ -341,13 +324,6 @@ anchors = {
         "caron.cap": {
             0: (-32, 677),   # median +18 from (-50, 677), the earlier "x vertex", which ignored the slant
         },
-#        "dotaccent.cap" no such italic glyph
-        # "dieresis.cap": {
-            # 0: (-75, 857), # xmid, y implied. test x  # removed 2026-10-29: stage 4 gives (-69, 857)
-        # },
-        # "hookabovecomb.cap": {
-            # 0: (-27, 811) # x apex, y implied  # removed 2026-10-29: stage 4 gives (-19, 816)
-        # },
         "hungarumlaut.cap": {
             0: (-109, 762),  # median -6 from stage 4's (-103, 762); only Ő Ű
         },

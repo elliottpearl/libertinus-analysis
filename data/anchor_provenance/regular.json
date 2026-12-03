@@ -143,7 +143,7 @@
 "aring": {"0": "designer", "2": "precomposed"},
 "aringacute": {"2": "precomposed"},
 "atilde": {"0": "designer", "2": "precomposed"},
-"b": {"0": "curated", "2": "designer", "3": "designer", "6": "designer"},
+"b": {"0": "curated", "2": "curated", "3": "designer", "6": "designer"},
 "b.sc": {"0": "designer", "2": "designer", "5": "designer"},
 "beta": {"0": "heuristic", "2": "curated"},
 "c": {"0": "designer", "2": "heuristic", "4": "designer", "5": "designer", "6": "designer"},

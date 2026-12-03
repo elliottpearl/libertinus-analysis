@@ -14,7 +14,7 @@
 
 overrides = {
     "regular": {
-        "p": {2: "delete"},  # p below (179, -319): the candidate, as in the other styles (2026-11-18)
+        "p": {2: "delete"},  # p below (179, -319), under neither the stem (centre 120) nor the letter's middle (242): the candidate (242), as in the other styles (2026-11-18) (reason drafted from measurements 2026-12-01, to confirm)
         "uni0251": {0: "delete"},  # ɑ above (228, 645), 44 left of the candidate (2026-11-18, far-from-candidate test sheet)
         "uni024A": {2: "delete"},  # Ɋ below (350, -113) at the baseline beside the tail; the candidate (2026-11-18, far-from-candidate test sheet)
         "Thorn": {0: "delete"},  # Þ above (281, 850), E's copy; the candidate (2026-11-18, far-from-candidate test sheet)
@@ -72,13 +72,13 @@ overrides = {
         "ccedilla": {0: "delete"},
         # Old curated anchors replaced by the candidate (2026-11-07); the designer's anchors
         # they had overruled are copies or otherwise bad, so delete them too
-        "m": {2: "delete"},
+        "m": {2: "delete"},  # m: (408, -110) agrees with ṃ exactly and is 4 right of the middle stem, the final X (stem-axis rule, 7b, sets it whether or not this is deleted) (no defect found 2026-12-01, to review)
         "uni0266": {0: "delete", 2: "delete"},
         "uni028A": {0: "delete", 2: "delete"},
         "uni028C": {0: "delete"},
-        "c": {2: "delete"},
+        "c": {2: "delete"},  # c: (236, -110), also semibold italic's; 3 right of the bowl's ink at y 0 (164..302, centre 233), the candidate (218) 15 left (no defect found 2026-12-01, to review)
         "uni0263": {2: "delete"},
-        "k": {2: "delete"},
+        "k": {2: "delete"},  # k: (290, -214), on no reference line, and 38 and 27 right of ḳ ḵ; the candidate (261, -110) is 9 right and 2 left (reason drafted from measurements 2026-12-01, to confirm)
         # From the (196, -110) cluster (a's below anchor copied): the candidate, as the capitals R, B, L (2026-11-07;
         # ʁ and ʖ below are with their above entries)
         "uni0280": {2: "delete"},  # ʀ
@@ -215,7 +215,7 @@ overrides = {
         "uni1E73": {0: "delete"},  # ṳ (255, 646)
         # Old curated anchors replaced by the candidate (2026-11-07); the designer's anchors
         # they had overruled are copies or otherwise bad, so delete them too
-        "a": {2: "delete"},
+        "a": {2: "delete"},  # a: (174, -108) is under the lower-left bowl, as the dot of ạ and the ring of ḁ are; the eye wants the mark between the bowl and the lower-right stem, and the candidate (220) is (a third of the way from bowl to stem, 34 and 45 right of ạ ḁ) (2026-12-01)
         "uni028A": {2: "delete"},
         # ɔ: above-anchor (322, 654), the same as ɛ's, 9 above the x-height reference and 10 left of the candidate (2026-11-07)
         "uni0254": {0: "delete"},  # (322, 654)
@@ -275,6 +275,7 @@ overrides = {
         # w, ɛ: above candidates approved from the anchor review (2026-11-06)
         # w below: the designer's puts dot and macron below 5-8 left of the midpoint of the baseline vertices,
         # 18-21 left of the middle vertex; the candidate 39-42 and 52-55 left (2026-11-07)
+        # w above: (348, 646), near regular's 345 and without the slant, 97-137 left of ŵ ẅ ẇ ẘ; the candidate (481) is 4 left to 36 right (reason drafted from measurements 2026-12-01, to confirm)
         "w": {0: "delete", 2: "keep"},  # below (355, -110)
         "uni025B": {0: "delete", 2: "delete"},  # below too: the candidate (2026-11-07)
        
@@ -290,10 +291,11 @@ overrides = {
         "uni1EE4": {0: "delete"},  # Ụ (362, 833)
         # Old curated anchors replaced by the candidate (2026-11-07); the designer's anchors
         # they had overruled are copies or otherwise bad, so delete them too
-        "S": {0: "delete"},
+        "S": {0: "delete"},  # S: (252, 802), below the capital reference, and 16-23 right of Ŝ Š Ṡ; the candidate (238, 850) is 2-9 right (reason drafted from measurements 2026-12-01, to confirm)
         # ɛ: the designer's above-anchor (229, 645), 17 right of the candidate; the candidate in every style (2026-11-07)
         "uni025B": {0: "delete", 2: "delete"},  # below too: the candidate (2026-11-07)
        
+        "Z": {2: "delete"},  # Z below (308, -107): the candidate, 1 away, as intended when the curated anchor was removed (2026-11-07; 2026-12-01)
         # n: above-anchor (264, 645), regular's copy, 18-34 left of the marks of its own ń ň ṅ (282-298);
         # the candidate (290) agrees with them; ɲ inherits from n (2026-11-07)
         "n": {0: "delete"},  # (264, 645)
@@ -328,7 +330,7 @@ overrides = {
     "semibold_italic": {
         # Reviewed on the 2026-11-18, far-from-candidate test sheet:
         "Q": {0: "delete"},  # (348, 850), regular's; Q's bowl is O's (fit 100%), and the candidate (390) is O's anchor
-        "t": {2: "delete"},  # (133, -107), italic's; the candidate
+        "t": {2: "delete"},  # (133, -107), italic's copy, 23-55 left of ṭ ṯ ṱ; the candidate (173) is 15 left to 17 right (reason drafted from measurements 2026-12-01, to confirm)
         "r": {2: "keep"},  # (135, -110), 77 left of the candidate; looks better
         "q": {0: "keep"},  # (238, 645)
         "uni027A": {2: "delete"},  # turned letter: the designer's below anchor is regular's numbers, 12-45 off the candidate (2026-11-11)
@@ -400,6 +402,9 @@ overrides = {
         "uni0292": {0: "delete"},
         "uni025B": {0: "delete", 2: "delete"},  # below too: the candidate (2026-11-07)
        
+        # A: below-anchor (308, -110), regular's copy (bad in regular too, where it is curated), puts marks 31 left of the
+        # midpoint of the serif feet; the candidate (349) is 10 right of it (2026-12-01)
+        "A": {2: "delete"},  # (308, -110)
         # H: above-anchor (361, 850), regular's copy, puts marks 34 left of the midline between the stems;
         # the candidate (396) is on it (2026-11-07)
         "H": {0: "delete"},  # (361, 850)
@@ -408,6 +413,7 @@ overrides = {
         "w": {2: "keep"},  # (352, -110)
         # y: the designer's below-anchor at the descender reviewed and kept (2026-11-07)
         "y": {0: "delete", 2: "keep"},  # (242, -319); above (262, 645), regular's copy: the candidate (2026-11-18, far-from-candidate test sheet)
+        "uni028A": {2: "delete"},  # ʊ below (258, -114), regular's copy: the candidate, as intended when the curated anchor was removed (2026-11-07; 2026-12-01)
         # ɒ: above candidate approved (2026-11-07)
         "uni0252": {0: "delete"},  # (264, 645), regular's
         # v: the designer's above-anchor (regular's copy) reviewed and kept (2026-11-07)
@@ -424,6 +430,7 @@ overrides = {
         # the candidate (220, 645) approved (2026-11-07)
         # B: the designer's above-anchor (267, 850), regular's copy, is 10 left of the centre of the ink above y 330
         # in this style's model; regular's is 4 right, italic's 23 right, semibold's curated on it (2026-11-07)
+        # Confirmed 2026-12-01: the candidate (319) is bad because it takes in the lower bowl (see semibold B, curated)
         "B": {0: "keep"},  # (267, 850)
         # ɹ: the designer's below-anchor (190, -110), copied into every style, is r's under-the-stem
         # anchor carried over by the turn; the candidate is approved in every style (2026-11-07)
@@ -436,7 +443,7 @@ overrides = {
         # Above-anchors set with the slant (italic anchor model, no K), so an
         # above-mark lands 130-190 units too far right. Stage 6 replaces them
         # with the semibold italic candidate.
-        "a": {0: "delete", 2: "delete"},  # (379, 645)
+        "a": {0: "delete", 2: "delete"},  # (379, 645); below (196, -110), regular's copy, 55 and 50 left of ạ ḁ; the candidate (260) is 9 and 14 right (reason for below drafted from measurements 2026-12-01, to confirm)
         "s": {0: "delete"},  # (326, 645)
         "h": {0: "delete"},  # (469, 645), also at x-height, not ascender
         "J": {0: "delete", 2: "delete"},  # (432, 850), (109, -319), not a full descender
@@ -469,12 +476,12 @@ overrides = {
         "uni0266": {0: "delete"},  # (299, 565)
         "uni0267": {0: "delete", 2: "delete"},  # (299, 565), (240, -110)
         # I, K, N: above candidates approved from the anchor review (2026-11-06)
-        "I": {0: "delete"},
-        "K": {0: "delete"},
-        "N": {0: "delete"},
+        "I": {0: "delete"},  # I: (150, 850), regular's copy, 35-50 left of Î Ĩ Ī Ï Ǐ Ĭ İ; on the stem's axis (7b) it is 4 left to 11 right (reason drafted from measurements 2026-12-01, to confirm)
+        "K": {0: "delete"},  # K: (336, 850), regular's copy, 30 left of Ǩ; the candidate (369) is 3 right (reason drafted from measurements 2026-12-01, to confirm)
+        "N": {0: "delete"},  # N: (346, 850), regular's copy, 34-49 left of Ñ Ň Ṅ; the candidate (394) is 1 left to 14 right (reason drafted from measurements 2026-12-01, to confirm)
         # p: the designer's above-anchor at the x-height is right; the candidate (257, 679) is
         # raised by the stem's serif (top 470) (2026-11-07)
-        "p": {0: "keep", 2: "delete"},  # (271, 645); below (179, -319): the candidate (2026-11-18, far-from-candidate test sheet)
+        "p": {0: "keep", 2: "delete"},  # (271, 645); below (179, -319), regular's copy, 37 left of the candidate (216), under neither the stem nor the letter's middle: the candidate (2026-11-18, far-from-candidate test sheet) (reason drafted from measurements 2026-12-01, to confirm)
         # Ɓ: above-anchor at y 805, the semibold capital height, not 850; candidate approved (2026-11-06)
         "uni0181": {0: "delete"},  # (327, 805)
     },

@@ -18,10 +18,6 @@ anchors = {
         0x0268: { # ɨ
             0: (180, 823), # was (137, 795)
         },
-        0x0049: { # I: below on the stem's axis (179 at y 0), plus 12 (K below) (2026-11-07). The designer's (147, -110),
-                  # regular's copy, is 22 left of it; the candidate (161, -110) 8 left
-            # 2: (174, -110),  # 2026-11-12: X on the stem's axis (stem-axis rule, stage 7b, which sets it over this value), was 169  # removed 2026-11-24: reproduced exactly by the stem-axis rule (7b)
-        },
         0x004C: { # L: above on the stem's axis, less K = 150 (2026-11-07), where the designer centred the acute of Ĺ (8 left)
             0: (209, 850),
         },
@@ -32,28 +28,24 @@ anchors = {
             0: (313, 850),
         },
         0x0059: { # Y
-            # 0: (319, 850), # italic lane - K (150): semibold italic model  # replaced 2026-11-07: marks 28 right of the arms' bisector
             0: (291, 850), # on the bisector of the upper arms, as italic V, U, Y (2026-11-07): shaped marks land on it
             2: (277, -110) # italic lane
         },
-        0x0061: { # a
-            # 0: (340, 645),  # test was (379,645)
-            # 2: (277, -110),  # x-mid of (78,132) to (475,132) on right edge  # removed 2026-11-07: the candidate (260) is nearer the precomposed glyphs (248)
+        0x0062: {  # b: above and below at the middle of the bowl: the mean of its two strokes' centres between y 120 and 320, on the slanted axis (less K above, plus 12 below); all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01).
+                   # the candidate (bbox middle) takes in the stem; ḅ ḇ put the dot and macron below about 25 left of the bowl's middle in regular, italic and semibold
+            0: (308, 890),  # was (290, 890), the candidate
+            2: (267, -110),  # was (248, -110), the candidate
+        },
+        0x0064: {  # d: above and below at the middle of the bowl: the mean of its two strokes' centres between y 120 and 320, on the slanted axis (less K above, plus 12 below); all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01).
+                   # the candidate (bbox middle) takes in the stem; regular's ḍ ḏ put the dot and macron below at the bowl's middle (235)
+            0: (275, 890),  # was (309, 890), the candidate
+            2: (233, -110),  # was (221, -110), the designer's (regular's copy)
         },
         0x0066: { # f
             2: (62, -319),  # below anchor
         },
-        0x0069: { # i: above on the stem's axis less K = 150. Only marks that skip the ccmp dotless swap use it (U+033F), so it clears the dot: Y is the candidate's
-                  # (dot top + clearance; U+033F then sits 55-60 above the dot, 69-74 above o). (2026-11-07)
-            # 0: (169, 823),  # 2026-11-12: X over the centre of the dot (stem-axis rule, stage 7b, which sets it over this value), was 180  # removed 2026-11-24: the candidate (stem X by stage 7b, dot-top Y) with the designer's deleted (overrides.py)
-        },
-        0x006A: { # j: above on the stem's axis less K = 150 (the candidate's X is pulled left by the hook). Only marks that skip the ccmp dotless swap use it (U+033F), so it clears the dot: Y is the candidate's
-                  # (dot top + clearance; U+033F then sits 55-60 above the dot, 69-74 above o). (2026-11-07)
-            # 0: (186, 823),  # 2026-11-12: X over the centre of the dot (stem-axis rule, stage 7b, which sets it over this value), was 197  # removed 2026-11-24: reproduced exactly by the designer's anchor after stage 7b
-        },
         0x006C: { # l: above and below on the stem's midline (less K = 150 above, plus 12 below), as regular (2026-11-07); the designer's (174, 890) was 6 left; (135, -110) was regular's.
                   # ɫ ɬ ɭ ɮ inherit from it
-            # 0: (184, 890),  # 2026-11-12: X on the stem's axis (stem-axis rule, stage 7b, which sets it over this value), was 180  # removed 2026-11-24: reproduced exactly by the stem-axis rule (7b)
             2: (138, -110),  # NOT RELIABLE, to curate (2026-11-12): the curl foot pulls the optical centre right of the stem's axis; stage 7b leaves this anchor out of the rule. Pre-2026-11-12 value
         },
         0x00A0: { # no-break space, base for a floating mark, width = 274
@@ -104,17 +96,10 @@ anchors = {
         0x018F: { # Schwa
             0: (335, 850), # mark axis through the centre of the top of the arc, - K (candidate 369 was 34 right)
         },
-        0x0190: { # open-E
-            # 0: (256, 850), # italic lane  # removed 2026-11-07: old italic-lane value; the candidate implements the semibold italic model
-        },
         0x0192: { # f with hook (florin); no designer anchors, stem ~19 deg
             0: (386, 890),  # mark axis 10 left of the apex centre (507) at the apex, - K (150)
             2: (60, -255),  # Y: candidate (tail ends at -170); mark axis 37% from foot (34) to stem (118), - K (-12)
         },
-        # 0x19F: { # O middle tilde
-            # 0: (335, 850), # O  # removed 2026-10-29: inherited from O (stage 8): (335, 850)
-            # 2: (350, -110), # O   # removed 2026-10-29: inherited from O (stage 8): (350, -110)
-        # },
         # ư and its toned forms Ứ Ừ Ử Ữ (which reference ư at (0, 0)): below as u's (270, -110), shift 0 (2026-11-10; u's was 239 until it was deleted).
         # Stage 9 cannot inherit it: ư's stems lie on u's (shift 0 left, +1 right), but the bottom of the bowl was
         # redrawn about 15 wider on each side around the same midpoint (306, u 307), so the fit is 75%.
@@ -137,10 +122,6 @@ anchors = {
                   # less 10 so that U+033F clears the hook (gap 1); Y the x-height reference (2026-11-11)
             0: (152, 645),
         },
-        # 0x01B3: { # Y hook
-        #     0: (391, 850), # italic lane of stem - K (150): semibold italic model
-        #     2: (379, -110) # italic lane of stem
-        # },  # removed 2026-11-11: stage 8 reproduces it within 8 (stem_axis)
         0x01B5: { # Z stroke
             0: (312, 850), # italic lane - K (150): semibold italic model
             2: (267, -110) # italic lane
@@ -210,10 +191,6 @@ anchors = {
         },
         0x0283: { # ʃ: below under the stem, at the descender reference, plus 12 (K below) (2026-11-07)
             2: (88, -319),
-        },
-        0x028A: { # upsilon
-            # 0: (219, 645), # italic lane - K (150): semibold italic model  # removed 2026-11-07: old italic-lane value; the candidate implements the semibold italic model
-            # 2: (281, -110), # italic lane  # removed 2026-11-07: old italic-lane value; the candidate implements the semibold italic model
         },
         0x028C: { # ʌ: below centre of the gap between the feet, as regular, plus 12 (K below) (2026-11-07)
             2: (209, -110),
@@ -296,16 +273,6 @@ anchors = {
         0x034E: { # upwards arrow below
             2: (-223, -90), # 2026-11-12: X on the mark's axis (mark-axis rule for below marks), was -227; was (-227, -110)
         },
-        # Removed: the designer's grave (-142, 683) and double acute (-219, 714)
-        # fit the semibold italic model. These lacked K and landed the marks
-        # 142 and 190 units left; they had been fitted to a, whose above-anchor
-        # carried the slant (now deleted in stage 1 and refilled by stage 6).
-        # 0x0300: { # grave
-        #     0: (0, 683), # was (-142, 683)
-        # },
-        # 0x030B: { # double acute above
-        #     0: (-28, 719),  # -23 = x-mid of bbox, with -5 left offset for acute weight
-        # },
         0x0330: { # tilde below
             2: (-183, -70), # 2026-11-12: X on the mark's axis (mark-axis rule for below marks), was -196; x-mid of bbox
         },

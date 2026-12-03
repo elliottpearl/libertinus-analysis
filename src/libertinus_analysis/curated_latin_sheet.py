@@ -67,26 +67,78 @@ def curated_rows():
 
 def _comments(style):
     """{(cp, cls): comment} from data/fontanchors_human/{style}.py: the entry's header comment and the class line's."""
-    out, key, head = {}, None, []
+    out, key, head, last = {}, None, [], None
     for line in Path(f"data/fontanchors_human/{style}.py").read_text(encoding="utf-8").splitlines():
         m = re.match(r"^\s*(0x[0-9A-Fa-f]+)\s*:\s*\{\s*(?:#\s*(.*))?$", line)
         if m:
-            key, head = int(m.group(1), 16), [m.group(2)] if m.group(2) else []
+            key, head, last = int(m.group(1), 16), [m.group(2)] if m.group(2) else [], None
             continue
         if key is None:
             continue
         m = re.match(r"^\s*([0-3])\s*:\s*\(([^)]*)\)\s*,?\s*(?:#\s*(.*))?$", line)
         if m:
-            out[(key, int(m.group(1)))] = " ".join(head + ([m.group(3)] if m.group(3) else []))
+            last = (key, int(m.group(1)))
+            out[last] = " ".join(head + ([m.group(3)] if m.group(3) else []))
             continue
         m = re.match(r"^\s*#\s*(.*)$", line)
         if m and not re.match(r"^\s*#\s*[0-3]\s*:", line) and not re.match(r"^\s*#\s*0x", line):
-            if not any(k[0] == key for k in out):   # still in the header
+            if last is None:   # still in the header
                 head.append(m.group(1))
+            else:              # continues the class line's comment
+                out[last] = f"{out[last]} {m.group(1)}".strip()
             continue
         if re.match(r"^\s*\},?\s*$", line):
             key = None
     return out
+
+
+def _deletions():
+    """
+    [(style, letter, cls, reason)] for every A-Z a-z above/below anchor marked "delete" in data/fontanchors_audit/overrides.py.
+    The reason is the comment block above the entry (it applies to the entries until the next block) and the
+    entry's own comment, with its continuation lines. A block that opens with other letters' names,
+    or with "Above-anchors" for a below anchor, is left out.
+    """
+    topic = re.compile(r"^((?:\S(?:, )?)+)(?: above| below)?:")   # "A:", "i above:", "I, K, N:", "R, b:"
+    out, style, block, last, new = [], None, [], None, True
+    for line in Path("data/fontanchors_audit/overrides.py").read_text(encoding="utf-8").splitlines():
+        m = re.match(r'^    "(\w+)": \{', line)
+        if m:
+            style, block, last, new = m.group(1), [], None, True
+            continue
+        m = re.match(r"^\s+#\s*(.*)$", line)
+        if m and style:
+            if not m.group(1).startswith('"'):
+                text = m.group(1)
+                # a lowercase line right after an entry's own comment continues it, unless it opens a topic
+                if new and last is not None and last[1] and text[:1].islower() and not topic.match(text):
+                    for e in last[0]:
+                        e[3].append(text)
+                    continue
+                if new:
+                    block, new = [], False
+                block.append(text)
+            continue
+        m = re.match(r'^\s+("\w+": \{.*?\},?)\s*(?:#\s*(.*))?$', line)
+        if not (m and style):
+            continue
+        entries = []
+        for name, body in re.findall(r'"(\w+)": \{([^}]*)\}', m.group(1)):
+            if len(name) == 1 and name in string.ascii_letters:
+                for c in re.findall(r'([02]): "delete"', body):
+                    head = block
+                    t = topic.match(head[0]) if head else None
+                    if t and name not in t.group(1).split(", "):
+                        head = []
+                    elif not t and head and re.match(r"^[^\s:]{1,2}( above| below)?[:,]", head[0]):
+                        head = []
+                    if head and head[0].startswith("Above-anchors") and c == "2":
+                        head = []   # a block about above anchors
+                    e = [style, name, int(c), head + ([m.group(2)] if m.group(2) else [])]
+                    out.append(e)
+                    entries.append(e)
+        last, new = (entries, bool(m.group(2))), True
+    return [(st, n, c, " ".join(r)) for st, n, c, r in out]
 
 
 @contextlib.contextmanager
@@ -242,7 +294,7 @@ In each cell, four lines, each with the marks """ + " ".join(f"U+{m:04X}" for m 
 \end{description}
 \textcolor{ok}{\textbf{≈}}: within """ + str(NEAR) + r""" units of the patch in X and Y (that stage reproduces the anchor). The stem-axis rule still runs in the variants, so the X of i j l m I T is on the stem in all three.
 Capitals take the .cap accents through ccmp wherever they exist. The dot above and dot below are left out: the dot lookup (stage 9b) places them for some letters.
-Section 1 is a summary in numbers; section 2 the samples; section 3 the reason each curated anchor gives in data/fontanchors\_human.
+Section 1 is a summary in numbers; section 2 the samples; section 3 the reason each curated anchor gives in data/fontanchors\_human; section 4 every deleted designer anchor of A--Z, a--z (curated or not) with its reason.
 """)
 
     # 1. summary
@@ -304,6 +356,17 @@ Section 1 is a summary in numbers; section 2 the samples; section 3 the reason e
             else:
                 cells.append(_esc(comments[st].get((cp, c), "(no comment)")) or "(no comment)")
         L.append(rf"{{\FPatch\normalsize {_ch(cp)}}} {'above' if c == 0 else 'below'} & " + " & ".join(cells) + r" \\[3pt]")
+    L.append(r"\end{longtable}}")
+
+    # 4. deletions
+    L.append(r"\clearpage\section*{4. The deleted designer anchors}")
+    L.append(r"Every above or below anchor of A--Z, a--z that data/fontanchors\_audit/overrides.py deletes in stage 1, with the reason given there "
+             r"(a block comment, then the entry's own; a block that covers several anchors is repeated).\par\smallskip")
+    L.append(r"{\footnotesize\begin{longtable}{@{}p{1.6cm} p{2.6cm} p{22cm}@{}}")
+    L.append(r"letter & style & reason \\ \hline \endhead")
+    for st, n, c, why in sorted(_deletions(), key=lambda d: (d[2], LETTERS.index(ord(d[1])), STYLES.index(d[0]))):
+        L.append(rf"{{\FPatch\normalsize {_ch(ord(n))}}} {'above' if c == 0 else 'below'} & {LABEL[st]} & "
+                 + (_esc(why) or r"\textcolor{cur}{(no reason given)}") + r" \\[3pt]")
     L.append(r"\end{longtable}}")
     L.append(r"\end{document}")
     OUT.write_text("\n".join(L) + "\n", encoding="utf-8")

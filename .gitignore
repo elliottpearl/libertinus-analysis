@@ -32,5 +32,6 @@ fonts/Brill*
 *:Zone.Identifier
 fonts/*.zip
 
-# LangSci proofreading 
-data/legacy-fontdata/proofreading-*.pdf
+# LangSci proofreading PDFs (tex/proofreading/): not to be redistributed.
+# The combo reports built from them (tex/proofreading/pdf_combos_*) are committed.
+proofreading-*.pdf

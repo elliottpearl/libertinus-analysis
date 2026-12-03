@@ -323,7 +323,7 @@ Each occurrence carries:
 
 ## 8. Acceptance tests
 
-The proofreading PDFs in libertinus-analysis's `data/legacy-fontdata/`
+The PDFs in libertinus-analysis's `tex/proofreading/`
 (volumes 530, 540, 613, 614, 633) and the findings in its
 `data/pdf_combo_notes.py`. Volume 614 is split into two PDFs; join them for
 the test, or test the parts one at a time. The tool must find, without being

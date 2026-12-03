@@ -3,10 +3,12 @@ Test sheet of the base + combining mark combos found in a PDF set in the
 original Libertinus Serif, original vs patched fonts.
 
     .venv/bin/python run_pdf_combo_sheet.py [PDF[+PDF...] ...]
-        (default: data/legacy-fontdata/proofreading-614-1.pdf+proofreading-614-2.pdf)
-    cd tex && xelatex pdf_combos_{stem}.tex && xelatex pdf_combos_{stem}.tex   (twice: longtable widths)
+        (default: tex/proofreading/proofreading-614-1.pdf+proofreading-614-2.pdf)
+    cd tex/proofreading && xelatex pdf_combos_{stem}.tex && xelatex pdf_combos_{stem}.tex   (twice: longtable widths)
 
-One report per argument, tex/pdf_combos_{stem}.tex. PDFs joined by "+" are the
+One report per argument, tex/proofreading/pdf_combos_{stem}.tex (the LangSci
+proofreading PDFs are kept in that folder too, gitignored: not redistributed; the
+reports are committed). PDFs joined by "+" are the
 parts of one book and make one report; its stem is their common prefix
 (proofreading-614-1 + proofreading-614-2 -> proofreading-614). Notes from
 reading a PDF in context (typos, reproductions of what the patch does not
@@ -61,7 +63,8 @@ sys.path.insert(0, ".")
 from libertinus_analysis.font_context import FONTS  # noqa: E402
 from data.pdf_combo_notes import PDF_NOTES  # noqa: E402
 
-REPORTS = sys.argv[1:] or ["data/legacy-fontdata/proofreading-614-1.pdf+proofreading-614-2.pdf"]
+REPORTS = sys.argv[1:] or ["tex/proofreading/proofreading-614-1.pdf+proofreading-614-2.pdf"]
+OUT_DIR = Path("tex/proofreading")
 MIN_MOVE = 10          # font units; smaller moves are listed, not set
 STYLE = {"LibertinusSerif-Regular": "regular", "LibertinusSerif-Italic": "italic",
          "LibertinusSerif-Semibold": "semibold", "LibertinusSerif-SemiboldItalic": "semibold_italic"}
@@ -473,7 +476,7 @@ def report(arg):
     MULTI = len(pdfs) > 1
     LABELS.clear()
     cfg = PDF_NOTES.get(stem, {})
-    out = Path(f"tex/pdf_combos_{stem}.tex")
+    out = OUT_DIR / f"pdf_combos_{stem}.tex"
     combos = collect(pdfs)
     rows = analyse(combos)
     suspect = [r for r in rows if r["miss_o"] or r["miss_p"] or r["size"] >= MIN_MOVE]
@@ -514,9 +517,9 @@ def report(arg):
 \geometry{a4paper, landscape, left=1.2cm, right=1.2cm, top=1.3cm, bottom=1.3cm}
 \setlength{\parindent}{0pt}
 \definecolor{patchred}{RGB}{215,40,40}
-\setmainfont{Libertinus Serif}[Path = ../fonts/, UprightFont = LibertinusSerif-Regular.otf, ItalicFont = LibertinusSerif-Italic.otf, BoldFont = LibertinusSerif-Semibold.otf, BoldItalicFont = LibertinusSerif-SemiboldItalic.otf]
-\newfontfamily\Orig[Path = ../fonts/, UprightFont = LibertinusSerif-Regular.otf, ItalicFont = LibertinusSerif-Italic.otf, BoldFont = LibertinusSerif-Semibold.otf, BoldItalicFont = LibertinusSerif-SemiboldItalic.otf]{Libertinus Serif}
-\newfontfamily\Patch[Path = ../fonts/, UprightFont = LibertinusSerif-Regular-patch.otf, ItalicFont = LibertinusSerif-Italic-patch.otf, BoldFont = LibertinusSerif-Semibold-patch.otf, BoldItalicFont = LibertinusSerif-SemiboldItalic-patch.otf]{Libertinus Serif Patch}
+\setmainfont{Libertinus Serif}[Path = ../../fonts/, UprightFont = LibertinusSerif-Regular.otf, ItalicFont = LibertinusSerif-Italic.otf, BoldFont = LibertinusSerif-Semibold.otf, BoldItalicFont = LibertinusSerif-SemiboldItalic.otf]
+\newfontfamily\Orig[Path = ../../fonts/, UprightFont = LibertinusSerif-Regular.otf, ItalicFont = LibertinusSerif-Italic.otf, BoldFont = LibertinusSerif-Semibold.otf, BoldItalicFont = LibertinusSerif-SemiboldItalic.otf]{Libertinus Serif}
+\newfontfamily\Patch[Path = ../../fonts/, UprightFont = LibertinusSerif-Regular-patch.otf, ItalicFont = LibertinusSerif-Italic-patch.otf, BoldFont = LibertinusSerif-Semibold-patch.otf, BoldItalicFont = LibertinusSerif-SemiboldItalic-patch.otf]{Libertinus Serif Patch}
 \newcommand\sheetbig{\fontsize{17}{22}\selectfont\rule[-10pt]{0pt}{33pt}}
 \begin{document}
 \section*{Test sheet: combining-mark combos in """ + title(stem) + r""", original vs.\ patched}

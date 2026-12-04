@@ -39,7 +39,8 @@ Still open (as of 2026-11-14; also in `TODO.md`, "Check the curated anchors"):
 
 - The bowl capitals and a few others keep the designer's above-anchor, 40 to 60 left of the candidate: D, B, W; A and X about 30 left, P 32 right. To be curated one by one (no bowl-capital rule; declined 2026-11-06). On 2026-11-18 R was kept and Q given the candidate, which is O's anchor (Q's bowl is O's).
 - Designer below-anchors far from the candidate: Æ (+123), q (+115), j (−60), C and D (±55), d (−47), A (−41); above, ȵ (−63) and c (+39). On 2026-11-18 r below was kept, t and p below and y above given the candidate, and Ƣ ƣ curated in every style (far-anchor test sheet).
-- Overhanging letters: the above-anchor of f is still the candidate and the below-anchor of j the designer's, in both italic styles; to be checked by eye.
+- Overhanging letters: the below-anchor of j is the designer's in both italic styles; to be checked by eye. (f was decided on 2026-12-03, next item.)
+- f, above and below (2026-12-03, `tex/f_anchor_test_sheet.pdf`): curated in all four styles. Above: the counter apex, the X of the highest point of the upper arch's underside, right of the stem, carried to the anchor's height at the slant (regular 255, italic 451, semibold 268, semibold italic 300, less K). In roman it equals the dot of the designer's ḟ (254, 266); in the italics ḟ's dot sits more upright (implied 407, 275), and the arch apex (the top of the arch) is 24–45 right of ḟ. Below: in roman on the stem's midline (regular 136, semibold 154; the candidate, 226, was 70 right), as in every comparison font's roman f; in the italics, where f descends into a hook, the counter apex, the X of the lowest point of the lower hook's upper edge, carried at the slant (italic 8, semibold italic 14, plus 12 for K below), at y −319. The comparison fonts split on italic f below: at the baseline beside the descending stem (Gentium Plus, Junicode, the designer's italic (222, −111)), at descender depth between the stem and the curl's tip (STIX Two about 0.45 of the way, Brill 0.53; the counter apex is at about 0.47), or under the curl (Noto Serif, about 0.8). The slanted stem midline at −319 (85, 101) was rejected.
 - The Hebrew ligatures U+05F0–U+05F2 have above- and below-anchors in this lookup in semibold italic only; harmless, left as they are.
 
 ### The dot lookup (2026-11-20)
@@ -140,6 +141,8 @@ For each above mark, Δy is the median vertical offset of the composed mark (bas
 The dot above in every style and the semibold italic ring were later superseded by the mark-zone consistency moves (2026-11-12).
 
 Semibold hook above U+0309 (2026-12-01): (−162, 778) → (−162, 765), 13 higher on the page, below this section's threshold (its precomposed letters had it 9 too low). It now sits at 492–661 on o as in the other styles, 4 above the precomposed letters as there. The 778 came from the `top_punkt` merge (682 + 96).
+
+Double grave U+030F (2026-12-03): Δy −14 in all four styles (ȁ −7, ȅ ȍ ȕ −14, ȑ −15; ȉ −41, left out of the median), missed on 2026-11-09. The mark anchor moves from y 758 to 744 (italic X 14 → 11, semibold italic −140 → −143), so the mark sits 14 higher, as in the precomposed letters. Found because it was tight on ascender letters (regular: ink 10 above l b h k, against 44 for the circumflex). After the move the ink gap over o is 43 in regular and 37 in semibold, still among the tightest of the above marks (regular double acute 38, hook 53, circumflex 63, grave 70), so the mark is not floated above the others.
 
 ### Mark-axis rule for symmetric marks (2026-11-09; below marks and threshold 0, 2026-11-12)
 

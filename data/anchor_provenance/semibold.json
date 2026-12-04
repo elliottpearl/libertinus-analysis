@@ -167,7 +167,7 @@
 "eng": {"0": "curated", "2": "curated"},
 "eogonek": {"0": "precomposed"},
 "eth": {"0": "heuristic", "2": "heuristic"},
-"f": {"0": "heuristic", "2": "heuristic"},
+"f": {"0": "curated", "2": "curated"},
 "f.sc": {"0": "designer", "2": "designer", "4": "designer"},
 "f.short": {"2": "designer"},
 "f_t": {"2": "normalized", "3": "designer", "4": "designer"},

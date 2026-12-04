@@ -32,7 +32,7 @@ Left over from the curated-anchor reviews of 2026-10-29 and 2026-11-07 (the rest
 - The open group, clear in all four styles but undecided: đ ħ ꝥ above; below, since the sheet's candidates include every below anchor lowered past the baseline reference (2026-12-03; before, only those at the descender), the tail letters whose dot below hangs under the tail: ȡ ȴ ȵ ȶ ɕ ɖ ɻ ʇ ʐ ʑ ⱨ ⱪ ⱬ, and the mildly lowered ø ȼ ɇ ɞ ɺ ʖ ⱥ ⱦ. Clear in some styles only: ƫ ɣ ɸ ʂ ʝ.
 - Left out by the sheet's rule, to confirm or exclude with a reason: ɦ above (clear in some styles only), ɸ below (no clear position in any style).
 - ỿ in the other styles: it inherits from y once drafted (see "ỿ (U+1EFF) and Ỿ" under the missing glyphs).
-- Italic f below: the dot lookup could restore the designer's baseline position beside the stem for the dot only (italic f's original anchor was (222, −110), as in Gentium Plus and Junicode), keeping the other marks under the curl (curated (30, −319), as in Charis SIL and Noto Serif). At 222 the dot is 10 from the stem; it clears MIN_GAP at 278 (semibold italic 290).
+- Italic f below: the dot lookup could restore the designer's baseline position beside the stem for the dot only (italic f's original anchor was (222, −110), as in Gentium Plus and Junicode), keeping the other marks at descender depth (curated at the counter apex of the lower hook since 2026-12-03: italic (8, −319), semibold italic (14, −319); about where STIX Two and Brill put them; Charis SIL and Noto Serif go further, under the curl). At 222 the dot is 10 from the stem; it clears MIN_GAP at 278 (semibold italic 290).
 - U+0329 in the dot lookup (`LINE_BELOW`): free except the italic y family and semibold p q þ ƴ ꝥ; a separate class for the line, without those letters, would allow it.
 
 ## Audit the above anchors of the vowels against their precomposed glyphs
@@ -81,6 +81,15 @@ These come from the stub sections of the report ("Patch j dot removal for three 
   - U+0342 (Greek perispomeni) and U+0483 (Cyrillic titlo): not used on Latin i;
   - the Soft_Dotted modifier letters ʲ ⁱ ᵢ: a combining accent on them hardly occurs, and each would need a dotless glyph and anchors.
 - Where a precomposed character exists, a doublet (base + combining mark) or a triplet (base + two combining marks, in either mark order) should be turned into it by GSUB. Check that it is.
+
+## Fix the left angle above U+031A (class 3)
+
+(2026-12-03) U+031A (IPA unreleased stop, p̚) is the only mark of class 3 ("above-right") in regular, italic and semibold italic; it sits at a letter's top right. No stage of the patch touches class 3, so the patched fonts have the designer's anchors. Found by comparing the three styles' class-3 anchors; measured as the mark's ink placed on each base: (mark's left edge − base's right edge, mark's bottom − base's top).
+- **Semibold italic: wrong on every base.** The mark anchor (18, 580) is regular's verbatim, but semibold italic's outline is drawn 223 left and 112 higher than regular's (x −229…19, y 536…706; regular −6…170, 424…596). Of its 39 base anchors, 26 are regular's verbatim and the rest close to them (E F L l g h s ɑ ɒ). The mark lands over the middle of the letter: median −328 from the base's right edge (−227 to −694), and median 41 above the base's top (−162 to +230). Regular's median is −33 and −73. Likely fix: a curated mark anchor that matches the outline (about (−205, 692), less whatever K the model needs for a mark at the top right), rather than 39 base anchors.
+- **Italic: almost no coverage.** Only f (410, 750), regular's verbatim, and w (722, 580) have a class-3 anchor. The mark anchor is consistent with its outline (regular's +118, the outline +116.5). On every other base U+031A has no attachment.
+- **Semibold:** U+031A was in the designer's `top_punkt` and stage 1 merged it into class 0 (mark anchor now (−489, 588)), so it attaches at the centre above anchor with the outline drawn far to its right. Whether that lands at the top right of each letter is unchecked. Semibold's class 3 is ogonek/hooks.
+- **Regular (48 base anchors; 73 in the patched font):** mostly plausible (median −33, −73), with outliers: ʞ (−7, 0) and Ⅎ (−22, −85) are near the origin; Ь (509, 418) is at x-height on a capital-height letter; Ė (519, 732) is E's, which puts the mark through the dot (−229); R.alt is 200 inside the letter; q (469, 732) is at ascender height on a letter without an ascender (+134).
+- To decide: where U+031A goes (the IPA corner position, against Gentium Plus and Charis SIL), then a rule for its base anchor (e.g. from the ink's top right), as for above and below.
 
 ## Long term: add mark-to-mark positioning (started 2026-11-18)
 

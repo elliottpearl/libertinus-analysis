@@ -26,24 +26,21 @@ anchors = {
             0: (314, 850),
         },
         0x04F: { # O
-            0: (493, 850), # above: median accent centre of the precomposed Ò Ó Ô Õ Ö Ō Ŏ … (479-502); the designer's 515 was 22 right,
+            0: (493, 850), # above: median of the precomposed Ò Ó Ô Õ Ö Ō Ŏ … (479-502), where each combining mark lands as in the precomposed letter; was (515, 850), the designer's, 22 right,
                            # exposed by the top of the bowl; Ø inherits it (2026-11-07)
         },
-        0x0055: { # U: above at the median accent centre of the precomposed Ù Ú Û Ü Ũ Ū Ŭ … (497-511), like O (2026-11-07);
-                  # on its stems' midline it was 494
-            0: (508, 850),
+        0x0055: { # U
+            0: (508, 850), # above: median of the precomposed Ù Ú Û Ü Ũ Ū Ŭ … (497-511), where each combining mark lands as in the precomposed letter; on its stems' midline it was 494 (2026-11-07)
         },
         0x0056: { # V: above on the bisector of the arms (2026-11-07). The designer's (481, 850), the same as H's, puts marks
                   # 23 right of it; U's marks land 8 left of its midline, Y's 11 right of its arms' bisector
             0: (458, 850),
         },
-        0x0059: { # Y: above at the median accent centre of the precomposed Ý Ŷ Ÿ Ẏ Ỳ (432-453), like O (2026-11-07);
-                  # on its arms' bisector it was 424
-            0: (441, 850),
+        0x0059: { # Y
+            0: (441, 850), # above: median of the precomposed Ý Ŷ Ÿ Ẏ Ỳ (432-453), where each combining mark lands as in the precomposed letter; on its arms' bisector it was 424 (2026-11-07)
         },
         0x0061: { # a
-            0: (356, 645),  # 2026-11-18: where the combining marks match the precomposed letters (median over à á â ã ä å ā ă ǎ ȁ ȃ ả),
-                            # a compromise between the designer's (341, 645) and the candidate (380, 645)
+            0: (356, 645),  # above: median of the precomposed à á â ã ä å ā ă ǎ ȁ ȃ ả, where each combining mark lands as in the precomposed letter; was (341, 645), the designer's; the candidate is (380, 645) (2026-11-18)
         },
         0x0062: {  # b: above and below on the counter axis: midway between the centres of the stem and the bowl's far stroke, median over y 120-320, measured and carried at the style's slant; all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01).
                    # the candidate (bbox middle) takes in the stem; ḅ ḇ put the dot and macron below about 25 left of the counter axis in regular, italic and semibold
@@ -80,7 +77,8 @@ anchors = {
             2: (171, -273),  # was (215, -273), stage 8's candidate under the tail
         },
         0x0066: { # f
-            2: (30, -319),  # below anchor
+            0: (451, 890),  # above: the counter apex, the highest point of the underside of the upper arch, right of the stem, carried to the anchor's height at the style's slant; was (346, 890), the candidate; ḟ's dot implies 407 (tex/f_anchor_test_sheet.pdf, 2026-12-03)
+            2: (8, -319),  # below: the counter apex, the lowest point of the lower hook's upper edge, left of the stem, carried to the anchor's height at the style's slant; was (30, -319), the counter apex upright (tex/f_anchor_test_sheet.pdf, 2026-12-03)
         },
         0x006C: { # l: above and below on the stem's midline, as regular (2026-11-07); the designer's (292, 890) was 20 left, (115, -110) 16 right.
                   # ɫ ɬ ɭ ɮ inherit from it
@@ -316,6 +314,9 @@ anchors = {
         0x030B: { # double acute above
             0: (-55, 725), # -52 = x-mid of bbox, with -5 offset for acute weght; y was 714,
                            # raised 11 by Delta y +11 (ő ű) (2026-11-09)
+        },
+        0x030F: { # double grave
+            0: (11, 744), # was (14, 758); Delta y -14 (ȁ ȅ ȍ ȑ ȕ, -7 to -15; ȉ -41), X moved by Delta y tan theta (2026-12-03)
         },
         0x0330: { # tilde below
             2: (-219, -70), # 2026-11-12: X on the mark's axis (mark-axis rule for below marks), was -220; x-mid of bbox

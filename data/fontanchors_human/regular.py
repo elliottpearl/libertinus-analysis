@@ -52,8 +52,8 @@ anchors = {
             2: (235, -110),  # was (235, -110), curated, the same; the designer's was (221, -110)
         },
         0x0066: {  # f
-            0: (273, 885),  # apex of f
-            2: (136, -110),
+            0: (255, 885),  # above: the counter apex, the highest point of the underside of the upper arch, right of the stem, carried to the anchor's height at the style's slant; equals ḟ's dot (254); was (273, 885), the apex of the arch (tex/f_anchor_test_sheet.pdf, 2026-12-03)
+            2: (136, -110),  # below: on the stem's midline, as in the comparison fonts' roman f (tex/f_anchor_test_sheet.pdf, 2026-12-03)
         },
         0x0068: {  # h
             0: (282, 885),  # center of stems + offset
@@ -367,6 +367,9 @@ anchors = {
         },
         0x030B: { # double acute
             0: (-219, 725), # was (-219, 714); Delta y +11 (ő ű)
+        },
+        0x030F: { # double grave
+            0: (-140, 744), # was (-140, 758); Delta y -14 (ȁ ȅ ȍ ȑ ȕ, -7 to -15; ȉ -41) (2026-12-03)
         },
 
         # Tall below marks (2026-11-08): anchor moved up so that the mark rises at most 62 above it,

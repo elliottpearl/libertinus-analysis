@@ -42,7 +42,8 @@ anchors = {
             2: (233, -110),  # was (221, -110), the designer's (regular's copy)
         },
         0x0066: { # f
-            2: (62, -319),  # below anchor
+            0: (300, 890),  # above: the counter apex, the highest point of the underside of the upper arch, right of the stem, carried to the anchor's height at the style's slant, less K; was (216, 890), the candidate; ḟ's dot implies 275 (tex/f_anchor_test_sheet.pdf, 2026-12-03)
+            2: (14, -319),  # below: the counter apex, the lowest point of the lower hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, plus 12 (K below); was (62, -319) (tex/f_anchor_test_sheet.pdf, 2026-12-03)
         },
         0x006C: { # l: above and below on the stem's midline (less K = 150 above, plus 12 below), as regular (2026-11-07); the designer's (174, 890) was 6 left; (135, -110) was regular's.
                   # ɫ ɬ ɭ ɮ inherit from it
@@ -238,6 +239,9 @@ anchors = {
         },
         0x030B: { # double acute
             0: (-217, 725), # was (-219, 714); Delta y +11 (ő)
+        },
+        0x030F: { # double grave
+            0: (-143, 744), # was (-140, 758); Delta y -14 (ȁ ȅ ȍ ȑ ȕ, -7 to -15; ȉ -41), X moved by Delta y tan theta (2026-12-03)
         },
 
         # Tall below marks (2026-11-08): anchor moved up so that the mark rises at most 62 above it,

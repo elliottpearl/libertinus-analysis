@@ -263,8 +263,8 @@ changes, so it carries its own version.
   - the original 7.051 base anchor,
   - the patched base anchor and its owner (designer, normalized, heuristic,
     curated, stem, derived, precomposed; from `data/anchor_provenance/`),
-  - `deleted: true` and the reason, if `data/fontanchors_audit/overrides.py`
-    marks it `"delete"`.
+  - `deleted: true` and the reason, if stage 1 deletes it (`DELETE` in
+    `data/anchor_deletions.py`).
 - **Per style, per mark**: the original and patched mark anchors, and the
   `.cap` form used after capitals.
 - **Glyphs the patch adds** (marks a style lacks, the draft letters), listed

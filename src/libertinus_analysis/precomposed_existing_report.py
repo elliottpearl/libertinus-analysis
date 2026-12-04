@@ -5,8 +5,8 @@ Every precomposed letter in stage 9's lists (data/precomposed_letters.py) that
 has an anchor stage 9 does not set: a designer anchor (from the original font)
 or a curated one (data/fontanchors_human/{style}.py). For each, the anchor
 stage 9 would inherit instead (the base letter's final anchor in the patched
-font, moved by fit_base), and the difference. Designer anchors deleted by a
-"delete" override (data/fontanchors_audit/overrides.py) are listed with their
+font, moved by fit_base), and the difference. Designer anchors deleted in
+stage 1 (DELETE in data/anchor_deletions.py) are listed with their
 original value; stage 9 has inherited them since.
 
 Written to tex/input/precomposed_existing.tex, a check for anchors to delete;
@@ -18,7 +18,7 @@ from fontTools.ttLib import TTFont
 from .config import TEX_INPUT_DIR
 from .font_context import FONTS
 from .font_patching_anchors import load_human_anchors
-from .font_patching_deleteanchors import load_audit_overrides
+from .font_patching_deleteanchors import load_deletions
 from . import font_patching_precomposed_anchors as stage9
 from .font_patching_inherit import fit_base
 
@@ -56,7 +56,7 @@ def collect_rows(style):
     orig = _anchors(orig_font, FONTS[style]["lookup_index"])
     human = load_human_anchors(style)
     cur_cp, cur_name = human.get("bases", {}), human.get("bases_by_name", {})
-    overrides = load_audit_overrides(style)
+    deletions = load_deletions(style)
 
     rows = []
     for cls, (cps, _excluded) in stage9.load_precomposed_letters().items():
@@ -66,7 +66,7 @@ def collect_rows(style):
                 continue
             o = orig.get(orig_cmap.get(cp), {}).get(cls)
             curated = cls in cur_cp.get(cp, {}) or cls in cur_name.get(g, {})
-            deleted = overrides.get(g, {}).get(cls) == "delete"
+            deleted = (g, cls) in deletions
             if o is None and not curated:
                 continue
             if curated:

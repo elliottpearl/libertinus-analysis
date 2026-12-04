@@ -2698,7 +2698,7 @@ it fits the base glyph's ink on the inherited side to the precomposed glyph (a s
 and moves the anchor by the fitted shift.
 
 Precomposed characters inherit zealously.
-A designer anchor on a character that can inherit the anchor deleted in stage 1 (\verb|"delete"| in \verb|data/fontanchors_audit/overrides.py|)
+A designer anchor on a character that can inherit the anchor deleted in stage 1 (\verb|DELETE| in \verb|data/anchor_deletions.py|)
 whenever the designer anchor differs from the inherited anchor at all where the fit is 100\%, or by more than 10 units where the fit is lower.
 Curated anchors (stage 7, \verb|data/fontanchors_human/{style}.py|) are set on precomposed characters only where inheritance fails to find a good match.
 Every character with a fit of 100\% now has exactly the anchor it inherits (\verb|run_precomposed_existing_report.py| checks this).

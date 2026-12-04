@@ -67,6 +67,7 @@ BASE_LATIN = [
     0xAB64,0x2C7B,      # ꭤ ⱻ inverted alpha, turned small capital E: approved drafts in every style; stage 6 gives them the candidate, as turned letters (2026-11-14)
     0x1EFB,             # ỻ: no designer anchors; the candidate centres them between the l's, as Gentium and Noto do (2026-11-14)
     0x2C64,             # Ɽ R with tail: no designer anchors; stage 6 gives them (2026-11-10)
+    0x01DD,             # ǝ turned e (African orthographies): no designer anchor below in any style, none at all in semibold; stage 6 fills the gaps (2026-12-04)
     # Letters with a stroke, bar or middle dot, derived in stage 8 (2026-11-11); stage 6 fills
     # what stage 8 cannot (a style where the letter was redrawn)
     0x013F,0x0140,      # Ŀ ŀ

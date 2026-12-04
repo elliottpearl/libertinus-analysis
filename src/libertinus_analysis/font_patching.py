@@ -74,11 +74,11 @@ from .font_source import get_source, open_original
 
 # --- Future modules (commented out) ---
 
-# Stage 1 always deletes the anchors marked "delete" in
-# data/fontanchors_audit/overrides.py. The audit's own "bad" verdicts are
-# also deleted only if DELETE_BAD_ANCHORS is true. It is off because the
-# audit's list is not limited to Latin and IPA, and stage 6 replaces nothing
-# outside them. Decisions go in overrides.py as "delete" and "keep".
+# Stage 1 always deletes the anchors in DELETE in data/anchor_deletions.py.
+# The audit's own "bad" verdicts are also deleted only if DELETE_BAD_ANCHORS
+# is true. It is off because the audit's list is not limited to Latin and
+# IPA, and stage 6 replaces nothing outside them. KEEP in the same file
+# dismisses the audit's verdicts.
 DELETE_BAD_ANCHORS = False
 
 # The owner of every base anchor in the patched font, per style, written on every
@@ -164,7 +164,7 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset()) -> 
     # 1. Clean up the lookup
     #    Merge semibold's second above class (top_punkt) into above,
     #    before any stage copies or sets a mark anchor.
-    #    Delete bad anchors: the "delete" overrides, and the audit's
+    #    Delete bad anchors: DELETE in data/anchor_deletions.py, and the audit's
     #    bad verdicts if DELETE_BAD_ANCHORS (see above). Stages 6-8
     #    refill them.
     # ------------------------------------------------------------

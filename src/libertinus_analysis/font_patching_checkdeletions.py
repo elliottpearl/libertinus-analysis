@@ -7,8 +7,9 @@ deletions, the final anchors with their owners, and the curated anchors.
 
     - a deleted above/below anchor that no stage set is an error, unless the
       letter takes no marks (BASE_NO_MARK);
-    - reported, not errors: how many deleted anchors each stage set, "delete"
-      overrides with no designer anchor to delete, deleted anchors of other
+    - reported, not errors: how many deleted anchors each stage set, entries
+      of data/anchor_deletions.py with no designer anchor to delete (stage 1
+      raises on those first), deleted anchors of other
       classes left unset, and curated above/below anchors that overwrite a
       designer anchor that was not deleted.
 """
@@ -26,7 +27,7 @@ def _label(key, cmap_reverse):
 def check_deletions(before, deleted, listed, final, owners, curated, cmap):
     """
     before: {(glyph, class): xy} before the deletions; deleted: {(glyph, class)} deleted;
-    listed: {(glyph, class)} marked "delete" in the overrides; final: {(glyph, class): xy}
+    listed: {(glyph, class)} in DELETE (data/anchor_deletions.py); final: {(glyph, class): xy}
     after the last anchor stage; owners: {glyph: {class: owner}}; curated: {(glyph, class)}.
     Returns report lines; raises ValueError if a listed deletion was left unset.
     """

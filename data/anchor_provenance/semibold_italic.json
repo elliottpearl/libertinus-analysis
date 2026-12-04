@@ -329,7 +329,7 @@
 "uni01DA": {"2": "precomposed"},
 "uni01DB": {"2": "precomposed"},
 "uni01DC": {"2": "precomposed"},
-"uni01DD": {"0": "designer"},
+"uni01DD": {"0": "designer", "2": "heuristic"},
 "uni01DE": {"2": "precomposed"},
 "uni01DF": {"2": "precomposed"},
 "uni01E0": {"2": "precomposed"},

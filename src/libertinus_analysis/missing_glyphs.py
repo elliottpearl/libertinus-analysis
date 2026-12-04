@@ -2991,16 +2991,17 @@ def _draft_anchors(ttfont, key, drafted):
     lookup_index = FONTS[key]["lookup_index"]
     before = _base_anchor_table(ttfont, lookup_index)
     cmap = ttfont.getBestCmap()
-    # Stage 1's "delete" overrides, for the sheet's own letters (the patch
+    # Stage 1's deletions (data/anchor_deletions.py), for the sheet's own letters (the patch
     # applies them on its next run; regular Ỻ above, 2026-11-14).
     own = {cmap[ord(c)] for c, _, _ in LETTERS + EXTRAS if ord(c) in cmap}
-    overrides = __import__("data.fontanchors_audit.overrides", fromlist=["overrides"]).overrides
+    from .font_patching_deleteanchors import load_deletions
+    deletions = load_deletions(key)
     lookup = ttfont["GPOS"].table.LookupList.Lookup[lookup_index]
     for sub in lookup.SubTable:
         sub = getattr(sub, "ExtSubTable", sub)
         for glyph, record in zip(sub.BaseCoverage.glyphs, sub.BaseArray.BaseRecord):
-            for cls, verdict in overrides.get(key, {}).get(glyph, {}).items():
-                if glyph in own and verdict == "delete":
+            for cls in range(len(record.BaseAnchor)):
+                if glyph in own and (glyph, cls) in deletions:
                     record.BaseAnchor[cls] = None
     stages = []
     with contextlib.redirect_stdout(io.StringIO()):

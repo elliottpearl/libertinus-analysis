@@ -93,52 +93,14 @@ def _comments(style):
 
 
 def _deletions():
-    """
-    [(style, letter, cls, reason)] for every A-Z a-z above/below anchor marked "delete" in data/fontanchors_audit/overrides.py.
-    The reason is the comment block above the entry (it applies to the entries until the next block) and the
-    entry's own comment, with its continuation lines. A block that opens with other letters' names,
-    or with "Above-anchors" for a below anchor, is left out.
-    """
-    topic = re.compile(r"^((?:\S(?:, )?)+)(?: above| below)?:")   # "A:", "i above:", "I, K, N:", "R, b:"
-    out, style, block, last, new = [], None, [], None, True
-    for line in Path("data/fontanchors_audit/overrides.py").read_text(encoding="utf-8").splitlines():
-        m = re.match(r'^    "(\w+)": \{', line)
-        if m:
-            style, block, last, new = m.group(1), [], None, True
-            continue
-        m = re.match(r"^\s+#\s*(.*)$", line)
-        if m and style:
-            if not m.group(1).startswith('"'):
-                text = m.group(1)
-                # a lowercase line right after an entry's own comment continues it, unless it opens a topic
-                if new and last is not None and last[1] and text[:1].islower() and not topic.match(text):
-                    for e in last[0]:
-                        e[3].append(text)
-                    continue
-                if new:
-                    block, new = [], False
-                block.append(text)
-            continue
-        m = re.match(r'^\s+("\w+": \{.*?\},?)\s*(?:#\s*(.*))?$', line)
-        if not (m and style):
-            continue
-        entries = []
-        for name, body in re.findall(r'"(\w+)": \{([^}]*)\}', m.group(1)):
-            if len(name) == 1 and name in string.ascii_letters:
-                for c in re.findall(r'([02]): "delete"', body):
-                    head = block
-                    t = topic.match(head[0]) if head else None
-                    if t and name not in t.group(1).split(", "):
-                        head = []
-                    elif not t and head and re.match(r"^[^\s:]{1,2}( above| below)?[:,]", head[0]):
-                        head = []
-                    if head and head[0].startswith("Above-anchors") and c == "2":
-                        head = []   # a block about above anchors
-                    e = [style, name, int(c), head + ([m.group(2)] if m.group(2) else [])]
-                    out.append(e)
-                    entries.append(e)
-        last, new = (entries, bool(m.group(2))), True
-    return [(st, n, c, " ".join(r)) for st, n, c, r in out]
+    """[(style, letter, cls, reason)] for every A-Z a-z above/below anchor in DELETE of data/anchor_deletions.py."""
+    from .font_patching_deleteanchors import load_deletions
+    out = []
+    for st in STYLES:
+        for (name, c), (xy, reason) in load_deletions(st).items():
+            if len(name) == 1 and name in string.ascii_letters and c in (0, 2):
+                out.append((st, name, c, f"{reason} {xy}"))
+    return out
 
 
 @contextlib.contextmanager
@@ -360,8 +322,8 @@ Section 1 is a summary in numbers; section 2 the samples; section 3 the reason e
 
     # 4. deletions
     L.append(r"\clearpage\section*{4. The deleted designer anchors}")
-    L.append(r"Every above or below anchor of A--Z, a--z that data/fontanchors\_audit/overrides.py deletes in stage 1, with the reason given there "
-             r"(a block comment, then the entry's own; a block that covers several anchors is repeated).\par\smallskip")
+    L.append(r"Every above or below anchor of A--Z, a--z that stage 1 deletes (DELETE in data/anchor\_deletions.py), "
+             r"with the reason given there and the designer's coordinates.\par\smallskip")
     L.append(r"{\footnotesize\begin{longtable}{@{}p{1.6cm} p{2.6cm} p{22cm}@{}}")
     L.append(r"letter & style & reason \\ \hline \endhead")
     for st, n, c, why in sorted(_deletions(), key=lambda d: (d[2], LETTERS.index(ord(d[1])), STYLES.index(d[0]))):

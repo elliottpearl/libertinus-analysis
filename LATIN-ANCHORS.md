@@ -1,0 +1,945 @@
+# Anchors of the Latin letters A–Z a–z
+
+Why each above and below base anchor of A–Z a–z is where it is, grouped by letterform, so that a decision for one letter can be checked against the letters of the same form. The model is in `ANCHOR-HEURISTICS.md` and its history in `ANCHOR-MODEL-HISTORY.md`; this file is the record per letter.
+
+Each group has a hand-written part (the decision, its date and test sheet, what was rejected, what is open) and a generated part. The generated parts are rewritten by `run_latin_anchors_report.py` (run it after `run_patch_font.py`) between the `GENERATED` markers: for each letter, side and style, the anchor in the patched font, who set it (`data/anchor_provenance/`) and the reason recorded for it (the curated anchor's comment in `data/fontanchors_human/`, the `KEEP` or `DELETE` reason in `data/anchor_deletions.py`, or the stage). Styles that share an owner and a reason are on one line. "Not reviewed" means the designer's anchor is in the patch and nothing records a decision about it.
+
+"Metric candidate": stage 6's candidate, from the glyph's metrics only (bbox, advance width), never its contours; called "the candidate" in records before 2026-12-05. Offsets in the findings are de-slanted X relative to o's middle (O's for capitals) set against the letter's bowl side, as on `tex/round_rule_test_sheet.pdf`; negative is left.
+
+## Round: o c e
+
+Decided 2026-12-04 (`tex/round_rule_test_sheet.pdf`), not yet in the patch: the round rule. o: above and below at its bbox middle. c e: a copy of o set against the letter's bowl side, edge to edge; the marks at that o's middle, moved m = 10 toward the bowl, a compensation for the openness compared with o, set by eye. Italic: the same across the slant (sheared upright about half the x-height), above marks 13 further left (the italic bowl is drawn about 2.5° more upright than the slant).
+
+Rejected: the designer's o anchors (left of the middle; regular also tilted with o's humanist axis, above left of below); for c e the bbox middle (the metric candidate: c 30, e 26 toward the closed side in regular). Findings 2026-12-05: the extreme points (the bowl's top and bottom arc extrema) land at about m = 10 in roman (regular c −6 / −13, e −11), not in italic (e +3 / −25).
+
+<!-- BEGIN GENERATED: round -->
+
+**o**
+
+- above, regular, italic, semibold italic: designer. Not reviewed
+  - regular (238, 645)
+  - italic (359, 645)
+  - semibold italic (238, 645)
+- above, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (260, 645)
+- below, regular, semibold italic: designer. Not reviewed
+  - regular (243, -110)
+  - semibold italic (243, -110)
+- below, italic: designer, Y snapped to the reference (stage 5). Not reviewed
+  - italic (186, -110)
+- below, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (260, -110)
+
+**c**
+
+- above, regular, italic, semibold italic: designer. Not reviewed
+  - regular (242, 645)
+  - italic (343, 645)
+  - semibold italic (242, 645)
+- above, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (224, 645)
+- below, regular: metric candidate (stage 6). The designer's was deleted: no defect found; to review
+  - regular (218, -110)
+- below, italic: designer, Y snapped to the reference (stage 5). Not reviewed
+  - italic (163, -110)
+- below, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (224, -110)
+- below, semibold italic: designer. Not reviewed
+  - semibold italic (236, -110)
+
+**e**
+
+- above, regular, italic, semibold italic: designer. Not reviewed
+  - regular (243, 645)
+  - italic (332, 645)
+  - semibold italic (243, 645)
+- above, semibold: curated (stage 7). E
+  - semibold (241, 645): above: median of the precomposed ê ë ē ĕ ė ě ȇ ẽ (236-244), where each combining mark lands as in the precomposed letter; was (249, 645), x of ymax, 8 right; no designer anchor (2026-12-03)
+- below, regular, semibold italic: designer. Not reviewed
+  - regular (234, -110)
+  - semibold italic (234, -110)
+- below, italic: designer, Y snapped to the reference (stage 5). Not reviewed
+  - italic (158, -110)
+- below, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (232, -110)
+
+<!-- END GENERATED: round -->
+
+## Bowl and stem: b d p q
+
+- b d, above and below: on the counter axis (midway between the centres of the stem and the bowl's far stroke, median over y 120–320, carried at the style's slant), all four styles, decided 2026-12-01 (`tex/bd_anchor_test_sheet.pdf`): the candidate (bbox middle) takes in the stem. The extremum (the top of the bowl's arch; the bowl's lowest point) was compared and not chosen.
+- p q below: decided 2026-11-18 (`TODO.md`): p the metric candidate; q on the stem's axis at the descender. A baseline anchor beside the descender was rejected: the bridge, tilde and macron below overlap the descender unless the anchor is pushed to the bowl's outer edge.
+- p q above: **open**. q's designer anchor was kept on the far-anchor sheet (2026-11-18); p's was kept in italic and semibold italic ("on the x-height reference, over the bowl"); regular p is the designer's, not reviewed; semibold p and q are the metric candidate. They were never compared on the counter axis, which b and d use, though p's and q's x-height body is b's and d's. Findings 2026-12-05, counter axis vs the patch now: regular p +7 vs +1, q −12 vs −8; semibold p +21 vs −8, q −18 vs +12. The round rule (m = 0) is 0 by definition; p's extreme point is +34 (its arch springs from the stem as n's does), the counter's top +6.
+
+<!-- BEGIN GENERATED: bowl and stem -->
+
+**b**
+
+- above, regular, italic, semibold: curated (stage 7). Above and below on the counter axis: midway between the centres of the stem and the bowl's far stroke, median over y 120-320, measured and carried at the style's slant; all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01). the candidate (bbox middle) takes in the stem; ḅ ḇ put the dot and macron below about 25 left of the counter axis in regular, italic and semibold
+  - regular (263, 885): was (279, 885), curated at the top of the arch
+  - italic (442, 890): was (428, 890), the candidate
+  - semibold (268, 885): was (236, 885), the candidate
+- above, semibold italic: curated (stage 7). Above and below on the counter axis: midway between the centres of the stem and the bowl's far stroke, median over y 120-320, measured and carried at the style's slant (less K above, plus 12 below); all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01). the candidate (bbox middle) takes in the stem; ḅ ḇ put the dot and macron below about 25 left of the counter axis in regular, italic and semibold
+  - semibold italic (308, 890): was (290, 890), the candidate
+- below, regular, italic, semibold: curated (stage 7). Above and below on the counter axis: midway between the centres of the stem and the bowl's far stroke, median over y 120-320, measured and carried at the style's slant; all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01). the candidate (bbox middle) takes in the stem; ḅ ḇ put the dot and macron below about 25 left of the counter axis in regular, italic and semibold
+  - regular (263, -110): was (234, -110), the designer's
+  - italic (229, -110): was (214, -110), the designer's
+  - semibold (268, -121): was (236, -121), the candidate (Y kept)
+- below, semibold italic: curated (stage 7). Above and below on the counter axis: midway between the centres of the stem and the bowl's far stroke, median over y 120-320, measured and carried at the style's slant (less K above, plus 12 below); all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01). the candidate (bbox middle) takes in the stem; ḅ ḇ put the dot and macron below about 25 left of the counter axis in regular, italic and semibold
+  - semibold italic (267, -110): was (248, -110), the candidate
+
+**d**
+
+- above, regular, italic, semibold: curated (stage 7). Above and below on the counter axis: midway between the centres of the stem and the bowl's far stroke, median over y 120-320, measured and carried at the style's slant; all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01). the candidate (bbox middle) takes in the stem; regular's ḍ ḏ put the dot and macron below on the counter axis (235)
+  - regular (235, 885): was (235, 885), curated, the same
+  - italic (408, 890): was (434, 890), the candidate
+  - semibold (244, 885): was (274, 885), the candidate
+- above, semibold italic: curated (stage 7). Above and below on the counter axis: midway between the centres of the stem and the bowl's far stroke, median over y 120-320, measured and carried at the style's slant (less K above, plus 12 below); all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01). the candidate (bbox middle) takes in the stem; regular's ḍ ḏ put the dot and macron below on the counter axis (235)
+  - semibold italic (275, 890): was (309, 890), the candidate
+- below, regular, italic, semibold: curated (stage 7). Above and below on the counter axis: midway between the centres of the stem and the bowl's far stroke, median over y 120-320, measured and carried at the style's slant; all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01). the candidate (bbox middle) takes in the stem; regular's ḍ ḏ put the dot and macron below on the counter axis (235)
+  - regular (235, -110): was (235, -110), curated, the same; the designer's was (221, -110)
+  - italic (195, -110): was (221, -110), the designer's
+  - semibold (244, -110): was (274, -110), the candidate
+- below, semibold italic: curated (stage 7). Above and below on the counter axis: midway between the centres of the stem and the bowl's far stroke, median over y 120-320, measured and carried at the style's slant (less K above, plus 12 below); all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01). the candidate (bbox middle) takes in the stem; regular's ḍ ḏ put the dot and macron below on the counter axis (235)
+  - semibold italic (233, -110): was (221, -110), the designer's (regular's copy)
+
+**p**
+
+- above, regular: designer, Y snapped to the reference (stage 5). Not reviewed
+  - regular (271, 645)
+- above, italic, semibold italic: designer, Y snapped to the reference (stage 5). The designer's, kept: on the x-height reference, over the bowl
+  - italic (411, 645)
+  - semibold italic (271, 645)
+- above, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (254, 645)
+- below, regular, semibold italic: metric candidate (stage 6). The designer's was deleted: under neither the stem nor the letter's middle
+  - regular (242, -319)
+  - semibold italic (216, -319)
+- below, italic: metric candidate (stage 6). The designer's was deleted: baseline reference on a descender letter
+  - italic (177, -319)
+- below, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (254, -319)
+
+**q**
+
+- above, regular, italic: designer. Not reviewed
+  - regular (238, 645)
+  - italic (369, 645)
+- above, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (273, 645)
+- above, semibold italic: designer. The designer's, kept: reviewed by eye; marks look right
+  - semibold italic (238, 645)
+- below, regular: curated (stage 7). Below at the descender, on the stem's axis (385.5)
+  - regular (386, -319)
+- below, italic: curated (stage 7). Below at the descender reference, under the stem (2026-11-07), as regular's curated q (386, -319). Fonts with the anchor at descender depth centre it on the stem (Noto Serif, DejaVu Serif, Libertinus regular patch and semibold italic designer); those that centre under the bowl (Gentium, Charis, Andika, Pagella, Junicode, the designer's (169, -110)) put it at the baseline. The candidate (178, -319) at the lane midline is under neither. X: stem axis (368 at y 0) + Y tan 12.
+  - italic (300, -319)
+- below, semibold: curated (stage 7). Below at the descender, on the stem's axis, as in regular and italic (2026-11-18); was the candidate (273, -319), the bbox midpoint, 117 left of the stem
+  - semibold (390, -319)
+- below, semibold italic: curated (stage 7). Below at the descender, on the stem's axis (at the bottom of its straight part, carried down at the slant, less K), as in regular and italic (2026-11-18); the designer's (348, -319) is regular's, 11 right
+  - semibold italic (337, -319)
+
+<!-- END GENERATED: bowl and stem -->
+
+## Two-storey: a g
+
+Not yet written.
+
+<!-- BEGIN GENERATED: two-storey -->
+
+**a**
+
+- above, regular: designer. Not reviewed
+  - regular (209, 645)
+- above, italic, semibold: curated (stage 7). A
+  - italic (356, 645): above: median of the precomposed à á â ã ä å ā ă ǎ ȁ ȃ ả, where each combining mark lands as in the precomposed letter; was (341, 645), the designer's; the candidate is (380, 645) (2026-11-18)
+  - semibold (226, 645): above: median of the precomposed â ã ä å ā ă ǎ ȃ ȧ (218-231), where each combining mark lands as in the precomposed letter; was (219, 645), x scaled from regular, 7 left (2026-12-03)
+- above, semibold italic: metric candidate (stage 6). The designer's was deleted: set with the slant, without K
+  - semibold italic (251, 645)
+- below, regular: designer. Not reviewed
+  - regular (196, -110)
+- below, italic: metric candidate (stage 6). The designer's was deleted: under the bowl, not between the bowl and the stem
+  - italic (220, -110)
+- below, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (255, -110)
+- below, semibold italic: metric candidate (stage 6). The designer's was deleted: regular's anchor, copied
+  - semibold italic (260, -110)
+
+**g**
+
+- above, regular, italic, semibold: designer. Not reviewed
+  - regular (231, 645)
+  - italic (360, 645)
+  - semibold (231, 645)
+- above, semibold italic: metric candidate (stage 6). The designer's was deleted: right of the upper bowl
+  - semibold italic (220, 645)
+- below, regular: designer. Not reviewed
+  - regular (229, -319)
+- below, italic, semibold, semibold italic: designer. The designer's, kept: a little right of the lower loop's centre, as in every style
+  - italic (197, -319)
+  - semibold (229, -319)
+  - semibold italic (199, -319)
+
+<!-- END GENERATED: two-storey -->
+
+## Arches: h n m r u
+
+m: the stem-axis rule (stage 7b) on its middle stem; in the italics m above is left out of the rule (`CURL_ABOVE`), to be curated. The rest not yet written.
+
+<!-- BEGIN GENERATED: arches -->
+
+**h**
+
+- above, regular, italic, semibold italic: metric candidate (stage 6). The designer's was deleted: ascender reference preferred
+  - regular (270, 885)
+  - italic (449, 890)
+  - semibold italic (331, 890)
+- above, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (275, 885)
+- below, regular, semibold, semibold italic: designer. Not reviewed
+  - regular (272, -110)
+  - semibold (277, -110)
+  - semibold italic (272, -110)
+- below, italic: designer, Y snapped to the reference (stage 5). Not reviewed
+  - italic (229, -110)
+
+**n**
+
+- above, regular, italic: designer, Y snapped to the reference (stage 5). Not reviewed
+  - regular (264, 645)
+  - italic (394, 645)
+- above, semibold, semibold italic: metric candidate (stage 6). The designer's was deleted: off the marks of its own precomposed letters
+  - semibold (290, 645)
+  - semibold italic (284, 645)
+- below, regular: designer. Not reviewed
+  - regular (265, -110)
+- below, italic, semibold: designer, Y snapped to the reference (stage 5). Not reviewed
+  - italic (235, -110)
+  - semibold (265, -110)
+- below, semibold italic: metric candidate (stage 6). The designer's was deleted: off the marks of its own precomposed letters
+  - semibold italic (293, -110)
+
+**m**
+
+- above, regular, semibold: stem-axis rule (stage 7b). X on the stem's axis
+  - regular (404, 645)
+  - semibold (407, 645)
+- above, italic, semibold italic: designer. Not reviewed
+  - italic (522, 645)
+  - semibold italic (392, 645)
+- below, all styles: stem-axis rule (stage 7b). X on the stem's axis
+  - regular (404, -110): the designer's was deleted: set by the stem-axis rule
+  - italic (373, -110)
+  - semibold (407, -110)
+  - semibold italic (406, -110)
+
+**r**
+
+- above, regular, italic, semibold italic: designer, Y snapped to the reference (stage 5). Not reviewed
+  - regular (191, 645)
+  - italic (312, 645)
+  - semibold italic (191, 645)
+- above, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (212, 645)
+- below, regular: curated (stage 7). R
+  - regular (140, -110)
+- below, italic: designer. Not reviewed
+  - italic (113, -110)
+- below, semibold: curated (stage 7). Below under the stem, as r in the other styles; the designer's (212, -110) was 60 right of it (2026-11-07)
+  - semibold (152, -110)
+- below, semibold italic: designer. The designer's, kept: under the stem
+  - semibold italic (135, -110)
+
+**u**
+
+- above, regular, semibold italic: designer. Not reviewed
+  - regular (255, 645)
+  - semibold italic (255, 645)
+- above, italic, semibold: designer, Y snapped to the reference (stage 5). Not reviewed
+  - italic (386, 645)
+  - semibold (264, 645)
+- below, regular: designer. Not reviewed
+  - regular (239, -110)
+- below, italic, semibold: designer, Y snapped to the reference (stage 5). Not reviewed
+  - italic (226, -110)
+  - semibold (248, -110)
+- below, semibold italic: metric candidate (stage 6). The designer's was deleted: off the marks of its own precomposed letters
+  - semibold italic (270, -110)
+
+<!-- END GENERATED: arches -->
+
+## Stems: i j l f t
+
+- i j l: the stem-axis rule (stage 7b, `CENTRAL_STEM` in `font_patching_stemaxis.py`; j above only): X on the stem's axis, over designer and curated anchors. In the italics dotted i and j take the centre of the dot (`DOT_CENTRED`), and the below anchors of i and l are left out (`CURL_FOOT`), to be curated.
+- f above: the counter apex, the highest point of the underside of the upper arch, right of the stem (2026-12-03, `tex/f_anchor_test_sheet.pdf`).
+- t: not yet written.
+
+<!-- BEGIN GENERATED: stems -->
+
+**i**
+
+- above, regular, semibold: metric candidate (stage 6). The designer's was deleted: below the dot's clearance
+  - regular (142, 834)
+  - semibold (156, 837)
+- above, italic, semibold italic: stem-axis rule (stage 7b). X on the stem's axis
+  - italic (300, 810)
+  - semibold italic (169, 823): the designer's was deleted: below the dot's clearance
+- below, regular, semibold: metric candidate (stage 6). The designer's was deleted: set by the stem-axis rule
+  - regular (142, -110)
+  - semibold (156, -110)
+- below, italic, semibold italic: metric candidate (stage 6). The designer's was deleted: off the stem's axis
+  - italic (115, -110)
+  - semibold italic (153, -110)
+
+**j**
+
+- above, all styles: stem-axis rule (stage 7b). X on the stem's axis
+  - regular (152, 834)
+  - italic (305, 810)
+  - semibold (162, 837)
+  - semibold italic (186, 823)
+- below, all styles: designer. Not reviewed
+  - regular (109, -319)
+  - italic (0, -319)
+  - semibold (109, -319)
+  - semibold italic (67, -319)
+
+**l**
+
+- above, all styles: stem-axis rule (stage 7b). X on the stem's axis
+  - regular (134, 885)
+  - italic (313, 890)
+  - semibold (150, 885)
+  - semibold italic (184, 890)
+- below, regular, semibold: stem-axis rule (stage 7b). X on the stem's axis
+  - regular (134, -110)
+  - semibold (150, -110)
+- below, italic: curated (stage 7). Above and below on the stem's midline, as regular (2026-11-07); the designer's (292, 890) was 20 left, (115, -110) 16 right. ɫ ɬ ɭ ɮ inherit from it
+  - italic (99, -110): NOT RELIABLE, to curate (2026-11-12): the curl foot pulls the optical centre right of the stem's axis; stage 7b leaves this anchor out of the rule. Pre-2026-11-12 value
+- below, semibold italic: curated (stage 7). Above and below on the stem's midline (less K = 150 above, plus 12 below), as regular (2026-11-07); the designer's (174, 890) was 6 left; (135, -110) was regular's. ɫ ɬ ɭ ɮ inherit from it
+  - semibold italic (138, -110): NOT RELIABLE, to curate (2026-11-12): the curl foot pulls the optical centre right of the stem's axis; stage 7b leaves this anchor out of the rule. Pre-2026-11-12 value
+
+**f**
+
+- above, all styles: curated (stage 7). F
+  - regular (255, 885): above: the counter apex, the highest point of the underside of the upper arch, right of the stem, carried to the anchor's height at the style's slant; equals ḟ's dot (254); was (273, 885), the apex of the arch (tex/f_anchor_test_sheet.pdf, 2026-12-03)
+  - italic (451, 890): above: the counter apex, the highest point of the underside of the upper arch, right of the stem, carried to the anchor's height at the style's slant; was (346, 890), the candidate; ḟ's dot implies 407 (tex/f_anchor_test_sheet.pdf, 2026-12-03)
+  - semibold (268, 885): above: the counter apex, the highest point of the underside of the upper arch, right of the stem, carried to the anchor's height at the style's slant; equals ḟ's dot (266); was (226, 885), the candidate (tex/f_anchor_test_sheet.pdf, 2026-12-03)
+  - semibold italic (300, 890): above: the counter apex, the highest point of the underside of the upper arch, right of the stem, carried to the anchor's height at the style's slant, less K; was (216, 890), the candidate; ḟ's dot implies 275 (tex/f_anchor_test_sheet.pdf, 2026-12-03)
+- below, all styles: curated (stage 7). F
+  - regular (136, -110): below: on the stem's midline, as in the comparison fonts' roman f (tex/f_anchor_test_sheet.pdf, 2026-12-03)
+  - italic (8, -319): below: the counter apex, the lowest point of the lower hook's upper edge, left of the stem, carried to the anchor's height at the style's slant; was (30, -319), the counter apex upright (tex/f_anchor_test_sheet.pdf, 2026-12-03)
+  - semibold (154, -110): below: on the stem's midline, as in the comparison fonts' roman f; was (226, -110), the candidate, 70 right of the stem (tex/f_anchor_test_sheet.pdf, 2026-12-03)
+  - semibold italic (14, -319): below: the counter apex, the lowest point of the lower hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, plus 12 (K below); was (62, -319) (tex/f_anchor_test_sheet.pdf, 2026-12-03)
+
+**t**
+
+- above, regular: curated (stage 7). T
+  - regular (139, 769): apex center; ascender clearance
+- above, italic, semibold, semibold italic: metric candidate (stage 6). No designer anchor
+  - italic (318, 775)
+  - semibold (168, 782)
+  - semibold italic (189, 765)
+- below, regular: designer. Not reviewed
+  - regular (163, -110)
+- below, italic, semibold: designer, Y snapped to the reference (stage 5). Not reviewed
+  - italic (133, -110)
+  - semibold (163, -110)
+- below, semibold italic: metric candidate (stage 6). The designer's was deleted: off the marks of its own precomposed letters
+  - semibold italic (173, -110)
+
+<!-- END GENERATED: stems -->
+
+## Diagonals: k v w x y z
+
+Not yet written.
+
+<!-- BEGIN GENERATED: diagonals -->
+
+**k**
+
+- above, regular, italic, semibold italic: metric candidate (stage 6). The designer's was deleted: ascender reference preferred
+  - regular (261, 885)
+  - italic (432, 890)
+  - semibold italic (316, 890)
+- above, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (262, 885)
+- below, regular, semibold italic: metric candidate (stage 6). The designer's was deleted: on no reference line
+  - regular (261, -110)
+  - semibold italic (275, -110)
+- below, italic: designer, Y snapped to the reference (stage 5). Not reviewed
+  - italic (223, -110)
+- below, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (262, -110)
+
+**v**
+
+- above, regular: designer, Y snapped to the reference (stage 5). Not reviewed
+  - regular (256, 645)
+- above, italic, semibold: metric candidate (stage 6). No designer anchor
+  - italic (373, 645)
+  - semibold (262, 645)
+- above, semibold italic: designer, Y snapped to the reference (stage 5). The designer's, kept: reviewed by eye; marks look right
+  - semibold italic (256, 645)
+- below, regular, semibold italic: designer. Not reviewed
+  - regular (241, -110)
+  - semibold italic (241, -110)
+- below, italic, semibold: metric candidate (stage 6). No designer anchor
+  - italic (213, -110)
+  - semibold (262, -110)
+
+**w**
+
+- above, regular: metric candidate (stage 6). The designer's was deleted: off the marks of its own precomposed letters
+  - regular (373, 645)
+- above, italic: metric candidate (stage 6). The designer's was deleted: regular's anchor, copied
+  - italic (481, 645)
+- above, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (384, 645)
+- above, semibold italic: designer, Y snapped to the reference (stage 5). Not reviewed
+  - semibold italic (345, 645)
+- below, regular: metric candidate (stage 6). The designer's was deleted: off the marks of its own precomposed letters
+  - regular (373, -110)
+- below, italic, semibold italic: designer. The designer's, kept: near the midpoint of the baseline vertices
+  - italic (355, -110)
+  - semibold italic (352, -110)
+- below, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (384, -110)
+
+**x**
+
+- above, regular, italic: designer, Y snapped to the reference (stage 5). Not reviewed
+  - regular (256, 645)
+  - italic (366, 645)
+- above, semibold, semibold italic: metric candidate (stage 6). No designer anchor
+  - semibold (260, 645)
+  - semibold italic (240, 645)
+- below, regular, italic: designer. Not reviewed
+  - regular (224, -110)
+  - italic (224, -110)
+- below, semibold, semibold italic: metric candidate (stage 6). No designer anchor
+  - semibold (260, -110)
+  - semibold italic (248, -110)
+
+**y**
+
+- above, regular: designer. Not reviewed
+  - regular (262, 645)
+- above, italic: designer, Y snapped to the reference (stage 5). Not reviewed
+  - italic (367, 645)
+- above, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (264, 645)
+- above, semibold italic: metric candidate (stage 6). The designer's was deleted: regular's anchor, copied
+  - semibold italic (236, 645)
+- below, regular, semibold italic: designer. The designer's, kept: under the vertex
+  - regular (242, -319)
+  - semibold italic (242, -319)
+- below, italic: curated (stage 7). Below under the baseline vertex, along the slant, as regular; the designer's (368, -107) is regular's tucked position, which only suits the dot of ỵ
+  - italic (240, -319)
+- below, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (264, -319)
+
+**z**
+
+- above, regular, italic, semibold italic: designer, Y snapped to the reference (stage 5). Not reviewed
+  - regular (220, 645)
+  - italic (360, 645)
+  - semibold italic (220, 645)
+- above, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (222, 645)
+- below, regular, semibold italic: designer. Not reviewed
+  - regular (207, -110)
+  - semibold italic (207, -110)
+- below, italic: designer, Y snapped to the reference (stage 5). Not reviewed
+  - italic (187, -110)
+- below, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (222, -110)
+
+<!-- END GENERATED: diagonals -->
+
+## s
+
+Not yet written.
+
+<!-- BEGIN GENERATED: s -->
+
+**s**
+
+- above, regular, italic: designer. Not reviewed
+  - regular (206, 645)
+  - italic (327, 645)
+- above, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (201, 645)
+- above, semibold italic: metric candidate (stage 6). The designer's was deleted: set with the slant, without K
+  - semibold italic (190, 645)
+- below, regular, semibold italic: designer. Not reviewed
+  - regular (196, -110)
+  - semibold italic (196, -110)
+- below, italic: designer, Y snapped to the reference (stage 5). Not reviewed
+  - italic (169, -110)
+- below, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (201, -110)
+
+<!-- END GENERATED: s -->
+
+## Round capitals: O C G Q
+
+- Q above: the metric candidate, which is O's anchor (Q's bowl is O's), decided 2026-11-18 on the far-anchor sheet.
+- O C G above: **open**. Findings 2026-12-05, composed with the `.cap` marks, vs the precomposed capitals:
+  - C: the precomposed Ĉ Č put the accent at O's middle (regular +2 to +6, italic 0 to +3, semibold −5 to −8, semibold italic +14 to +27): unlike lowercase ĉ (−26), the designer's capital C has no shift toward the bowl. Composed now: regular −12, italic −6 to +3, semibold −30 (the metric candidate), semibold italic −38 (the designer's): 25 to 50 left of the precomposed letters in the semibold styles.
+  - O: composed now regular −16 (the designer's) vs precomposed −4; italic −13 to −4 (curated) vs −23 to −7; semibold −2 vs −18 to −12; semibold italic −3 vs −13 to −1.
+  - G: the precomposed letters put the accent right of O's middle (regular 0 to +13, up to +45 in semibold italic); composed semibold italic −8.
+
+<!-- BEGIN GENERATED: round capitals -->
+
+**O**
+
+- above, regular: designer. Not reviewed
+  - regular (335, 850)
+- above, italic: curated (stage 7). No comment
+  - italic (493, 850)
+- above, semibold: designer, Y snapped to the reference (stage 5). Not reviewed
+  - semibold (363, 850)
+- above, semibold italic: metric candidate (stage 6). The designer's was deleted: regular's anchor, copied
+  - semibold italic (390, 850)
+- below, regular, semibold italic: designer. Not reviewed
+  - regular (350, -110)
+  - semibold italic (350, -110)
+- below, italic: designer, Y snapped to the reference (stage 5). Not reviewed
+  - italic (310, -110)
+- below, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (366, -110)
+
+**C**
+
+- above, regular, italic, semibold italic: designer. Not reviewed
+  - regular (340, 850)
+  - italic (500, 850)
+  - semibold italic (340, 850)
+- above, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (332, 850)
+- below, regular, italic, semibold italic: designer. Not reviewed
+  - regular (363, -110)
+  - italic (333, -110)
+  - semibold italic (363, -110)
+- below, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (332, -110)
+
+**G**
+
+- above, regular, italic, semibold italic: designer. Not reviewed
+  - regular (365, 850)
+  - italic (513, 850)
+  - semibold italic (365, 850)
+- above, semibold: designer, Y snapped to the reference (stage 5). Not reviewed
+  - semibold (385, 850)
+- below, regular, italic, semibold italic: designer. Not reviewed
+  - regular (367, -110)
+  - italic (345, -110)
+  - semibold italic (367, -110)
+- below, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (368, -110)
+
+**Q**
+
+- above, regular, italic: designer. Not reviewed
+  - regular (348, 850)
+  - italic (498, 850)
+- above, semibold: designer, Y snapped to the reference (stage 5). Not reviewed
+  - semibold (363, 850)
+- above, semibold italic: metric candidate (stage 6). The designer's was deleted: regular's anchor, copied
+  - semibold italic (390, 850)
+- below, all styles: metric candidate (stage 6). No designer anchor
+  - regular (359, -294)
+  - italic (272, -294)
+  - semibold (366, -319)
+  - semibold italic (314, -319)
+
+<!-- END GENERATED: round capitals -->
+
+## Bowl capitals: B D P R
+
+No bowl-capital rule (an upper-ink-centroid rule for B D P R was declined on 2026-11-06); curated one by one (`TODO.md`). R kept on the far-anchor sheet (2026-11-18).
+
+<!-- BEGIN GENERATED: bowl capitals -->
+
+**B**
+
+- above, regular: designer. Not reviewed
+  - regular (267, 850)
+- above, italic: designer. The designer's, kept: the audit's flag rests only on Ḃ, whose dot is placed by hand
+  - italic (447, 850)
+- above, semibold: curated (stage 7). No designer anchors. Above at the centroid of the ink above y 330 (2026-11-06), where regular's designer B, P, R sit (within 4); the bbox midpoint (300) ignores the narrower upper bowl. Only semibold needs curation (all styles checked by eye, 2026-12-01): the candidate is bad because it takes in the lower bowl, and the designer's anchors are good in regular (267), italic (447) and semibold italic (267); semibold has none
+  - semibold (283, 850)
+- above, semibold italic: designer. The designer's, kept: over the upper bowl
+  - semibold italic (267, 850)
+- below, regular, semibold italic: designer. Not reviewed
+  - regular (268, -110)
+  - semibold italic (268, -110)
+- below, italic: designer, Y snapped to the reference (stage 5). Not reviewed
+  - italic (238, -110)
+- below, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (300, -110)
+
+**D**
+
+- above, regular, semibold italic: designer. Not reviewed
+  - regular (306, 850)
+  - semibold italic (306, 850)
+- above, italic: curated (stage 7). Above (2026-11-07). The designer's (396, 850) is 70-80 left of the marks of Ď (467) and Ḋ (478) at y 850; the candidate (514, 850) rejected, 40 right of them. The upper-ink centroid (y > 330) is 490, and regular's designer D sits 22 left of its centroid, giving 468. X: mean of Ď, Ḋ, 468.
+  - italic (471, 850)
+- above, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (352, 850)
+- below, regular, semibold italic: designer. Not reviewed
+  - regular (309, -110)
+  - semibold italic (279, -110)
+- below, italic: designer, Y snapped to the reference (stage 5). Not reviewed
+  - italic (279, -110)
+- below, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (352, -110)
+
+**P**
+
+- above, regular, italic, semibold italic: designer. Not reviewed
+  - regular (277, 850)
+  - italic (426, 850)
+  - semibold italic (316, 850)
+- above, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (278, 850)
+- below, regular, italic, semibold italic: designer. Not reviewed
+  - regular (240, -110)
+  - italic (140, -110)
+  - semibold italic (240, -110)
+- below, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (278, -110)
+
+**R**
+
+- above, regular, italic: designer. Not reviewed
+  - regular (269, 850)
+  - italic (419, 850)
+- above, semibold: designer, Y snapped to the reference (stage 5). Not reviewed
+  - semibold (304, 850)
+- above, semibold italic: designer. The designer's, kept: reviewed by eye; marks look right
+  - semibold italic (269, 850)
+- below, regular: metric candidate (stage 6). The designer's was deleted: off the marks of its own precomposed letters
+  - regular (301, -110)
+- below, italic: designer, Y snapped to the reference (stage 5). Not reviewed
+  - italic (248, -110)
+- below, semibold: designer, Y snapped to the reference (stage 5). The designer's, kept: reviewed by eye; Ṛ's dot agrees
+  - semibold (292, -110)
+- below, semibold italic: metric candidate (stage 6). The designer's was deleted: regular's anchor, copied
+  - semibold italic (282, -110)
+
+<!-- END GENERATED: bowl capitals -->
+
+## Stem capitals: E F H I J L T
+
+I T: the stem-axis rule (stage 7b). The rest not yet written.
+
+<!-- BEGIN GENERATED: stem capitals -->
+
+**E**
+
+- above, regular, italic, semibold italic: designer. Not reviewed
+  - regular (281, 850)
+  - italic (413, 850)
+  - semibold italic (273, 850)
+- above, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (283, 850)
+- below, regular, semibold italic: designer. Not reviewed
+  - regular (287, -110)
+  - semibold italic (279, -110)
+- below, italic: curated (stage 7). Below (2026-11-07). The designer's (269, -110) pulled left toward the evidence, at y -110: Ḙ 230, Ẹ 222, Ḛ 198 (mark centres, which the mark anchors reproduce), candidate 240 (mean 222). X: midway between the designer and that mean.
+  - italic (246, -110)
+- below, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (283, -110)
+
+**F**
+
+- above, regular, italic, semibold italic: designer. Not reviewed
+  - regular (284, 850)
+  - italic (406, 850)
+  - semibold italic (276, 850)
+- above, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (268, 850)
+- below, regular, semibold italic: designer. Not reviewed
+  - regular (209, -110)
+  - semibold italic (201, -110)
+- below, italic: designer, Y snapped to the reference (stage 5). Not reviewed
+  - italic (131, -110)
+- below, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (268, -110)
+
+**H**
+
+- above, regular: designer. Not reviewed
+  - regular (361, 850)
+- above, italic: curated (stage 7). Above on the midline between the stems (2026-11-07). The designer's (481, 850), the same as V's, puts marks 23 left of it; the candidate (517) 13 right. Ĥ and Ḣ put theirs at 502-504
+  - italic (504, 850)
+- above, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (362, 850)
+- above, semibold italic: metric candidate (stage 6). The designer's was deleted: regular's anchor, copied
+  - semibold italic (396, 850)
+- below, regular, semibold, semibold italic: designer. Not reviewed
+  - regular (362, -110)
+  - semibold (362, -110)
+  - semibold italic (365, -110)
+- below, italic: designer, Y snapped to the reference (stage 5). Not reviewed
+  - italic (320, -110)
+
+**I**
+
+- above, regular, italic, semibold italic: stem-axis rule (stage 7b). X on the stem's axis
+  - regular (148, 850)
+  - italic (311, 850)
+  - semibold italic (196, 850): the designer's was deleted: set by the stem-axis rule
+- above, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (160, 850)
+- below, regular, italic, semibold italic: stem-axis rule (stage 7b). X on the stem's axis
+  - regular (148, -110)
+  - italic (115, -110)
+  - semibold italic (174, -110)
+- below, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (160, -110)
+
+**J**
+
+- above, regular, italic: designer. Not reviewed
+  - regular (182, 850)
+  - italic (392, 850)
+- above, semibold: designer, Y snapped to the reference (stage 5). The designer's, kept: reviewed by eye; marks look right
+  - semibold (203, 850)
+- above, semibold italic: metric candidate (stage 6). The designer's was deleted: set with the slant, without K
+  - semibold italic (249, 850)
+- below, all styles: metric candidate (stage 6). The designer's was deleted: full-descender reference on a letter that is not one
+  - regular (120, -257)
+  - italic (146, -285)
+  - semibold (131, -267)
+  - semibold italic (187, -249)
+
+**L**
+
+- above, regular: designer. Not reviewed
+  - regular (151, 850)
+- above, italic: curated (stage 7). Above on the stem's axis (2026-11-07), not 75 right as the designer's (389, 850), where the designer centred the acute of Ĺ (10 right)
+  - italic (314, 850)
+- above, semibold: curated (stage 7). Above on the stem's axis (2026-11-07), where the designer centred the acute of Ĺ (8 left)
+  - semibold (161, 850)
+- above, semibold italic: curated (stage 7). Above on the stem's axis, less K = 150 (2026-11-07), where the designer centred the acute of Ĺ (8 left)
+  - semibold italic (209, 850)
+- below, regular, italic, semibold italic: designer. Not reviewed
+  - regular (262, -110)
+  - italic (252, -110)
+  - semibold italic (260, -110)
+- below, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (267, -110)
+
+**T**
+
+- above, all styles: stem-axis rule (stage 7b). X on the stem's axis
+  - regular (308, 850)
+  - italic (456, 850)
+  - semibold (299, 850)
+  - semibold italic (295, 850)
+- below, all styles: stem-axis rule (stage 7b). X on the stem's axis
+  - regular (308, -110)
+  - italic (261, -110)
+  - semibold (299, -110)
+  - semibold italic (274, -110)
+
+<!-- END GENERATED: stem capitals -->
+
+## Diagonal capitals: A K M N V W X Y Z
+
+Not yet written.
+
+<!-- BEGIN GENERATED: diagonal capitals -->
+
+**A**
+
+- above, regular: curated (stage 7). A
+  - regular (361, 850): above the centre of the cut apex (x 334..389); the designer's 354 is left of it, the candidate 346 further left. Only regular needs curation (all styles checked by eye, 2026-12-01): italic the designer's 505 and semibold italic the designer's 354 sit well over the apex (the candidate, 28 right in semibold italic, does not); semibold has no designer anchor, and the candidate 350 sits well
+- above, italic, semibold italic: designer. Not reviewed
+  - italic (505, 850)
+  - semibold italic (354, 850)
+- above, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (350, 850)
+- below, regular: curated (stage 7). A Only regular needs curation (all styles checked by eye, 2026-12-01): italic the designer's 505 and semibold italic the designer's 354 sit well over the apex (the candidate, 28 right in semibold italic, does not); semibold has no designer anchor, and the candidate 350 sits well
+  - regular (339, -110): centre between the serif feet, 115.5 and 562.5; Ạ has 338; the designer's 308 is left of it
+- below, italic: designer, Y snapped to the reference (stage 5). Not reviewed
+  - italic (308, -110)
+- below, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (350, -110)
+- below, semibold italic: metric candidate (stage 6). The designer's was deleted: regular's anchor, copied
+  - semibold italic (349, -110)
+
+**K**
+
+- above, regular, italic: designer. Not reviewed
+  - regular (336, 850)
+  - italic (466, 850)
+- above, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (340, 850)
+- above, semibold italic: metric candidate (stage 6). The designer's was deleted: off the marks of its own precomposed letters
+  - semibold italic (369, 850)
+- below, regular, italic, semibold italic: designer. Not reviewed
+  - regular (342, -110)
+  - italic (292, -110)
+  - semibold italic (342, -110)
+- below, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (340, -110)
+
+**M**
+
+- above, regular, italic, semibold italic: designer. Not reviewed
+  - regular (431, 850)
+  - italic (557, 850)
+  - semibold italic (431, 850)
+- above, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (428, 850)
+- below, regular, italic, semibold italic: designer. Not reviewed
+  - regular (393, -110)
+  - italic (363, -110)
+  - semibold italic (393, -110)
+- below, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (428, -110)
+
+**N**
+
+- above, regular, italic: designer. Not reviewed
+  - regular (346, 850)
+  - italic (476, 850)
+- above, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (354, 850)
+- above, semibold italic: metric candidate (stage 6). The designer's was deleted: off the marks of its own precomposed letters
+  - semibold italic (394, 850)
+- below, regular, semibold italic: designer. Not reviewed
+  - regular (348, -110)
+  - semibold italic (348, -110)
+- below, italic: designer, Y snapped to the reference (stage 5). Not reviewed
+  - italic (328, -110)
+- below, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (354, -110)
+
+**V**
+
+- above, regular: designer. Not reviewed
+  - regular (336, 850)
+- above, italic: curated (stage 7). Above on the bisector of the arms (2026-11-07). The designer's (481, 850), the same as H's, puts marks 23 right of it; U's marks land 8 left of its midline, Y's 11 right of its arms' bisector
+  - italic (458, 850)
+- above, semibold: designer, Y snapped to the reference (stage 5). Not reviewed
+  - semibold (331, 850)
+- above, semibold italic: curated (stage 7). Above on the letter's axis, as italic V (2026-11-07): marks shaped with dot, macron, circumflex land on it (the bisector of the arms); the designer's (336, 850), regular's, put them 23 right
+  - semibold italic (313, 850)
+- below, regular, italic, semibold italic: designer. Not reviewed
+  - regular (318, -110)
+  - italic (263, -110)
+  - semibold italic (318, -110)
+- below, semibold: designer, Y snapped to the reference (stage 5). Not reviewed
+  - semibold (303, -110)
+
+**W**
+
+- above, regular, italic, semibold italic: designer. Not reviewed
+  - regular (450, 850)
+  - italic (610, 850)
+  - semibold italic (450, 850)
+- above, semibold: designer, Y snapped to the reference (stage 5). Not reviewed
+  - semibold (493, 850)
+- below, regular, semibold italic: designer. Not reviewed
+  - regular (479, -110)
+  - semibold italic (479, -110)
+- below, italic, semibold: designer, Y snapped to the reference (stage 5). Not reviewed
+  - italic (439, -110)
+  - semibold (470, -110)
+
+**X**
+
+- above, regular, italic, semibold italic: designer. Not reviewed
+  - regular (332, 850)
+  - italic (482, 850)
+  - semibold italic (332, 850)
+- above, semibold: designer, Y snapped to the reference (stage 5). Not reviewed
+  - semibold (364, 850)
+- below, regular, semibold italic: designer. Not reviewed
+  - regular (307, -110)
+  - semibold italic (307, -110)
+- below, italic, semibold: designer, Y snapped to the reference (stage 5). Not reviewed
+  - italic (287, -110)
+  - semibold (318, -110)
+
+**Y**
+
+- above, regular: designer. Not reviewed
+  - regular (295, 850)
+- above, italic, semibold italic: curated (stage 7). Y
+  - italic (441, 850): above: median of the precomposed Ý Ŷ Ÿ Ẏ Ỳ (432-453), where each combining mark lands as in the precomposed letter; on its arms' bisector it was 424 (2026-11-07)
+  - semibold italic (291, 850): on the bisector of the upper arms, as italic V, U, Y (2026-11-07): shaped marks land on it
+- above, semibold: designer, Y snapped to the reference (stage 5). Not reviewed
+  - semibold (316, 850)
+- below, regular: designer. Not reviewed
+  - regular (295, -110)
+- below, italic, semibold: designer, Y snapped to the reference (stage 5). Not reviewed
+  - italic (270, -110)
+  - semibold (316, -110)
+- below, semibold italic: curated (stage 7). Y
+  - semibold italic (277, -110): italic lane
+
+**Z**
+
+- above, regular, italic, semibold italic: designer. Not reviewed
+  - regular (320, 850)
+  - italic (450, 850)
+  - semibold italic (320, 850)
+- above, semibold: designer, Y snapped to the reference (stage 5). Not reviewed
+  - semibold (321, 850)
+- below, regular: designer. The designer's, kept: reviewed by eye; marks look right
+  - regular (287, -110)
+- below, italic, semibold: designer, Y snapped to the reference (stage 5). Not reviewed
+  - italic (267, -110)
+  - semibold (308, -110)
+- below, semibold italic: designer. Not reviewed
+  - semibold italic (287, -110)
+
+<!-- END GENERATED: diagonal capitals -->
+
+## S U
+
+Not yet written.
+
+<!-- BEGIN GENERATED: S U -->
+
+**S**
+
+- above, regular, italic, semibold italic: designer. Not reviewed
+  - regular (232, 850)
+  - italic (402, 850)
+  - semibold italic (232, 850)
+- above, semibold: metric candidate (stage 6). The designer's was deleted: below the capital reference
+  - semibold (238, 850)
+- below, regular, semibold italic: designer. Not reviewed
+  - regular (234, -110)
+  - semibold italic (234, -110)
+- below, italic, semibold: designer, Y snapped to the reference (stage 5). Not reviewed
+  - italic (204, -110)
+  - semibold (234, -110)
+
+**U**
+
+- above, regular: designer. Not reviewed
+  - regular (346, 850)
+- above, italic: curated (stage 7). U
+  - italic (508, 850): above: median of the precomposed Ù Ú Û Ü Ũ Ū Ŭ … (497-511), where each combining mark lands as in the precomposed letter; on its stems' midline it was 494 (2026-11-07)
+- above, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (339, 850)
+- above, semibold italic: curated (stage 7). Above on the letter's axis, as italic V (2026-11-07): marks shaped with dot, macron, circumflex land on it (the midline between the stems); the designer's (346, 850), regular's, put them 30 left
+  - semibold italic (376, 850)
+- below, regular, semibold italic: designer. Not reviewed
+  - regular (328, -110)
+  - semibold italic (328, -110)
+- below, italic: designer, Y snapped to the reference (stage 5). Not reviewed
+  - italic (308, -110)
+- below, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (339, -110)
+
+<!-- END GENERATED: S U -->

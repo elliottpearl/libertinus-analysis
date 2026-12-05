@@ -4,7 +4,7 @@ How Libertinus places above- and below-anchors (GPOS mark-to-base classes 0 and 
 
 This file is the working reference: every number and formula needed to compute or check an anchor. The report, `tex/libertinus-analysis.tex`, states the model only briefly ("Anchor model", "Italic anchor model", "Semibold italic anchor model", "Mark anchor model"; the Y tables are in "Vertical references, anchor Y coordinates and reference, and clearance"). The derivations, measurements, dates and rejected alternatives are in `ANCHOR-MODEL-HISTORY.md`. When the model changes, update this file and the history, and the report's brief statement if what it says is no longer true.
 
-A candidate is a geometric centre. A type designer places anchors at the optical centre, where a mark looks best; this project substitutes something it can compute. Designer anchors are inconsistent (many are copied or wrong), so compare candidates with them only in aggregate.
+A candidate is a geometric centre. The candidate of this model, which stage 6 writes, is called the **metric candidate** (since 2026-12-05): it reads only the glyph's metrics (bbox, advance width, slant, K, reference lines), never its contours. Rules that read the contours and override it for groups of letterforms (stem axis, counter axis, round rule, counter apex) are **outline rules**. A type designer places anchors at the optical centre, where a mark looks best; this project substitutes something it can compute. Designer anchors are inconsistent (many are copied or wrong), so compare candidates with them only in aggregate.
 
 ## 1. The model
 

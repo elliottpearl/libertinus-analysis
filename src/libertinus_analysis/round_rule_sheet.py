@@ -76,6 +76,27 @@ COMPARISON = [("Gentium Plus", "10/10", "−12/−12", "−3/−7"), ("TeX Gyre 
 
 # ---------------------------------------------------------------- geometry
 
+# Where a circumflex above and a macron below land on p q b d in other fonts, relative to o's middle set against
+# the letter's bowl side, per 1000 em (positive: right); B: at the baseline, under the bowl; else at the descender.
+# Measured 2026-12-06 with each font's own GPOS (Brill in memory only); Langscitinus = Libertinus's designer here.
+PQ_COMPARISON = [
+    ("Libertinus, designer", "roman", "0", "−87", "−9", "+106", "−7", "−25"),
+    ("Gentium Plus", "roman", "−20", "+53 B", "+20", "−53 B", "−18", "+5"),
+    ("TeX Gyre Pagella", "roman", "−32", "−32", "+22", "+22", "−20", "+31"),
+    ("STIX Two Text", "roman", "−9", "−45", "+1", "+21", "−11", "+13"),
+    ("Noto Serif", "roman", "−18", "−168", "+19", "+178", "−18", "+18"),
+    ("Junicode", "roman", "−12", "+32 B", "+10", "−34 B", "−4", "+10"),
+    ("Brill", "roman", "−8", "−8", "+13", "+12", "−8", "+12"),
+    ("Libertinus, designer", "italic", "+8", "+9 B", "+1", "−35 B", "0", "+13"),
+    ("Gentium Plus", "italic", "−5", "+31 B", "+5", "−47 B", "+4", "+8"),
+    ("TeX Gyre Pagella", "italic", "−56", "−46", "−26", "−16", "−29", "+35"),
+    ("STIX Two Text", "italic", "−16", "−54", "−21", "+2", "−8", "+24"),
+    ("Noto Serif", "italic", "+2", "−106", "−15", "−12", "+11", "−2"),
+    ("Junicode", "italic", "−32", "+86 B", "+43", "−22 B", "−35", "+23"),
+    ("Brill", "italic", "−27", "−12", "+17", "+14", "−8", "+18"),
+]
+
+
 def _path(gs, g, matrix=(1, 0, 0, 1, 0, 0)):
     p = SkPath()
     gs[g].draw(TransformPen(p.getPen(glyphSet=gs), matrix))
@@ -388,23 +409,6 @@ def _pre(ch, m):
     return n if len(n) == 1 and n not in APOSTROPHE else None
 
 
-def _pre_offset(font, st, ch, cls):
-    """Median over the marks with a precomposed glyph of (composed - precomposed), de-slanted; (value, n)."""
-    gs, cmap = font.getGlyphSet(), font.getBestCmap()
-    t, ym, _ = _shear(st, font)
-    raw = _path(gs, cmap[ord(ch)]).bounds
-    ds = []
-    for m in MARKS[cls]:
-        n = _pre(ch, m)
-        if n is None or ord(n) not in cmap or m not in cmap:
-            continue
-        a = _accent(gs, cmap[ord(n)], raw, cls == 0, t, ym)
-        c = _landing(font, cmap[ord(ch)], cmap[m], t, ym)
-        if a is not None and c is not None:
-            ds.append(c - a)
-    return (statistics.median(ds), len(ds)) if ds else (None, 0)
-
-
 def _o_facts(font, st):
     """o's counter axis minus its bbox middle; the counter's lean (upper half minus lower half)."""
     gs, cmap = font.getGlyphSet(), font.getBestCmap()
@@ -450,6 +454,7 @@ def _tikz_outline(gs, g, matrices):
 
 
 DSCALE = "x=0.0046cm,y=0.0046cm"
+ISCALE = "x=0.0039cm,y=0.0039cm"  # the italic page, which has three rows of pictures
 
 
 def _geo(font, st, ch):
@@ -477,14 +482,14 @@ def _bbox_path(xc, y0, y1):
 Y0, Y1 = -220, 740  # vertical extent of every picture (font units), so that pictures in a row line up
 
 
-def _construction(font, st, ch, lines, caption, width="0.24", dots=()):
+def _construction(font, st, ch, lines, caption, width="0.24", dots=(), scale=DSCALE):
     """ch as drawn, with a copy of o against its bowl side (in italic: set against it upright, sheared back)
     and vertical lines (de-slanted x, label, style), carried at the slant in italic."""
     G = _geo(font, st, ch)
     t, ym = G["t"], G["ym"]
     P = lambda x, y: (x + t * (y - ym), y)
     ghost = [G["D"], (1, 0, 0, 1, G["dx"], 0), G["S"]]
-    L = [rf"\begin{{tikzpicture}}[{DSCALE}]"]
+    L = [rf"\begin{{tikzpicture}}[{scale}]"]
     L.append(rf"\fill[rec!13] {_tikz_outline(G['gs'], G['cmap'][0x6F], ghost)};")
     L.append(rf"\fill[black] {_tikz_outline(G['gs'], G['g'], [])};")
     L.append(rf"\draw[rec,densely dashed,line width=0.5pt] {_tikz_outline(G['gs'], G['cmap'][0x6F], ghost)};")
@@ -512,13 +517,13 @@ def _construction(font, st, ch, lines, caption, width="0.24", dots=()):
             + rf"\par\smallskip\parbox{{0.97\linewidth}}{{\scriptsize {caption}}}\end{{minipage}}")
 
 
-def _composite(font, st, ch, targets, label, pre=None, width="0.105"):
+def _composite(font, st, ch, targets, label, pre=None, width="0.105", scale=DSCALE):
     """ch as drawn with a circumflex above and a macron below, each mark's de-slanted ink middle at
     targets[cls] (None: no mark); Y as the patch has it. pre: draw this precomposed letter instead."""
     gs, cmap = font.getGlyphSet(), font.getBestCmap()
     t, ym, D = _shear(st, font)
     g = cmap[ord(ch)]
-    L = [rf"\begin{{tikzpicture}}[{DSCALE}]"]
+    L = [rf"\begin{{tikzpicture}}[{scale}]"]
     if pre:
         L.append(rf"\fill[black] {_tikz_outline(gs, cmap[ord(pre)], [])};")
     else:
@@ -571,7 +576,7 @@ def _mark_mid_y(font, ch, cls):
     return (mb[1] + mb[3]) / 2 - my + ba.YCoordinate
 
 
-def _lean_panel(font, st, caption):
+def _lean_panel(font, st, caption, width="0.27", scale=DSCALE):
     """Italic o: the slant line through its centre vs its counter's own axis, carried to the marks' heights."""
     G = _geo(font, st, "o")
     t, ym = G["t"], G["ym"]
@@ -579,7 +584,7 @@ def _lean_panel(font, st, caption):
     mx, my, k, pts = _counter_line(font, st)
     ya, yb = _mark_mid_y(font, "o", 0), _mark_mid_y(font, "o", 2)
     axis = lambda y: mx + k * (y - my)
-    L = [rf"\begin{{tikzpicture}}[{DSCALE}]"]
+    L = [rf"\begin{{tikzpicture}}[{scale}]"]
     L.append(rf"\fill[black!25] {_tikz_outline(G['gs'], G['g'], [])};")
     y0, y1 = -170, G["xh"] + 230
     L.append(rf"\draw[rec] ({P(G['xo'], y0):.1f},{y0}) -- ({P(G['xo'], y1):.1f},{y1});")
@@ -593,8 +598,16 @@ def _lean_panel(font, st, caption):
         L.append(rf"\node[anchor=west,font=\scriptsize,inner sep=2pt] at ({max(a, c) + 70:.1f},{y:.1f}) {{{name}: {_off(d, 0)}}};")
     L.append(_bbox_path(G["xo"], Y0 - 60, Y1))
     L.append(r"\end{tikzpicture}")
-    return (r"\begin{minipage}[t]{0.27\textwidth}\centering " + "\n".join(L)
+    return (rf"\begin{{minipage}}[t]{{{width}\textwidth}}\centering " + "\n".join(L)
             + rf"\par\smallskip\parbox{{0.97\linewidth}}{{\scriptsize {caption}}}\end{{minipage}}")
+
+
+def _stem_foot(font, st, ch):
+    """Centre of the stem's ink, de-slanted, 100 below the baseline (p q)."""
+    gs, cmap = font.getGlyphSet(), font.getBestCmap()
+    _, _, D = _shear(st, font)
+    bb = [c.bounds for c in _cut(_path(gs, cmap[ord(ch)], D), -100, -99).contours]
+    return statistics.mean((c[0] + c[2]) / 2 for c in bb)
 
 
 def _pair(a, b, ref):
@@ -630,12 +643,12 @@ def _diagram(fonts):
     ext = {ch: _extremes(reg, "regular", ch) for ch in "ce"}
     xoc = {ch: _geo(reg, "regular", ch)["xo"] for ch in "ce"}
     eo = lambda ch, cls, i: _off(ext[ch][cls][i][0], xoc[ch])
-    L = [r"\clearpage\section*{How the rule is built}",
-         rf"""Left of each row: the letter with a copy of o (light blue, dashed) set against its bowl side, edge to edge, the candidate lines, and the extreme points (blue dots: the outline's; open dots: the counter's). Then the letter with a circumflex and a macron below centred on each candidate, at the patch's heights, and the designer's precomposed letter. Every label has the candidate's name, then its difference from the round rule, the recommendation (in bold): negative is left of it; one number, the same above and below; two, above / below. The first of each row is o, where every candidate but the counter's gives its bbox middle.
+    L = [r"\clearpage\section*{Demonstration and comparison of the round rule}",
+         rf"""{{\small Each row shows the recommendation, the \textbf{{round rule}}, beside the other candidates for the same anchors: the round rule without m, the metric candidate (the bbox middle in roman), the extreme points of the bowl and of its counter, their mean, and the designer's precomposed letter. Left of each row: the letter in black over a copy of o (light blue, dashed) set against its bowl side, edge to edge, with the candidate lines and the extreme points (blue dots: the outline's; open dots: the counter's). Then the letter with a circumflex and a macron below centred on each candidate, at the patch's heights. Every label has the candidate's name, then its difference from the round rule: negative is left of it; one number, the same above and below; two, above / below. The first of each row is o, whose round rule is its bbox middle.
 
-\textbf{{\color{{rec}}m.}} The round rule is o's middle moved m toward the bowl; m = {SHIFT} for an open letter, 0 for a closed one. Some compensation is needed for the openness compared with o; m = {SHIFT} is set by eye (2026-12-04). ``Round rule without m'' is o's middle, the rule without that compensation.
+\textbf{{\color{{rec}}m.}} The round rule is o's middle moved m toward the bowl: m = {SHIFT} for an open letter, 0 for a closed one. ``Round rule without m'' is o's middle itself, o's anchors used with no compensation. An open letter has no stroke on its open side, so its ink, and the eye with it, sits a little toward the bowl of the o it is drawn from; the marks follow by m = {SHIFT}. The value is set by eye (2026-12-04): in the rows below, the round rule without m looks pushed toward the open side, and the metric candidate, {_off(_geo(reg, 'regular', 'c')['xm'], _geo(reg, 'regular', 'c')['xr'])} from the round rule on c, much more so.
 
-\textbf{{\color{{rec}}Extreme points.}} The top and bottom of the bowl's arc: an on-curve point with a horizontal tangent between two curves with handles of at least {MIN_HANDLE}, so never a serif, a corner or a stem; of the points at about the same height, the one nearest o's middle. Relative to o's middle, in regular c the outline's top is {eo('c', 0, 0)}, its bottom {eo('c', 2, 0)}; in e {eo('e', 0, 0)} and {eo('e', 2, 0)}: the outline itself gives about m = {SHIFT}. The counter extremes (the inside of the top and bottom strokes) follow the bowl's humanist stress: in o the counter's top is {_off(_extremes(reg, 'regular', 'o')[0][1][0], o['xo'])} and its bottom {_off(_extremes(reg, 'regular', 'o')[2][1][0], o['xo'])}, the negative slope of its axis, so they tilt the marks (above left, below right) wherever the stroke is thick at the bottom left and top right. The designer's precomposed letters are further toward the bowl (\char"0109\ 26, \char"00EA\ 16--24 in regular), close to the bbox middle.\par\medskip"""]
+\textbf{{\color{{rec}}Other candidates.}} The points of the outline with a horizontal tangent, above and below the black bowl, are in theory good candidates for anchor X: they are the bowl's top and bottom, where a mark sits over and under it, and they come from the outline alone, with no number set by eye. An extreme point is an on-curve point with a horizontal tangent between two curves with handles of at least {MIN_HANDLE}, so never a serif, a corner or a stem; of the points at about the same height, the one nearest o's middle. The counter extreme is the same on the inside of the stroke. Relative to o's middle, in regular c the outline's top is {eo('c', 0, 0)}, its bottom {eo('c', 2, 0)}; in e {eo('e', 0, 0)} and {eo('e', 2, 0)}: the outline itself gives about m = {SHIFT}. The counter extremes follow the bowl's humanist stress: in o the counter's top is {_off(_extremes(reg, 'regular', 'o')[0][1][0], o['xo'])} and its bottom {_off(_extremes(reg, 'regular', 'o')[2][1][0], o['xo'])}, so they tilt the marks (above left, below right) wherever the stroke is thick at the bottom left and top right. The counter axis (the middle between the two strokes of the bowl) needs a closed counter: in c and e most heights cross only one stroke, so it is not defined and is not a candidate here; it is shown for b d p q. The designer's precomposed letters are further toward the bowl (\char"0109\ 26, \char"00EA\ 16--24 in regular), close to the bbox middle.\par}}\medskip"""]
     for ch, pre in (("c", "ĉ"), ("e", "ê")):
         G = _geo(reg, "regular", ch)
         xo = G["xo"]
@@ -645,7 +658,7 @@ def _diagram(fonts):
                                 (G["xr"], r"\textbf{round rule}", "rec")],
                                "c: o cut open on the right." if ch == "c" else "e: open below the bar.",
                                width="0.13", dots=_ext_dots(reg, "regular", ch)))
-        L.append(_composite(reg, "regular", "o", {0: o["xo"], 2: o["xo"]}, "o: round rule\\\\ (bbox middle)"))
+        L.append(_composite(reg, "regular", "o", {0: o["xo"], 2: o["xo"]}, "o: round rule"))
         rr = G["xr"]
         L.append(_composite(reg, "regular", ch, {0: rr, 2: rr}, r"\textbf{round rule}"))
         L.append(_composite(reg, "regular", ch, {0: xo, 2: xo}, f"round rule without m\\\\ {_off(xo, rr)}"))
@@ -657,38 +670,75 @@ def _diagram(fonts):
         L.append(_composite(reg, "regular", ch, {}, rf'precomposed \char"{ord(pre):04X}\\ {_off(a, rr)}', pre=pre))
         L.append(r"\par\medskip")
 
-    # where the rule fails
+    # b and d: the round rule against the decided counter axis
+    orig = {st: TTFont(str(FONTS[st]["path"])) for st in ("regular",)}
+    caq = {ch: _ca_target(reg, "regular", ch) for ch in "bdpq"}
+    gq = {ch: _geo(reg, "regular", ch) for ch in "bdpq"}
+    L.append(rf"""\clearpage\section*{{b and d: the round rule against the counter axis}}
+b and d are o's bowl and an ascender. Their anchors are on the counter axis above and below in all four styles (decided 2026-12-01, \texttt{{tex/bd\_anchor\_test\_sheet.pdf}}). The counter axis is midway between the centres of the stem and of the bowl's far stroke. The stem's centre lies further in than the centre of o's stroke on that side, so the axis is off o's middle, away from the stem: in regular b {_off(caq['b'], gq['b']['xo'])}, d {_off(caq['d'], gq['d']['xo'])} (italic +12 and −16, semibold +25 and −19, semibold italic +8 and −8). The round rule (b and d are closed: m = 0) would put the marks at o's middle, that far toward the stem. Here the recommendation is the counter axis (bold), and every label gives the difference from it.
+
+Does the round rule fail here? Not visibly: the two differ by 8--25 units, and the precomposed letters do not choose between them. In regular \char"1E0D\ \char"1E0F\ are on d's counter axis (−15, −16 from o's middle), but \char"1E05\ \char"1E07\ are at or past the round rule (b −20, +1); the other styles are as mixed. (\char"1E03\ \char"1E0B\ put the dot over the ascender, not the bowl.) The comparison fonts (table on the next page) put the marks below b and d toward the stem from o's middle, every roman by 4--31 (the italics mostly too): at the round rule or beyond it, never on the counter axis, though their own counter axes are 6--16 away from the stem, as in Libertinus. So b and d are not a demonstration of the round rule failing. The comparison romans fit best neither the round rule (median 13 off) nor the counter axis (25 off) but the point halfway between o's middle and the bbox middle (median 4 off, 19 of 24 cases within 10), which is about the area centroid of the letter's ink between the baseline and the x-height (Noto within 2). The counter axis is off by the most of these, every time on the side away from the stem. Excusing the serifs moves the bbox middle away from the stem too, to about the counter axis: in these letters the serifs reach out on the stem's side, the side the fonts move the marks toward.\par\medskip""")
+    for ch, pres in (("b", "ḅḇ"), ("d", "ḍḏ")):
+        G = gq[ch]
+        xo, ca = G["xo"], caq[ch]
+        L.append(_construction(reg, "regular", ch,
+                               [(xo, f"o {_off(xo, ca)}", "rec,densely dashed"),
+                                (ca, r"\textbf{axis}", "red!70!black")],
+                               rf"{ch}: closed, so the round rule is o's middle.", width="0.13", dots=_ext_dots(reg, "regular", ch)))
+        L.append(_composite(reg, "regular", ch, {0: ca, 2: ca}, r"\textbf{counter axis}\\ (decided)"))
+        L.append(_composite(reg, "regular", ch, {0: xo, 2: xo}, f"round rule\\\\ {_off(xo, ca)}"))
+        for tg, lab in _ext_cands(reg, "regular", ch, ca):
+            L.append(_composite(reg, "regular", ch, tg, lab))
+        L.append(_composite(reg, "regular", ch, {0: G["xm"], 2: G["xm"]}, f"metric candidate\\\\ {_off(G['xm'], ca)}"))
+        raw = _path(G["gs"], G["g"]).bounds
+        for pre in pres:
+            a2 = _accent(G["gs"], G["cmap"][ord(pre)], raw, False, 0, 0)
+            L.append(_composite(reg, "regular", ch, {}, rf'precomposed \char"{ord(pre):04X}\\ {_off(a2, ca)}', pre=pre))
+        L.append(r"\par\medskip")
+
+    # p and q
     ep = _extremes(reg, "regular", "p")[0]
-    gp, gq = _geo(reg, "regular", "p"), _geo(reg, "regular", "q")
-    cap, caq = _ca_target(reg, "regular", "p"), _ca_target(reg, "regular", "q")
-    L.append(rf"""\clearpage\section*{{Where the rule fails: a stem}}
-p and q are o's bowl and a stem: the copy of o covers 87\% and 91\% of the letter's bowl side, more than in c and e. Above, the round rule (o's middle: p and q are closed, so m = 0) agrees with the patch and with \char"1E57\ (the dot of ṗ is 2 left of the bowl's middle). Below, the mark hangs at the descender, where there is no bowl, only the stem's foot. Under q the rule puts it under the bowl, beside the descender, 140 left of the curated anchor, which centres it on the stem; under p it is 28 right of the bbox middle (the patch's metric candidate), half off the foot serif. The stem has a large optical weight, and the rule has nothing to say about it; so it is kept to letters with no stem (o, c, e and the turned round letters), and the a-like letters (\char"0251\ \char"0252\ \char"AB64) are only tested.
+    gp = gq["p"]
+    foot = {ch: _stem_foot(reg, "regular", ch) - gq[ch]["xo"] for ch in "pq"}
+    L.append(rf"""\clearpage\section*{{p and q: the round rule against the other candidates}}
+p and q are o's bowl and a descender; the copy of o covers 87\% and 91\% of the letter's bowl side, more than in c and e. They are closed, so the round rule is o's middle (m = 0), and the round rule without m is the same line, not shown. Their anchors are not decided above: the designer's in regular and the italics (kept on review only in the italics), the metric candidate in semibold. Below, the marks hang at the descender reference, where there is no bowl, only the stem's foot (its centre: p {_off(foot['p'], 0)}, q {_off(foot['q'], 0)} from o's middle in regular); q below is curated on the stem (kept 2026-11-18), p below takes the metric candidate. Each label gives the difference from the round rule.
 
-\textbf{{\color{{rec}}Extreme points above p.}} Over the bowl, the extreme point is the bowl's top, never the stem's: ({ep[0][0]:.0f}, {ep[0][1]}), {_off(ep[0][0], gp['xo'])}; the counter's top is ({ep[1][0]:.0f}, {ep[1][1]}), {_off(ep[1][0], gp['xo'])}; their mean {_off((ep[0][0] + ep[1][0]) / 2, gp['xo'])}. p's arch springs from the stem as n's does, so its top is right of the bowl's middle; the counter's top is nearer it.
+\textbf{{\color{{rec}}Above.}} The round rule ({_off(gp['xo'], gp['xo'])}) agrees with \char"1E57\ (the dot of ṗ is 2 left of o's middle) and with the designer's anchors (p 0, q −9). The extreme point over p is the bowl's top, never the stem's: p's arch springs from the stem as n's does, so its top is right of o's middle ({_off(ep[0][0], gp['xo'])}); the counter's top is nearer it ({_off(ep[1][0], gp['xo'])}). The counter axis is {_off(caq['p'], gp['xo'])} and {_off(caq['q'], gq['q']['xo'])}, away from the stem; the metric candidate {_off(gp['xm'], gp['xo'])} and {_off(gq['q']['xm'], gq['q']['xo'])}, toward it.
 
-\textbf{{\color{{rec}}Counter axis.}} The red line: midway between the centres of the stem and of the bowl's far stroke, median over the bowl's middle heights (p {_off(cap, gp['xo'])}, q {_off(caq, gq['xo'])} in regular; semibold p +21, q −18). The stem's centre lies further in than the centre of o's stroke on that side (regular p 18, semibold 42), so the axis is off o's middle, away from the stem. b and d are on their counter axis above and below in all four styles (decided 2026-12-01, \texttt{{tex/bd\_anchor\_test\_sheet.pdf}}), where it is away from the stem too; p and q above have not been compared on it (q above kept 2026-11-18, p above kept in the italics).\par\medskip""")
+\textbf{{\color{{rec}}Below.}} The round rule puts the mark under the bowl, beside the descender; the patch now (q on the stem) and the designer's regular anchors (p −87, q +106) put it under or near the stem. Neither the extreme points nor the counter axis can see the stem below the bowl.
+
+\textbf{{\color{{rec}}What other fonts do}} (relative to o's middle set against the bowl side, per 1000 em; positive is right; for p the stem is left, for q right; below at the descender unless marked {{\scriptsize B}}, at the baseline under the bowl. Langscitinus has Libertinus's designer anchors for these letters):
+
+{{\small\begin{{tabular}}{{@{{}}l l r r r r r r@{{}}}}\toprule
+font & & p above & p below & q above & q below & b below & d below \\ \midrule
+""" + "\n".join(" & ".join(r) + r" \\" for r in PQ_COMPARISON) + rf"""
+\bottomrule\end{{tabular}}}}
+
+Above p and q, every comparison roman puts the marks 1--32 toward the stem from o's middle (median about 15), between the round rule and the metric candidate; Libertinus's designer did not (p 0, q 9 away). Below, there are three conventions: at the baseline under the bowl (Gentium, Junicode, Libertinus's designer in italic), at the descender between o's middle and the stem (Pagella, STIX), and at the descender under the stem (Noto; Libertinus's designer in regular, half-way for p). Brill's is nearly the round rule (−8, +12). So below p and q no convention is shared, and none of them rules the round rule out.\par\medskip""")
     for ch in "pq":
-        G = _geo(reg, "regular", ch)
+        G = gq[ch]
         xo = G["xo"]
-        ca = _ca_target(reg, "regular", ch)
+        ca = caq[ch]
         L.append(_construction(reg, "regular", ch,
                                [(G["xm"], f"bbox {_off(G['xm'], xo)}", "dim,densely dashed"),
                                 (xo, r"\textbf{round rule}", "rec"),
                                 (ca, f"axis {_off(ca, xo)}", "red!70!black")],
-                               rf"{ch}: closed, so m = 0.", width="0.13", dots=_ext_dots(reg, "regular", ch)))
-        nowa, nowb = _now(reg, "regular", ch, 0), _now(reg, "regular", ch, 2)
-        own = _owners("regular").get(G["g"], {})
-        L.append(_composite(reg, "regular", ch, {0: xo, 2: xo}, r"\textbf{round rule}"))
+                               rf"{ch}: closed, so m = 0.", width="0.12", dots=_ext_dots(reg, "regular", ch)))
+        W = "0.096"
+        L.append(_composite(reg, "regular", ch, {0: xo, 2: xo}, r"\textbf{round rule}", width=W))
         for tg, lab in _ext_cands(reg, "regular", ch, xo):
-            L.append(_composite(reg, "regular", ch, tg, lab))
-        L.append(_composite(reg, "regular", ch, {0: ca, 2: ca}, f"counter axis\\\\ {_off(ca, xo)}"))
-        L.append(_composite(reg, "regular", ch, {0: nowa, 2: nowb},
-                            f"patch now {_pair(nowa, nowb, xo)}\\\\ ({own.get('0', '')} / {own.get('2', '')})"))
-        L.append(_composite(reg, "regular", ch, {0: G["xm"], 2: G["xm"]}, f"bbox middle\\\\ {_off(G['xm'], xo)}"))
+            L.append(_composite(reg, "regular", ch, tg, lab, width=W))
+        L.append(_composite(reg, "regular", ch, {0: ca, 2: ca}, f"counter axis\\\\ {_off(ca, xo)}", width=W))
+        L.append(_composite(reg, "regular", ch, {0: G["xm"], 2: G["xm"]}, f"metric candidate\\\\ {_off(G['xm'], xo)}", width=W))
+        da, db = _now(orig["regular"], "regular", ch, 0), _now(orig["regular"], "regular", ch, 2)
+        L.append(_composite(reg, "regular", ch, {0: da, 2: db}, f"designer\\\\ {_pair(da, db, xo)}", width=W))
+        nowa, nowb = _now(reg, "regular", ch, 0), _now(reg, "regular", ch, 2)
+        if (round(nowa), round(nowb)) != (round(da), round(db)):
+            L.append(_composite(reg, "regular", ch, {0: nowa, 2: nowb}, f"patch now\\\\ {_pair(nowa, nowb, xo)}", width=W))
         if ch == "p":
             raw = _path(G["gs"], G["g"]).bounds
-            a = _accent(G["gs"], G["cmap"][0x1E57], raw, True, 0, 0)
-            L.append(_composite(reg, "regular", ch, {}, rf'precomposed \char"1E57\\ {_off(a, xo)}', pre="ṗ"))
+            a2 = _accent(G["gs"], G["cmap"][0x1E57], raw, True, 0, 0)
+            L.append(_composite(reg, "regular", ch, {}, rf'precomposed \char"1E57\\ {_off(a2, xo)}', pre="ṗ", width=W))
         L.append(r"\par\medskip")
 
     # italic
@@ -704,21 +754,21 @@ p and q are o's bowl and a stem: the copy of o covers 87\% and 91\% of the lette
     ie = {ch: (_extremes(it, "italic", ch), _geo(it, "italic", ch)["xo"]) for ch in "ce"}
     iext = lambda ch, cls: _off(ie[ch][0][cls][0][0], ie[ch][1])
     L.append(rf"""\clearpage\section*{{Italic}}
-The rule is the roman one, applied with the slant taken out: the letter is sheared upright about half the x-height (each point moves sideways by its height above that line times tan θ; points at one height move together, so every horizontal distance is kept), the copy of o is set against it there, and the result is sheared back. So in the italic the copy of o is the italic o, fitting the italic c as the roman o fits the roman c, and every line runs at the style's slant (left). The slant itself needs no number; the extreme points are measured the same way, across the slant.
+\begin{{minipage}}[t]{{0.57\textwidth}}\vspace{{0pt}}\small\setlength{{\parskip}}{{4pt}}The rule is the roman one with every line at the style's slant. The copy of o is the italic o. It is set against the italic c edge to edge, between the two slanted lines that touch c, as the roman o against the roman c, and o's middle is the slanted line midway between o's own two. m = {SHIFT} moves that line {SHIFT} sideways toward the bowl. A line at the slant moved {SHIFT} sideways is {SHIFT} sideways at every height, so the slant leaves m at {SHIFT}; it does not turn it into 13 or 15. Above marks then go a further {LEAN} left, the lean. In italic the round rule is that whole construction, its m the openness compensation plus the lean: above c and e 10 + 13 left, below them 10; above o 13, below it 0. The round rule without m is o's middle, above and below, with neither.
 
-The {LEAN} is not the slant: it is the bowl being drawn more upright than the slant. Fitted through the middle of o's counter at five heights (red dots), the counter's own axis is {ang(k):.1f}° more upright than the italic's 12° (semibold italic {ang(ks):.1f}° than 11.5°). Carried to the marks' heights it is {abs(d_above):.0f} left of the slant line at the circumflex and {abs(d_below):.0f} right at the macron below (semibold italic {abs(gap(sbi, 'semibold_italic', 0)):.0f} and {abs(gap(sbi, 'semibold_italic', 2)):.0f}). The rule moves above marks {LEAN} left, set by eye, close to what the counter's axis gives; below marks stay on the slant line, though the axis would put them about as far right.
+The lean is the bowl, not the slant: the italic bowl is drawn more upright than the font's slant. A line fitted through the middle of o's counter at five heights (red dots, right) is {ang(k):.1f}° more upright than the italic's 12° (semibold italic {ang(ks):.1f}° than 11.5°). At the marks' heights it is {abs(d_above):.0f} left of the slant line through o's middle at the circumflex and {abs(d_below):.0f} right at the macron below (semibold italic {abs(gap(sbi, 'semibold_italic', 0)):.0f} and {abs(gap(sbi, 'semibold_italic', 2)):.0f}). The rule moves above marks {LEAN} left, set by eye, close to that; below marks stay on the slant line, though the counter would put them about as far right.
 
-In italic the extreme points part (relative to o's middle): c {iext('c', 0)} above, {iext('c', 2)} below; e {iext('e', 0)} and {iext('e', 2)}. The italic e's top is right of o's middle and its bottom far left of it, a tilt its precomposed letters do not have (\char"00EA\ \char"0115\ \char"0113\ about −24 above, \char"1E19\ \char"1E1B\ \char"1EB9\ about −22 below).\par\medskip""")
+In italic the extreme points part (relative to o's middle): c {iext('c', 0)} above, {iext('c', 2)} below; e {iext('e', 0)} and {iext('e', 2)}. The italic e's top is right of o's middle and its bottom far left of it, a tilt its precomposed letters do not have (\char"00EA\ \char"0115\ \char"0113\ about −24 above, \char"1E19\ \char"1E1B\ \char"1EB9\ about −22 below).\end{{minipage}}\hfill\begin{{minipage}}[t]{{0.41\textwidth}}\vspace{{0pt}}\centering""")
     L.append(_construction(it, "italic", "c",
                            [(G["xm"], f"bbox {_off(G['xm'], G['xr'])}", "dim,densely dashed"),
                             (xo, f"o {_off(xo, G['xr'])}", "rec,densely dashed"),
                             (G["xr"], r"\textbf{round rule}", "rec")],
-                           "c as drawn, the construction carried at the slant; the bbox and o's middle are taken where c is sheared upright.",
-                           width="0.24", dots=_ext_dots(it, "italic", "c")))
-    L.append(r"\hspace{1cm}")
+                           "c as drawn, the italic o against its left side; every line at the slant. bbox: midway between the slanted lines that touch c.",
+                           width="0.48", dots=_ext_dots(it, "italic", "c"), scale=ISCALE))
+    L.append(r"\hfill")
     L.append(_lean_panel(it, "italic",
-                         rf"Italic o: the slant line through its middle (blue) and its counter's axis (red), {ang(k):.1f}° more upright."))
-    L.append(r"\par\medskip")
+                         rf"Italic o: the slant line through its middle (blue) and a line fitted through the middle of its counter (red), {ang(k):.1f}° more upright.", width="0.48", scale=ISCALE))
+    L.append(r"\end{minipage}\par\medskip")
     oi = _geo(it, "italic", "o")
     cand = fonts[("italic", "cand")]
     for ch, pre in (("c", "ĉ"), ("e", "ê")):
@@ -728,17 +778,32 @@ In italic the extreme points part (relative to o's middle): c {iext('c', 0)} abo
         raw = _path(G["gs"], G["g"]).bounds
         a = _accent(G["gs"], G["cmap"][ord(pre)], raw, True, G["t"], G["ym"])
         RR = (G["xr"] - LEAN, G["xr"])
-        L.append(_composite(it, "italic", "o", {0: oi["xo"] - LEAN, 2: oi["xo"]}, "o: round rule"))
-        L.append(_composite(it, "italic", ch, {0: RR[0], 2: RR[1]}, r"\textbf{round rule}"))
-        L.append(_composite(it, "italic", ch, {0: xo - LEAN, 2: xo},
-                            f"round rule without m\\\\ {_pair(xo - LEAN, xo, RR)}"))
-        L.append(_composite(it, "italic", ch, {0: G["xr"], 2: G["xr"]},
-                            f"round rule without lean\\\\ {_pair(G['xr'], G['xr'], RR)}"))
-        L.append(_composite(it, "italic", ch, {0: ca, 2: cb}, f"metric candidate\\\\ {_pair(ca, cb, RR)}"))
+        L.append(_composite(it, "italic", "o", {0: oi["xo"] - LEAN, 2: oi["xo"]}, "o: round rule", scale=ISCALE))
+        L.append(_composite(it, "italic", ch, {0: RR[0], 2: RR[1]}, r"\textbf{round rule}", scale=ISCALE))
+        L.append(_composite(it, "italic", ch, {0: xo, 2: xo},
+                            f"round rule without m\\\\ {_pair(xo, xo, RR)}", scale=ISCALE))
+        L.append(_composite(it, "italic", ch, {0: ca, 2: cb}, f"metric candidate\\\\ {_pair(ca, cb, RR)}", scale=ISCALE))
         for tg, lab in _ext_cands(it, "italic", ch, RR):
-            L.append(_composite(it, "italic", ch, tg, lab))
-        L.append(_composite(it, "italic", ch, {}, rf'precomposed \char"{ord(pre):04X}\\ {_off(a, RR[0])}', pre=pre))
+            L.append(_composite(it, "italic", ch, tg, lab, scale=ISCALE))
+        L.append(_composite(it, "italic", ch, {}, rf'precomposed \char"{ord(pre):04X}\\ {_off(a, RR[0])}', pre=pre, scale=ISCALE))
         L.append(r"\par\medskip")
+
+    # the a-like letters: possibly round
+    L.append(rf"""\clearpage\section*{{Possibly round: \char"0251\ \char"AB64\ \char"0252}}
+Each letter in black over a copy of o (light blue, dashed) set against its bowl side, as for c and e. \char"0251\ (alpha) and \char"AB64\ (inverted alpha) have their bowl on the left and a stem on the right; \char"0252\ (turned alpha) the reverse. They are closed, so the round rule is o's middle (m = 0; in the italics above marks {LEAN} further left, not drawn). Whether they belong to the round rule depends on how much of o the bowl is: the light blue showing outside the black is where the letter is not o. Their rows per style follow on the style pages.\par\medskip""")
+    for st in STYLES:
+        font = fonts[(st, "patch")]
+        cmap = font.getBestCmap()
+        for ch in "ɑꭤɒ":
+            if ord(ch) not in cmap:
+                continue
+            G = _geo(font, st, ch)
+            L.append(_construction(font, st, ch,
+                                   [(G["xm"], f"bbox {_off(G['xm'], G['xo'])}", "dim,densely dashed"),
+                                    (G["xo"], r"\textbf{round rule}", "rec")],
+                                   rf'{LABEL[st]} \char"{ord(ch):04X}: bowl on the {G["side"]}.', width="0.155",
+                                   dots=_ext_dots(font, st, ch)))
+        L.append(r"\hfill" if st in ("regular", "semibold") else r"\par\medskip")
     return L
 
 
@@ -795,7 +860,7 @@ def write_round_rule_sheet():
 \item \textbf{{A letter drawn from o}}: put a copy of o against the side of the letter that is o's bowl, edge to edge, and centre the marks on that o. If the letter is open, move them m = {SHIFT} toward the bowl side. Which side is the bowl is measured, not listed: it is the side where the copy of o covers more of the letter's ink. So c and e take their left edge plus half o's width, less {SHIFT}; \char"0254\ \char"0259\ \char"01DD\ \char"0258\ their right edge less half o's width, plus {SHIFT}. It is one rule; only the side differs.
 \end{{itemize}}
 
-\textbf{{\color{{rec}}Why.}} An open letter is narrower than o: its open side is cut away. Its own bbox middle, the metric candidate, therefore sits toward the closed side by half of what is missing, and a mark there looks pushed toward the closed side. The reader sees the whole bowl (the eye completes the open side), so the marks are centred on the bowl the letter is drawn from. The open side carries less ink than a closed one, so the letter's weight is a little toward the closed side; m = {SHIFT} is that compensation for the openness, set by eye (2026-12-04); in roman the extreme points of c and e land about there (see "How the rule is built"). Below c and e, the round rule is right of the metric candidate by {gap}. This is an optical argument, not a geometric one: unlike the candidate (the centre of the outline) and the counter axis (the centre of the counter), it centres marks on a shape the letter only implies. Its support is that good fonts do it. Measured where a symmetric mark lands, relative to o's centre carried to the letter's left edge (roman; above/below):
+\textbf{{\color{{rec}}Why.}} An open letter is narrower than o: its open side is cut away. Its own bbox middle, the metric candidate, therefore sits toward the closed side by half of what is missing, and a mark there looks pushed toward the closed side. The reader sees the whole bowl (the eye completes the open side), so the marks are centred on the bowl the letter is drawn from. The open side carries less ink than a closed one, so the letter's weight is a little toward the closed side; m = {SHIFT} is that compensation for the openness, set by eye (2026-12-04); in roman the extreme points of c and e land about there (see "Demonstration and comparison of the round rule"). Below c and e, the round rule is right of the metric candidate by {gap}. This is an optical argument, not a geometric one: unlike the candidate (the centre of the outline) and the counter axis (the centre of the counter), it centres marks on a shape the letter only implies. Its support is that good fonts do it. Measured where a symmetric mark lands, relative to o's centre carried to the letter's left edge (roman; above/below):
 
 {{\small\begin{{tabular}}{{@{{}}l r r r@{{}}}}\toprule
 font & o & c & e \\ \midrule
@@ -804,9 +869,9 @@ font & o & c & e \\ \midrule
 
 Every one of them keeps o centred and puts c and e at o's centre or a little toward the bowl side, a median of about 10; none at the letter's own bbox middle, which is 25--48 further left. Libertinus's own precomposed letters put them further left still (c about 26, e 16--20).
 
-\textbf{{\color{{rec}}Italics.}} Every position is taken across the slant: the letter is sheared upright about the middle of the x-height, the rule is applied there, and the anchor is carried back at the style's slant to its own height, as the anchor model does for every italic anchor. Then above marks go {LEAN} further left. The italic bowl is drawn a little more upright than the font's slant: the middle of o's counter in its upper half is left of the middle in its lower half by {tilt.replace('-', '−')} (upper minus lower) in Libertinus, and by 4--14 in the comparison italics except Pagella (4 the other way). A mark above sits over the top of the bowl and a mark below under its bottom, so the two part the same way. Pagella, STIX and Brill italic put above marks 9--12 left of below marks; Gentium and Noto 0--3. The {LEAN} was set by eye (2026-12-04). It is a property of round bowls: in letters with a stem (b d p q u) the precomposed marks do not follow the counter's lean, and b and d have no lean. The a-like letters, tested here as possibly round, take the lean in their round-rule rows.
+\textbf{{\color{{rec}}Italics.}} The same construction with every line at the style's slant (the italic o against the italic letter, o's middle a slanted line, m = {SHIFT} sideways); then above marks go {LEAN} further left, the lean, which is part of the italic round rule's m. The italic bowl is drawn a little more upright than the font's slant: the middle of o's counter in its upper half is left of the middle in its lower half by {tilt.replace('-', '−')} (upper minus lower) in Libertinus, and by 4--14 in the comparison italics except Pagella (4 the other way). A mark above sits over the top of the bowl and a mark below under its bottom, so the two part the same way. Pagella, STIX and Brill italic put above marks 9--12 left of below marks; Gentium and Noto 0--3. The {LEAN} was set by eye (2026-12-04). It is a property of round bowls: in letters with a stem (b d p q u) the precomposed marks do not follow the counter's lean, and b and d have no lean. The a-like letters, tested here as possibly round, take the lean in their round-rule rows.
 
-\textbf{{\color{{rec}}On this sheet}}, per style, one block per letter and side. Each block names what the patch has now and why, then the round rule, the counter axis (where at least 40\% of the bowl's middle heights cross two strokes; in regular {has_ca}, not {no_ca}), the metric candidate, the extreme point (the bowl's top or bottom arc extremum: an on-curve point with a horizontal tangent between two curves with handles of at least {MIN_HANDLE}, so never a serif, a corner or a stem), the counter extreme (the same on the inside of the stroke), the mean of the two, and the precomposed glyphs where they exist. With each X: the median offset of the composed marks from the precomposed glyphs. Marks are composed with CGJ. Letters built on these by inheritance (stages 8 and 9: \char"00F8\ \char"0275\ from o, \char"0188\ \char"0255\ from c, \char"0247\ from e) are not shown.
+\textbf{{\color{{rec}}On this sheet}}, per style, one block per letter and side. Each block names what the patch has now and why, then the round rule, the counter axis (where at least 40\% of the bowl's middle heights cross two strokes; in regular {has_ca}, not {no_ca}), the metric candidate, the extreme point (the bowl's top or bottom arc extremum: an on-curve point with a horizontal tangent between two curves with handles of at least {MIN_HANDLE}, so never a serif, a corner or a stem), the counter extreme (the same on the inside of the stroke), the mean of the two, and the precomposed glyphs where they exist. With each anchor X, in brackets, its difference from the round rule (negative: left of it). Marks are composed with CGJ. Letters built on these by inheritance (stages 8 and 9: \char"00F8\ \char"0275\ from o, \char"0188\ \char"0255\ from c, \char"0247\ from e) are not shown.
 """)
     L += _diagram(fonts)
     # anchors that the round rule changes
@@ -845,10 +910,12 @@ Every one of them keeps o centred and puts c and e at o's centre or a little tow
             out.append(rf"\makebox[{W}][c]{{{txt}}}")
         return rf"{{{fam}{SHAPE[st]}\fontsize{{{SIZE}}}{{{SIZE + 13}}}\selectfont " + "".join(out) + r"\rule[-0.5em]{0pt}{1em}}"
 
-    def ev(v, st, ch, cls):
+    def ev(v, st, ch, cls, rx=None):
+        """The variant's anchor X and its difference from the round rule's (rx)."""
         x = _anchor_x(fonts[(st, v)], ch, cls)
-        po, n = _pre_offset(fonts[(st, v)], st, ch, cls)
-        return x, (rf", vs precomposed {po:+.0f}" if n else "")
+        if rx is None or x is None:
+            return x, ""
+        return x, " (= round rule)" if abs(x - rx) <= 2 else f" ({_off(x, rx)})"
 
     def block(st, ch, cls):
         cmap = fonts[(st, "patch")].getBestCmap()
@@ -859,34 +926,33 @@ Every one of them keeps o centred and puts c and e at o's centre or a little tow
             return []
         owner = _owners(st).get(glyph, {}).get(str(cls), "")
         why = _tex(_why(st, glyph, ch, cls, owner))
-        rx, rev = ev("round", st, ch, cls)
+        rx, _ = ev("round", st, ch, cls)
         _, bowl = _round_target(fonts[(st, "patch")], st, ch, cls)
         rule_note = "o: bbox middle" if bowl is None else f"bowl on the {bowl}" + (f", open: m = {SHIFT} toward it" if ch in OPEN else ", m = 0")
+        if st in ITALIC and cls == 0:
+            rule_note += f"; lean: {LEAN} further left"
         head = (rf"{{\FPatch{SHAPE[st]}\Large {ch}}} {side}\newline{{\scriptsize {uname(ch)}}}"
-                rf"\newline{{\scriptsize\color{{dim}} patch now {now}: {why}}}")
-        rows = [rf"{head} & {{\color{{rec}}\textbf{{round rule}}}} {rx}{rev}\newline{{\scriptsize {rule_note}}} & "
+                rf"\newline{{\scriptsize\color{{dim}} patch now {now} ({_off(now, rx)}): {why}}}")
+        rows = [rf"{head} & {{\color{{rec}}\textbf{{round rule}}}} {rx}\newline{{\scriptsize {rule_note}}} & "
                 + cells(r"\FRound", st, ch, cls) + r" \\"]
         cx = xs[(st, "ca")].get((ch, cls))
         if cx is not None:
-            _, cev = ev("ca", st, ch, cls)
-            same = " (= round rule)" if abs(cx - rx) <= 2 else ""
-            rows.append(rf" & counter axis {cx}{same}{cev} & " + cells(r"\FCa", st, ch, cls) + r" \\")
+            _, cev = ev("ca", st, ch, cls, rx)
+            rows.append(rf" & counter axis {cx}{cev} & " + cells(r"\FCa", st, ch, cls) + r" \\")
         else:
             rows.append(r" & {\color{dim}counter axis: none} & \\")
         dx = xs[(st, "cand")].get((ch, cls))
         if dx is not None:
-            _, dev = ev("cand", st, ch, cls)
-            same = " (= round rule)" if abs(dx - rx) <= 2 else ""
-            rows.append(rf" & metric candidate {dx}{same}{dev} & " + cells(r"\FCand", st, ch, cls) + r" \\")
+            _, dev = ev("cand", st, ch, cls, rx)
+            rows.append(rf" & metric candidate {dx}{dev} & " + cells(r"\FCand", st, ch, cls) + r" \\")
         for v, fam, name in (("ext", r"\FExt", "extreme point"), ("extin", r"\FExtIn", "counter extreme"),
                              ("extmean", r"\FExtMean", "mean of the two")):
             ex = xs[(st, v)].get((ch, cls))
             if ex is None:
                 rows.append(rf" & {{\color{{dim}}{name}: none}} & \\")
                 continue
-            _, eev = ev(v, st, ch, cls)
-            same = " (= round rule)" if abs(ex - rx) <= 2 else ""
-            rows.append(rf" & {name} {ex}{same}{eev} & " + cells(fam, st, ch, cls) + r" \\")
+            _, eev = ev(v, st, ch, cls, rx)
+            rows.append(rf" & {name} {ex}{eev} & " + cells(fam, st, ch, cls) + r" \\")
         if any(_pre(ch, m) for m in MARKS[cls]):
             rows.append(r" & precomposed & " + cells(r"\FPatch", st, ch, cls, precomposed=True) + r" \\")
         rows.append(r"[2pt]\hline\noalign{\vskip 3pt}")

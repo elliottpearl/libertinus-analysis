@@ -1,15 +1,18 @@
 # halfway_rule_sheet.py
 """
-Test sheet for the halfway rule (proposed 2026-12-06): for a letter whose bowl is o's, the above/below anchor X
-is halfway between o's middle (a copy of o set against the letter's bowl side, edge to edge, as in the round
-rule) and the letter's own bbox middle; that is, the round rule with m = (W_o - W) / 4 toward the bowl, W and
-W_o the widths of the letter and of o taken across the slant. The scope is measured, not listed: the letter's
-ink on its bowl side must reproduce o's half (mismatch <= SCOPE).
+Test sheet: anchor X for the rounded letters (proposal, 2026-12-06). Recommends, from the comparison fonts:
 
-The sheet fits the rule and its rivals against the comparison fonts (measured in memory; Brill is never drawn),
-draws it on Noto Serif and on the patched Libertinus (read only; no fonts are written) and lists the anchor X it
-gives in the four styles. Run by run_halfway_rule_sheet.py after run_patch_font.py;
-PDF: cd tex && xelatex halfway_rule_test_sheet.tex
+- closed rounded letters (o, b d p q, ɑ ꭤ ɒ): the ink centroid of the letter in o's band (baseline to x-height,
+  overshoots included), taken across the slant;
+- open rounded letters (c e ɔ ə ǝ ɘ): the halfway rule, halfway between o's middle (a copy of o set against the
+  letter's bowl side) and the letter's bbox middle, i.e. the round rule with m = (W_o - W) / 4;
+- no lean in italic.
+
+It compares them with the round rule, the counter axis, the metric candidate, the hull centroid and a bowl
+reconstructed by fitting an ellipse to the letter's own outer arc, shows the lean against the counter's
+chord-midpoint line, draws on Noto Serif and the patched Libertinus (read only; no fonts written; Brill is
+measured in memory, never drawn) and lists the anchor X in the four styles.
+Run by run_halfway_rule_sheet.py after run_patch_font.py; PDF: cd tex && xelatex halfway_rule_test_sheet.tex
 """
 
 import math
@@ -24,30 +27,30 @@ from pathops import Path as SkPath, PathOp, op, simplify
 
 from .font_context import FONTS
 from .round_rule_sheet import (LABEL, LEAN, PROBE, STYLES, _accent, _anchor_x, _area, _attachment, _bowl_side,
-                               _ca_target, _composite, _counter_axis, _cut, _geo, _landing, _now, _off, _owners,
-                               _path, _round_target, _tikz_outline)
+                               _composite, _counter_axis, _cut, _geo, _landing, _now, _off, _owners, _path,
+                               _round_target, _tikz_outline)
 
 OUT = Path("tex/halfway_rule_test_sheet.tex")
-# comparison fonts: (name, path pattern, roman, italic). Brill is measured in memory only, never drawn.
 COMPARE = [("Gentium Plus", "fonts/GentiumPlus-%s.ttf", "Regular", "Italic"),
            ("TeX Gyre Pagella", "fonts/texgyrepagella-%s.otf", "regular", "italic"),
            ("STIX Two Text", "fonts/STIXTwoText-%s.ttf", "Regular", "Italic"),
            ("Noto Serif", "fonts/NotoSerif-%s.ttf", "Regular", "Italic"),
            ("Junicode", "fonts/JunicodeTwoBeta-%s.otf", "Regular", "Italic"),
            ("Brill", "fonts/Brill-%s.ttf", "Roman", "Italic")]
-# the sides where the marks sit by the bowl: o c e both; b d below (above is the ascender); p q above
-# (below is the descender)
-CASES = [("o", 0), ("o", 2), ("c", 0), ("c", 2), ("e", 0), ("e", 2), ("b", 2), ("d", 2), ("p", 0), ("q", 0)]
-OPEN, CLOSED = "ce", "bdpq"
-SCOPE = 0.20          # largest bowl mismatch (o's half vs the letter's ink there, share of o's half) in scope
-MODELS = ["halfway", "round rule", "o's middle", "bbox middle", "ink centroid", "hull centroid", "counter axis"]
+SKIP_ITALIC = ("Junicode",)       # its italic marks miss even its own o: a steeper slant than it declares
+OPEN, CLOSED = set("ceɔəǝɘ"), set("obdpqɑꭤɒ")
+# the sides where the marks sit by the bowl (above b d is the ascender, below p q the descender)
+SIDES = {"o": (0, 2), "c": (0, 2), "e": (0, 2), "ɔ": (0, 2), "ə": (0, 2), "ǝ": (0, 2), "ɘ": (0, 2),
+         "b": (2,), "d": (2,), "p": (0,), "q": (0,), "ɑ": (0, 2), "ꭤ": (0, 2), "ɒ": (0, 2)}
+GROUPS = [("c e", "ce"), ("ɔ ə ǝ ɘ", "ɔəǝɘ"), ("b d p q", "bdpq"), ("ɑ ɒ", "ɑɒ")]
+MODELS = ["ink centroid", "halfway", "hull centroid", "bbox middle", "round rule", "o's middle", "counter axis",
+          "bowl ellipse", "halfway from bowl ellipse"]
+RECOMMEND = lambda ch: "ink centroid" if ch in CLOSED else "halfway"
 FSCALE = "x=0.0044cm,y=0.0044cm"
 PRE = {("o", 0): "ô", ("c", 0): "ĉ", ("e", 0): "ê", ("e", 2): "ẹ", ("b", 2): "ḅ", ("d", 2): "ḍ", ("p", 0): "ṗ"}
-# Libertinus letters drawn from o or possibly so, with the sides by the bowl
-LIB_LETTERS = [("o", (0, 2)), ("c", (0, 2)), ("e", (0, 2)), ("ɔ", (0, 2)), ("ə", (0, 2)), ("ǝ", (0, 2)),
-               ("ɘ", (0, 2)), ("ɑ", (0, 2)), ("ꭤ", (0, 2)), ("ɒ", (0, 2)), ("b", (2,)), ("d", (2,)), ("p", (0,)),
-               ("q", (0,))]
 
+
+# ---------------------------------------------------------------- geometry
 
 class _Sampler(BasePen):
     def __init__(self):
@@ -83,6 +86,12 @@ class _Sampler(BasePen):
         pass
 
 
+def _pts(p):
+    s = _Sampler()
+    p.draw(s)
+    return s.pts
+
+
 def _hull_cx(pts):
     pts = sorted(set(pts))
 
@@ -102,8 +111,40 @@ def _hull_cx(pts):
     return C / (3 * A)
 
 
+def _solve(M, v):
+    n = len(v)
+    A = [row[:] + [v[i]] for i, row in enumerate(M)]
+    for c in range(n):
+        p = max(range(c, n), key=lambda r: abs(A[r][c]))
+        A[c], A[p] = A[p], A[c]
+        for r in range(n):
+            if r != c:
+                f = A[r][c] / A[c][c]
+                A[r] = [a - f * b for a, b in zip(A[r], A[c])]
+    return [A[i][n] / A[i][i] for i in range(n)]
+
+
+def _ellipse(P):
+    """Least-squares conic A x^2 + B xy + C y^2 + D x + E y = 1 through P; (cx, cy, a, b, angle) or None."""
+    mx, my = statistics.mean(x for x, _ in P), statistics.mean(y for _, y in P)
+    rows = [((x - mx) ** 2, (x - mx) * (y - my), (y - my) ** 2, x - mx, y - my) for x, y in P]
+    M = [[sum(r[i] * r[j] for r in rows) for j in range(5)] for i in range(5)]
+    A, B, C, D, E = _solve(M, [sum(r[i] for r in rows) for i in range(5)])
+    det = 4 * A * C - B * B
+    if det <= 0:
+        return None
+    x0, y0 = (B * E - 2 * C * D) / det, (B * D - 2 * A * E) / det
+    F = A * x0 * x0 + B * x0 * y0 + C * y0 * y0 + D * x0 + E * y0 - 1
+    th = 0.5 * math.atan2(B, A - C)
+    c, s = math.cos(th), math.sin(th)
+    l1 = A * c * c + B * c * s + C * s * s
+    l2 = A * s * s - B * c * s + C * c * c
+    if -F / l1 <= 0 or -F / l2 <= 0:
+        return None
+    return x0 + mx, y0 + my, math.sqrt(-F / l1), math.sqrt(-F / l2), th
+
+
 def _frame(f, angle=None):
-    """tan of the slant, pivot y (half the x-height), de-slanting matrix, x-height; angle overrides the declared one."""
     ang = -f["post"].italicAngle if angle is None else angle
     t = math.tan(math.radians(ang)) if ang else 0.0
     xh = f["OS/2"].sxHeight
@@ -117,8 +158,37 @@ def _rect(x0, x1, y0, y1):
     return r
 
 
+def _bowl_fit(p, ob, side, ch):
+    """Ellipse fitted to the letter's own outer arc in o's band, the stem left out (points beyond the counter's
+    stem-side edge plus a tenth of its width); also the points used. None if no counter."""
+    band = simplify(_cut(p, ob[1] - 30, ob[3] + 30))
+    cs = list(band.contours)
+    size = lambda c: (c.bounds[2] - c.bounds[0]) * (c.bounds[3] - c.bounds[1])
+    outer = max(cs, key=size)
+    inner = [c for c in cs if c is not outer and c.bounds[0] > outer.bounds[0] and c.bounds[2] < outer.bounds[2]]
+    if not inner:
+        return None
+    cb = max(inner, key=size).bounds
+    cw = cb[2] - cb[0]
+    if ch == "o":
+        keep = lambda x: True
+    elif side == "right":
+        keep = lambda x: x > cb[0] + 0.1 * cw
+    else:
+        keep = lambda x: x < cb[2] - 0.1 * cw
+    P = [(x, y) for x, y in _pts(outer) if keep(x) and ob[1] - 29 < y < ob[3] + 29]
+    e = _ellipse(P) if len(P) > 20 else None
+    return (e, P) if e else None
+
+
+_MODELS = {}
+
+
 def _models(f, ch, angle=None):
-    """For ch in font f, all de-slanted: (side, {model: x}, mismatch, widths (W, W_o))."""
+    """For ch in font f, de-slanted: (side, {model: x}, mismatch, extras). Cached per font object."""
+    key = (id(f), ch, angle)
+    if key in _MODELS:
+        return _MODELS[key]
     gs, cm = f.getGlyphSet(), f.getBestCmap()
     t, ym, D, xh = _frame(f, angle)
     o = _path(gs, cm[0x6F], D)
@@ -129,66 +199,124 @@ def _models(f, ch, angle=None):
     side = "left" if ch == "o" else _bowl_side(gs, cm[ord(ch)], o, D)
     xo = (b[0] + b[2]) / 2 if ch == "o" else b[0] + oh if side == "left" else b[2] - oh
     xm = (b[0] + b[2]) / 2
-    m = 10 if ch in OPEN else 0
-    band = simplify(_cut(p, ob[1], ob[3]))           # the x-height band as o occupies it
+    m = 10 if ch in "ceɔəǝɘ" else 0
+    band = simplify(_cut(p, ob[1], ob[3]))
     sp = StatisticsPen()
     band.draw(sp)
-    smp = _Sampler()
-    band.draw(smp)
-    # mismatch: o's half on the bowl side vs the letter's ink there, area of the difference / area of o's half
     dx = b[0] - ob[0] if side != "right" else b[2] - ob[2]
     mv = SkPath()
     o.draw(TransformPen(mv.getPen(), (1, 0, 0, 1, dx, 0)))
     half = _rect(b[0] - 50, xo, ob[1] - 5, ob[3] + 5) if side != "right" else _rect(xo, b[2] + 50, ob[1] - 5, ob[3] + 5)
-    oh_area = _area(op(mv, half, PathOp.INTERSECTION))
-    mis = _area(op(op(band, half, PathOp.INTERSECTION), op(mv, half, PathOp.INTERSECTION), PathOp.XOR)) / oh_area
-    return side, {"halfway": (xo + xm) / 2, "round rule": xo - m if side == "left" else xo + m,
-                  "o's middle": xo, "bbox middle": xm, "ink centroid": sp.meanX, "hull centroid": _hull_cx(smp.pts),
-                  "counter axis": _counter_axis(p, xh)}, mis, (b[2] - b[0], ob[2] - ob[0])
+    mis = _area(op(op(band, half, PathOp.INTERSECTION), op(mv, half, PathOp.INTERSECTION), PathOp.XOR)) / \
+        _area(op(mv, half, PathOp.INTERSECTION))
+    M = {"ink centroid": sp.meanX, "halfway": (xo + xm) / 2, "hull centroid": _hull_cx(_pts(band)),
+         "bbox middle": xm, "round rule": xo - m if side == "left" else xo + m, "o's middle": xo,
+         "counter axis": _counter_axis(p, xh), "bowl ellipse": None, "halfway from bowl ellipse": None}
+    bf = _bowl_fit(p, ob, side, ch) if ch in CLOSED else None
+    if bf:
+        M["bowl ellipse"] = bf[0][0]
+        M["halfway from bowl ellipse"] = (bf[0][0] + xm) / 2
+    _MODELS[key] = (side, M, mis, dict(bowl=bf, xo=xo, xm=xm, b=b))
+    return _MODELS[key]
 
 
-def _fit_rows(f, angle=None):
-    """[(ch, cls, mismatch, {model: landing - model, + toward the bowl side, per 1000 em})]"""
-    cm = f.getBestCmap()
-    sc = 1000 / f["head"].unitsPerEm
-    t, ym, _, _ = _frame(f, angle)
-    rows = []
-    for ch, cls in CASES:
-        side, M, mis, _ = _models(f, ch, angle)
-        L = _landing(f, cm[ord(ch)], cm[PROBE[cls]], t, ym)
-        if L is None:
-            continue
-        s = 1 if side == "right" else -1
-        rows.append((ch, cls, mis, {k: None if v is None else s * (L - v) * sc for k, v in M.items()}))
-    return rows
-
+# ---------------------------------------------------------------- evidence
 
 def _fits():
+    """{(font, style): [(ch, cls, mismatch, {model: landing - model, + toward the bowl side, per 1000 em})]}"""
     out, fonts = {}, {}
     for name, pat, rom, ita in COMPARE:
         for sty, label in ((rom, "roman"), (ita, "italic")):
-            fonts[(name, label)] = TTFont(pat % sty)
-            out[(name, label)] = _fit_rows(fonts[(name, label)])
+            f = TTFont(pat % sty)
+            fonts[(name, label)] = f
+            cm = f.getBestCmap()
+            sc = 1000 / f["head"].unitsPerEm
+            t, ym, _, _ = _frame(f)
+            rows = []
+            for ch, sides in SIDES.items():
+                if ord(ch) not in cm:
+                    continue
+                side, M, mis, _ = _models(f, ch)
+                s = 1 if side == "right" else -1
+                for cls in sides:
+                    L = _landing(f, cm[ord(ch)], cm[PROBE[cls]], t, ym)
+                    if L is not None:
+                        rows.append((ch, cls, mis, {k: None if v is None else s * (L - v) * sc for k, v in M.items()}))
+            out[(name, label)] = rows
     return out, fonts
 
 
-def _sel(fits, style, letters, scope=None, skip=()):
-    return [(ch, cls, mis, d) for (n, s), rows in fits.items() if s == style and n not in skip
-            for ch, cls, mis, d in rows if ch in letters and (scope is None or (mis <= SCOPE) == scope)]
+def _sel(fits, style, letters):
+    return [(ch, cls, mis, d) for (n, s), rows in fits.items() if s == style and not (s == "italic" and n in SKIP_ITALIC)
+            for ch, cls, mis, d in rows if ch in letters]
 
 
-def _stat(rows, k="halfway"):
+def _stat(rows, k):
     v = [d[k] for _, _, _, d in rows if d[k] is not None]
     return (statistics.median(abs(x) for x in v), sum(abs(x) <= 10 for x in v), len(v)) if v else None
 
 
-def _cell(s):
-    return "–" if s is None else f"{s[0]:.0f} ({s[1]}/{s[2]})"
+def _cell(s, bold=False):
+    if s is None:
+        return "–"
+    t = f"{s[0]:.0f} ({s[1]}/{s[2]})"
+    return rf"\textbf{{{t}}}" if bold else t
 
 
-def _figure(font, st, ch, lines, marks=(), caption="", width="0.135"):
-    """ch in black over a light-blue o set against its bowl side, vertical lines (de-slanted x, label, style;
-    carried at the slant; labels stacked, leftmost lowest) and the marks in red where font's own GPOS puts them."""
+def _chord_line(f, angle=None):
+    """o's counter, middle of the horizontal chord at five heights (de-slanted): line x = mx + k (y - my)."""
+    gs, cm = f.getGlyphSet(), f.getBestCmap()
+    t, ym, D, xh = _frame(f, angle)
+    p = _path(gs, cm[0x6F], D)
+    pts = [((lo + hi) / 2 * xh, _counter_axis(p, xh, lo, hi))
+           for lo, hi in ((0.15, 0.30), (0.30, 0.45), (0.45, 0.60), (0.60, 0.75), (0.75, 0.88))]
+    my, mx = statistics.mean(y for y, _ in pts), statistics.mean(x for _, x in pts)
+    k = sum((y - my) * (x - mx) for y, x in pts) / sum((y - my) ** 2 for y, _ in pts)
+    return mx, my, k, pts
+
+
+def _mark_y(f, g, cls):
+    gs, cm = f.getGlyphSet(), f.getBestCmap()
+    ba, (mx, my) = _attachment(f, g, cm[PROBE[cls]])
+    mb = _path(gs, cm[PROBE[cls]]).bounds
+    return (mb[1] + mb[3]) / 2 - my + ba.YCoordinate
+
+
+def _parting(f):
+    """o: (predicted, observed) parting of above vs below marks, per 1000 em, + = above further left. Predicted:
+    the counter's chord-midpoint line carried from the macron's height to the circumflex's."""
+    cm = f.getBestCmap()
+    sc = 1000 / f["head"].unitsPerEm
+    t, ym, _, _ = _frame(f)
+    g = cm[0x6F]
+    if any(_attachment(f, g, cm[PROBE[c]]) is None for c in (0, 2)):
+        return None
+    ya, yb = _mark_y(f, g, 0), _mark_y(f, g, 2)
+    _, _, k, _ = _chord_line(f)
+    La, Lb = _landing(f, g, cm[PROBE[0]], t, ym), _landing(f, g, cm[PROBE[2]], t, ym)
+    return -k * (ya - yb) * sc, (Lb - La) * sc
+
+
+# ---------------------------------------------------------------- drawing
+
+def _T(text, **kw):
+    for k, v in kw.items():
+        text = text.replace(f"<<{k}>>", str(v))
+    return text
+
+
+def _ellipse_path(e, P):
+    cx, cy, a, b, th = e
+    c, s = math.cos(th), math.sin(th)
+    pts = [(cx + a * math.cos(u) * c - b * math.sin(u) * s, cy + a * math.cos(u) * s + b * math.sin(u) * c)
+           for u in (2 * math.pi * i / 72 for i in range(72))]
+    return " -- ".join(f"({P(x, y):.1f},{y:.1f})" for x, y in pts) + " -- cycle"
+
+
+def _figure(font, st, ch, lines, marks=(), caption="", width="0.135", bowl=False):
+    """ch in black over a light-blue o set against its bowl side, vertical lines (de-slanted x, label, style),
+    carried at the slant, labels stacked; the marks in red where font's own GPOS puts them; with bowl, the
+    ellipse fitted to the letter's own outer arc (orange) and the points it was fitted to."""
     G = _geo(font, st, ch)
     gs, cm, t, ym = G["gs"], G["cmap"], G["t"], G["ym"]
     P = lambda x, y: x + t * (y - ym)
@@ -198,6 +326,13 @@ def _figure(font, st, ch, lines, marks=(), caption="", width="0.135"):
          rf"\fill[rec!13] {_tikz_outline(gs, cm[0x6F], ghost)};",
          rf"\fill[black] {_tikz_outline(gs, G['g'], [])};",
          rf"\draw[rec,densely dashed,line width=0.4pt] {_tikz_outline(gs, cm[0x6F], ghost)};"]
+    if bowl:
+        bf = _models(font, ch)[3]["bowl"]
+        if bf:
+            e, pts = bf
+            L.append(rf"\draw[orange!90!black,line width=0.8pt] {_ellipse_path(e, P)};")
+            for x, y in pts[::6]:
+                L.append(rf"\fill[orange!90!black] ({P(x, y):.1f},{y:.1f}) circle (6);")
     for cls in marks:
         att = _attachment(font, G["g"], cm[PROBE[cls]])
         if att:
@@ -216,45 +351,100 @@ def _figure(font, st, ch, lines, marks=(), caption="", width="0.135"):
             + rf"\par\parbox{{0.97\linewidth}}{{\centering\scriptsize {caption}}}\end{{minipage}}")
 
 
-def _T(text, **kw):
-    """Fill <<name>> placeholders (so that LaTeX braces need no doubling)."""
-    for k, v in kw.items():
-        text = text.replace(f"<<{k}>>", str(v))
-    return text
-
-
-def _lines(font, st, ch, hw, G, counter=True):
-    lines = [(hw, r"\textbf{halfway}", "rec,line width=0.9pt")]
+def _lines(font, st, ch):
+    _, M, _, _ = _models(font, ch)
+    rec = RECOMMEND(ch)
+    r = M[rec]
+    lab = lambda k, short: rf"\textbf{{{short}}}" if k == rec else f"{short} {_off(M[k], r)}"
+    lines = [(M[rec], lab(rec, "ink" if rec == "ink centroid" else "halfway"), "rec,line width=0.9pt")]
     if ch == "o":
-        return lines
-    lines.append((G["xm"], f"bbox {_off(G['xm'], hw)}", "dim,densely dashed"))
-    if ch in OPEN:
-        lines.append((G["xr"], f"round {_off(G['xr'], hw)}", "rec,densely dashed"))
-    else:
-        lines.append((G["xo"], f"o {_off(G['xo'], hw)}", "rec,densely dashed"))
-        ca = _ca_target(font, st, ch)
-        if counter and ca is not None:
-            lines.append((ca, f"axis {_off(ca, hw)}", "red!70!black"))
-    return lines
+        return lines, r
+    others = (["halfway", "bbox middle", "counter axis"] if ch in CLOSED else ["round rule", "bbox middle"])
+    sty = {"halfway": "rec,densely dashed", "bbox middle": "dim,densely dashed", "counter axis": "red!70!black",
+           "round rule": "rec,densely dotted"}
+    short = {"halfway": "halfway", "bbox middle": "bbox", "counter axis": "axis", "round rule": "round"}
+    for k in others:
+        if M[k] is not None:
+            lines.append((M[k], lab(k, short[k]), sty[k]))
+    return lines, r
 
 
-def _lib_rows(font, st, ch):
-    """Composites: the halfway rule and its rivals on ch, at the patch's heights."""
+def _lean_panel(font, st, caption, width="0.235"):
+    """o (gray) across the slant: the slant line through its middle (blue), the middle of the counter's chords
+    at five heights (red dots) and the line fitted to them (red), the font's own marks (black) and, at each mark's
+    height, how far the counter's line and the mark are from the slant line."""
+    G = _geo(font, st, "o")
+    gs, cm, t, ym = G["gs"], G["cmap"], G["t"], G["ym"]
+    P = lambda x, y: x + t * (y - ym)
+    mx, my, k, pts = _chord_line(font)
+    line = lambda y: mx + k * (y - my)
+    xo = G["xo"]
+    L = [r"\begin{tikzpicture}[x=0.0062cm,y=0.0062cm]",
+         rf"\fill[black!22] {_tikz_outline(gs, G['g'], [])};"]
+    for cls in (0, 2):
+        ba, (mx_, my_) = _attachment(font, G["g"], cm[PROBE[cls]])
+        L.append(rf"\fill[black] {_tikz_outline(gs, cm[PROBE[cls]], [(1, 0, 0, 1, ba.XCoordinate - mx_, ba.YCoordinate - my_)])};")
+    y0, y1 = -200, G["xh"] + 230
+    L.append(rf"\draw[rec,line width=0.6pt] ({P(xo, y0):.1f},{y0}) -- ({P(xo, y1):.1f},{y1});")
+    L.append(rf"\draw[red!70!black,line width=0.6pt] ({P(line(y0), y0):.1f},{y0}) -- ({P(line(y1), y1):.1f},{y1});")
+    for y, x in pts:
+        L.append(rf"\fill[red!70!black] ({P(x, y):.1f},{y:.1f}) circle (10);")
+    sc = 1000 / font["head"].unitsPerEm
+    for cls, name in ((0, "above"), (2, "below")):
+        y = _mark_y(font, G["g"], cls)
+        land = _landing(font, G["g"], cm[PROBE[cls]], t, ym)
+        a, c, m = P(xo, y), P(line(y), y), P(land, y)
+        L.append(rf"\draw[densely dotted] ({min(a, c, m) - 60:.1f},{y:.1f}) -- ({max(a, c, m) + 60:.1f},{y:.1f});")
+        L.append(rf"\draw[red!70!black,thick] ({c:.1f},{y - 22:.1f}) -- ({c:.1f},{y + 22:.1f});")
+        L.append(rf"\node[anchor=west,font=\scriptsize,inner sep=2pt,align=left] at ({max(a, c, m) + 60:.1f},{y:.1f}) "
+                 rf"{{{name}: counter {_off((line(y) - xo) * sc, 0)}\\ mark {_off((land - xo) * sc, 0)}}};")
+    L.append(r"\path (-60,-230) (950,760);")
+    L.append(r"\end{tikzpicture}")
+    return (rf"\begin{{minipage}}[t]{{{width}\textwidth}}\centering " + "\n".join(L)
+            + rf"\par\parbox{{0.97\linewidth}}{{\centering\scriptsize {caption}}}\end{{minipage}}")
+
+
+def _chart(points):
+    """Predicted (counter) vs observed (marks) parting, per 1000 em: (x, y, label, colour)."""
+    lo = min(-10, min(min(x, y) for x, y, _, _ in points)) - 5
+    hi = max(60, max(max(x, y) for x, y, _, _ in points)) + 5
+    s = 7.0 / (hi - lo)
+    X = lambda v: (v - lo) * s
+    L = [r"\begin{tikzpicture}",
+         rf"\fill[rec!10] ({X(lo):.2f},{X(-5):.2f}) rectangle ({X(hi):.2f},{X(5):.2f});",
+         rf"\draw[black!30] ({X(lo):.2f},{X(0):.2f}) -- ({X(hi):.2f},{X(0):.2f}) ({X(0):.2f},{X(lo):.2f}) -- ({X(0):.2f},{X(hi):.2f});",
+         rf"\draw[black!45,dashed] ({X(lo):.2f},{X(lo):.2f}) -- ({X(hi):.2f},{X(hi):.2f}) node[above left,font=\scriptsize] {{marks follow the counter}};",
+         rf"\node[font=\scriptsize,anchor=east] at ({X(hi):.2f},{X(-8):.2f}) {{no lean (within 5)}};",
+         rf"\draw[->] ({X(lo):.2f},{X(lo):.2f}) -- ({X(hi):.2f},{X(lo):.2f}) node[below left,font=\scriptsize] {{counter's line: predicted parting}};",
+         rf"\draw[->] ({X(lo):.2f},{X(lo):.2f}) -- ({X(lo):.2f},{X(hi):.2f}) node[above right,font=\scriptsize] {{marks: observed parting}};"]
+    for v in range(int(lo // 20) * 20, int(hi) + 1, 20):
+        if lo <= v <= hi:
+            L.append(rf"\node[font=\tiny,below] at ({X(v):.2f},{X(lo):.2f}) {{{v}}}; \node[font=\tiny,left] at ({X(lo):.2f},{X(v):.2f}) {{{v}}};")
+    for i, (x, y, label, col) in enumerate(points, 1):
+        L.append(rf"\fill[{col}] ({X(x):.2f},{X(y):.2f}) circle (2pt);")
+        L.append(rf"\node[font=\tiny,text=black,{'above' if i % 2 else 'below'}=1pt] at ({X(x):.2f},{X(y):.2f}) {{{i}}};")
+    L.append(r"\end{tikzpicture}")
+    return "\n".join(L)
+
+
+def _composites(font, st, ch):
     G = _geo(font, st, ch)
-    hw = (G["xo"] + G["xm"]) / 2
-    lean = LEAN if st in ("italic", "semibold_italic") else 0
+    _, M, _, _ = _models(font, ch)
+    rec = RECOMMEND(ch)
+    r = M[rec]
+    italic = st in ("italic", "semibold_italic")
     rr = {0: _round_target(font, st, ch, 0)[0], 2: _round_target(font, st, ch, 2)[0]}
-    row = [_composite(font, st, ch, {0: hw, 2: hw}, r"\textbf{halfway}")]
-    pair = lambda a, b: _off(a, hw) if round(a - hw) == round(b - hw) else f"{_off(a, hw)} / {_off(b, hw)}"
-    row.append(_composite(font, st, ch, rr, f"round rule\\\\ {pair(rr[0], rr[2])}"))
+    pair = lambda a, b: _off(a, r) if round(a - r) == round(b - r) else f"{_off(a, r)} / {_off(b, r)}"
+    row = [_composite(font, st, ch, {0: r, 2: r}, rf"\textbf{{{rec}}}")]
     if ch in CLOSED:
-        ca = _ca_target(font, st, ch)
-        if ca is not None:
-            row.append(_composite(font, st, ch, {0: ca, 2: ca}, f"counter axis\\\\ {_off(ca, hw)}"))
-    if lean:
-        row.append(_composite(font, st, ch, {0: G["xm"], 2: G["xm"]}, f"tight lane\\\\ {_off(G['xm'], hw)}"))
-    else:
-        row.append(_composite(font, st, ch, {0: G["xm"], 2: G["xm"]}, f"metric candidate\\\\ {_off(G['xm'], hw)}"))
+        row.append(_composite(font, st, ch, {0: M["halfway"], 2: M["halfway"]}, f"halfway\\\\ {_off(M['halfway'], r)}"))
+    row.append(_composite(font, st, ch, rr, f"round rule\\\\ {pair(rr[0], rr[2])}"))
+    if ch in CLOSED and M["counter axis"] is not None:
+        row.append(_composite(font, st, ch, {0: M["counter axis"], 2: M["counter axis"]}, f"counter axis\\\\ {_off(M['counter axis'], r)}"))
+    if ch in OPEN:
+        row.append(_composite(font, st, ch, {0: M["hull centroid"], 2: M["hull centroid"]}, f"hull centroid\\\\ {_off(M['hull centroid'], r)}"))
+    row.append(_composite(font, st, ch, {0: M["bbox middle"], 2: M["bbox middle"]},
+                          f"{'tight lane' if italic else 'metric candidate'}\\\\ {_off(M['bbox middle'], r)}"))
     na, nb = _now(font, st, ch, 0), _now(font, st, ch, 2)
     row.append(_composite(font, st, ch, {0: na, 2: nb}, f"patch now\\\\ {pair(na, nb)}"))
     raw = _path(G["gs"], G["g"]).bounds
@@ -262,73 +452,60 @@ def _lib_rows(font, st, ch):
         pre = PRE.get((ch, cls))
         if pre and ord(pre) in G["cmap"]:
             a = _accent(G["gs"], G["cmap"][ord(pre)], raw, cls == 0, G["t"], G["ym"])
-            row.append(_composite(font, st, ch, {}, rf'precomposed \char"{ord(pre):04X}\\ {_off(a, hw)}', pre=pre))
+            row.append(_composite(font, st, ch, {}, rf'precomposed \char"{ord(pre):04X}\\ {_off(a, r)}', pre=pre))
     return row + [r"\par\medskip"]
 
 
+# ---------------------------------------------------------------- the sheet
+
 def write_halfway_rule_sheet():
     fits, cfonts = _fits()
-    reg = TTFont(str(FONTS["regular_patch"]["path"]))
-    ita = TTFont(str(FONTS["italic_patch"]["path"]))
     lib = {st: TTFont(str(FONTS[st + "_patch"]["path"])) for st in STYLES}
-    rg = {ch: _geo(reg, "regular", ch) for ch in "ocebdpq"}
-    ig = {ch: _geo(ita, "italic", ch) for ch in "ocebdpq"}
-    mq = lambda G: _off((G["xo"] - G["xm"]) / 2 if G["side"] == "left" else (G["xm"] - G["xo"]) / 2, 0)
+    orig = {st: TTFont(str(FONTS[st]["path"])) for st in STYLES}
+    reg, ita = lib["regular"], lib["italic"]
 
-    # --- evidence
-    def table_row(name, k):
-        cells = [_cell(_stat(_sel(fits, s, L, sc), k)) for s in ("roman", "italic") for L in (CLOSED, OPEN)
-                 for sc in (True,)]
-        return (r"\textbf{halfway}" if k == "halfway" else name) + " & " + " & ".join(cells) + r" \\"
-    fit_rows = "\n".join(table_row(k, k) for k in MODELS)
-    all_rows = " & ".join(_cell(_stat(_sel(fits, s, L))) for s in ("roman", "italic") for L in (CLOSED, OPEN))
-    out_rows = " & ".join(_cell(_stat(_sel(fits, s, L, False))) for s in ("roman", "italic") for L in (CLOSED, OPEN))
-    # mismatch thirds
-    every = sorted((mis, d["halfway"], s) for (n, s), rows in fits.items() for ch, cls, mis, d in rows if ch != "o")
-    n = len(every)
-    thirds = []
-    for a, b in ((0, n // 3), (n // 3, 2 * n // 3), (2 * n // 3, n)):
-        seg = every[a:b]
-        thirds.append(rf"{seg[0][0]:.2f}--{seg[-1][0]:.2f} & {statistics.median(abs(x[1]) for x in seg):.0f} & "
-                      rf"{sum(abs(x[1]) <= 10 for x in seg)}/{len(seg)} & {sum(x[2] == 'italic' for x in seg)} \\")
-    # per font, roman, in scope: 0 = o's middle, 1 = bbox middle
-    frac_rows = []
-    for (name, style), rows in fits.items():
-        if style != "roman":
-            continue
-        fr = {}
-        for ch, cls, mis, d in rows:
-            span = d["o's middle"] - d["bbox middle"]
-            if ch != "o" and abs(span) > 8 and mis <= SCOPE:
-                fr.setdefault("closed" if ch in CLOSED else "open", []).append(d["o's middle"] / span)
-        frac_rows.append(f"{name} & " + " & ".join(
-            f"{statistics.median(fr[g]):.2f}" if g in fr else "–" for g in ("closed", "open")) + r" \\")
-    # italic: slant sweep (c e o), and the lean
-    sweep_rows = []
-    for (name, style), f in cfonts.items():
-        if style != "italic":
-            continue
-        a0 = -f["post"].italicAngle
+    # evidence table: models x groups x styles; the recommended cell in bold
+    head = " & ".join(f"{g} {s}" for g, _ in GROUPS for s in ("roman", "italic"))
+    trows = []
+    for k in MODELS:
         cells = []
-        for da in (-4, -2, 0, 2, 4):
-            r = [abs(d["halfway"]) for ch, cls, mis, d in _fit_rows(f, a0 + da) if ch in OPEN + "o"]
-            cells.append(f"{statistics.median(r):.0f}")
-        best = min(range(5), key=lambda i: float(cells[i]))
-        cells[best] = rf"\textbf{{{cells[best]}}}"
-        sweep_rows.append(rf"{name} & {a0:.1f}° & " + " & ".join(cells) + r" \\")
-    lean = {cls: [d["halfway"] for (n_, s), rows in fits.items() if s == "italic" and n_ != "Junicode"
-                  for ch, c, mis, d in rows if c == cls and ch in OPEN + "o"] for cls in (0, 2)}
-    o_lean = []
-    for (n_, s), rows in fits.items():
-        if s == "italic":
-            d = {c: dd["halfway"] for ch, c, mis, dd in rows if ch == "o"}
-            o_lean.append(f"{n_} {d[0] - d[2]:+.0f}".replace("-", "−"))
-    it_open = _stat(_sel(fits, "italic", OPEN, True, skip=("Junicode",)))
-    # Libertinus scope
-    lib_scope = {}
+        for g, letters in GROUPS:
+            rec = "ink centroid" if letters[0] in CLOSED else "halfway"
+            for s in ("roman", "italic"):
+                cells.append(_cell(_stat(_sel(fits, s, letters), k), bold=(k == rec)))
+        trows.append(k + " & " + " & ".join(cells) + r" \\")
+    # exactly at the bbox middle on the turned letters
+    exact = {}
+    for (n, s), rows in fits.items():
+        for ch, cls, mis, d in rows:
+            if ch in "ɔəǝɘ":
+                exact.setdefault(n, []).append(abs(d["bbox middle"]) <= 1)
+    exact_txt = ", ".join(f"{n} {sum(v)} of {len(v)}" for n, v in exact.items() if v)
+    # the lean
+    pts = []
+    for (n, s), f in cfonts.items():
+        if _parting(f) is None:
+            continue
+        pr, ob = _parting(f)
+        pts.append((pr, ob, f"{n.split()[0]} {s}", "rec" if s == "roman" else "red!70!black"))
     for st in STYLES:
-        cm = lib[st].getBestCmap()
-        lib_scope[st] = {ch: _models(lib[st], ch)[2] for ch, _ in LIB_LETTERS if ord(ch) in cm and ch != "o"}
+        if _parting(orig[st]) is None:
+            continue
+        pr, ob = _parting(orig[st])
+        pts.append((pr, ob, f"Libertinus {LABEL[st].lower()}", "orange!90!black"))
+    pts.append((_parting(ita)[0], float(LEAN), "round rule's lean (italic)", "black"))
+    part_rows = "\n".join(rf"{i} & {lab} & {_off(x, 0)} & {_off(y, 0)} \\" for i, (x, y, lab, _) in enumerate(pts, 1))
+    # bowl ellipse vs o
+    ell = []
+    for (n, s), f in cfonts.items():
+        for ch in "bdpq":
+            side, M, mis, X = _models(f, ch)
+            if M["bowl ellipse"] is not None:
+                sgn = 1 if side == "right" else -1
+                ell.append(sgn * (M["bowl ellipse"] - M["o's middle"]) * 1000 / f["head"].unitsPerEm)
+    ell.sort()
+    ell_lo, ell_hi = ell[len(ell) // 10], ell[-len(ell) // 10 - 1]
+    gc, ge = _geo(reg, "regular", "c"), _geo(reg, "regular", "e")
 
     L = [r"""% Generated by run_halfway_rule_sheet.py; do not edit.
 \documentclass[10pt]{article}
@@ -339,145 +516,127 @@ def write_halfway_rule_sheet():
 \definecolor{rec}{RGB}{0,90,160}\definecolor{dim}{RGB}{120,120,120}
 \newcommand{\hd}[1]{\textbf{\color{rec}#1}}
 \begin{document}
-\section*{The halfway rule (proposal, 2026-12-06)}"""]
-    L.append(_T(r"""\hd{The rule.} For a letter whose bowl is o's, put a copy of o against the letter's bowl side, edge to edge, as for the round rule. The above and below anchor X is \textbf{halfway between o's middle and the letter's own bbox middle}. In italic every width and middle is taken across the slant: between the two lines at the style's slant that touch the glyph (the tight lane).
+\section*{Anchor X for the rounded letters: recommendation (proposal, 2026-12-06)}"""]
+    L.append(_T(r"""\fbox{\parbox{0.97\textwidth}{\begin{enumerate}[nosep,leftmargin=*]
+\item \textbf{Closed rounded letters} (o, b d p q, ɑ ꭤ ɒ; marks on the side of the bowl): the \textbf{ink centroid}, the centroid of the letter's ink in o's band (baseline to x-height with overshoots), taken across the slant. It reads the outline; it needs no o, and no test of whether the bowl is o's.
+\item \textbf{Open rounded letters} (c e ɔ ə ǝ ɘ): the \textbf{halfway rule}, halfway between o's middle (a copy of o set against the letter's bowl side, edge to edge) and the letter's bbox middle (in italic, the middle of the tight lane). It is the round rule with m = (W\textsubscript{o} − W)/4 toward the bowl, read from two boxes: regular c <<mc>>, e <<me>>.
+\item \textbf{No lean} in italic: the same rules across the slant, above and below alike.
+\end{enumerate}}}
 
-\hd{It is the round rule with m calculated.} o and the letter share the edge on the bowl side; o's middle is half o's width W\textsubscript{o} from it, the letter's bbox middle half its own width W. Halfway between them is o's middle moved
-\[ m = \frac{W_o - W}{4} \quad\mbox{toward the bowl.} \]
-\begin{itemize}[nosep]
-\item o: W = W\textsubscript{o}, m = 0.
-\item c e, open: narrower than o, m > 0 (toward the bowl): regular c <<mc>>, e <<me>>; italic c <<mci>>, e <<mei>>. The round rule's m = 10 was set by eye.
-\item b d p q, closed with a stem: the stem and its serifs make the letter wider than o on the stem's side, m < 0 (toward the stem): regular b <<mb>>, d <<md>>, p <<mp>>, q <<mq>>. The round rule's m was 0.
-\end{itemize}
-The one number not taken from the glyphs is the weight, ½: o's middle and the bbox middle count equally. It is the same for every letter, style and font, and it is what the comparison fonts do (below).
+\hd{Why the ink centroid for a closed letter.} The eye locates a shape at the centroid of its luminance, for black type the centroid of its ink (the centroid model of visual localisation). A closed letter is a complete figure, and its marks belong over and under that figure; the comparison fonts put them there: the ink centroid is the best fit, or tied for it, on b d p q and ɑ ɒ, in roman and in italic (table). It counts the stem with its real weight, which every rival gets wrong in its own way: o's middle and the round rule ignore the stem; the counter axis counts the heavy stem no more than the thin bowl stroke and falls on the far side of o's middle; the bbox middle counts the stem's serifs and hooks as if they were mass. In roman, where b d p q are o's bowl plus a stem, the ink centroid and the halfway point are the same point (both fit to a median of 4): the halfway rule is a box-only stand-in for it there. Where the bowl is not o's (Libertinus italic b, d, q), the halfway rule has nothing to stand on, and the ink centroid needs nothing.
 
-\hd{Scope: the bowl must be o's.} The rule centres marks on o, so it holds only where the letter's bowl is o's. That is measured, not listed: on the bowl side of o's middle, the area where o and the letter's ink (in o's band, baseline to x-height with overshoots) differ, as a share of o's half. In scope up to <<scope>>. Over the comparison fonts the rule's error grows with this mismatch (table, next page), which is the test of the scope: where the bowl is o's, the rule fits.
+\hd{Why the halfway rule for an open letter.} For an open letter the ink centroid fails badly (median 21--45): the eye does not see the ink alone, it completes the bowl, and the figure it locates is the completed o. The halfway point weighs o's middle (the completed figure) and the bbox middle (the letter as drawn) equally, which computes the compensation that the round rule set by eye (m = 10). The centroid of the completed figure (the convex hull of the ink: the opening closed by a straight line) is a contour-reading alternative and fits about as well (table); the halfway rule is preferred because it reads two boxes only.
 
-\hd{Status.} A proposal: not in the patch. It would replace the round rule (o c e and the turned letters) and the counter axis (b d, decided 2026-12-01), and decide p and q above (open), in the styles and letters where the bowl is in scope.""",
-                mc=mq(rg["c"]), me=mq(rg["e"]), mci=mq(ig["c"]), mei=mq(ig["e"]), mb=mq(rg["b"]), md=mq(rg["d"]),
-                mp=mq(rg["p"]), mq=mq(rg["q"]), scope=f"{SCOPE:.2f}"))
+\hd{Turned letters.} The comparison fonts put ɔ ə ǝ ɘ nearer their bbox middle (the metric candidate) than the halfway point. Many are at it to within a unit (<<exact>>), which looks like anchors placed by a default rather than by eye, so it is weak evidence. A turned letter is the same bowl as c or e, read the same way, so the recommendation follows c and e.
 
-    rr_c = _stat(_sel(fits, "roman", CLOSED, True), "round rule")
-    L.append(_T(r"""
-\section*{The argument}
-\begin{enumerate}[nosep,leftmargin=*]
-\item \hd{Two centres.} A mark over a letter drawn from o has two centres to respect. One is the centre of the form the reader recognises, o: for an open letter the eye completes the bowl, and for a closed one the bowl, not the stem, is the body. The other is the centre of the letter as drawn, including what the bowl lacks (c e) or what is added to it (the stem and serifs of b d p q). Each alone is an existing candidate with a known failure: o's middle alone is the round rule without m (marks look pushed to the open side of c e, and off the stem's weight in b d p q); the bbox middle alone is the metric candidate (marks look pushed to the closed side of c e). Equal weight is the simplest compromise between them, and it computes m instead of setting it by eye.
-\item \hd{The centre the eye sees.} Vision research finds that the eye locates a shape at the centroid of its luminance, which for black type is the centroid of its ink. For the closed letters, the ink centroid of o's band and the halfway point agree and fit the comparison fonts equally well. For the open letters the ink centroid fails badly: the eye does not see the ink alone, it completes the bowl. The centroid of the completed figure (the convex hull of the ink, the opening closed by a straight line) does better, and in roman the halfway point best (in italic the two are about equal). So the halfway point is a metric stand-in for the centre of the perceived figure in both cases, read from two boxes, with no contour.
-\item \hd{Against the round rule.} The same construction, and for c e the same place within a few units (m <<mc>> or <<me>> for 10). It differs on the closed letters, where the round rule's m = 0 puts the marks at o's middle: every comparison roman puts them toward the stem, and the round rule is <<rrc>> off there. The round rule's italic lean (13 left above) has little support (next pages).
-\item \hd{Against the counter axis.} The counter axis is the middle of the counter, the white, midway between the centres of the two strokes. A heavy stem and a thin bowl stroke count the same, so the stem's weight is ignored; and as the stem's centre lies further in than o's stroke, the axis falls on the far side of o's middle, away from the stem. It is the worst fit of all on the closed letters, and it does not exist for an open counter.
-\item \hd{Against the metric candidate.} The box alone. On closed roman letters it fits fairly, since the stem and serifs pull the box the way the fonts move the marks; but it takes all of the box and none of the bowl, and on c e it is the worst of the box-based rules. In italic the stage-6 candidate is the advance-width lane, whose sidebearings add their own error (italic c: <<laneerr>> from the halfway point, the tight lane <<tighterr>>).
-\item \hd{Against the extreme points.} The horizontal-tangent points of the bowl follow the stress: on o the counter's top is left and its bottom right of the centre (round rule sheet), and in italic e the outline's top and bottom part by about 28. Marks on them tilt where the stroke is thick, which neither the fonts nor the designer's precomposed letters do consistently.
-\item \hd{o.} Libertinus o is symmetric under a half turn (its stress is oblique, so it is not mirror-symmetric). Every rule built on a centre (bbox middle, o's middle, halfway, round rule, ink and hull centroids, counter axis) lands on the same point; only the extreme points (and, in italic, the advance-width lane with its uneven sidebearings, and the round rule's lean) differ. So o is not evidence for or against any of them; c e and b d p q are.
-\end{enumerate}""", mc=mq(rg["c"]), me=mq(rg["e"]), rrc=f"{rr_c[0]:.0f}" if rr_c else "–",
-                laneerr=_off(ita["hmtx"][ig["c"]["g"]][0] / 2 + ig["c"]["t"] * ig["c"]["ym"], (ig["c"]["xo"] + ig["c"]["xm"]) / 2),
-                tighterr=_off(ig["c"]["xm"], (ig["c"]["xo"] + ig["c"]["xm"]) / 2)))
+\hd{Why not reconstruct the bowl.} Where o does not match a closed letter, the letter's own bowl can be reconstructed by fitting an ellipse to its outer arc, the stem left out (section ``Reconstructing the bowl''). The fitted bowl is narrower than o and its centre lies away from the stem (comparison fonts, b d p q: <<ello>> to <<ellhi>> per 1000 from o's middle), because the stem stands inside the circle the arc implies. The fonts centre their marks neither on it nor halfway from it (table). The reconstructed bowl is the right figure for the counter, but the marks are centred on the ink.
 
-    L.append(_T(r"""\clearpage\section*{Evidence: the comparison fonts}
-Gentium Plus, TeX Gyre Pagella, STIX Two Text, Noto Serif, Junicode, Brill (TeX Gyre Heros has no mark feature: its combining marks are not positioned, so it cannot be compared; no Czech font with IPA and positioned marks under an open licence was found). Where a circumflex above and a macron below land, taken across the slant, against each model: the median distance per 1000 em, and the cases within 10 of all. Closed: below b d, above p q; open: above and below c e. In scope only (mismatch up to <<scope>>). Round rule: m = 10 for c e, 0 otherwise; o's middle is the round rule without m.
+\hd{Why no lean.} Section ``The lean'': the counters tilt, the marks do not follow.
 
-{\small\begin{tabular}{@{}l r r r r@{}}\toprule
-model & roman closed & roman open & italic closed & italic open \\ \midrule
-<<fit>>
-\midrule
-halfway, all cases & <<all>> \\
-halfway, out of scope & <<out>> \\
-\bottomrule\end{tabular}}
-\hspace{0.8cm}
-{\small\begin{tabular}{@{}l r r r@{}}\toprule
-bowl mismatch & halfway & within 10 & of them italic \\ \midrule
-<<thirds>>
-\bottomrule\end{tabular}}
-\hspace{0.8cm}
-{\small\begin{tabular}{@{}l r r@{}}\toprule
-roman, in scope & closed & open \\ \midrule
-<<frac>>
+\section*{Evidence}
+Where a circumflex above and a macron below land in Gentium Plus, TeX Gyre Pagella, STIX Two Text, Noto Serif, Junicode and Brill, taken across each font's declared slant, against each model: median distance per 1000 em (cases within 10 / all). The recommended model of each group in bold. Junicode italic is left out: its marks miss even its own italic o, at a steeper slant than it declares. TeX Gyre Heros has no mark feature and cannot be compared. Sides by the bowl only (below b d, above p q).
+
+{\small\begin{tabular}{@{}l *{8}{r}@{}}\toprule
+model & <<head>> \\ \midrule
+<<rows>>
+\bottomrule\end{tabular}}""",
+                mc=_off((gc["xo"] - gc["xm"]) / 2, 0), me=_off((ge["xo"] - ge["xm"]) / 2, 0),
+                exact=exact_txt, ello=f"{ell_lo:+.0f}".replace("-", "−"), ellhi=f"{ell_hi:+.0f}".replace("-", "−"),
+                head=head, rows="\n".join(trows)))
+
+    # the lean
+    stix, noto = cfonts[("STIX Two Text", "italic")], cfonts[("Noto Serif", "italic")]
+    L.append(r"\clearpage\section*{The lean}")
+    L.append(r"The round rule moves italic above marks 13 further left, reasoning that the italic bowl is drawn more upright than the slant. The question is whether marks follow the lean of the counter. Each panel: o in gray, across its slant; the slant line through its middle (blue); the middle of the counter's horizontal chords at five heights (red dots) and the line fitted through them (red): where the middle of the counter is at each height, so where the marks would go if they followed the counter. At the height of each of the font's own marks (black): how far the counter's line is from the slant line (counter), and where the mark is (mark), per 1000 em; negative is left.\par\medskip" +
+             _lean_panel(reg, "regular", "Libertinus regular: the humanist stress tilts the counter; no font leans roman marks.") + r"\hfill" +
+             _lean_panel(ita, "italic", "Libertinus italic (marks: the designer's).") + r"\hfill" +
+             _lean_panel(stix, "italic", "STIX Two Text italic: leans its marks, less than its counter.") + r"\hfill" +
+             _lean_panel(noto, "italic", "Noto Serif italic: no lean.") + r"\par\medskip")
+    L.append(r"\begin{minipage}[t]{0.5\textwidth}\vspace{0pt}" + _chart(pts) + r"\end{minipage}\hfill\begin{minipage}[t]{0.45\textwidth}\vspace{0pt}\small")
+    L.append(_T(r"""\hd{Parting} is how much further left the above mark is than the below mark on o (per 1000 em). Predicted: the counter's line, carried from the macron's height to the circumflex's. Observed: where the font puts its marks.
+
+{\scriptsize\begin{tabular}{@{}r l r r@{}}\toprule
+ & & counter & marks \\ \midrule
+<<rows>>
 \bottomrule\end{tabular}}
 
-Left: in roman the halfway rule is the best fit on the closed letters and as good as the round rule on the open ones (without its m), and only the ink centroid matches it on the closed letters, where they are the same point. Middle: all cases (roman and italic, open and closed) in thirds by bowl mismatch: the rule fits where the bowl is o's and degrades as it is less so; most italic letters are in the worse thirds. Right: where each font puts the marks on the scale from o's middle (0) to the bbox middle (1): Noto at 0.5 throughout, Pagella and Gentium at the bbox middle on the closed letters.""",
-                scope=f"{SCOPE:.2f}", fit=fit_rows, all=all_rows, out=out_rows, thirds="\n".join(thirds),
-                frac="\n".join(frac_rows)))
+The counters tilt enough to predict a parting of tens of units, in roman (the humanist stress) as much as in italic; the marks part by 0 in every comparison roman and by 0--25 in the italics (Junicode's, the other way, is its steep slant). No font follows its counter; two italics lean a little (STIX, Pagella), the rest not at all, and Libertinus's designer marks are inconsistent (+10 in regular, −10 in italic). A lean is useful only if the marks are meant to follow the counter; the fonts show they follow the slant. So: no lean.""", rows=part_rows))
+    L.append(r"\end{minipage}")
 
-    L.append(_T(r"""\clearpage\section*{Italic}
-\hd{The rule needs nothing new in italic.} A slanted bowl is still a bowl, and the eye completes it the same way; the construction is the roman one with every line at the style's slant. W and W\textsubscript{o} are measured between the slanted lines that touch each glyph, and m is a sideways distance: a line at the slant moved m sideways is m sideways at every height, so the slant does not change it.
-
-\hd{It fits the italic open letters as the roman ones}, measured at each font's declared slant: c e in scope, median <<itopen>> without Junicode. Junicode's marks miss even its own italic o: they follow a steeper slant than the one the font declares, a convention of that font. Changing the slant by up to 4° either way (c e o, median distance from the halfway point; best in bold) shows that the best slant is within 2° of the declared one for all but Junicode:
-
-{\small\begin{tabular}{@{}l r r r r r r@{}}\toprule
-font & declared & −4° & −2° & declared & +2° & +4° \\ \midrule
-<<sweep>>
-\bottomrule\end{tabular}}
-
-\hd{The lean.} The round rule moves italic above marks 13 further left, because o's counter is drawn about 2.5° more upright than the slant. The comparison italics do not agree on it: on c e o (without Junicode) the marks land a median of <<lean0>> above and <<lean2>> below the halfway point (+: toward the bowl side, left for c e o). On o, above minus below (positive: above further left): <<olean>>. Only STIX and Pagella lean their above marks; Gentium, Noto and Brill do not. The halfway rule takes no lean; whether to keep one is a separate decision, and it is shown here without.
-
-\hd{Italic b d p q are less often o's bowl.} Italic d is a's bowl with an ascender, the foot of d and the entry of p are strokes of the pen rather than serifs, and the bowls are narrower or more pointed: they fall in the worse thirds of the mismatch more often than the romans. In scope they fit worse than the roman ones too (halfway <<itclosed>>), and the fonts disagree among themselves (STIX at the halfway point, Noto near o's middle). There the ink centroid fits better (<<itink>>): if the italic b d p q are to have an outline rule, the ink centroid is the candidate to test, not the halfway point. So in italic the rule is offered for o, c, e and the turned letters; italic b d p q keep their own decision (the counter axis for b d, open for p q), with the ink centroid as the rival to test.""",
-                itopen=_cell(it_open), sweep="\n".join(sweep_rows),
-                itclosed=_cell(_stat(_sel(fits, "italic", CLOSED, True))),
-                itink=_cell(_stat(_sel(fits, "italic", CLOSED, True), "ink centroid")),
-                lean0=_off(statistics.median(lean[0]), 0), lean2=_off(statistics.median(lean[2]), 0),
-                olean=", ".join(o_lean)))
+    # the reconstructed bowl
+    L.append(r"\clearpage\section*{Reconstructing the bowl}")
+    L.append(r"For a closed letter whose bowl is not o's, its own bowl can be reconstructed: an ellipse (orange) fitted to the letter's outer arc, the stem left out (orange dots: the points fitted). Lines: the ink centroid (bold), the centre of the fitted bowl (bowl), halfway from it (half-bowl), o's middle (o) and the counter axis (axis), each labelled with its difference from the ink centroid. The fitted bowl is narrower than o (light blue): the stem stands inside the circle its arc implies, so the bowl's centre lies away from the stem, and marks centred on it look pushed off the stem; the ink centroid counts the stem as ink and sits toward it. In red: the font's own marks (Noto), or the patch's now (Libertinus).\par\medskip")
+    for font, st, ch, who in ((noto, "italic", "b", "Noto italic"), (noto, "italic", "p", "Noto italic"),
+                              (ita, "italic", "b", "Libertinus italic"), (ita, "italic", "d", "Libertinus italic"),
+                              (ita, "italic", "q", "Libertinus italic"), (reg, "regular", "b", "Libertinus regular")):
+        side, M, mis, X = _models(font, ch)
+        r = M["ink centroid"]
+        lines = [(r, r"\textbf{ink}", "rec,line width=0.9pt")]
+        for k, short, sty in (("bowl ellipse", "bowl", "orange!90!black"), ("halfway from bowl ellipse", "half-bowl", "orange!90!black,densely dashed"),
+                              ("o's middle", "o", "rec,densely dashed"), ("counter axis", "axis", "red!70!black")):
+            if M[k] is not None:
+                lines.append((M[k], f"{short} {_off(M[k], r)}", sty))
+        cls = (2,) if ch in "bd" else (0,)
+        own = _landing(font, _geo(font, st, ch)["g"], font.getBestCmap()[PROBE[cls[0]]], _frame(font)[0], _frame(font)[1])
+        L.append(_figure(font, st, ch, lines, cls, f"{who} {ch}, mismatch {mis:.2f}; marks {_off(own, r)}", width="0.16", bowl=True))
+    L.append(r"\par")
 
     # Noto
-    noto = {"regular": cfonts[("Noto Serif", "roman")], "italic": cfonts[("Noto Serif", "italic")]}
     L.append(r"\clearpage\section*{How it works: Noto Serif}")
-    L.append(r"Each letter in black over a copy of its o (light blue) set against the bowl side, across the slant in italic. Lines: the halfway point (blue, bold), o's middle (o), the bbox or tight lane middle (bbox), the round rule (c e) and the counter axis (red); each labelled with its difference from the halfway point (negative: left). In red, Noto's own circumflex and macron below where its GPOS puts them, on the sides by the bowl; under each letter, their difference from the halfway point and the letter's bowl mismatch. Noto Serif Italic has Libertinus italic's slant (12°).\par\medskip")
-    for st in ("regular", "italic"):
-        f = noto[st]
+    L.append(r"Each letter in black over a copy of its o (light blue), across the slant in italic. The recommended line in bold (ink centroid for a closed letter, halfway for an open one); the others labelled with their difference from it (negative: left): halfway, bbox (or tight lane) middle, counter axis, round rule. In red, Noto's own marks where its GPOS puts them; under each letter, their difference from the recommended line. Noto Serif Italic has Libertinus italic's slant (12°).\par\medskip")
+    for st, key in (("regular", "roman"), ("italic", "italic")):
+        f = cfonts[("Noto Serif", key)]
         for ch in "ocebdpq":
+            lines, r = _lines(f, st, ch)
             G = _geo(f, st, ch)
-            hw = (G["xo"] + G["xm"]) / 2
-            cls = (0, 2) if ch in "oce" else (2,) if ch in "bd" else (0,)
+            cls = SIDES[ch]
             own = [_landing(f, G["g"], G["cmap"][PROBE[c]], G["t"], G["ym"]) for c in cls]
-            mis = "" if ch == "o" else f", mismatch {_models(f, ch)[2]:.2f}"
-            L.append(_figure(f, st, ch, _lines(f, st, ch, hw, G),
-                             cls, f"Noto {'italic ' if st == 'italic' else ''}" + " / ".join(_off(x, hw) for x in own if x is not None) + mis))
+            L.append(_figure(f, st, ch, lines, cls, f"Noto {'italic ' if st == 'italic' else ''}" + " / ".join(_off(x, r) for x in own if x is not None)))
         L.append(r"\par\medskip")
 
     # Libertinus regular and italic
-    for st, font, title in (("regular", reg, "Libertinus regular"), ("italic", ita, "Libertinus italic")):
-        L.append(rf"\clearpage\section*{{{title}}}")
-        L.append(r"The same construction on the patched font; the marks in red are the patch's now. Then each letter with a circumflex and a macron below centred on each candidate, at the patch's heights, labelled with the difference from the halfway point: the round rule (with its lean above, in italic), the counter axis, the metric candidate (in italic, the tight lane: the halfway rule's own box), the patch now and the designer's precomposed letters. Under each construction: the patch's difference from the halfway point and the bowl mismatch (in scope up to " + f"{SCOPE:.2f}" + ").\\par\\medskip")
+    for st in ("regular", "italic"):
+        font = lib[st]
+        L.append(rf"\clearpage\section*{{Libertinus {LABEL[st].lower()}}}")
+        L.append(r"The same construction on the patched font, the patch's marks now in red. Then each letter with a circumflex and a macron below centred on the recommendation (bold) and on its rivals, at the patch's heights, labelled with the difference from the recommendation: halfway (closed letters), the round rule (with its lean above, in italic), the counter axis, the hull centroid (open letters), the metric candidate (in italic the tight lane), the patch now and the designer's precomposed letters.\par\medskip")
         for ch in "ocebdpq":
-            G = _geo(font, st, ch)
-            hw = (G["xo"] + G["xm"]) / 2
-            cls = (0, 2) if ch in "oce" else (2,) if ch in "bd" else (0,)
+            lines, r = _lines(font, st, ch)
+            cls = SIDES[ch]
             now = [_now(font, st, ch, c) for c in cls]
-            mis = "" if ch == "o" else f", mismatch {_models(font, ch)[2]:.2f}" + ("" if _models(font, ch)[2] <= SCOPE else " (out)")
-            L.append(_figure(font, st, ch, _lines(font, st, ch, hw, G), cls,
-                             "patch now " + " / ".join(_off(x, hw) for x in now) + mis))
+            L.append(_figure(font, st, ch, lines, cls, "patch now " + " / ".join(_off(x, r) for x in now)))
         L.append(r"\par\medskip")
         for ch in "cebdpq":
-            L += _lib_rows(font, st, ch)
+            L += _composites(font, st, ch)
 
-    # scope and anchors, four styles
-    L.append(r"\clearpage\section*{Libertinus: scope and anchor X in the four styles}")
-    L.append(r"For each letter drawn from o, or possibly so, its bowl mismatch (in scope up to " + f"{SCOPE:.2f}" + r", else gray), the halfway rule's base anchor X in the patched font, and the difference from it of the patch now, the round rule (with its lean in the italics above) and the counter axis. Sides by the bowl only: o c e, the turned and a-like letters above and below, b d below, p q above. Italics: no lean in the halfway rule.\par")
-    L.append(r"{\small\begin{longtable}{@{}l l l r r r r r l@{}}\toprule")
-    L.append(r"style & letter & side & mismatch & halfway & patch now & round rule & counter axis & patch set by \\ \midrule \endhead")
+    # four styles
+    L.append(r"\clearpage\section*{Libertinus: anchor X in the four styles}")
+    L.append(r"The recommended base anchor X (ink centroid for a closed letter, halfway for an open one; de-slanted targets turned into anchor coordinates of the patched fonts), and the difference from it of the patch now, the round rule (with its lean in the italics above), the halfway rule (closed letters) and the counter axis. Sides by the bowl only. The bowl mismatch (o's half vs the letter's ink there) is for reference; the recommendation does not depend on it.\par")
+    L.append(r"{\small\begin{longtable}{@{}l l l l r r r r r r l@{}}\toprule")
+    L.append(r"style & letter & rule & side & mismatch & recommended & patch now & round rule & halfway & counter axis & patch set by \\ \midrule \endhead")
     for st in STYLES:
         font = lib[st]
         cm = font.getBestCmap()
         own = _owners(st)
         first = True
-        for ch, sides in LIB_LETTERS:
+        for ch, sides in SIDES.items():
             if ord(ch) not in cm:
                 continue
+            side, M, mis, _ = _models(font, ch)
+            rec = RECOMMEND(ch)
             G = _geo(font, st, ch)
-            hw = (G["xo"] + G["xm"]) / 2
-            mis = lib_scope[st].get(ch)
-            ins = mis is None or mis <= SCOPE
             for cls in sides:
                 ax, land = _anchor_x(font, ch, cls), _now(font, st, ch, cls)
                 if ax is None or land is None:
                     continue
                 conv = lambda x: None if x is None else round(ax + x - land)
-                h = conv(hw)
-                rr = conv(_round_target(font, st, ch, cls)[0])
-                ca = conv(_ca_target(font, st, ch)) if ch in CLOSED else None
+                h = conv(M[rec])
                 d = lambda v: "–" if v is None else f"{v - h:+d}".replace("-", "−")
-                hcell = rf"\textbf{{{h}}}" if ins else rf"{{\color{{dim}}{h}}}"
-                mcell = "–" if mis is None else (f"{mis:.2f}" if ins else rf"{{\color{{dim}}{mis:.2f}}}")
-                L.append(rf"{LABEL[st] if first else ''} & {ch} & {'above' if cls == 0 else 'below'} & {mcell} & {hcell} & "
-                         rf"{ax} ({d(ax)}) & {d(rr)} & {d(ca)} & {own.get(G['g'], {}).get(str(cls), '')} \\")
+                rr = conv(_round_target(font, st, ch, cls)[0])
+                hw = conv(M["halfway"]) if ch in CLOSED else None
+                ca = conv(M["counter axis"]) if ch in CLOSED and ch != "o" else None
+                L.append(rf"{LABEL[st] if first else ''} & {ch} & {'ink' if rec == 'ink centroid' else 'halfway'} & "
+                         rf"{'above' if cls == 0 else 'below'} & {'–' if ch == 'o' else f'{mis:.2f}'} & \textbf{{{h}}} & "
+                         rf"{ax} ({d(ax)}) & {d(rr)} & {d(hw)} & {d(ca)} & {own.get(G['g'], {}).get(str(cls), '')} \\")
                 first = False
         L.append(r"\midrule")
     L.append(r"\bottomrule\end{longtable}}")

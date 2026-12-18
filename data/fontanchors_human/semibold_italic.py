@@ -298,6 +298,13 @@ anchors = {
         # only the designer's original capital anchors; with H I J K L N O U V Y Æ moved
         # on 2026-11-07, stage 4 is closer to the precomposed glyphs (median 10/30/6/15
         # against 32/30/45/37 for grave/acute/double acute/double grave).
+        "hookabovecomb.cap": {
+            0: (-182, 816),  # 2026-12-17: 32 lower than stage 4's (-189, 784), X + 32 tan 11.5 to keep its axis.
+                             # The designer's precomposed Ả Ẻ Ỉ Ỏ Ủ Ỷ put the hook 32 higher in semibold italic
+                             # than in the other styles (gap to the letter 40-52, against 8-32), so stage 4 did;
+                             # now the hook sits on O as in the other styles (gap 8, top 815; it was 40, 847),
+                             # by the mark-zone consistency rule. Y as italic's (816).
+        },
     },
     "bases_by_name": {
         "uni027F.desc": {  # ɿ with descender, U+E27F, added in stage 2 (2026-11-09): below under the stem's centre

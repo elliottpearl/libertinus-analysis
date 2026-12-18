@@ -20,6 +20,7 @@ from data.ipa.ipa_unicode import MARK_ABOVE, MARK_BELOW, MARK_COMMON
 from .config import TEX_INPUT_DIR
 from .font_context import FONTS, extract_mark_attachment_data
 from .font_patching_capmarks import CAP_MARKS
+from .fontmetrics_helpers import SHIFT_K
 
 STYLE_KEYS = ["regular", "italic", "semibold", "semibold_italic"]
 
@@ -111,7 +112,8 @@ def mark_zone_figure(style_key):
     for codepoints, anchor_class in ((MARK_ABOVE, ABOVE), (MARK_BELOW, BELOW)):
         glyph_names = {codepoint: cmap.get(codepoint) for codepoint in codepoints}
         marks += _placed_marks(anchors, BASE, glyph_names, anchor_class)
-    return _figure(ttfont, anchors, BASE, marks, (ABOVE, BELOW), Y_RANGE, X_SNAP), len(marks)
+    return _figure(ttfont, anchors, BASE, marks, (ABOVE, BELOW), Y_RANGE, X_SNAP,
+                   style_key), len(marks)
 
 
 def cap_mark_zone_figure(style_key):
@@ -119,10 +121,10 @@ def cap_mark_zone_figure(style_key):
     ttfont, anchors, _ = _load(style_key)
     marks = _placed_marks(anchors, CAP_BASE, CAP_MARKS, ABOVE)
     return _figure(ttfont, anchors, CAP_BASE, marks, (ABOVE,), CAP_Y_RANGE,
-                   CAP_X_SNAP), len(marks)
+                   CAP_X_SNAP, style_key), len(marks)
 
 
-def _figure(ttfont, anchors, base, marks, anchor_classes, y_range, x_snap):
+def _figure(ttfont, anchors, base, marks, anchor_classes, y_range, x_snap, style_key):
     glyphset = ttfont.getGlyphSet()
     x_min, x_max = _x_range(glyphset, base, marks, x_snap)
     y_min, y_max = y_range
@@ -147,9 +149,15 @@ def _figure(ttfont, anchors, base, marks, anchor_classes, y_range, x_snap):
                    "draw opacity=1,even odd rule]")
         lines.append(f"{command} {_outline(glyphset, glyph_name, dx, dy)};")
 
+    # The blue dot is where the marks are centred. In semibold italic that is the
+    # anchor plus K (anchor X = centre - K, in the base and the marks alike); the
+    # anchor itself is then the light blue dot.
     for anchor_class in anchor_classes:
         anchor = anchors[base][anchor_class]
-        lines.append(f"\\fill[blue] ({anchor.XCoordinate},{anchor.YCoordinate}) circle (7);")
+        k = SHIFT_K.get(style_key, {}).get(str(anchor_class), 0)
+        if k:
+            lines.append(f"\\fill[blue!35] ({anchor.XCoordinate},{anchor.YCoordinate}) circle (7);")
+        lines.append(f"\\fill[blue] ({anchor.XCoordinate + k},{anchor.YCoordinate}) circle (7);")
 
     lines.append("\\end{tikzpicture}")
     return "\n".join(lines) + "\n"

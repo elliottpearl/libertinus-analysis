@@ -295,7 +295,7 @@ overlay the outlines of all the above and below marks of the patched fonts on a 
 Each mark is placed so that its anchor is on the anchor of the o for its class (the blue dots), which is where the shaper puts it.
 The common marks are black outlines. The other marks are gray with a light fill, so the shading builds up where many marks overlap.
 The grid is in font units of the o, with lines every 100 units.
-In semibold italic the above marks lie well to the right of the blue dot, because both the base and the mark anchor carry the shift $K$.
+In semibold italic both the base and the mark anchor carry the shift $K$ (150 above, $-12$ below), so the anchor is the light blue dot, and the blue dot, the anchor moved back by $K$, is the centre that the marks are placed on.
 
 \begin{figure}[htbp]
 	\captionsetup{justification=raggedright, singlelinecheck=false}
@@ -324,7 +324,7 @@ In semibold italic the above marks lie well to the right of the blue dot, becaus
 \clearpage
 Figures \ref{fig:mark-zones-cap-regular}, \ref{fig:mark-zones-cap-italic}, \ref{fig:mark-zones-cap-semibold} and \ref{fig:mark-zones-cap-semibold-italic}
 show the twelve capital alternates (\verb|grave.cap|, \verb|acute.cap|, \ldots; see ``Capital alternates''), which the figures above do not include, 
-on a solid O, at the same scale and placed in the same way.
+on a solid O, at the same scale and placed in the same way (in semibold italic the blue dot is the anchor plus $K$, the light blue dot the anchor).
 The grave, acute, circumflex and tilde are black outlines; the other eight are gray.
 Marks without a capital form (macron, ring, \ldots) are not shown.
 

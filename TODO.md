@@ -101,6 +101,21 @@ The use case: a user types a letter and two above marks in a chosen order and wa
 
 Started 2026-11-18: test sheet `tex/stack_test_sheet.pdf` (`run_stack_sheet.py`, `stack_drafts.py`): the two paths in original and patched fonts and in draft fonts with two candidate stacking clearances. Open decision (clearance, per mark or not) in `ANCHOR-MODEL-HISTORY.md`, "Open decisions".
 
+## Check the consistency of the shear of the italic marks (opened 2026-12-18)
+
+The marks of the italic styles are not all sheared alike. The shear that makes a mark mirror-symmetric (measured 2026-12-18 on the original and patched fonts, same values; design slant italic 12°, semibold italic 11.5°):
+
+| | circumflex | caron | breve | inverted breve | dot above | diaeresis |
+|---|---|---|---|---|---|---|
+| italic, combining / `.cap` | 11.6 / 12.5 | 11.9 / 12.7 | 11.9 / 10.8 | 11.9 / 11.1 | round / 11.8 | round / oval dots, 10–12 |
+| semibold italic, combining / `.cap` | 11.7 / 8.5 | 11.3 / 9.0 | 12.2 / 8.5 | 11.9 / 8.5 | round / 5.0 | round / round |
+
+- The semibold italic capital forms of circumflex, caron, breve and inverted breve lean 8.5–9°, about 3° less than its combining marks and italic's capital forms. The precomposed capitals use the same outlines (Ĉ Ǎ Ă …), so a fix redraws them too.
+- `dotaccent.cap` is the dot of the precomposed İ in both italic styles (stage 3): 11.8° in italic, 5.0° in semibold italic.
+- Italic `dieresis.cap` has oval, sheared dots (19 points); its combining diaeresis, and every diaeresis of semibold italic, has round dots.
+- Still to measure: the asymmetric marks (grave, acute, double acute, hook, commas), which need another method than mirror symmetry (e.g. the shear that maps the combining form onto the `.cap` form, or the stroke axis); the below marks; the spacing accents (U+02C6 …) and the modifier letters.
+- Method (not in the repo): sample the outline, and for each shear s find the mirror asymmetry of x − s·y about the box's middle (mean nearest-point distance); the best s, as an angle. A round dot has no shear to measure.
+
 ## Long term: audit the SFD sources for consistent component references
 
 Do this across the four styles, and perhaps redraw or redefine components for consistency.
@@ -120,6 +135,10 @@ Still open:
 - The shapes of the dots above differ within a style: in italic `uni0307` is a circle, but `dotaccent` is a skewed oval; in semibold italic `dotaccent` is a four-point skewed oval (regular and semibold: four-point circles throughout).
 - The dot of semibold j is 14 units left of its stem (regular −3), a flaw in the drawing of j; ĵ and ǰ put the accent on the stem (+2). Options: move the dot onto the stem, or leave it and put j's above anchor over the dot (see "Check the curated anchors" above).
 - Regular ṇ references both dots and n twice, so its two dots overlap.
+
+### Accents scaled down in precomposed letters (2026-12-18)
+
+Some precomposed letters draw their accent as a scaled copy of the combining mark (found on `tex/precomposed_redraw_sheet.pdf`, where the composed letter beside them looks heavier): ȋ's inverted breve is U+0311 at 90% across, at full height, in all four styles (the SFD draws it in the glyph; ȏ ȓ ȗ reference U+0311 unscaled), so its legs are 10% thinner; ṧ's dot is U+0307 at 90% both ways (smaller in the italics, 96 × 86 in italic). Composed text gets the full-size marks. Find the others (the ≈ rows of `tex/precomposed_redraw_sheet.pdf` are where to start: there the accent is not an exact copy) and decide per letter: keep the designer's smaller accent, or make the precomposed letter use the combining mark.
 
 ### Rings (heavier semibold rings in the patch, 2026-11-21)
 

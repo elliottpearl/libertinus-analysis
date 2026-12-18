@@ -44,6 +44,20 @@ counted from the top (the baseline of its largest text, so a line of superscript
 tone numbers is not counted apart), leaving out the running header (bottom edge in the top
 LINE_TOP of the page) and the folio: every text line counts, including table
 rows, interlinear gloss lines and footnotes.
+
+TIPA: every report lists the characters the PDF sets in TIPA's 8-bit fonts (section "IPA set
+in TIPA", or "No text in TIPA's fonts"), with the Unicode character to type instead and
+whether Libertinus has it: LaTeX's tipa package sets them in its own font, outside
+Libertinus (and LangSci presumably prefers Unicode input). mutool reports TIPA glyphs as the
+ASCII of their encoding (':' for the length mark); data/tipa_t3.py (run_build_tipa_t3.py)
+decodes them, so sample words show the IPA.
+
+Modifier letters (section "Modifier letters", note_modifiers): LangSci's guidelines ask for
+ʰ ʷ ʲ ˠ ˤ etc., not superscript normal letters. Listed: a smaller, raised h w j ɣ ʕ ʔ n m ŋ l r s
+x y ə ... (one or two) attached to a Latin or IPA letter, with the modifier letter to use
+(Unicode <super> decomposition); and as checks for a human, ':' for ː inside a transcription
+word, ’ (U+2019) inside a transcription word before a letter (ʼ U+02BC), and ˁ (U+02C1) beside
+IPA's ˤ (U+02E4). Superscripts drawn by a font feature at text size (sups) are not detected.
 """
 import os
 import re
@@ -62,6 +76,7 @@ sys.path.insert(0, "src")
 sys.path.insert(0, ".")
 from libertinus_analysis.font_context import FONTS  # noqa: E402
 from data.pdf_combo_notes import PDF_NOTES  # noqa: E402
+from data.tipa_t3 import T3  # noqa: E402
 
 REPORTS = sys.argv[1:] or ["tex/proofreading/proofreading-614-1.pdf+proofreading-614-2.pdf"]
 OUT_DIR = Path("tex/proofreading")
@@ -81,6 +96,21 @@ def is_mark(c):
 
 # XML 1.0 forbids most C0 controls even as character references; mutool writes them.
 BAD_REF = re.compile(rb"&#x(?:0*[0-8bcef]|0*1[0-9a-f]);", re.I)
+
+
+TIPA_FONT = re.compile(r"tipa", re.I)   # TIPA's T3 fonts (tipa10, tipabx10, ...); tipx's TS3 fonts are xipa*
+TIPX_FONT = re.compile(r"xipa", re.I)
+
+
+def tipa_char(ch, font):
+    """(Unicode, TIPA command or None) of a character mutool reports in a TIPA font; (ch, None) for a space,
+    ("\uFFFD", None) for a code with no Unicode character, and for the TS3 fonts, which are not decoded."""
+    if ch.isspace():
+        return ch, None
+    if TIPA_FONT.search(font) and ch in T3:
+        code, cs, uni = T3[ch]
+        return (uni or "\uFFFD"), cs
+    return "\uFFFD", None
 
 
 def font_name(name):
@@ -183,7 +213,13 @@ def read_pdf(pdf):
                 elif el.tag == "font":
                     font, size = font_name(el.get("name")), float(el.get("size"))
             elif el.tag == "char":
-                for ch in el.get("c"):
+                c = el.get("c")
+                if TIPA_FONT.search(font) or TIPX_FONT.search(font):
+                    # one TIPA glyph = one character; keep what mutool reported, for the report
+                    uni, cs = tipa_char(c, font)
+                    RAW_TIPA[(page, float(el.get("x")), float(el.get("y")))] = (c, cs)
+                    c = uni
+                for ch in c:
                     line.append((ch, font, float(el.get("x")), float(el.get("y")), size))
                 el.clear()
             elif el.tag == "line":
@@ -203,6 +239,9 @@ def read_pdf(pdf):
 
 
 LABELS = {}   # part (1-based) -> [book page label or None per physical page]
+RAW_TIPA = {}  # (physical page, x, y) -> (character mutool reported, TIPA command or None), per PDF being read
+MODS = {"sup": {}, "colon": {}, "apos": {}, "phar": {}}   # modifier-letter checks, see note_modifiers
+TIPA = {}     # Unicode (or "\uFFFD:" + reported char) -> {n, pages, fonts, cs, raw, word, page, line, style}
 MULTI = False  # the report has several parts: cite part:page
 
 
@@ -232,6 +271,8 @@ def collect(pdfs):
     combos = defaultdict(lambda: {"n": 0, "pages": [], "pdf": set(), "word": None, "page": None, "line": None})
     for page, lineno, line in lines(pdfs):
         script = scripts(line)
+        note_tipa(page, lineno, line)
+        note_modifiers(page, lineno, line, script)
         words, cur = [], []
         for t in line:
             if t[0].isspace():
@@ -278,6 +319,148 @@ def collect(pdfs):
                     e["line"] = lineno
                 i = j
     return combos
+
+
+def is_tipa(font):
+    return bool(TIPA_FONT.search(font) or TIPX_FONT.search(font))
+
+
+def note_tipa(page, lineno, line):
+    """Record every character set in a TIPA font: its Unicode, pages, and the first word it is in."""
+    words, cur = [], []
+    for t in line:
+        if t[0].isspace():
+            if cur:
+                words.append(cur)
+            cur = []
+        else:
+            cur.append(t)
+    if cur:
+        words.append(cur)
+    for w in words:
+        for t in w:
+            if not is_tipa(t[1]):
+                continue
+            raw, cs = RAW_TIPA.get((page[1], t[2], t[3]), (t[0], None))
+            key = t[0] if t[0] != "\uFFFD" else "\uFFFD:" + raw
+            e = TIPA.setdefault(key, {"n": 0, "pages": [], "fonts": set(), "cs": cs, "raw": raw, "word": None})
+            e["n"] += 1
+            e["fonts"].add(t[1])
+            if page not in e["pages"]:
+                e["pages"].append(page)
+            if e["word"] is None:
+                others = [u for u in w if not is_tipa(u[1])]
+                e["word"] = [(u[0], u[1]) for u in w]
+                e["style"] = STYLE.get(others[0][1], "regular") if others else "regular"
+                e["page"], e["line"] = page, lineno
+
+
+# --- modifier letters -------------------------------------------------------
+
+# Superscript letter -> the modifier letter to use instead (Unicode <super> decompositions; ʔ -> ˀ by hand).
+MODIFIER = {"ʔ": "\u02C0"}
+for _cp in range(0x10000):
+    _d = ud.decomposition(chr(_cp))
+    if _d.startswith("<super>") and len(_d.split()) == 2:
+        _b = chr(int(_d.split()[1], 16))
+        if ud.category(_b).startswith("L"):
+            MODIFIER.setdefault(_b, chr(_cp))
+# letters written raised for aspiration, secondary articulation or release (ʰ ʷ ʲ ˠ ˤ ⁿ ...); not
+# a b c ... (affiliation and footnote markers), not digits (tone numbers, footnotes)
+PHONETIC_SUP = set("hɦwjɥɣʕʔʡʢnmŋɲɳlʎɫrɹʁʀxχʃʒszθɸβyəɾ")
+
+
+def latin(c):
+    """A Latin or IPA letter (not Greek, CJK, ...)."""
+    return len(c) == 1 and ud.category(c).startswith("L") and (ud.name(c, "").startswith("LATIN") or 0x250 <= ord(c) <= 0x2AF
+                                                or 0x1D00 <= ord(c) <= 0x1DBF)
+
+
+def unusual(w):
+    """The word has a letter or mark outside ASCII and Latin-1: probably a transcription, not English or French."""
+    return any(ord(c) > 0xFF and (latin(c) or is_mark(c) or ud.category(c) == "Lm") for c in w)   # not math 𝜑
+
+
+def add_mod(kind, key, page, lineno, word, style):
+    e = MODS[kind].setdefault(key, {"n": 0, "pages": [], "words": [], "page": page, "line": lineno, "style": style})
+    e["n"] += 1
+    if page not in e["pages"]:
+        e["pages"].append(page)
+    if word not in e["words"]:
+        e["words"].append(word)
+
+
+def note_modifiers(page, lineno, line, script):
+    """Modifier-letter problems: superscript letters for ʰ ʷ ʲ ...; ':' for ː; ’ for ʼ; ˁ and ˤ mixed."""
+    g = lambda t: script.get(id(t), "")
+    words, cur = [], []
+    for t in line:
+        if t[0].isspace():
+            if cur:
+                words.append(cur)
+            cur = []
+        else:
+            cur.append(t)
+    if cur:
+        words.append(cur)
+    open_quotes = 0
+    for w in words:
+        while w and is_punct(w[0][0]) and w[0][0] not in "‘[*":
+            w = w[1:]
+        while w and is_punct(w[-1][0]) and w[-1][0] not in "’]":
+            w = w[:-1]
+        w = [t for t in w if t[1] in STYLE or is_tipa(t[1])]   # not the Arabic of ʧʰچ, set in another font
+        if not w:
+            continue
+        text = "".join(t[0] for t in w)
+        style = next((STYLE[t[1]] for t in w if t[1] in STYLE), "regular")
+        sample = [(t[0], t[1], g(t)) for t in w]
+        # 1. a superscript normal letter after a letter: k^h for kʰ
+        i = 0
+        while i < len(w):
+            if not (g(w[i]) == "sup" and ud.category(w[i][0]).startswith("L")):
+                i += 1
+                continue
+            j = i
+            while j < len(w) and g(w[j]) == "sup":
+                j += 1
+            run = "".join(t[0] for t in w[i:j])
+            k = i - 1
+            while k >= 0 and is_mark(w[k][0]):
+                k -= 1
+            before = "".join(t[0] for t in w[:i] if g(t) == "")
+            affiliation = j == len(w) and before[:1].isupper() and len(before) >= 4   # Wakefield^h
+            if (k >= 0 and g(w[k]) == "" and latin(w[k][0]) and len(run) <= 2 and all(c in PHONETIC_SUP for c in run)
+                    and not affiliation):
+                add_mod("sup", (run, style), page, lineno, tuple(sample), style)
+            i = j
+        # 2. ':' for the length mark ː: a: k: inside a word with a non-Latin-1 letter (a transcription;
+        #    not a gloss label like he:seq, go:ipfv)
+        if not any(c.isdigit() for c in text) and "." not in text and "//" not in text:
+            for k in range(1, len(text) - 1):
+                if text[k] == ":" and latin(text[k - 1]) and latin(text[k + 1]) and unusual(text):
+                    add_mod("colon", ":", page, lineno, text, style)
+                    break
+        # 3. ’ (U+2019) as a letter (ejective, glottal stop): ʼ U+02BC; only inside a word, before a
+        #    letter or ː (k’a, ts’e, a’a): word-final ’ is often elision (βáβón’ for βáβóna)
+        for k, c in enumerate(text):
+            if c == "‘":
+                open_quotes += 1
+            elif c == "’":
+                if open_quotes:
+                    open_quotes -= 1
+                    continue
+                prev = text[k - 1] if k else ""
+                nxt = text[k + 1:k + 2]
+                if (latin(prev) or (prev and is_mark(prev))) and unusual(text) and \
+                        ((latin(nxt) and not nxt.isupper()) or nxt == "\u02D0") and \
+                        not re.search(r"’(s|t|ll|re|ve|d|m)$", text[k:]):
+                    add_mod("apos", "’", page, lineno, text, style)
+                    break
+        # 4. the two pharyngealization signs
+        for c in "\u02C1\u02E4":
+            if c in text:
+                add_mod("phar", c, page, lineno, text, style)
 
 
 def is_punct(c):
@@ -455,6 +638,140 @@ def row(r, notes):
             f"{{\\footnotesize {mv}}} & {{\\footnotesize {r['n']}× (pp.~{pages}); {note}}} \\\\")
 
 
+CMAPS = {}
+
+
+def in_libertinus(c):
+    """Styles of the original Libertinus Serif that have the character."""
+    for style in ("regular", "italic", "semibold", "semibold_italic"):
+        if style not in CMAPS:
+            CMAPS[style] = TTFont(FONTS[style]["path"]).getBestCmap()
+    return [s for s in CMAPS if ord(c) in CMAPS[s]]
+
+
+def tipa_section():
+    """LaTeX: the characters the PDF sets in TIPA's fonts, with the Unicode character to type instead."""
+    L = [r"\section*{IPA set in TIPA}"]
+    if not TIPA:
+        L.append(r"No text in TIPA's fonts (tipa*, xipa*).\par")
+        return L
+    fonts = sorted({f for e in TIPA.values() for f in e["fonts"]})
+    n = sum(e["n"] for e in TIPA.values())
+    L.append(
+        f"The PDF sets {n} characters ({len(TIPA)} distinct) in TIPA's 8-bit fonts ("
+        + ", ".join(f.replace("_", r"\_") for f in fonts) + "). "
+        r"LaTeX's \texttt{tipa} package switches to its own font for its commands (\texttt{\textbackslash textipa}, "
+        r"\texttt{\textbackslash textlengthmark}, \ldots), outside Libertinus, so these print in TIPA's Computer Modern design, "
+        r"upright whatever the text around them, and the PDF's text (copy, search) has the ASCII character of TIPA's encoding "
+        r"instead (``PDF text'': \texttt{:} for ː). Typing the Unicode character instead (or not loading \texttt{tipa}) "
+        r"sets it in Libertinus like the rest of the book; Libertinus = the styles of Libertinus Serif 7.051 that have it. "
+        r"The scan reads TIPA through its encoding (T3; data/tipa\_t3.py); an accent TIPA builds with TeX's \texttt{\textbackslash accent} "
+        r"shows as its parts. Sample: the first word with it, TIPA in \textcolor{patchred}{red}.\par\smallskip")
+    plain = {k: e for k, e in TIPA.items() if "a" <= k <= "z"}   # T3 leaves a-z as in ASCII
+    if plain:
+        L.append(f"Besides the table: {sum(e['n'] for e in plain.values())} plain letters (" + " ".join(sorted(plain))
+                 + r") set in TIPA with them, i.e.\ typed inside \texttt{\textbackslash textipa}; they print in TIPA too.\par\smallskip")
+    L.append(r"\begin{longtable}{>{\sheetbig}l l l l l r l >{\raggedright\arraybackslash}p{6cm}}")
+    L.append(r"\normalsize printed & Unicode & TIPA command & PDF text & Libertinus & n & sample (page, line) & pages \\ \hline \endhead")
+    order = ["regular", "italic", "semibold", "semibold_italic"]
+    for key, e in sorted(TIPA.items(), key=lambda kv: -kv[1]["n"]):
+        if key in plain:
+            continue
+        known = not key.startswith("\uFFFD")
+        uni = key if known else None
+        cs = (r"\textbackslash " + e["cs"][1:]) if e["cs"] else "--"
+        raw = r"{\Orig\upshape\mdseries " + tex_chars(e["raw"]) + "}"
+        if known:
+            have = in_libertinus(uni)
+            lib = "all four" if len(have) == 4 else (", ".join(LABEL[x].lower() for x in order if x in have) or r"\textbf{none}")
+            glyph = r"{\Orig\upshape\mdseries " + tex_chars(uni) + "}"
+            code = cps(uni)
+        else:
+            lib, glyph, code = "--", "?", r"none (not in TIPA's T3 table)"
+        sample = []
+        for c, f in e["word"]:
+            ch = tex_chars(c) if c != "\uFFFD" else "?"
+            sample.append(rf"{{\color{{patchred}}{ch}}}" if is_tipa(f) else ch)
+        sample = rf"{{\Orig{SHAPE[e['style']]}" + "".join(sample) + "}"
+        pages = ", ".join(map(cite, e["pages"][:8])) + (", …" if len(e["pages"]) > 8 else "")
+        L.append(f"{glyph} & {code} & {cs} & {raw} & {lib} & {e['n']} & {sample} ({cite(e['page'], e['line'])}) & "
+                 rf"{{\footnotesize pp.~{pages}}} \\")
+    L.append(r"\end{longtable}")
+    return L
+
+
+def words_tex(e, k=10):
+    """Distinct sample words of a check, in the style of their first occurrence."""
+    ws = [rf"{{\Orig{SHAPE[e['style']]}{tex_chars(w)}}}" for w in e["words"][:k]]
+    return ", ".join(ws) + (", …" if len(e["words"]) > k else "")
+
+
+def pages_tex(e, k=10):
+    return ", ".join(map(cite, e["pages"][:k])) + (", …" if len(e["pages"]) > k else "")
+
+
+def modifier_section():
+    """LaTeX: modifier-letter problems (LangSci: ``For phonetic symbols of aspiration and secondary
+    articulation, do not use a superscript normal letter; use the special Unicode characters ʰ ʷ ʲ ˠ ˤ etc.'')."""
+    L = [r"\section*{Modifier letters}",
+         r"LangSci's guidelines: ``For phonetic symbols of aspiration and secondary articulation, do not use a superscript "
+         r"normal letter; use the special Unicode characters ʰ ʷ ʲ ˠ ˤ etc.''\par\smallskip",
+         r"\subsection*{Superscript letters for modifier letters}"]
+    sup = MODS["sup"]
+    if not sup:
+        L.append(r"None: no superscript (smaller, raised) h w j ɣ ʕ ʔ n m ŋ l r s x y ə \ldots\ attached to a Latin or IPA letter.\par")
+    else:
+        L.append(r"A smaller, raised letter attached to a Latin or IPA letter, one or two of the letters used for aspiration, "
+                 r"secondary articulation or release (h w j ɣ ʕ ʔ n m ŋ l r s x y ə \ldots; not a b c or digits, nor after "
+                 r"a digit, nor a name's affiliation marker). Each is shown in its first word, as printed; Libertinus = "
+                 r"the styles of Libertinus Serif 7.051 that have the modifier letter.\par\smallskip")
+        L.append(r"\begin{longtable}{>{\sheetbig}l l l l r >{\raggedright\arraybackslash}p{5.5cm} >{\raggedright\arraybackslash}p{5.5cm}}")
+        L.append(r"\normalsize printed & style & use & Libertinus & n & first (page, line) and other words & pages \\ \hline \endhead")
+        order = ["regular", "italic", "semibold", "semibold_italic"]
+        for (run, style), e in sorted(sup.items(), key=lambda kv: -kv[1]["n"]):
+            mods = "".join(MODIFIER.get(c, "?") for c in run)
+            have = set(order)
+            for c in mods:
+                have &= set(in_libertinus(c)) if c != "?" else set()
+            lib = "all four" if len(have) == 4 else (", ".join(LABEL[x].lower() for x in order if x in have) or r"\textbf{none}")
+            use = rf"{{\Orig{SHAPE[style]}\sheetbig {tex_chars(mods)}}} {{\tiny {cps(mods)}}}" if "?" not in mods else "no modifier letter"
+            first = tex_word(list(e["words"][0]), r"\Orig")
+            others = ", ".join(tex_word(list(w), r"\Orig") for w in e["words"][1:8]) + (", …" if len(e["words"]) > 8 else "")
+            L.append(f"{first} & {LABEL[style]} & {use} & {lib} & {e['n']} & "
+                     rf"{{\footnotesize ({cite(e['page'], e['line'])})}} {others} & {{\footnotesize pp.~{pages_tex(e)}}} \\")
+        L.append(r"\end{longtable}")
+    L.append(r"\subsection*{Other modifier-letter checks}")
+    items = []
+    if MODS["colon"]:
+        e = MODS["colon"][":"]
+        items.append(rf"\item \textbf{{ASCII colon for the length mark}} ː (U+02D0), {e['n']}×: {words_tex(e)} (pp.~{pages_tex(e)}). "
+                     r"A colon between two letters in a word that has a letter outside ASCII and Latin-1 (a transcription, "
+                     r"not a gloss label like \textsc{go:ipfv}) and no digits or periods; check that it is meant as length.")
+    if MODS["apos"]:
+        e = MODS["apos"]["’"]
+        items.append(rf"\item \textbf{{’ (U+2019, right single quotation mark) as a letter}}, {e['n']}×: {words_tex(e)} (pp.~{pages_tex(e)}). "
+                     r"In a transcription the ejective and the glottal-stop letter are ʼ (U+02BC, modifier letter apostrophe); "
+                     r"’ is punctuation, and Libertinus draws the two differently. Only ’ inside a word, before a letter, is listed "
+                     r"(word-final ’ is often elision); some may be a language's own orthography or a transliteration "
+                     r"(Russian ’ for the soft sign, usually ʹ U+02B9): check in context.")
+    phar = MODS["phar"]
+    if len(phar) == 2:
+        a, b = phar["\u02C1"], phar["\u02E4"]
+        items.append(rf"\item \textbf{{Two pharyngealization signs}}: ˤ (U+02E4, modifier letter small reversed glottal stop, IPA's) "
+                     rf"{b['n']}×, e.g.\ {words_tex(b, 5)} (pp.~{pages_tex(b, 6)}), and ˁ (U+02C1, modifier letter reversed glottal stop) "
+                     rf"{a['n']}×, e.g.\ {words_tex(a, 5)} (pp.~{pages_tex(a, 6)}). Libertinus draws ˁ smaller and higher than ˤ, so the "
+                     r"mixture shows in print; IPA's sign is ˤ.")
+    elif "\u02C1" in phar:
+        a = phar["\u02C1"]
+        items.append(rf"\item \textbf{{ˁ (U+02C1) for pharyngealization}}, {a['n']}×: {words_tex(a)} (pp.~{pages_tex(a)}). IPA's sign is ˤ (U+02E4), "
+                     r"which Libertinus draws larger and lower; check whether ˁ is meant (e.g.\ a source's transliteration).")
+    if items:
+        L.append(r"\begin{itemize}" + "\n".join(items) + r"\end{itemize}")
+    else:
+        L.append(r"None: no colon for ː in a transcription, no ’ for ʼ, no ˁ for ˤ.\par")
+    return L
+
+
 def parts(arg):
     """The PDFs of one report ("a.pdf+b.pdf": b.pdf in a.pdf's directory) and the report's stem."""
     first, *rest = arg.split("+")
@@ -475,6 +792,10 @@ def report(arg):
     pdfs, stem = parts(arg)
     MULTI = len(pdfs) > 1
     LABELS.clear()
+    TIPA.clear()
+    RAW_TIPA.clear()
+    for m in MODS.values():
+        m.clear()
     cfg = PDF_NOTES.get(stem, {})
     out = OUT_DIR / f"pdf_combos_{stem}.tex"
     combos = collect(pdfs)
@@ -552,6 +873,8 @@ combo & page, line & \normalsize original & \normalsize patched & \normalsize ov
 
     if cfg.get("checked"):
         L.append(r"\subsection*{Checked in context: not font problems}" + cfg["checked"] + r"\par\medskip")
+    L.extend(tipa_section())
+    L.extend(modifier_section())
     L.append(rf"\section*{{Other combos: anchored in both fonts, moved under {MIN_MOVE} units}}")
     L.append(r"No sample words for these; move = patched minus original position of each mark.\par\smallskip\small")
     L.append(", ".join(rf"{LABEL[r['style']]} {{\Orig{SHAPE[r['style']]}{tex_chars(r['base'] + r['marks'])}}} "
@@ -560,7 +883,9 @@ combo & page, line & \normalsize original & \normalsize patched & \normalsize ov
                        for r in sorted(rest, key=lambda r: -r["n"])) + ("." if rest else "None."))
     L.append(r"\end{document}")
     out.write_text("\n".join(L) + "\n", encoding="utf-8")
-    print(f"{stem}: {'+'.join(map(str, npages))} pages, {total} sequences, {len(suspect)} suspect combos of {len(rows)}; wrote {out}")
+    print(f"{stem}: {'+'.join(map(str, npages))} pages, {total} sequences, {len(suspect)} suspect combos of {len(rows)}, "
+          f"{sum(e['n'] for e in TIPA.values())} characters in TIPA, "
+          f"{sum(e['n'] for e in MODS['sup'].values())} superscript letters for modifier letters; wrote {out}")
     return suspect, rest, [r for r in rows if r["miss_o"] and r["miss_p"]]
 
 

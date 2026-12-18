@@ -77,8 +77,7 @@ PDF_NOTES = {
         "checked": (
             r"Encoding typos, not font problems. p.~85, (b), a starred example: \emph{ŋwàʼnyə̀ ̀ piŋ} has a second "
             r"grave after a space, which prints as a loose grave after ə̀. p.~87, \emph{pe ́ exclude such DPs}: a space "
-            r"between e and U+0301, which prints as a loose acute; \emph{pé} is meant (as on the next line). "
-            r"The PDF also sets some IPA in the TIPA fonts (tipa8--10), which this scan does not see."),
+            r"between e and U+0301, which prints as a loose acute; \emph{pé} is meant (as on the next line)."),
     },
     "proofreading-633": {
         "mismatch": ("In semibold the PDF has the dot above on u (Sȯu̇th) 31 units higher than 7.051 puts it."),
@@ -92,5 +91,38 @@ PDF_NOTES = {
             r"upright semibold (Buchanan's digraph diacritics, set bold on purpose). In the PDF the two dots "
             r"are level: the PDF's dot on u is 31 units above where 7.051 puts it (see above), and the patch "
             r"raises it 37, so the patched font also sets them level. Not a problem in the PDF."),
+    },
+    "proofreading-624": {
+        "checked": (
+            r"Not in the table: 70 acutes stacked on a circumflex letter, ế (38×), î́ (23×), û́ (9×), e.g.\ "
+            r"p.~9, \emph{-ế, -î́, -û́} (italic), p.~59, \emph{hur-lû́ş-e=we}, p.~12, \emph{ker-û́}. "
+            r"The PDF has the letter, then U+0301 with a gap before it (mutool reads a space there, so the scan "
+            r"takes them for marks after a space). The acute is placed by TeX, not by the font's anchors: its "
+            r"offset is the same on every letter of a kind (raised 190--201 units) and matches no HarfBuzz "
+            r"placement, so the patch does not change them. They print as an acute stacked over the "
+            r"circumflex: ê î û are letters of the Hawar alphabet and the acute marks stress, as on é á ó. "
+            r"Typed as Unicode, HarfBuzz would turn ê + U+0301 into ế (U+1EBF), which Libertinus draws in the "
+            r"Vietnamese form, the acute beside the circumflex, while î́ û́ would stack "
+            r"(open decision in ANCHOR-MODEL-HISTORY.md, ``Acute on a circumflex letter'')."),
+    },
+    "proofreading-610": {
+        "checked": (
+            r"Not in the table: 31 graves after u in \emph{tū̀} (21× italic, e.g.\ p.~38, \emph{tū̀} `leaf'; "
+            r"10× regular, e.g.\ p.~165, \emph{berue tū̀ toyije}). The PDF has u, a hyphen raised 429 units to "
+            r"serve as a macron, then U+0300 at the macron's right end: a mid-falling contour tone built by "
+            r"hand (U+1DC6 COMBINING MACRON-GRAVE is the single mark for it), placed by TeX, not by the font, "
+            r"so the patch does not change it."),
+    },
+    "proofreading-641": {
+        "checked": (
+            r"Not in the table: p.~26, the table of diacritics cites U+0311 (inverted breve) alone, with no "
+            r"base, in its Diacritic column; it sits where its outline is drawn, which here looks right. The "
+            r"next row cites the acute as the spacing ´ (U+00B4). An anchored base (NBSP or U+25CC dotted "
+            r"circle) would guarantee the placement, as in volume 614. "
+            r"TIPA (see ``IPA set in TIPA''): the 17 characters are ordinary Unicode characters that Libertinus has "
+            r"in all four styles; the source sets them through \texttt{tipa}, which loads its own font. "
+            r"The book mixes the two: on p.~27, l.~2, \emph{zaːvis} has Libertinus's ː (U+02D0, 59 in the book) "
+            r"and \emph{igr-aː-mo} TIPA's, upright in italic text. Typing U+02D0, U+02C8 and U+0259 in those "
+            r"17 places (or dropping \texttt{tipa}) would set them in Libertinus and give the PDF the right text."),
     },
 }

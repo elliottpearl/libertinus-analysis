@@ -42,6 +42,14 @@ as printed & {\Orig{\itshape\mdseries\char"004A\char"00E4\char"0300\char"0067\ch
 regular ä̀ & {\Orig{\upshape\mdseries\char"00E4\char"0300}} & {\Patch{\upshape\mdseries\char"00E4\char"0300}} & \rlap{\color{patchred}{\Patch{\upshape\mdseries\char"00E4\char"0300}}}{\Orig{\upshape\mdseries\char"00E4\char"0300}} \\
 \end{tabular}\par\medskip
 \subsection*{Checked in context: not font problems}p.~223, Table~7, \emph{Sȯu̇th}: italic S and th, with ȯ (precomposed U+022F) and u + U+0307 in upright semibold (Buchanan's digraph diacritics, set bold on purpose). In the PDF the two dots are level: the PDF's dot on u is 31 units above where 7.051 puts it (see above), and the patch raises it 37, so the patched font also sets them level. Not a problem in the PDF.\par\medskip
+\section*{IPA set in TIPA}
+No text in TIPA's fonts (tipa*, xipa*).\par
+\section*{Modifier letters}
+LangSci's guidelines: ``For phonetic symbols of aspiration and secondary articulation, do not use a superscript normal letter; use the special Unicode characters ʰ ʷ ʲ ˠ ˤ etc.''\par\smallskip
+\subsection*{Superscript letters for modifier letters}
+None: no superscript (smaller, raised) h w j ɣ ʕ ʔ n m ŋ l r s x y ə \ldots\ attached to a Latin or IPA letter.\par
+\subsection*{Other modifier-letter checks}
+\begin{itemize}\item \textbf{’ (U+2019, right single quotation mark) as a letter}, 4×: {\Orig\upshape\mdseries\char"004D\char"014F\char"0111\char"0072\char"2019\char"006E\char"006C\char"00E2}, {\Orig\upshape\mdseries\char"004D\char"0065\char"006C\char"2019\char"010D\char"0075\char"006B} (pp.~215, 389, 402, 408). In a transcription the ejective and the glottal-stop letter are ʼ (U+02BC, modifier letter apostrophe); ’ is punctuation, and Libertinus draws the two differently. Only ’ inside a word, before a letter, is listed (word-final ’ is often elision); some may be a language's own orthography or a transliteration (Russian ’ for the soft sign, usually ʹ U+02B9): check in context.\end{itemize}
 \section*{Other combos: anchored in both fonts, moved under 10 units}
 No sample words for these; move = patched minus original position of each mark.\par\smallskip\small
 None.

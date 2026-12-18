@@ -208,7 +208,7 @@ def _delta(a, ref):
 
 
 OWNER_ABBR = {"designer": "des", "normalized": "des (norm.)", "heuristic": "cand", "curated": "CUR",
-              "stem": "stem", "derived": "derived", "precomposed": "precomp"}
+              "stem": "stem", "rounded": "rounded", "derived": "derived", "precomposed": "precomp"}
 
 
 def write_curated_latin_sheet():

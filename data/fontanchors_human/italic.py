@@ -25,10 +25,6 @@ anchors = {
         0x004C: { # L: above on the stem's axis (2026-11-07), not 75 right as the designer's (389, 850), where the designer centred the acute of Ĺ (10 right)
             0: (314, 850),
         },
-        0x04F: { # O
-            0: (493, 850), # above: median of the precomposed Ò Ó Ô Õ Ö Ō Ŏ … (479-502), where each combining mark lands as in the precomposed letter; was (515, 850), the designer's, 22 right,
-                           # exposed by the top of the bowl; Ø inherits it (2026-11-07)
-        },
         0x0055: { # U
             0: (508, 850), # above: median of the precomposed Ù Ú Û Ü Ũ Ū Ŭ … (497-511), where each combining mark lands as in the precomposed letter; on its stems' midline it was 494 (2026-11-07)
         },
@@ -42,39 +38,9 @@ anchors = {
         0x0061: { # a
             0: (356, 645),  # above: median of the precomposed à á â ã ä å ā ă ǎ ȁ ȃ ả, where each combining mark lands as in the precomposed letter; was (341, 645), the designer's; the candidate is (380, 645) (2026-11-18)
         },
-        0x0062: {  # b: above and below on the counter axis: midway between the centres of the stem and the bowl's far stroke, median over y 120-320, measured and carried at the style's slant; all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01).
-                   # the candidate (bbox middle) takes in the stem; ḅ ḇ put the dot and macron below about 25 left of the counter axis in regular, italic and semibold
-            0: (442, 890),  # was (428, 890), the candidate
-            2: (229, -110),  # was (214, -110), the designer's
-        },
-        0x0064: {  # d: above and below on the counter axis: midway between the centres of the stem and the bowl's far stroke, median over y 120-320, measured and carried at the style's slant; all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01).
-                   # the candidate (bbox middle) takes in the stem; regular's ḍ ḏ put the dot and macron below on the counter axis (235)
-            0: (408, 890),  # was (434, 890), the candidate
-            2: (195, -110),  # was (221, -110), the designer's
-        },
-        # Letters built on b and d: italic draws them apart from b and d (ƀ's stem 28 further left, ƃ 30 and ƌ 21
-        # narrower, the bowls 0-16 apart on the slanted axis), so stage 8 fits under 80% (ƀ ƃ ƌ) or matches the stems
-        # only (ȡ ɖ, whose tail rule then took the candidate, 44-87 right of the counter axis). The other styles inherit b's
-        # and d's counter axis; here each is on its own counter axis, measured as for b and d (2026-12-03,
-        # tex/bd_anchor_test_sheet.pdf, part 2). Y unchanged. ƃ and ƌ above keep stage 6's candidate, which takes in
-        # the top bar (by choice, 2026-12-03; axis 224 and 234, counter axis 237 and 217).
-        0x0180: {  # ƀ: counter axis 259 on the slanted axis
-            0: (448, 890),  # was (428, 890), the candidate
-            2: (236, -110),  # was (216, -110), the candidate
-        },
-        0x0183: {  # ƃ: counter axis 237 on the slanted axis
-            2: (214, -110),  # was (230, -110), the designer's
-        },
-        0x018C: {  # ƌ: counter axis 217 on the slanted axis
-            2: (194, -110),  # was (212, -110), the designer's
-        },
-        0x0221: {  # ȡ: counter axis 231 on the slanted axis; below keeps stage 8's tail-rule Y (regular's ȡ: -210)
-            0: (420, 890),  # was (507, 890), the candidate
-            2: (187, -205),  # was (274, -205), stage 8's candidate under the curl
-        },
-        0x0256: {  # ɖ: counter axis 229 on the slanted axis; below keeps stage 8's tail-rule Y (as regular's ɖ)
-            0: (420, 899),  # was (440, 899), curated from d's old candidate (2026-11-06); Y = 890 + 9 (ascender 707, d 698)
-            2: (171, -273),  # was (215, -273), stage 8's candidate under the tail
+        0x0256: {  # ɖ: above Y = 890 + 9 (ascender 707, d 698); X is the rounded letter rule's (its own ink centroid,
+                   # set after stage 8, which cannot fit d inside the italic ɖ; 2026-12-17)
+            0: (440, 899),
         },
         0x0066: { # f
             0: (451, 890),  # above: the counter apex, the highest point of the underside of the upper arch, right of the stem, carried to the anchor's height at the style's slant; was (346, 890), the candidate; ḟ's dot implies 407 (tex/f_anchor_test_sheet.pdf, 2026-12-03)
@@ -183,16 +149,6 @@ anchors = {
         },
         0x0237: { # ȷ dotless j: above on the stem's midline, as j (2026-11-07): j takes this dotless form before nearly every above mark; the designer's (140, 645) was regular's, unslanted, 143 left
             0: (270, 645),  # 2026-11-12: X on the axis of the dot of j (stem-axis rule, stage 7b, which sets it over this value), was 283
-        },
-        0x0251: { # ɑ alpha
-            2: (197, -110),  # below under the lowest point of the bowl, as ə (2026-11-07)
-        },
-        0x0258: { # reversed e
-            0: (356, 645), # italic anchor model
-            2: (202, -110),  # below under the lowest point of the bowl, as ə (2026-11-07)
-        },
-        0x0259: { # schwa
-            2: (169, -110), # mark axis through the centre of the bottom of the bowl; designer's (212, -114) was 45 right
         },
         0x025A: { # ɚ schwa with hook
             2: (161, -110),  # below under the lowest point of the bowl, as ə (2026-11-07)

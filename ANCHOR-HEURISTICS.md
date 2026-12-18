@@ -4,7 +4,7 @@ How Libertinus places above- and below-anchors (GPOS mark-to-base classes 0 and 
 
 This file is the working reference: every number and formula needed to compute or check an anchor. The report, `tex/libertinus-analysis.tex`, states the model only briefly ("Anchor model", "Italic anchor model", "Semibold italic anchor model", "Mark anchor model"; the Y tables are in "Vertical references, anchor Y coordinates and reference, and clearance"). The derivations, measurements, dates and rejected alternatives are in `ANCHOR-MODEL-HISTORY.md`. When the model changes, update this file and the history, and the report's brief statement if what it says is no longer true.
 
-A candidate is a geometric centre. The candidate of this model, which stage 6 writes, is called the **metric candidate** (since 2026-12-05): it reads only the glyph's metrics (bbox, advance width, slant, K, reference lines), never its contours. Rules that read the contours and override it for groups of letterforms (stem axis, counter axis, round rule, counter apex) are **outline rules**. A type designer places anchors at the optical centre, where a mark looks best; this project substitutes something it can compute. Designer anchors are inconsistent (many are copied or wrong), so compare candidates with them only in aggregate.
+A candidate is a geometric centre. The candidate of this model, which stage 6 writes, is called the **metric candidate** (since 2026-12-05): it reads only the glyph's metrics (bbox, advance width, slant, K, reference lines), never its contours. Rules that read the contours and override it for groups of letterforms (stem axis, the rounded letter rule, counter apex, the peak rule for the round capitals) are **outline rules**. A type designer places anchors at the optical centre, where a mark looks best; this project substitutes something it can compute. Designer anchors are inconsistent (many are copied or wrong), so compare candidates with them only in aggregate.
 
 ## 1. The model
 
@@ -58,6 +58,19 @@ Calculate Y first: in italic styles X depends on the anchor's own height (aspect
 | semibold italic | 11.5° | 0.2035 | `W/2 + Y tan θ − K` | 150 | −12 |
 
 `W` is the advance width (`width` in the fontmetrics).
+
+### Rounded letters: the rounded letter rule (approved 2026-12-17; stage 7c)
+
+One rule for the letters drawn from o's bowl, with a method for each kind, measured across the slant (de-slanted about half the x-height) and carried at the slant; the same in every style, above and below alike (no lean):
+
+- **Closed** (o, b d p q, ɑ ꭤ ɒ; only on the bowl's side: b d below, p q above): X is the **ink centroid** of the letter cut to o's band (o's bbox bottom to top, overshoots included).
+- **Open** (c e ɔ ə ǝ ɘ): the **halfway rule**: X halfway between o's middle (a copy of o set against the letter's bowl side, edge to edge) and the letter's bbox middle, i.e. o's middle moved m = (W_o − W)/4 toward the bowl.
+
+It replaces the round rule (decided 2026-12-04, never in the patch) and the counter axis of b d. It does not carry over to the round capitals O C G Q (`LATIN-ANCHORS.md`, "Round capitals"). Evidence: `tex/rounded_letter_rule_test_sheet.pdf` and `ANCHOR-MODEL-HISTORY.md`.
+
+### Round capitals O C G Q: the peak rule (approved 2026-12-17; stage 7c)
+
+X only, measured across the slant (de-slanted about half the cap height) and carried at the slant: halfway between O's middle and the letter's peak, its highest outline point for the above anchor, its lowest for the below anchor (in the patch, the mean x of the on-curve points within 2 units of that extreme; the sheet measures it on the outline, within 1–5 units of it, 8 at G's flat bottom). O's middle is O's bbox middle; in C and G, the middle of a copy of O set against the letter's left edge. Q takes O's X (its lowest point is the tail). The peak carries the designer's humanist stress (O's top lies left of its middle, C's and G's tops rise toward the terminal); halving it keeps that stress from tipping the marks. Not O's counter peaks, which slant further and fit the designer's placements worse.
 
 ### Roman (regular, semibold)
 

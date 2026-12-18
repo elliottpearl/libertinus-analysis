@@ -60,6 +60,8 @@ Alternatives measured on 2026-11-11 with every IPA mark:
 - (A) The tightest mark on the derived letter gets the base letter's tightest gap. This removes over-clearance on 83 of 148 anchors but adds clearance on 43.
 - (B) The same, but only toward the glyph, with a floor of about 20, so that only over-clearance and near-collisions change.
 
+Test sheet opened 2026-12-17 (`tex/hook_clearance_test_sheet.pdf`) for the above anchors of hooks that rise above the x-height, with o's clearance as the target: ʠ and ɠ can come down from the ascender reference to about 805–833; ƥ ƭ stay there (the hook stands over the axis); ʛ collides now (needs 693–725); ƈ ƴ ɚ ɝ are mostly over-cleared; ẚ's ring is in the zone in regular and semibold. For ɚ and ƈ a proposal with Y at the reference (a few units' tighter gap tolerated): `tex/hooked_letters_test_sheet.pdf` (ɚ the metric candidate without its hook; ƈ c's halfway rule on its hookless outline, since italic ƈ is slanted roman ƈ, not italic c).
+
 ## Write instructions for using CGJ
 
 These are general instructions for using CGJ U+034F to block unwanted normalization. A below-mark typed after a precomposed letter that already has an above-mark is reordered and recomposed by normalization:

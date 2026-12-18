@@ -46,6 +46,7 @@ DELETE = {
         "h": {0: ((299, 645), ASCENDER)},  # h
         "k": {0: ((306, 784), ASCENDER), 2: ((290, -214), OFF_REFERENCE)},  # k
         "thorn": {0: ((278, 646), ASCENDER)},  # þ
+        "d": {0: ((218, 645), ASCENDER)},  # d (overruled by a curated anchor until 2026-12-17)
         "Eng": {2: ((353, -109), BASELINE_ON_DESCENDER)},  # Ŋ
         "uni024A": {2: ((350, -113), BASELINE_ON_DESCENDER)},  # Ɋ
         "uni2C6C": {2: ((204, -111), BASELINE_ON_DESCENDER)},  # ⱬ

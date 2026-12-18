@@ -8,8 +8,8 @@ Each group has a hand-written part (the decision, its date and test sheet, what 
 
 ## Round: o c e
 
-- Proposed 2026-12-06, not decided (`tex/halfway_rule_test_sheet.pdf`): for the open rounded letters (c e ɔ ə ǝ ɘ) the halfway rule, halfway between o's middle (o set against the bowl side) and the bbox middle, i.e. the round rule with m = (W_o − W)/4 read from two boxes (regular c 15, e 13, instead of 10 set by eye); no lean in italic. The ink centroid fails on open letters (the eye completes the bowl); the hull centroid fits about as well as the halfway rule but reads contours. The comparison fonts put ɔ ə ǝ ɘ near their bbox middle, often exactly (default anchors, weak evidence).
-Decided 2026-12-04 (`tex/round_rule_test_sheet.pdf`), not yet in the patch: the round rule. o: above and below at its bbox middle. c e: a copy of o set against the letter's bowl side, edge to edge; the marks at that o's middle, moved m = 10 toward the bowl, a compensation for the openness compared with o, set by eye. Italic: the same construction with every line at the style's slant (the italic o against the italic letter; m stays 10 sideways at every height), and above marks 13 further left, the lean (the italic bowl is drawn about 2.5° more upright than the slant). The lean counts as part of the italic round rule's m. "Round rule without m" is o's middle with no compensation at all (no 10, no lean).
+- Approved 2026-12-17 and in the patch (stage 7c), as part of the **rounded letter rule** (proposed 2026-12-06, `tex/rounded_letter_rule_test_sheet.pdf`; one rule with a method for closed letters, the ink centroid, see "Bowl and stem", and one for open letters): for the open rounded letters (c e ɔ ə ǝ ɘ) the halfway rule, halfway between o's middle (o set against the bowl side) and the bbox middle, i.e. the round rule with m = (W_o − W)/4 read from two boxes (regular c 15, e 13, instead of 10 set by eye); no lean in italic. The ink centroid fails on open letters (the eye completes the bowl); the hull centroid fits about as well as the halfway rule but reads contours. The comparison fonts put ɔ ə ǝ ɘ near their bbox middle, often exactly (default anchors, weak evidence).
+Overridden 2026-12-17 by the rounded letter rule above (halfway rule for c e and the turned letters, ink centroid for o, no lean); the round rule sheet is kept as a record and marked overridden. Was decided 2026-12-04 (`tex/round_rule_test_sheet.pdf`), never in the patch: the round rule. o: above and below at its bbox middle. c e: a copy of o set against the letter's bowl side, edge to edge; the marks at that o's middle, moved m = 10 toward the bowl, a compensation for the openness compared with o, set by eye. Italic: the same construction with every line at the style's slant (the italic o against the italic letter; m stays 10 sideways at every height), and above marks 13 further left, the lean (the italic bowl is drawn about 2.5° more upright than the slant). The lean counts as part of the italic round rule's m. "Round rule without m" is o's middle with no compensation at all (no 10, no lean).
 
 Rejected: the designer's o anchors (left of the middle; regular also tilted with o's humanist axis, above left of below); for c e the bbox middle (the metric candidate: c 30, e 26 toward the closed side in regular). Findings 2026-12-05: the extreme points (the bowl's top and bottom arc extrema) land at about m = 10 in roman (regular c −6 / −13, e −11), not in italic (e +3 / −25).
 
@@ -17,103 +17,87 @@ Rejected: the designer's o anchors (left of the middle; regular also tilted with
 
 **o**
 
-- above, regular, italic, semibold italic: designer. Not reviewed
-  - regular (238, 645)
-  - italic (359, 645)
-  - semibold italic (238, 645)
-- above, semibold: metric candidate (stage 6). No designer anchor
-  - semibold (260, 645)
-- below, regular, semibold italic: designer. Not reviewed
-  - regular (243, -110)
-  - semibold italic (243, -110)
-- below, italic: designer, Y snapped to the reference (stage 5). Not reviewed
-  - italic (186, -110)
-- below, semibold: metric candidate (stage 6). No designer anchor
-  - semibold (260, -110)
+- above, all styles: rounded letter rule, or the peak rule for O C G Q (stage 7c). X by the rounded letter rule
+  - regular (253, 645)
+  - italic (361, 645)
+  - semibold (257, 645)
+  - semibold italic (230, 645)
+- below, all styles: rounded letter rule, or the peak rule for O C G Q (stage 7c). X by the rounded letter rule
+  - regular (253, -110)
+  - italic (201, -110)
+  - semibold (258, -110)
+  - semibold italic (238, -110)
 
 **c**
 
-- above, regular, italic, semibold italic: designer. Not reviewed
-  - regular (242, 645)
-  - italic (343, 645)
-  - semibold italic (242, 645)
-- above, semibold: metric candidate (stage 6). No designer anchor
-  - semibold (224, 645)
-- below, regular: metric candidate (stage 6). The designer's was deleted: no defect found; to review
-  - regular (218, -110)
-- below, italic: designer, Y snapped to the reference (stage 5). Not reviewed
-  - italic (163, -110)
-- below, semibold: metric candidate (stage 6). No designer anchor
-  - semibold (224, -110)
-- below, semibold italic: designer. Not reviewed
-  - semibold italic (236, -110)
+- above, all styles: rounded letter rule, or the peak rule for O C G Q (stage 7c). X by the rounded letter rule
+  - regular (233, 645)
+  - italic (356, 645)
+  - semibold (243, 645)
+  - semibold italic (219, 645)
+- below, all styles: rounded letter rule, or the peak rule for O C G Q (stage 7c). X by the rounded letter rule
+  - regular (233, -110): the designer's was deleted: no defect found; to review
+  - italic (196, -110)
+  - semibold (243, -110)
+  - semibold italic (227, -110)
 
 **e**
 
-- above, regular, italic, semibold italic: designer. Not reviewed
-  - regular (243, 645)
-  - italic (332, 645)
-  - semibold italic (243, 645)
-- above, semibold: curated (stage 7). E
-  - semibold (241, 645): above: median of the precomposed ê ë ē ĕ ė ě ȇ ẽ (236-244), where each combining mark lands as in the precomposed letter; was (249, 645), x of ymax, 8 right; no designer anchor (2026-12-03)
-- below, regular, semibold italic: designer. Not reviewed
-  - regular (234, -110)
-  - semibold italic (234, -110)
-- below, italic: designer, Y snapped to the reference (stage 5). Not reviewed
-  - italic (158, -110)
-- below, semibold: metric candidate (stage 6). No designer anchor
-  - semibold (232, -110)
+- above, all styles: rounded letter rule, or the peak rule for O C G Q (stage 7c). X by the rounded letter rule
+  - regular (235, 645)
+  - italic (357, 645)
+  - semibold (246, 645)
+  - semibold italic (228, 645)
+- below, all styles: rounded letter rule, or the peak rule for O C G Q (stage 7c). X by the rounded letter rule
+  - regular (235, -110)
+  - italic (197, -110)
+  - semibold (246, -110)
+  - semibold italic (236, -110)
 
 <!-- END GENERATED: round -->
 
 ## Bowl and stem: b d p q
 
-- Proposed 2026-12-06, not decided (`tex/halfway_rule_test_sheet.pdf`): for the closed rounded letters (o, b d p q, ɑ ꭤ ɒ; sides by the bowl) the ink centroid of the letter in o's band, taken across the slant. It is the best fit or tied for it on the six comparison fonts (roman b d p q median 4, italic 11; ɑ ɒ 3 and 6), it counts the stem with its real weight, and it needs no o, so it also holds where the bowl is not o's (Libertinus italic b d q; the halfway rule fails there). In roman b d p q it is the same point as the halfway rule. A bowl reconstructed by fitting an ellipse to the letter's outer arc was tested and rejected: it is narrower than o and centred away from the stem, and the fonts centre their marks on neither it nor halfway from it. No lean: the counters' chord-midpoint lines predict tens of units of parting between above and below marks, and the fonts part them by 0 (roman) to 25 (italic). It would replace the counter axis for b d and decide p q above.
-- b d, above and below: on the counter axis (midway between the centres of the stem and the bowl's far stroke, median over y 120–320, carried at the style's slant), all four styles, decided 2026-12-01 (`tex/bd_anchor_test_sheet.pdf`): the candidate (bbox middle) takes in the stem. The extremum (the top of the bowl's arch; the bowl's lowest point) was compared and not chosen. Found 2026-12-06 (`tex/round_rule_test_sheet.pdf`, "b and d"): the round rule (o's middle, m = 0) is 8–25 toward the stem from the counter axis; every comparison roman puts the marks below b and d 4–31 toward the stem from o's middle (none on its own counter axis, which is 6–16 away from the stem), and Libertinus's precomposed letters are split (ḍ ḏ on d's counter axis, ḅ ḇ at or past the round rule). Found 2026-12-06, the model the comparison fonts follow (marks above p q and below b d; six romans, 24 cases): halfway between o's middle and the bbox middle (median 4 off, 19/24 within 10), about the ink centroid of the x-height body; the round rule is 13 off (toward the bbox), the bbox middle 7 (Pagella and Gentium use it), the counter axis 25 (always on the side away from the stem), the extreme points 44, the counter extremes 18–19. A bbox with the serifs excused is about the counter axis (26 off). The italics follow no model (best median 16).
+- Approved 2026-12-17 and in the patch (stage 7c), as part of the **rounded letter rule** (proposed 2026-12-06, `tex/rounded_letter_rule_test_sheet.pdf`): for the closed rounded letters (o, b d p q, ɑ ꭤ ɒ; sides by the bowl) the ink centroid of the letter in o's band, taken across the slant. It is the best fit or tied for it on the six comparison fonts (roman b d p q median 4, italic 11; ɑ ɒ 3 and 6), it counts the stem with its real weight, and it needs no o, so it also holds where the bowl is not o's (Libertinus italic b d q; the halfway rule fails there). In roman b d p q it is the same point as the halfway rule. A bowl reconstructed by fitting an ellipse to the letter's outer arc was tested and rejected: it is narrower than o and centred away from the stem, and the fonts centre their marks on neither it nor halfway from it. No lean: the counters' chord-midpoint lines predict tens of units of parting between above and below marks, and the fonts part them by 0 (roman) to 25 (italic). It replaces the counter axis for b d and decides p q above.
+- b d, above and below: the rounded letter rule (ink centroid), 2026-12-17; the curated counter-axis anchors were removed (regular d above: the designer's (218, 645) deleted, `ASCENDER`, which the curated anchor had masked). Above b d takes the same X as below (the comparison fonts follow no convention above b d). Italic ƀ ƃ ƌ ɖ ȡ, curated on their own counter axes before, now take the rule (their own ink centroid; ȡ d's, by the stems' shift); in the other styles ƀ ƃ ƌ ȡ ɖ ɓ ɗ đ inherit from b d through stage 8, and ḅ ḇ ḃ ḍ ḏ ḑ ḓ ḋ ď through stage 9. Before: on the counter axis (midway between the centres of the stem and the bowl's far stroke, median over y 120–320, carried at the style's slant), all four styles, decided 2026-12-01 (`tex/bd_anchor_test_sheet.pdf`): the candidate (bbox middle) takes in the stem. The extremum (the top of the bowl's arch; the bowl's lowest point) was compared and not chosen. Found 2026-12-06 (`tex/round_rule_test_sheet.pdf`, "b and d"): the round rule (o's middle, m = 0) is 8–25 toward the stem from the counter axis; every comparison roman puts the marks below b and d 4–31 toward the stem from o's middle (none on its own counter axis, which is 6–16 away from the stem), and Libertinus's precomposed letters are split (ḍ ḏ on d's counter axis, ḅ ḇ at or past the round rule). Found 2026-12-06, the model the comparison fonts follow (marks above p q and below b d; six romans, 24 cases): halfway between o's middle and the bbox middle (median 4 off, 19/24 within 10), about the ink centroid of the x-height body; the round rule is 13 off (toward the bbox), the bbox middle 7 (Pagella and Gentium use it), the counter axis 25 (always on the side away from the stem), the extreme points 44, the counter extremes 18–19. A bbox with the serifs excused is about the counter axis (26 off). The italics follow no model (best median 16).
 - p q below: decided 2026-11-18 (`TODO.md`): p the metric candidate; q on the stem's axis at the descender. A baseline anchor beside the descender was rejected: the bridge, tilde and macron below overlap the descender unless the anchor is pushed to the bowl's outer edge.
-- p q above: **open**. q's designer anchor was kept on the far-anchor sheet (2026-11-18); p's was kept in italic and semibold italic ("on the x-height reference, over the bowl"); regular p is the designer's, not reviewed; semibold p and q are the metric candidate. They were never compared on the counter axis, which b and d use, though p's and q's x-height body is b's and d's. Findings 2026-12-05, counter axis vs the patch now: regular p +7 vs +1, q −12 vs −8; semibold p +21 vs −8, q −18 vs +12. The round rule (m = 0) is 0 by definition; p's extreme point is +34 (its arch springs from the stem as n's does), the counter's top +6. What other fonts do (2026-12-06, relative to o's middle, per 1000 em; table on the round rule sheet): above, every comparison roman (Gentium Plus, Pagella, STIX Two, Noto Serif, Junicode, Brill) puts the marks 1–32 toward the stem (median about 15), between the round rule and the metric candidate; Libertinus's designer (= Langscitinus) has p 0, q 9 away. Below, no shared convention: at the baseline under the bowl (Gentium, Junicode, Libertinus italic), at the descender between o's middle and the stem (Pagella, STIX), under the stem (Noto; Libertinus regular q), or nearly the round rule (Brill −8, +12).
+- p q above: decided 2026-12-17 by the rounded letter rule (ink centroid), in the patch. Before: q's designer anchor was kept on the far-anchor sheet (2026-11-18); p's was kept in italic and semibold italic ("on the x-height reference, over the bowl"); regular p is the designer's, not reviewed; semibold p and q are the metric candidate. They were never compared on the counter axis, which b and d use, though p's and q's x-height body is b's and d's. Findings 2026-12-05, counter axis vs the patch now: regular p +7 vs +1, q −12 vs −8; semibold p +21 vs −8, q −18 vs +12. The round rule (m = 0) is 0 by definition; p's extreme point is +34 (its arch springs from the stem as n's does), the counter's top +6. What other fonts do (2026-12-06, relative to o's middle, per 1000 em; table on the round rule sheet): above, every comparison roman (Gentium Plus, Pagella, STIX Two, Noto Serif, Junicode, Brill) puts the marks 1–32 toward the stem (median about 15), between the round rule and the metric candidate; Libertinus's designer (= Langscitinus) has p 0, q 9 away. Below, no shared convention: at the baseline under the bowl (Gentium, Junicode, Libertinus italic), at the descender between o's middle and the stem (Pagella, STIX), under the stem (Noto; Libertinus regular q), or nearly the round rule (Brill −8, +12).
 
 <!-- BEGIN GENERATED: bowl and stem -->
 
 **b**
 
-- above, regular, italic, semibold: curated (stage 7). Above and below on the counter axis: midway between the centres of the stem and the bowl's far stroke, median over y 120-320, measured and carried at the style's slant; all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01). the candidate (bbox middle) takes in the stem; ḅ ḇ put the dot and macron below about 25 left of the counter axis in regular, italic and semibold
-  - regular (263, 885): was (279, 885), curated at the top of the arch
-  - italic (442, 890): was (428, 890), the candidate
-  - semibold (268, 885): was (236, 885), the candidate
-- above, semibold italic: curated (stage 7). Above and below on the counter axis: midway between the centres of the stem and the bowl's far stroke, median over y 120-320, measured and carried at the style's slant (less K above, plus 12 below); all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01). the candidate (bbox middle) takes in the stem; ḅ ḇ put the dot and macron below about 25 left of the counter axis in regular, italic and semibold
-  - semibold italic (308, 890): was (290, 890), the candidate
-- below, regular, italic, semibold: curated (stage 7). Above and below on the counter axis: midway between the centres of the stem and the bowl's far stroke, median over y 120-320, measured and carried at the style's slant; all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01). the candidate (bbox middle) takes in the stem; ḅ ḇ put the dot and macron below about 25 left of the counter axis in regular, italic and semibold
-  - regular (263, -110): was (234, -110), the designer's
-  - italic (229, -110): was (214, -110), the designer's
-  - semibold (268, -121): was (236, -121), the candidate (Y kept)
-- below, semibold italic: curated (stage 7). Above and below on the counter axis: midway between the centres of the stem and the bowl's far stroke, median over y 120-320, measured and carried at the style's slant (less K above, plus 12 below); all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01). the candidate (bbox middle) takes in the stem; ḅ ḇ put the dot and macron below about 25 left of the counter axis in regular, italic and semibold
-  - semibold italic (267, -110): was (248, -110), the candidate
+- above, all styles: rounded letter rule, or the peak rule for O C G Q (stage 7c). X by the rounded letter rule
+  - regular (246, 885)
+  - italic (423, 890)
+  - semibold (250, 885)
+  - semibold italic (287, 890)
+- below, all styles: rounded letter rule, or the peak rule for O C G Q (stage 7c). X by the rounded letter rule
+  - regular (246, -110)
+  - italic (211, -110)
+  - semibold (251, -121)
+  - semibold italic (246, -110): the designer's was deleted: regular's anchor, copied
 
 **d**
 
-- above, regular, italic, semibold: curated (stage 7). Above and below on the counter axis: midway between the centres of the stem and the bowl's far stroke, median over y 120-320, measured and carried at the style's slant; all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01). the candidate (bbox middle) takes in the stem; regular's ḍ ḏ put the dot and macron below on the counter axis (235)
-  - regular (235, 885): was (235, 885), curated, the same
-  - italic (408, 890): was (434, 890), the candidate
-  - semibold (244, 885): was (274, 885), the candidate
-- above, semibold italic: curated (stage 7). Above and below on the counter axis: midway between the centres of the stem and the bowl's far stroke, median over y 120-320, measured and carried at the style's slant (less K above, plus 12 below); all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01). the candidate (bbox middle) takes in the stem; regular's ḍ ḏ put the dot and macron below on the counter axis (235)
-  - semibold italic (275, 890): was (309, 890), the candidate
-- below, regular, italic, semibold: curated (stage 7). Above and below on the counter axis: midway between the centres of the stem and the bowl's far stroke, median over y 120-320, measured and carried at the style's slant; all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01). the candidate (bbox middle) takes in the stem; regular's ḍ ḏ put the dot and macron below on the counter axis (235)
-  - regular (235, -110): was (235, -110), curated, the same; the designer's was (221, -110)
-  - italic (195, -110): was (221, -110), the designer's
-  - semibold (244, -110): was (274, -110), the candidate
-- below, semibold italic: curated (stage 7). Above and below on the counter axis: midway between the centres of the stem and the bowl's far stroke, median over y 120-320, measured and carried at the style's slant (less K above, plus 12 below); all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01). the candidate (bbox middle) takes in the stem; regular's ḍ ḏ put the dot and macron below on the counter axis (235)
-  - semibold italic (233, -110): was (221, -110), the designer's (regular's copy)
+- above, all styles: rounded letter rule, or the peak rule for O C G Q (stage 7c). X by the rounded letter rule
+  - regular (258, 885): the designer's was deleted: ascender reference preferred
+  - italic (440, 890): the designer's was deleted: ascender reference preferred
+  - semibold (267, 885)
+  - semibold italic (305, 890): the designer's was deleted: ascender reference preferred
+- below, all styles: rounded letter rule, or the peak rule for O C G Q (stage 7c). X by the rounded letter rule
+  - regular (258, -110)
+  - italic (229, -110)
+  - semibold (268, -110)
+  - semibold italic (264, -110)
 
 **p**
 
-- above, regular: designer, Y snapped to the reference (stage 5). Not reviewed
-  - regular (271, 645)
-- above, italic, semibold italic: designer, Y snapped to the reference (stage 5). The designer's, kept: on the x-height reference, over the bowl
-  - italic (411, 645)
-  - semibold italic (271, 645)
-- above, semibold: metric candidate (stage 6). No designer anchor
-  - semibold (254, 645)
+- above, all styles: rounded letter rule, or the peak rule for O C G Q (stage 7c). X by the rounded letter rule
+  - regular (253, 645)
+  - italic (383, 645)
+  - semibold (260, 645)
+  - semibold italic (244, 645)
 - below, regular, semibold italic: metric candidate (stage 6). The designer's was deleted: under neither the stem nor the letter's middle
   - regular (242, -319)
   - semibold italic (216, -319)
@@ -124,13 +108,11 @@ Rejected: the designer's o anchors (left of the middle; regular also tilted with
 
 **q**
 
-- above, regular, italic: designer. Not reviewed
-  - regular (238, 645)
-  - italic (369, 645)
-- above, semibold: metric candidate (stage 6). No designer anchor
-  - semibold (273, 645)
-- above, semibold italic: designer. The designer's, kept: reviewed by eye; marks look right
-  - semibold italic (238, 645)
+- above, all styles: rounded letter rule, or the peak rule for O C G Q (stage 7c). X by the rounded letter rule
+  - regular (252, 645)
+  - italic (385, 645)
+  - semibold (261, 645)
+  - semibold italic (255, 645)
 - below, regular: curated (stage 7). Below at the descender, on the stem's axis (385.5)
   - regular (386, -319)
 - below, italic: curated (stage 7). Below at the descender reference, under the stem (2026-11-07), as regular's curated q (386, -319). Fonts with the anchor at descender depth centre it on the stem (Noto Serif, DejaVu Serif, Libertinus regular patch and semibold italic designer); those that centre under the bowl (Gentium, Charis, Andika, Pagella, Junicode, the designer's (169, -110)) put it at the baseline. The candidate (178, -319) at the lane midline is under neither. X: stem axis (368 at y 0) + Y tan 12.
@@ -486,7 +468,8 @@ Not yet written.
 ## Round capitals: O C G Q
 
 - Q above: the metric candidate, which is O's anchor (Q's bowl is O's), decided 2026-11-18 on the far-anchor sheet.
-- O C G above: **open**. Findings 2026-12-05, composed with the `.cap` marks, vs the precomposed capitals:
+- O C G Q, above and below: the **peak rule**, approved 2026-12-17 and in the patch (stage 7c; `tex/round_capitals_test_sheet.pdf`). Italic O's curated (493, 850) was removed (the rule gives 494); Ø Ɵ Ƈ Ȼ Ɠ Ǥ and the precomposed letters inherit through stages 8 and 9. O's middle is O's bbox middle across the slant (de-slanted about half the cap height, not the advance lane); in C and G, the middle of a copy of O set against the letter's left edge. The peak is the x of the outline's highest (above) or lowest (below) point, across the slant; it is within 2–8 units of the on-curve extreme point. Halfway to O's counter peaks was tested and rejected: the counter slants more than the outline (O's counter top −20 regular, −23 italic), and it fits the designer's own placements worse (above 17 off in total vs 12; below Ọ +9, +11 vs −1, +2); only italic O is closer. The rounded letter rule does not carry over (C's halfway point is 10–28 left of where every comparison roman puts C's marks). Recommended, revised 2026-12-17: the **peak rule**, halfway between O's middle and the letter's peak (its highest point for above, its lowest for below, across the slant); Q takes O's. It reproduces the designer's own placements: regular O −3 vs Ô… −4, C +5 vs +4, G +14 vs +12, italic O −7 vs −15; it carries the humanist stress (O's top is left of its middle, C's and G's tops rise toward the terminal). Only regular O C G and italic O are the designer's own placements: in the SFDs semibold reuses regular's accent offsets (9 of 12) with its own accents, and italic reuses them for Ĉ Č Ĝ, so the precomposed medians of semibold O C and semibold italic G are copies (they differ from the peak rule by 12, 12, 23). The designer's anchors on O C G Q are not a consistent set: regular's composed anchors disagree with regular's precomposed letters (O by 12, C by 16), italic O and Q differ by 17 above, italic C and G below sit at +27, +44; semibold has almost none, semibold italic copies regular's coordinates. Alternative, the first proposal: Above: O, C and G take the median of the symmetric accents of their precomposed letters (O: Ô Õ Ö Ō Ŏ Ǒ Ȯ Ȏ; C: Ĉ Ċ Č; G: Ĝ Ğ Ġ Ǧ Ḡ); Q takes O's. Below: O takes Ọ's dot; C and Q take O's; G takes its above X, carried at the slant (as 5 of 6 comparison romans); Ģ's comma is not evidence. Semibold italic's Ọ (+31) and Ĉ Ċ Č (spread 57) disagree with the other styles, so there the style takes the median of the other three (cross-style consistency). Findings: the designer follows O's humanist stress in O only (Ô… −4 to −15 from O's middle, near the counter's top extreme −13 to −21 in three styles; Ộ parts its circumflex and dot by 6 to 35; lowercase ộ does not part, nor do the comparison romans); C's accents sit at O's middle, G's 12–24 right of it, as in every comparison roman (8–36); no box or outline model gives G's offset.
+- O C G above, earlier findings 2026-12-05, composed with the `.cap` marks, vs the precomposed capitals:
   - C: the precomposed Ĉ Č put the accent at O's middle (regular +2 to +6, italic 0 to +3, semibold −5 to −8, semibold italic +14 to +27): unlike lowercase ĉ (−26), the designer's capital C has no shift toward the bowl. Composed now: regular −12, italic −6 to +3, semibold −30 (the metric candidate), semibold italic −38 (the designer's): 25 to 50 left of the precomposed letters in the semibold styles.
   - O: composed now regular −16 (the designer's) vs precomposed −4; italic −13 to −4 (curated) vs −23 to −7; semibold −2 vs −18 to −12; semibold italic −3 vs −13 to −1.
   - G: the precomposed letters put the accent right of O's middle (regular 0 to +13, up to +45 in semibold italic); composed semibold italic −8.
@@ -495,66 +478,55 @@ Not yet written.
 
 **O**
 
-- above, regular: designer. Not reviewed
-  - regular (335, 850)
-- above, italic: curated (stage 7). No comment
-  - italic (493, 850)
-- above, semibold: designer, Y snapped to the reference (stage 5). Not reviewed
-  - semibold (363, 850)
-- above, semibold italic: metric candidate (stage 6). The designer's was deleted: regular's anchor, copied
-  - semibold italic (390, 850)
-- below, regular, semibold italic: designer. Not reviewed
-  - regular (350, -110)
-  - semibold italic (350, -110)
-- below, italic: designer, Y snapped to the reference (stage 5). Not reviewed
-  - italic (310, -110)
-- below, semibold: metric candidate (stage 6). No designer anchor
-  - semibold (366, -110)
+- above, all styles: rounded letter rule, or the peak rule for O C G Q (stage 7c). X by the peak rule
+  - regular (347, 850)
+  - italic (494, 850)
+  - semibold (364, 850)
+  - semibold italic (388, 850): the designer's was deleted: regular's anchor, copied
+- below, all styles: rounded letter rule, or the peak rule for O C G Q (stage 7c). X by the peak rule
+  - regular (351, -110)
+  - italic (308, -110)
+  - semibold (365, -110)
+  - semibold italic (363, -110)
 
 **C**
 
-- above, regular, italic, semibold italic: designer. Not reviewed
-  - regular (340, 850)
-  - italic (500, 850)
-  - semibold italic (340, 850)
-- above, semibold: metric candidate (stage 6). No designer anchor
-  - semibold (332, 850)
-- below, regular, italic, semibold italic: designer. Not reviewed
-  - regular (363, -110)
-  - italic (333, -110)
-  - semibold italic (363, -110)
-- below, semibold: metric candidate (stage 6). No designer anchor
-  - semibold (332, -110)
+- above, all styles: rounded letter rule, or the peak rule for O C G Q (stage 7c). X by the peak rule
+  - regular (354, 850)
+  - italic (501, 850)
+  - semibold (367, 850)
+  - semibold italic (370, 850)
+- below, all styles: rounded letter rule, or the peak rule for O C G Q (stage 7c). X by the peak rule
+  - regular (354, -110)
+  - italic (312, -110)
+  - semibold (367, -110)
+  - semibold italic (345, -110)
 
 **G**
 
-- above, regular, italic, semibold italic: designer. Not reviewed
-  - regular (365, 850)
-  - italic (513, 850)
-  - semibold italic (365, 850)
-- above, semibold: designer, Y snapped to the reference (stage 5). Not reviewed
-  - semibold (385, 850)
-- below, regular, italic, semibold italic: designer. Not reviewed
-  - regular (367, -110)
-  - italic (345, -110)
-  - semibold italic (367, -110)
-- below, semibold: metric candidate (stage 6). No designer anchor
-  - semibold (368, -110)
+- above, all styles: rounded letter rule, or the peak rule for O C G Q (stage 7c). X by the peak rule
+  - regular (364, 850)
+  - italic (508, 850)
+  - semibold (370, 850)
+  - semibold italic (373, 850)
+- below, all styles: rounded letter rule, or the peak rule for O C G Q (stage 7c). X by the peak rule
+  - regular (352, -110)
+  - italic (317, -110)
+  - semibold (372, -110)
+  - semibold italic (349, -110)
 
 **Q**
 
-- above, regular, italic: designer. Not reviewed
-  - regular (348, 850)
-  - italic (498, 850)
-- above, semibold: designer, Y snapped to the reference (stage 5). Not reviewed
-  - semibold (363, 850)
-- above, semibold italic: metric candidate (stage 6). The designer's was deleted: regular's anchor, copied
-  - semibold italic (390, 850)
-- below, all styles: metric candidate (stage 6). No designer anchor
-  - regular (359, -294)
-  - italic (272, -294)
-  - semibold (366, -319)
-  - semibold italic (314, -319)
+- above, all styles: rounded letter rule, or the peak rule for O C G Q (stage 7c). X by the peak rule
+  - regular (347, 850)
+  - italic (494, 850)
+  - semibold (364, 850)
+  - semibold italic (388, 850): the designer's was deleted: regular's anchor, copied
+- below, all styles: rounded letter rule, or the peak rule for O C G Q (stage 7c). X by the peak rule
+  - regular (351, -294)
+  - italic (269, -294)
+  - semibold (365, -319)
+  - semibold italic (321, -319)
 
 <!-- END GENERATED: round capitals -->
 

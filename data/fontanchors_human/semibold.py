@@ -25,19 +25,6 @@ anchors = {
         0x0061: {  # a
             0: (226, 645),  # above: median of the precomposed â ã ä å ā ă ǎ ȃ ȧ (218-231), where each combining mark lands as in the precomposed letter; was (219, 645), x scaled from regular, 7 left (2026-12-03)
         },
-        0x0062: {  # b: above and below on the counter axis: midway between the centres of the stem and the bowl's far stroke, median over y 120-320, measured and carried at the style's slant; all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01).
-                   # the candidate (bbox middle) takes in the stem; ḅ ḇ put the dot and macron below about 25 left of the counter axis in regular, italic and semibold
-            0: (268, 885),  # was (236, 885), the candidate
-            2: (268, -121),  # was (236, -121), the candidate (Y kept)
-        },
-        0x0064: {  # d: above and below on the counter axis: midway between the centres of the stem and the bowl's far stroke, median over y 120-320, measured and carried at the style's slant; all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01).
-                   # the candidate (bbox middle) takes in the stem; regular's ḍ ḏ put the dot and macron below on the counter axis (235)
-            0: (244, 885),  # was (274, 885), the candidate
-            2: (244, -110),  # was (274, -110), the candidate
-        },
-        0x0065: {  # e
-            0: (241, 645),  # above: median of the precomposed ê ë ē ĕ ė ě ȇ ẽ (236-244), where each combining mark lands as in the precomposed letter; was (249, 645), x of ymax, 8 right; no designer anchor (2026-12-03)
-        },
         0x0066: {  # f
             0: (268, 885),  # above: the counter apex, the highest point of the underside of the upper arch, right of the stem, carried to the anchor's height at the style's slant; equals ḟ's dot (266); was (226, 885), the candidate (tex/f_anchor_test_sheet.pdf, 2026-12-03)
             2: (154, -110),  # below: on the stem's midline, as in the comparison fonts' roman f; was (226, -110), the candidate, 70 right of the stem (tex/f_anchor_test_sheet.pdf, 2026-12-03)
@@ -106,14 +93,6 @@ anchors = {
         0x01B5: { # Z stroke
             0: (316, 850), # Z
             2: (316, -110) # Z
-        },
-        0x0251: { # ɑ: above at the centre from the bowl's outer edge to the stem's outer edge (2026-11-07), as regular's
-                  # designer ɑ (228 on 230) and d; the candidate (276) is pulled right by the stem's foot
-            0: (238, 645),
-            2: (237, -110),  # below under the lowest point of the bowl, as ə (2026-11-07)
-        },
-        0x0258: { # ɘ reversed e
-            2: (212, -110),  # below under the lowest point of the bowl, as ə (2026-11-07)
         },
         0x025A: { # ɚ schwa with hook
             2: (199, -110),  # below under the lowest point of the bowl, as ə (2026-11-07)

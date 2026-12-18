@@ -31,16 +31,6 @@ anchors = {
             0: (291, 850), # on the bisector of the upper arms, as italic V, U, Y (2026-11-07): shaped marks land on it
             2: (277, -110) # italic lane
         },
-        0x0062: {  # b: above and below on the counter axis: midway between the centres of the stem and the bowl's far stroke, median over y 120-320, measured and carried at the style's slant (less K above, plus 12 below); all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01).
-                   # the candidate (bbox middle) takes in the stem; ḅ ḇ put the dot and macron below about 25 left of the counter axis in regular, italic and semibold
-            0: (308, 890),  # was (290, 890), the candidate
-            2: (267, -110),  # was (248, -110), the candidate
-        },
-        0x0064: {  # d: above and below on the counter axis: midway between the centres of the stem and the bowl's far stroke, median over y 120-320, measured and carried at the style's slant (less K above, plus 12 below); all four styles curated so (tex/bd_anchor_test_sheet.pdf, 2026-12-01).
-                   # the candidate (bbox middle) takes in the stem; regular's ḍ ḏ put the dot and macron below on the counter axis (235)
-            0: (275, 890),  # was (309, 890), the candidate
-            2: (233, -110),  # was (221, -110), the designer's (regular's copy)
-        },
         0x0066: { # f
             0: (300, 890),  # above: the counter apex, the highest point of the underside of the upper arch, right of the stem, carried to the anchor's height at the style's slant, less K; was (216, 890), the candidate; ḟ's dot implies 275 (tex/f_anchor_test_sheet.pdf, 2026-12-03)
             2: (14, -319),  # below: the counter apex, the lowest point of the lower hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, plus 12 (K below); was (62, -319) (tex/f_anchor_test_sheet.pdf, 2026-12-03)
@@ -144,15 +134,6 @@ anchors = {
         },
         0x0237: { # ȷ dotless j: above on the stem's midline, as j (2026-11-07): j takes this dotless form before nearly every above mark, less K = 150; the designer's (140, 645) was regular's, 31 left
             0: (150, 645),  # 2026-11-12: X on the axis of the dot of j (stem-axis rule, stage 7b, which sets it over this value), was 171
-        },
-        0x0251: { # ɑ alpha
-            2: (225, -110),  # below under the lowest point of the bowl, as ə (2026-11-07), plus 12 (K below)
-        },
-        0x0258: { # ɘ reversed e
-            2: (201, -110),  # below under the lowest point of the bowl, as ə (2026-11-07), plus 12 (K below)
-        },
-        0x0259: { # schwa
-            2: (186, -110), # mark axis through the centre of the bottom of the bowl, - K (candidate 227 was 41 right)
         },
         0x025A: { # ɚ schwa with hook
             2: (188, -110),  # below under the lowest point of the bowl, as ə (2026-11-07), plus 12 (K below)

@@ -166,7 +166,7 @@ def make_fontmetrics_table(bases: list[str]) -> str:
                     have_cell = bold(have_cell)
                 elif owner == "heuristic" and want_cell == xy_cell(*xy):
                     want_cell = bold(want_cell)
-                elif owner in ("curated", "stem"):
+                elif owner in ("curated", "stem", "rounded"):
                     final_cell = bold(xy_cell(*xy))
                 elif (owner == "normalized" and anchor and cand
                       and round(anchor[0]) == xy[0] and round(cand[1]) == xy[1]):

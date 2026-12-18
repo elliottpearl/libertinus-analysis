@@ -4,6 +4,9 @@ Test sheet for the round rule (the above and below anchors of letters drawn from
 tex/round_rule_test_sheet.tex, run by run_round_rule_sheet.py after run_patch_font.py. It replaces
 the c, e, o sheet and its consequences sheet (2026-12-04).
 
+Overridden 2026-12-17 by the rounded letter rule (rounded_letter_rule_sheet.py: ink centroid for the closed
+rounded letters, halfway rule for the open ones, no lean); kept as a record.
+
 The round rule, for a letter drawn from o's bowl:
     o       above and below at its bbox middle (o's counter axis, within a unit or two);
     others  o is placed against the side of the letter that is o's bowl (the side where o's outline,
@@ -853,7 +856,8 @@ def write_round_rule_sheet():
     for v, suffix in VARIANTS.items():
         L.append(fam_line({"round": r"\FRound", "ca": r"\FCa", "cand": r"\FCand", "ext": r"\FExt", "extin": r"\FExtIn", "extmean": r"\FExtMean"}[v], suffix))
     L.append(rf"""\begin{{document}}
-\section*{{The round rule}}
+\section*{{The round rule (overridden)}}
+\fbox{{\parbox{{0.97\textwidth}}{{\textbf{{Overridden (2026-12-17).}} The round rule (decided 2026-12-04, never in the patch) is superseded by the rounded letter rule (\texttt{{rounded\_letter\_rule\_test\_sheet.pdf}}, approved and in the patch 2026-12-17): the ink centroid for the closed rounded letters, the halfway rule (the round rule with m = (W\textsubscript{{o}} − W)/4 instead of 10) for the open ones, and no lean. This sheet is kept as a record of the round rule and its comparisons.}}}}\par\medskip
 \textbf{{\color{{rec}}The rule.}} Some letters are o's bowl, or o's bowl opened or flattened on one side: c and e are o with the right side cut open, and \char"0254\ \char"0259\ \char"01DD\ \char"0258\ (open o, schwa, turned e, reversed e) are the same turned or reversed, with the bowl on the right. Their marks are placed from o:
 \begin{{itemize}}\setlength{{\itemsep}}{{0pt}}
 \item \textbf{{o}}: above and below at its bbox middle, the same X for both. o is symmetric, so this is also its counter axis, the line midway between its two strokes (the two differ by {ca_o}).

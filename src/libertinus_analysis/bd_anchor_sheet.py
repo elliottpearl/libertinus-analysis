@@ -1,6 +1,8 @@
 # bd_anchor_sheet.py
 """
-Status: resolved, no open issues (2026-12-03); kept as the record of the decisions.
+Status: overridden 2026-12-17 by the rounded letter rule (rounded_letter_rule_test_sheet.pdf, stage 7c); the PDF
+keeps the patch of 2026-12-03, with a status page in front (added 2026-12-17). Resolved 2026-12-03, kept as the
+record of the decisions.
 
 Test sheet for the above and below anchors of b and d: tex/bd_anchor_test_sheet.tex,
 run by run_bd_anchor_sheet.py after run_patch_font.py.

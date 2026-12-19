@@ -2569,15 +2569,23 @@ In this case only the base glyph is shown.
 
 \newpage
 \section*{Capital alternates}
+\enlargethispage{\baselineskip}
 
-A capital alternate (\verb|grave.cap|, \verb|acute.cap|, \ldots) is a form of an above-mark that sits lower over a capital, 
+A capital alternate (\verb|grave.cap|, \verb|acute.cap|, \ldots) is a form of an above-mark, usually flatter, that sits lower over a tall letter, 
 as the accents of the designer's precomposed capitals do.
-The patch changes them, and the capitals' anchors, as follows.
+The patched fonts use them after capitals and, for eleven of the twelve marks, after lowercase letters with an ascender (b d f h k l \ldots).
+The patch changes the alternates, and the capitals' anchors, as follows.
 \begin{itemize}
 \item \textbf{Substitution.} The original fonts substitute four capital alternates (grave, acute, circumflex, breve).
 The patched fonts substitute twelve, after every capital: grave, acute, circumflex, tilde, breve, dot above, dieresis, 
 hook above, double acute, caron, double grave and inverted breve.
-The other above-marks have no capital form and attach with their own anchors; the ring above and the vertical lines above have none by decision.
+\item \textbf{Letters with an ascender.} After a lowercase Latin or IPA letter with a full ascender, the patched fonts substitute eleven of the twelve.
+An ordinary accent there rises to about 900, well above the capitals' accents; the alternate ends at about 850, and is usually closer to the letter.
+This is what the designer drew in ĺ (every style) and ĥ (all but regular), and what Brill, STIX Two and TeX Gyre Pagella do in composed text.
+The dot above is an exception on b d h k þ and a few others, where it keeps its ordinary form and is set beside the ascender (``Dots'').
+The hook above always keeps its ordinary form: its capital form would come within 3--8 units of the ascender.
+The letters i, j and t, which are lower, are not included, nor are the glottal and pharyngeal letters (ʔ ʕ \ldots), which are undecided.
+\item \textbf{Marks without an alternate.} The other above-marks have no capital form and attach with their own anchors; the ring above and the vertical lines above have none by decision.
 \item \textbf{New forms.} The patch adds the dot above's capital form in italic and semibold italic, and the tilde's in every style 
 (for Guarani G̃, which has no precomposed form), taken from the designer's precomposed capitals.
 \item \textbf{Mark anchors.} Each capital alternate's anchor is set from the designer's precomposed capitals A--Z, so that a composed capital matches them:
@@ -2586,6 +2594,7 @@ its height from the median height of the accent there, and its horizontal positi
 In italic, eight of them are curated instead.
 Composed capitals match the precomposed ones in height (median difference 0), and horizontally within a median of 2--30 units.
 \item \textbf{Capital anchors.} Every capital's above-anchor is at the capital reference, 850; the designer's semibold capitals, near 805, are moved there.
+The letters with an ascender keep their own, higher reference (885, or 890 in the italics).
 Beyond that, a capital A--Z keeps the designer's anchor, gets the heuristic candidate where the designer's was missing or bad, the stem's axis (I, T), 
 or a curated anchor (a few per style).
 Derived capitals (Ð, Ø, Ł, \ldots) inherit their base letter's anchors, as described in the next section, 
@@ -2593,6 +2602,19 @@ and precomposed capitals inherit theirs as described in ``Precomposed characters
 \end{itemize}
 The detail (method, the comparison with the precomposed capitals per mark and style, the curated anchors, and who set each A--Z anchor) is in \verb|CAPITAL-ALTERNATES.md|.
 
+The alternates after letters with an ascender, with the substitution off (upper line) and on (lower line):
+
+\begin{center}
+\newcommand{\ascsample}{b\char"0302\relax\ d\char"0301\relax\ f\char"0303\relax\ h\char"0301\relax\ k\char"0302\relax\ l\char"0303\relax\ l\char"0329\char"0301\relax\ ɓ\char"0301\relax\ ɗ\char"0302\relax\ ɬ\char"030C\relax\ ʃ\char"0300\relax\ ß\char"0308\relax\ \ ĺ\ \ H\char"0301\relax}
+\begin{tabular}{ll}
+off & {\LibertinusSerifPatch\addfontfeatures{RawFeature=-ccmp}\LARGE\ascsample\quad\itshape\ascsample}\\[1pt]
+on & {\LibertinusSerifPatch\LARGE\ascsample\quad\itshape\ascsample}\\[1pt]
+off & {\LibertinusSerifPatch\addfontfeatures{RawFeature=-ccmp}\bfseries\LARGE\ascsample\quad\itshape\ascsample}\\[1pt]
+on & {\LibertinusSerifPatch\bfseries\LARGE\ascsample\quad\itshape\ascsample}\\
+\end{tabular}
+\end{center}
+
+\subsection*{Capitals}
 The grids show the twelve marks on every Latin and IPA capital that takes the capital alternates: A--Z, Æ, Œ, Ð, Ø, Đ, Ħ, Ł, the IPA and African capitals,
 and the precomposed capitals with a cedilla, ogonek, horn or below-mark (Ç Ą Ę Į Ų Ư Ḍ Ẹ Ọ \ldots; so that, e.g., Lithuanian Ą́ and Yoruba Ẹ́ take the capital acute like Á and É).
 Blue cells are precomposed glyphs, which the shaper substitutes for base\,+\,mark wherever the font has one, so they do not use the capital alternates.
@@ -2600,6 +2622,16 @@ Black cells are composed: in the patched fonts, the base with the capital altern
 the base with the alternate only for the grave, acute, circumflex and breve, and otherwise with the ordinary mark.
 
 \input{input/cap_alt.tex}
+
+\newpage
+\subsection*{Letters with an ascender}
+The same twelve marks on every letter after which the patched fonts substitute the alternates.
+Black cells are composed, with the alternate in the patched fonts except for the hook above, and the dot above where it is set beside the ascender.
+Blue cells are precomposed glyphs, drawn by the designer and not affected by the substitution. 
+In ḱ ǩ ȟ ḧ, and in regular ĥ, the accent is still beside the ascender; redrawing them is decided but not yet done 
+(\verb|precomposed_redraw_sheet.pdf|).
+
+\input{input/cap_alt_ascenders.tex}
 
 \newpage
 \section*{Derived letters}

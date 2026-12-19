@@ -16,6 +16,18 @@ The other above marks have no capital form and attach with their own anchors. Th
 
 `@capitals` lists A–Z, Æ, Œ, Ð, Ø, Đ, Ħ, Ł, the IPA and African capitals, the Greek and Cyrillic capitals, and the 59 precomposed capitals with a cedilla, ogonek, horn or below mark that stage 9 gives an above anchor (Ç Ą Ę Į Ų Ư Ḍ Ẹ Ọ …; added 2026-11-08, so that, e.g., Lithuanian Ą́ and Yoruba Ẹ́ take the capital acute like Á and É).
 
+## After letters with an ascender (2026-12-19)
+
+Ten of the twelve alternates, and on some letters the dot above, are also substituted after the lowercase letters listed in `@ascenders` of `data/fea/{style}/ccmp.fea` (lookup `ccmp_ascender_accents`): b d f h k l ß þ ð, the long s, the barred, hooked and tailed letters built on them, the tall IPA letters (ʃ ʄ ʆ ɧ ɮ ɺ ɸ β θ ɠ ʠ …) and the precomposed letters with a mark below (ḅ ḍ ḥ ḳ ḷ ẖ …). They are the letters whose above anchor is at the ascender reference (885; 890 in the italics) or a little above it. `BASE_ASCENDER` in `ipa_unicode.py` mirrors the list for the report's grid.
+
+- **Why.** The ordinary accent on an ascender rises to about 900 and stands above the line of the capitals' accents. The designer used `acute.cap` on ĺ in every style and `circumflex.cap` on ĥ in all but regular. Brill and STIX Two substitute capital forms after the same kinds of letters, Pagella after b d h k l; Gentium Plus, Junicode and Noto Serif do not. None does it after i j p t ŧ.
+- **Gaps.** From the box of h to the mark, the acute goes from 46–58 to 35–40, the circumflex from 34–49 to 27–33, the caron from 40–49 to 34–39, the tilde from 56–69 to 23–40. Measured between the outlines, no letter and mark comes closer than 17 (regular ƥ, double grave); on O the same marks come within 26–31. The alternates lower the accents; they do not add clearance. Over the derived letters with an ascender the median gap shrinks for nearly every mark (regular acute 68 → 55, tilde 62 → 33). The exception is the double acute, the tightest ordinary mark, which gains in most letters (semibold 15 → 28).
+- **Dot above, on some letters** (2026-12-20). `dotaccent.cap` is substituted only after the letters of `@ascenders_dot`: f l ß ð đ ħ ſ ƀ ɓ ƙ ƥ ƭ ɦ ɫ ɬ ɮ ʃ β θ …. The others (b d h k þ ɗ ɠ ʠ ⱨ ⱪ ȡ ɖ, and ḅ ḍ ḥ …) have a dot anchor in the dot lookup (stage 9b), which sets U+0307 beside the ascender at ȧ's height and does not know `dotaccent.cap`; there the ordinary dot stays. **A letter added to `DOT_ABOVE` in `data/dot_letters.py` must leave `@ascenders_dot` in the four `ccmp.fea` files**, else its dot jumps above the ascender. Composed f + dot is now near the designer's ḟ; bottom of the dot, ḟ / ordinary / capital form: regular 755 / 773 / 737, italic 736 / 778 / 740, semibold 723 / 767 / 723, semibold italic 725 / 773 / 730.
+- **Not the hook above.** Its capital form would come within 3–8 of the ascender.
+- **Not ʔ ʕ ʖ ʡ ʢ**, whose above anchor is at the capital reference: undecided, as for `@capitals`. Not i j t ŧ (lower anchors).
+- A mark below between the letter and the accent (l̩̂) does not block the substitution.
+- The precomposed letters are not affected; with them, ĺ differs from composed l + `acute.cap` by at most 13 units. ḱ ǩ ȟ ḧ and regular ĥ, whose accents are beside the ascender, are to be redrawn (`TODO.md`, "Redraw the precomposed letters on h and k").
+
 ## Mark anchors of the capital alternates (stage 4)
 
 The mark anchor of each capital alternate is set from the designer's precomposed capitals A–Z. The mark's outline is found in each precomposed glyph that is a capital plus that mark, which gives how far the designer moved it there.

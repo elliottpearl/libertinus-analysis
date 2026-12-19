@@ -31,6 +31,8 @@
 # Lists of codepoints; exclusions as {codepoint: (styles or None, reason)},
 # None meaning every style.
 
+# A letter with an ascender added here (and its derived and precomposed letters) must be removed from
+# @ascenders_dot in data/fea/{style}/ccmp.fea, which gives the others the capital dot, dotaccent.cap.
 DOT_ABOVE = [
     0x0062,  # b  (ḃ)
     0x0064,  # d  (ḋ)

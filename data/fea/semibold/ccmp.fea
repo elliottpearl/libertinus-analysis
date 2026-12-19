@@ -102,6 +102,43 @@ feature ccmp {
   } ccmp_dotless;
   sub @capitals @accents' lookup ccmp_cap_accents;
 
+  # Letters with a full ascender (2026-12-19): the above marks take their flatter capital forms after them too,
+  # as on the designer's own ĺ and ĥ, and as in Brill, STIX Two and TeX Gyre Pagella. The list is the lowercase
+  # Latin and IPA letters whose above anchor is at the ascender reference (885 or 890), or a little above it:
+  # bdfhklßþðđħķļŀłſƀƃƌƒƙƚƥƭȡȴɓɖɗɠɦɧɫɬɭɮɸɺʃʄʆʎʠβθꝥḅḇḍḏḑḓḥḩḫḳḵḷḻḽẖẜẝⱡⱨⱪỻ
+  # Not i j t (lower anchors), nor ʔ ʕ ʖ ʡ ʢ (undecided, as for @capitals).
+  @ascenders = [
+    b d f h k l germandbls thorn eth dcroat hbar uni0137 uni013C ldot lslash
+    longs uni0180 uni0183 uni018C florin uni0199 uni019A uni01A5 uni01AD
+    uni0221 uni0234 uni0253 uni0256 uni0257 uni0260 uni0266 uni0267 uni026B
+    uni026C uni026D uni026E uni0278 uni027A uni0283 uni0284 uni0286 uni028E
+    uni02A0 beta theta uniA765 uni1E05 uni1E07 uni1E0D uni1E0F uni1E11
+    uni1E13 uni1E25 uni1E29 uni1E2B uni1E33 uni1E35 uni1E37 uni1E3B uni1E3D
+    uni1E96 uni1E9C uni1E9D uni2C61 uni2C68 uni2C6A uni1EFB
+  ];
+  # Ten of the twelve marks. Not the hook above: its capital form would come within 3-8 of the ascender.
+  # The dot above has its own class, @ascenders_dot, below.
+  @ascender_accents = [
+    acutecomb gravecomb uni0302 tildecomb uni0306 uni0308 uni030B uni030C uni030F uni0311
+  ];
+  # The dot above takes its capital form only after the ascender letters that have no dot anchor in the dot
+  # lookup (stage 9b, data/dot_letters.py): on the others (b d h k ...) uni0307 sits beside the ascender, and
+  # dotaccent.cap, which that lookup does not know, would jump above it. A letter added to DOT_ABOVE leaves this list.
+  # flßðđħļŀłſƀƃƌƒƙƚƥƭȴɓɦɧɫɬɭɮɸɺʃʄʆʎβθꝥḷḻḽẜẝⱡỻ
+  @ascenders_dot = [
+    f l germandbls eth dcroat hbar uni013C ldot lslash longs uni0180 uni0183
+    uni018C florin uni0199 uni019A uni01A5 uni01AD uni0234 uni0253 uni0266
+    uni0267 uni026B uni026C uni026D uni026E uni0278 uni027A uni0283 uni0284
+    uni0286 uni028E beta theta uniA765 uni1E37 uni1E3B uni1E3D uni1E9C
+    uni1E9D uni2C61 uni1EFB
+  ];
+  # Marks not in @accents, such as a syllabic line below (l̩ + U+0302), are skipped, as in ccmp_dotless.
+  lookup ccmp_ascender_accents {
+    lookupflag UseMarkFilteringSet @accents;
+    sub @ascenders @ascender_accents' lookup ccmp_cap_accents;
+    sub @ascenders_dot uni0307' lookup ccmp_cap_accents;
+  } ccmp_ascender_accents;
+
 } ccmp;
 
 # Hebrew

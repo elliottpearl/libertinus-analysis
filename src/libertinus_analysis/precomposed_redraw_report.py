@@ -31,18 +31,24 @@ stack the precomposed glyph's gap between the two accents and the second
 accent's horizontal offset are given; a negative gap (the second accent beside
 the first) marks a stack like the designer's.
 
+The sheet opens with the letters decided for redrawing
+(data/precomposed_redraw.py), drawn from the test fonts that
+precomposed_redraw.py builds.
+
 Written to tex/precomposed_redraw_sheet.tex, with the method and every list. Read
 from the patched fonts: run run_patch_font.py first.
 """
 
 import math
 import unicodedata
+from io import BytesIO
 
 import uharfbuzz as hb
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.ttLib import TTFont
 
 from data.precomposed_designer_stacks import DESIGNER_STACKS
+from data.precomposed_redraw import REDRAW
 from .config import ROOT, TEX_DIR
 from .font_context import FONTS, extract_mark_attachment_data
 from .font_patching_capmarks import _contours
@@ -158,8 +164,18 @@ def _find_all(mark, whole):
     return found
 
 
+# Ordinary accent -> capital form, where the names differ by more than ".cap"
+# (lookup ccmp_cap_accents in data/fea/{style}/ccmp.fea).
+CAP_FORM = {"acutecomb": "acute.cap", "gravecomb": "grave.cap", "uni0302": "circumflex.cap",
+            "uni0306": "breve.cap", "uni0307": "dotaccent.cap", "uni0308": "dieresis.cap",
+            "uni030B": "hungarumlaut.cap", "uni030C": "caron.cap"}
+ORDINARY_FORM = {cap: name for name, cap in CAP_FORM.items()}
+
+
 def _other_form(name):
-    return name[:-4] if name.endswith(".cap") else name + ".cap"
+    if name.endswith(".cap"):
+        return ORDINARY_FORM.get(name, name[:-4])
+    return CAP_FORM.get(name, name + ".cap")
 
 
 # ------------------------------------------------------------
@@ -182,14 +198,20 @@ class Result:
 
 
 class Style:
-    def __init__(self, style_key):
+    def __init__(self, style_key, ttfont=None):
+        """The style's patched font, or `ttfont` (a patched font in memory)."""
         self.key = style_key
         path = FONTS[f"{style_key}_patch"]["path"]
-        self.ttfont = TTFont(path)
+        if ttfont is None:
+            self.ttfont, blob = TTFont(path), hb.Blob.from_file_path(str(path))
+        else:
+            data = BytesIO()
+            ttfont.save(data)   # in memory, for HarfBuzz only
+            self.ttfont, blob = ttfont, hb.Blob(data.getvalue())
         self.glyphset = self.ttfont.getGlyphSet()
         self.cmap = self.ttfont.getBestCmap()
         self.order = self.ttfont.getGlyphOrder()
-        self.font = hb.Font(hb.Face(hb.Blob.from_file_path(str(path))))
+        self.font = hb.Font(hb.Face(blob))
         self.slope = SLOPE[style_key]
         self.anchors, _ = extract_mark_attachment_data(
             self.ttfont, FONTS[f"{style_key}_patch"]["lookup_index"])
@@ -432,6 +454,8 @@ def _tex_rows(entries, letters, stacks=False):
         composed = "".join(f'\\char"{ord(c):04X}\\relax' + (r"\cgj" if i == 0 else "")
                            for i, c in enumerate(text))
         label = _letter_label(cp, text)
+        if cp in REDRAW:
+            label += r"\\{\scriptsize\color{dim}redraw decided}"
         if stacks:
             tag = "D" if cp in DESIGNER_STACKS else ("beside" if _beside(r) else "")
             if tag:
@@ -499,7 +523,80 @@ def _patterns(results, letters):
             "\\midrule\\endhead\n" + "\n".join(rows) + "\n\\bottomrule\\end{longtable}")
 
 
-def write_sheet(results, attached, letters):
+# Words with the redrawn letters, beside ĺ and ĥ, whose accents the designer
+# already set above the ascender.
+WORDS = (
+    ("Skolt Sami", "sääʹmǩiõll"),
+    ("Lakota", "wičháȟpi, ȟé, maȟpíya"),
+    ("Macedonian, romanized", "kuḱa, noḱ, sreḱa"),
+    ("Kurdish", "ḧeft, ḧeywan"),
+    ("Esperanto", "eĥoŝanĝo, ĥoro"),
+    ("beside the designer's ĺ ĥ", "ĺḱĺ ĥȟĥ ĥḧĥ ĺǩĺ"),
+)
+
+
+def _redraw_section(changes):
+    """The decided redraw: now against redrawn, large, then in words, then in numbers."""
+    by = {(c["cp"], s): c for s, cs in changes.items() for c in cs}
+    letters = sorted(REDRAW, key=lambda cp: (decompose(cp)[0], cp))
+    out = ["""\\section{The redraw of the letters on h and k}
+\\textbf{Recommendation.} Accept the redraw of ḱ ǩ ȟ ḧ in all four styles and of regular ĥ, as decided 2026-12-19. The designer set these accents in the space right of the ascender, at uneven heights; redrawn, they sit above it, where the patched anchors of h and k put them, as in Brill, Gentium Plus, Noto Serif, STIX Two, Junicode and TeX Gyre Pagella. They take the flatter capital forms that every letter with an ascender now takes in composed text (caron, dieresis, acute, circumflex), and that the designer used on ĺ in every style and on ĥ in all but regular.
+
+The letter and its advance width are unchanged; only the accent is replaced. \\textbf{This is not in the patch yet}: the redrawn letters are in the test fonts \\texttt{fonts/*-patch-redrawn.otf} only.
+
+\\textbf{To decide.}
+\\begin{enumerate}\\itemsep0pt
+\\item Accept the redraw into the patch?
+\\item Add italic ĥ? Its circumflex is already above the ascender, but 37 units left of h's anchor and 14 lower, so it will not line up with the redrawn italic ȟ. The other two, semibold and semibold italic, are within 14 units and can stay.
+\\item Semibold italic ḧ, ḱ and ǩ are set narrower than h and k (ḧ 542 against 600, ḱ ǩ 552 against 570), and the letter itself is 12 units further right. Give them the width and position of h and k? The redraw leaves both as they are.
+\\end{enumerate}
+
+\\begin{center}\\renewcommand{\\arraystretch}{1}
+\\begin{tabular}{l*{4}{@{\\hspace{9mm}}c@{\\hspace{4mm}}c}}\\toprule
+""".replace("\\\\", "\\")]
+    out.append("& " + " & ".join(r"\multicolumn{2}{c}{" + STYLE_LABEL[s] + "}" for s in STYLES) + r"\\" + "\n")
+    out.append(("& now & redrawn " * 4) + r"\\\midrule" + "\n")
+    for cp in letters:
+        cells = [f"U+{cp:04X}"]
+        for s in STYLES:
+            glyph = f"{STYLE_TEX[s]}\\char\"{cp:04X}\\relax"
+            cells.append("{\\fontsize{44}{44}\\selectfont" + glyph + "}")
+            cells.append("{\\Redrawn\\fontsize{44}{44}\\selectfont" + glyph + "}" if (cp, s) in by
+                         else r"\textcolor{dim}{\small unchanged}")
+        out.append(" & ".join(cells) + r"\\[10pt]" + "\n")
+    out.append("\\bottomrule\\end{tabular}\\end{center}\n\n")
+
+    out.append("\\newpage\\subsection*{In words}\nUpper line: now. Lower line: redrawn.\n\n"
+               "{\\setlength{\\tabcolsep}{5pt}\\begin{longtable}{l" + "l" * 4 + "}\\toprule & "
+               + " & ".join(STYLE_LABEL[s] for s in STYLES) + r"\\\midrule\endhead" + "\n")
+    for label, words in WORDS:
+        for family, name in (("", label), ("\\Redrawn", "")):
+            out.append(f"{{\\small {name}}} & " + " & ".join(
+                f"{{{family}\\Large{STYLE_TEX[s]} {words}}}" for s in STYLES)
+                + (r"\\[3pt]" if not family else r"\\[12pt]") + "\n")
+    out.append("\\bottomrule\\end{longtable}}\n\n")
+
+    out.append("\\subsection*{In numbers}\nBottom and top of the accent, and how far its middle moves "
+               "(dx, across the slant in the italics). The ascender of h and k ends at 698.\n\n"
+               "{\\small\\begin{longtable}{lllrrrl}\\toprule letter & style & new accent & now & redrawn & dx & "
+               "advance (letter's)" + r"\\\midrule\endhead" + "\n")
+    for cp in letters:
+        for s in STYLES:
+            c = by.get((cp, s))
+            if c is None:
+                continue
+            o, n = c["old"], c["new"]
+            mid = [(b[0] + b[2]) / 2 - SLOPE[s] * (b[1] + b[3]) / 2 for b in (o, n)]
+            adv = f"{c['advance']}" + (f" \\textcolor{{big}}{{({c['base_advance']})}}"
+                                       if c["advance"] != c["base_advance"] else "")
+            out.append(f"{chr(cp)} U+{cp:04X} & {STYLE_LABEL[s]} & \\texttt{{{_tex_escape(c['mark'])}}} & "
+                       f"{o[1]:.0f}--{o[3]:.0f} & {n[1]:.0f}--{n[3]:.0f} & "
+                       f"{f'{round(mid[1] - mid[0]):+d}'.replace('-', '$-$')} & {adv}" + r"\\" + "\n")
+    out.append("\\bottomrule\\end{longtable}}\n")
+    return "".join(out)
+
+
+def write_sheet(results, attached, letters, changes):
     flat, stacked = _ranked(results)
     over = sum(1 for _, r in flat if _size(r) >= THRESHOLD)
     problems = sorted((cp, s, r.problem) for cp, per in results.items() for s, r in per.items()
@@ -516,20 +613,21 @@ def write_sheet(results, attached, letters):
 \geometry{a4paper,landscape,left=1.2cm,right=1.2cm,top=1cm,bottom=1.2cm}
 \setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\setlength{\LTleft}{0pt}\setlength{\LTright}{\fill}
 \setmainfont{LibertinusSerif-Regular-patch.otf}[Path=../fonts/, BoldFont=LibertinusSerif-Semibold-patch.otf, ItalicFont=LibertinusSerif-Italic-patch.otf, BoldItalicFont=LibertinusSerif-SemiboldItalic-patch.otf]
+\newfontfamily\Redrawn{LibertinusSerif-Regular-patch-redrawn.otf}[Path=../fonts/, BoldFont=LibertinusSerif-Semibold-patch-redrawn.otf, ItalicFont=LibertinusSerif-Italic-patch-redrawn.otf, BoldItalicFont=LibertinusSerif-SemiboldItalic-patch-redrawn.otf]
 \newcommand{\cgj}{\char"034F\relax}
 \definecolor{dim}{RGB}{120,120,120}\definecolor{big}{RGB}{180,30,30}
 \begin{document}
-\section*{Precomposed letters against the patched anchors (2026-12-18)}
+\section*{Precomposed letters: the redraw on h and k, and every letter against the patched anchors (2026-12-19)}
+\tableofcontents
 """
-    intro = f"""\\textbf{{Recommendation.}} Redraw the precomposed letters at the top of the first table first: their accents are {THRESHOLD} or more units (red) from where the patch's own anchors put the same accent on the same letter ({over} of {len(flat)} letters with one accent per side), and HarfBuzz substitutes the precomposed glyph wherever it exists, so text with and without a precomposed form disagrees. Many of them differ alike, by a rule the patch applies to every letter (the patterns table below), so a few decisions cover most of the redrawing. Stacks (two accents on one side) are listed apart: the designer's own stacks cannot be reconstructed by anchoring.
+    intro = f"""\\newpage\\section{{Every letter against the patched anchors}}
+HarfBuzz substitutes the precomposed glyph wherever there is one, so where its accent is away from the place the patched anchors give, letters with and without a precomposed form disagree. The tables below show every letter; in each, the composed form on the right is what a redraw would give. \\textbf{{Only the letters on h and k are decided.}} Of the {len(flat)} letters with one accent per side, {over} are {THRESHOLD} or more units off (red) in some style. Many of them differ alike, by a rule the patch applies to every letter (the patterns table), so they would be a few decisions and not {over}. A letter is added to the redraw by listing it in \\texttt{{data/precomposed\\_redraw.py}}. Stacks (two accents on one side) are listed apart: the designer's own cannot be reconstructed by anchoring.
 
 \\textbf{{Method.}} Each precomposed Latin letter (U+00C0--U+024F, U+1E00--U+1EFF, U+2C60--U+2C7F, U+A720--U+A7FF) is decomposed canonically, one level at a time, but an attached accent (horn, cedilla, ogonek) is never split off: Ữ is Ư + tilde, Ḉ is Ç + acute, as HarfBuzz composes them. The decomposition is shaped with HarfBuzz in the patched font, with a CGJ after the letter so that it is not recomposed: ccmp still gives the dotless i and j and the \\texttt{{.cap}} accents, and both mark lookups (the main one and the dot lookup) apply. Each shaped glyph's outline is then found in the precomposed glyph (contours matched by translation, within 1 unit; the other form of an accent, \\texttt{{.cap}} or not, where the precomposed glyph uses it). Where the letter is not an exact copy it is located by stage 9's ink fit (\\texttt{{fit\\_base}}); where the accent is not, it is taken as the contours wholly beyond the letter on its side. Both are marked $\\approx$: less exact, and an accent drawn differently from the combining one (scaled, redrawn) shows its drawing difference too.
 
 \\textbf{{Reading the tables.}} Each style shows the precomposed glyph (left) and the composed letter + CGJ + accent (right). \\textbf{{dx, dy = composed $-$ precomposed}}: how far the precomposed accent would move to match the patch, one pair per side with an accent, in decomposition order. dx is at the middle of the accent's outline box, across the slant in the italics; dy is at its inner edge (bottom above, top below), so +dy above is a looser gap and +dy below a tighter one. \\textcolor{{dim}}{{?}}: an accent that could not be matched (listed at the end); \\textcolor{{dim}}{{no anchor}}: the letter has no anchor on that side, so the composed accent is not placed (listed at the end); ---: nothing compared in that style. Under each code point: the letter and its accents.
-
-\\tableofcontents
 """
-    body = [head, intro]
+    body = [head, "\\newpage\n", _redraw_section(changes), intro]
 
     body.append(f"\\newpage\\section{{Patterns: accents that differ alike}}\n"
                 f"Per style, accent and case, over the exact measurements (no $\\approx$) of the letters with one accent per side: how many reach {THRESHOLD} units, the median dx and dy over all of them, and the letters that reach it. A median at or near the threshold with most letters in the group means the difference is the rule, not the letter: the patch moved the accent or the letter's anchor for every letter, and redrawing them is one decision. Groups with fewer than 3 letters are left out.\n\n")
@@ -569,7 +667,8 @@ def write_sheet(results, attached, letters):
 def write_report():
     letters = _letters()
     results, attached = collect()
-    flat, stacked, over = write_sheet(results, attached, letters)
+    from .precomposed_redraw import build_test_fonts   # it imports this module
+    flat, stacked, over = write_sheet(results, attached, letters, build_test_fonts())
     print(f"{len(results)} letters compared: {len(flat)} with one accent per side "
           f"({over} reach {THRESHOLD}), {len(stacked)} stacks")
     print(f"wrote {TEX_PATH.relative_to(ROOT)}; PDF: cd tex && xelatex precomposed_redraw_sheet.tex (three runs)")

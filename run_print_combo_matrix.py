@@ -168,6 +168,16 @@ if __name__ == "__main__":
         outfile=outfile,
     )
 
+    # print the grids of the capital alternates on letters with an ascender
+    print_combo_matrix(
+        chosen_fonts=chosen_fonts,
+        chosen_base_groups=["BASE_ASCENDER"],
+        chosen_mark_groups=["MARK_CAP"],
+        classifier=classify_combo_plain,
+        builder=builder,
+        outfile="cap_alt_ascenders.tex",
+    )
+
     # print precomposed grids (above)
     classifier = classify_combo_plain
     chosen_base_groups = [

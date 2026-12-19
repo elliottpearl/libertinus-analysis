@@ -116,6 +116,26 @@ The marks of the italic styles are not all sheared alike. The shear that makes a
 - Still to measure: the asymmetric marks (grave, acute, double acute, hook, commas), which need another method than mirror symmetry (e.g. the shear that maps the combining form onto the `.cap` form, or the stroke axis); the below marks; the spacing accents (U+02C6 …) and the modifier letters.
 - Method (not in the repo): sample the outline, and for each shear s find the mirror asymmetry of x − s·y about the box's middle (mean nearest-point distance); the best s, as an angle. A round dot has no shear to measure.
 
+## Redraw the precomposed letters on h and k (decided 2026-12-19; sheet to be reviewed before it enters the patch)
+
+Decided: redraw ḱ ǩ ȟ ḧ in all four styles, and regular ĥ, with the accent where the patched above anchors of h and k put it, above the ascender, in its capital form (which composed text now takes there too, see below). The decision is for these letters only; there is no wholesale redraw of precomposed letters. The list is `data/precomposed_redraw.py`.
+
+Built, not in the patch: `src/libertinus_analysis/precomposed_redraw.py`, which `run_precomposed_redraw_report.py` uses to write the test fonts `fonts/*-patch-redrawn.otf`.
+
+- [ ] **Elliott: review `tex/precomposed_redraw_sheet.pdf`, section 1.** It asks:
+  1. Accept the redraw into the patch?
+  2. Add italic ĥ? Its circumflex is above the ascender already, but 37 left of h's anchor and 14 lower, so it will not line up with the redrawn ȟ.
+  3. Semibold italic ḧ ḱ ǩ are narrower than h and k (542 against 600, 552 against 570), with the letter 12 further right. Give them the width and position of h and k?
+- [ ] After that, add it as a patch stage: after stage 10 (it shapes with the final anchors and ccmp) and before stage 12 (the redrawn glyphs need hints). None of these letters has an above anchor of its own, so no anchor moves.
+- [ ] The other precomposed letters (sections 2 to 4 of the sheet): 271 of the 387 with one accent per side are 20 or more units off the patched anchors in some style. Undecided. Most differ by a rule (the patterns table).
+
+Why:
+- The designer put these accents in the space right of the ascender, at uneven heights. Bottom of the accent in regular (ascender top 698; the same for italic except ĥ): ḱ 511, ĥ 499, ḧ 527, ǩ and ȟ 644. Exceptions: ĥ is above the ascender (717) in italic, semibold and semibold italic, and semibold italic ḧ is just at it (699).
+- The regular and italic of Brill, Gentium Plus, Noto Serif, STIX Two, Junicode and TeX Gyre Pagella put the accent above the ascender on every one of these letters they have, mostly near the middle of the letter (Gentium's ĥ is over the stem).
+- No orthography was found that requires the low placement. For Esperanto ĥ designers disagree between the stem and the full width; for Skolt Sami ǩ a caron nested on the k is an accepted variant.
+- Not included: ď ľ ť (the apostrophe form of the caron is the Czech and Slovak norm), and ḣ, which the dot lookup keeps low with ḃ ḋ on purpose.
+- Capital form: the designer uses it on ĺ (all four styles) and ĥ (all but regular), and in the comparison fonts that have flatter capital accents (all but Noto) ĥ ȟ ḱ ǩ ĺ take them, or in roman Junicode's carons a flat form of their own. In composed text the patch does the same since 2026-12-19 (`CAPITAL-ALTERNATES.md`, "After letters with an ascender").
+
 ## Long term: audit the SFD sources for consistent component references
 
 Do this across the four styles, and perhaps redraw or redefine components for consistency.

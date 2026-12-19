@@ -358,6 +358,13 @@ BASE_BELOW = [
     0x1E91,
 ]
 
+# letters with a full ascender, after which the above marks take their capital forms too:
+# @ascenders in data/fea/{style}/ccmp.fea (2026-12-19); the dot above only after @ascenders_dot
+BASE_ASCENDER = [ord(c) for c in (
+    "bdfhklßþðđħķļŀłſƀƃƌƒƙƚƥƭȡȴɓɖɗɠɦɧɫɬɭɮɸɺʃʄ"
+    "ʆʎʠβθꝥḅḇḍḏḑḓḥḩḫḳḵḷḻḽẖẜẝⱡⱨⱪỻ"
+)]
+
 # bases to test for capital alternates
 BASE_CAP = [
     # The Latin and IPA capitals of @capitals in data/fea/{style}/ccmp.fea,
@@ -1101,6 +1108,10 @@ unicode_groups = {
     "BASE_CAP": {
         "label": "Capitals",
         "items": BASE_CAP,
+    },
+    "BASE_ASCENDER": {
+        "label": "Letters with an ascender",
+        "items": BASE_ASCENDER,
     },
     "BASE_ABOVE": {
         "label": "Precomposed bases that can inherit an above anchor",

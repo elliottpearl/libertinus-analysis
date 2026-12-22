@@ -114,6 +114,18 @@
 \newcommand{\floattone}[2]{#1\cgj#2\nbsp#2}
 % reversed r with fishhook and descender, U+E27F in the patched fonts (PUA)
 \newcommand{\rfishdesc}{\char"E27F }
+% a mark set apart from its base: move right #1, raise #2, set #3 (a combining mark, shaped alone), move back
+% (see "Moving a mark by hand")
+\newcommand{\markat}[3]{\kern#1\raisebox{#2}{#3}\kern-#1}
+% a sample in the four styles, original fonts beside patched fonts
+\newcommand{\origpatch}[1]{%
+	\begin{tabular}{lll}
+		& Original & Patched \\ \hline
+		regular & {\Large\upshape\mdseries #1} & {\LibertinusSerifPatch\Large\upshape\mdseries #1} \\
+		italic & {\Large\itshape\mdseries #1} & {\LibertinusSerifPatch\Large\itshape\mdseries #1} \\
+		semibold & {\Large\upshape\bfseries #1} & {\LibertinusSerifPatch\Large\upshape\bfseries #1} \\
+		semibold italic & {\Large\itshape\bfseries #1} & {\LibertinusSerifPatch\Large\itshape\bfseries #1} \\
+	\end{tabular}}
 
 
 \begin{document}
@@ -1361,184 +1373,200 @@ Before a literal combining mark write \verb|\rfishdesc{}|, since XeTeX reads a c
 A Private Use code point has no meaning outside the font: in any other font U+E27F shows as a missing glyph, and searching, sorting, spell-checking and copied text see U+E27F, not U+027F.
 Use it for display where the descending form is wanted, and keep U+027F wherever the text must be interchanged or searched.
 
-\subsection*{f with dot below}
+\subsection*{Dots above and below}\label{sec:dots}
 
-\ribbi{tiɣə\char"0301\ ṛf\char"0323 a}
+Libertinus draws the single dot twice, in two sizes.
+The precomposed letters (ȧ ḃ ṅ \ldots, ạ ḅ ọ \ldots\ ỵ), the spacing dot U+02D9, U+0307 and the tittle of i share one outline per style,
+but the combining dot below U+0323 (and ṃ, the one precomposed letter built on it) has another:
+\begin{center}
+\begin{tabular}{lrrrr}
+	& Regular & Italic & Semibold & Semibold italic \\ \hline
+	Dot of the precomposed letters, U+0307 & 100 & 98 × 96 & 124 & 120 \\
+	U+0323 dot below & 108 & 110 × 108 & 109 & 122 \\
+\end{tabular}
+\end{center}
+So a dot below placed by anchor (c̣ f̣ p̣ x̣, or any IPA letter) was larger than the precomposed dots beside it in regular and italic, and smaller in semibold.
+The diaeresis below U+0324 was likewise two U+0323 dots 198 apart, where the diaeresis of ä and ṳ has smaller dots, closer together.
+The precomposed letters also follow a convention of their own for where the dot goes: at the height of ȧ ṅ over ascender letters (ḃ ḋ ḣ), and at the depth of ạ ọ under descender letters (ỵ, beside the descender), where the anchors put marks above the ascender and below the descender.
 
-ṛ = \verb|\char"1E5B| is the precomposed character U+1E5B Latin small letter r with dot below.
+The patch makes the dots consistent in two steps.
+\begin{itemize}
+	\item Stage 2 gives U+0323 and the dot of ṃ the outline of the precomposed letters' dot, and U+0324 the diaeresis of U+0308, keeping each mark's top edge and axis.
+	A composed dot below now matches the precomposed ones in size, in every style.
+	\item Stage 9b, the dot lookup, puts the dot above and the dot below (only these marks) at the x-height and baseline of the letters listed in \verb|data/dot_letters.py|: above b d h k þ and their derived letters, below p q y þ ɲ ɳ ɱ ɥ and others. Composed ṗ p̣ q̣ then match the designer's ḃ ỵ, while the other marks keep the main anchors.
+\end{itemize}
 
-f\char"0323\ = \verb|f\char"0323| is f with U+0323 combining dot below.
+\origpatch{ạ ḅ ḍ ẹ ḥ ị ḳ ḷ ṃ ṇ ọ ṛ ṣ ṭ ụ ṿ ẉ ỵ ẓ\quad c\char"0323\ f\char"0323\ g\char"0323\ j\char"0323\ p\char"0323\ q\char"0323\ x\char"0323}
 
-Here are some letters with a dot below.
+\smallskip
+Open: f is left out of both lists of the dot lookup, so the dot below italic f is placed at the curated anchor, under the descender
+(see \secref{sec:issue-schwa-f}). The remaining candidate letters of the dot lookup are in \verb|dot_lookup_test_sheet.pdf|.
 
-\ribbi{
-	\char"1EA1\ \char"1E05\ \char"1E0D\ \char"1EB9\ \char"1E25\ \char"1ECB\ \char"1E33\ \char"1E37\ \char"1E43\ \char"1E47\ \char"1ECD\ \char"1E5B\ \char"1E63\ \char"1E6D\ \char"1EE5\ \char"1E7F\ \char"1E89\ \char"1EF5\ \char"1E93\
-	\ \ c\char"0323\ f\char"0323\ g\char"0323\ j\char"0323\ p\char"0323\ q\char"0323\ 
-	x\char"0323}
+\newpage
+\section*{Issues from Language Science Press books}\label{sec:issues}
 
-The left group of letters -- a b d e h i k l m n o r s t u v w y z -- have a precomposed character.
-For the right group of letters -- c f g j p q x -- the dot is placed according to the below-anchor (if the below-anchor is defined for the letter) or by HarfBuzz fallback shaping (placing the dot below the baseline, regardless of the letter's bounding box).
+Each subsection is one problem found in a book of Language Science Press (LangSci): where the problem is, what was wrong in the original fonts, and what the patch does.
+The scans of whole proofreading PDFs (\verb|tex/proofreading/pdf_combos_*.pdf|) list every base + mark sequence of a book; the issues here are the ones that needed a decision.
+Pages are the books' printed page numbers.
+A volume is cited by its LangSci number (\verb|langsci-press.org/catalog/book/|$N$).
 
-In all styles -- regular, italic, semibold, and semibold italic -- the precomposed glyph of y with dot below places the dot beside the descender, even though the y has a below-anchor below the descender.
+\subsection*{tiɣə\char"0301\ ṛf\char"0323 a: acute on schwa, dot below f}\label{sec:issue-schwa-f}
 
-Do the letters c, f, g, j, p, q, and x have good below-anchors?
-In regular, the below-anchor of all these combining bases is below the glyph outline (good).
-In italic, the below-anchor of f, p, and q is beside the descender (bad), the below-anchor of g and j is below the descender (good), and the below-anchor of c and x is below the baseline (good).
-In semibold, the below-anchor of g and j is below the descender (good), but the other bases -- c, f, p, q -- have no below-anchor, and HarfBuzz fallback positioning places the combining dot below the baseline, not below the bounding box; for c, f and x this is good, but for p and q this is bad, because of the descenders.
-In semibold italic, the below-anchor of c, g, j, p and q is below the glyph outline (good), the below-anchor of f is inside the descender (very bad), and x has no below-anchor but HarfBuzz fallback positioning places the combining dot below the baseline (good).
+Source: not recorded (this is the project's oldest example, February 2026).
+% TODO: name the volume and page of tiɣə́ ṛf̣a
 
-Which dots are used in precomposed characters and how big are the dots?
-In all styles (except semibold italic), the precomposed characters reference the dot of \verb|uni0307|, combining dot above, U+0307, and take care to translate this above-mark to a position below the letter outline, except for m, which references \verb|dotbelowcomb|, combining dot below, U+0323.
-In semibold italic, \verb|dotaccent| is used instead of \verb|uni0307|.
-These two dots are four-point Bézier circles (in regular and semibold, but ovals in italic and semibold italic), but of different diameter. 
-In regular, \verb|uni0307| has diameter 100, and \verb|dotbelowcomb| has diameter 108.
-That is, the precomposed characters (except m) use a smaller dot, and the non-precomposed letters (and m) take a bigger dot.
-In semibold, the size difference is reversed: \verb|uni0307| has larger diameter 124, and \verb|dotbelowcomb| has small diameter 108. 
-Actually, semibold \verb|dotbelowcomb| is not a Bézier circle -- the horizontal span is 109, and the vertical span is 108.
-In semibold italic, \verb|dotaccent| is a skewed four-point Bézier oval -- the horizontal and vertical spans are 120, 
-offset by $(\pm 6, \pm 7.5)$ from the center --- and \verb|dotbelowcomb| is slightly larger, slightly flatter skewed six-point Bézier oval -- horizontal span is 122 and the vertical span is 120.
-So, in semibold italic the two dots in precomposed and combining form are closest in size. 
-Recall that f has a bad below-anchor, inside the descender, but g, j, p and q have a good below-anchor, below the glyph outline.
+\origpatch{tiɣə\char"0301\ ṛf\char"0323 a}
 
-So, in order to solve the problem of the bad dot below f in italic, I need to decide the scope of the badness to correct. 
-The simplest patch is move the below-anchor in italic and semibold italic below the descender.
-But this does not solve inconsistent below dot size across styles and letters.
-In italic and semibold italic, g and j have a (good) below-anchor at $Y = -319$, so that is also good Y coordinate for f's below-anchor.
+\smallskip
+Two problems.
+\begin{itemize}
+	\item \textbf{ə\char"0301.} There is no precomposed ə with acute, so the acute needs ə's above anchor.
+	In the original fonts only regular had one, and it was left of centre; in italic, semibold and semibold italic the acute was not anchored at all, but set where its outline lies, after ə's advance.
+	The patch gives ə an above anchor in every style by the rounded letter rule (stage 7c), as for e c ɔ.
+	\item \textbf{f\char"0323\ in the italic styles.} Italic f descends, and the dot below needs to go under its hook.
+	The original italic anchor, $(222, -111)$, set the dot beside the stem at the baseline; the semibold italic one, $(132, -110)$, a copy of regular's, put the dot inside the descender.
+	Semibold f had no below anchor.
+	The patch curates the below anchor of f in every style (2026-12-03, \verb|f_anchor_test_sheet.pdf|): in the italics at the counter apex of the lower hook, at the descender reference ($(8, -319)$ and $(14, -319)$), and in the roman styles on the stem's midline at the baseline reference.
+	The dot itself is the precomposed letters' dot (\secref{sec:dots}), so f\char"0323\ and ṛ now have the same dot.
+\end{itemize}
+Open: whether the dot alone should go back to the baseline beside the stem of italic f, as the designer's anchor had it (and Gentium Plus and Junicode do), by the dot lookup, with the other below marks staying under the hook.
+The dot would need to be pushed right to about 278 (semibold italic 290) to clear the stem (\verb|TODO.md|, the dot lookup).
 
-I asked Copilot/GPT-5.1 to calculate a good X coordinate for f's below-anchor in italic and semibold italic, taking into account the U-pocket of f's descender and the below-anchor of \verb|dotbelowcomb|. 
-I decided that this U-pocket strategy was appropriate after testing other strategies that accounted for the slant of onf the major stroke.
-Here is a reasonbly faithful summary of the calculations and reasoning by Copilot/GPT-5.1.
+\subsection*{Ashkun ā\char"0303\ ū\char"0303: tilde over macron}\label{sec:issue-ashkun}
 
-\begin{quote}
-	For italic, the descender’s U‑pocket is defined by the control points at $(14,-238)$ and $(33,-205)$, giving a U‑center around $x \approx 24$. Using the (symmetric) italic \verb|dotbelowcomb| anchor as the dot’s optical center, the dot should sit under this U‑pocket, not under the ball or the stem. A balanced, U‑centered, slightly inner‑biased choice is $X \approx 30$.
-	
-	For semibold italic, the U‑pocket of the semibold italic descender is wider and more asymmetric, with a geometric U-center of $X = -33.5$. The semibold italic \verb|dotbelowcomb| itself is also skewed, with its anchor already shifted relative to its mass. In practice, the visually correct position for the dot below f is under the open side of the U‑pocket, clearly right of the ball and closer the right of the stem. The anchor candidate is $X \approx 62$.
-\end{quote}
+Source: not recorded (August 2026); Ashkun is a Nuristani language.
+% TODO: name the volume and page of the Ashkun forms
 
-Here are examples with the patched fonts, with f's below-anchor in italic at $(30,-319)$ and semibold italic at $(62,-319)$. This did not solve the problem of inconsistent dot size below letters; since 2026-11-21 the patch gives U+0323 the dot of the precomposed letters, in every style.
+\origpatch{a\char"0304\char"0303\ u\char"0304\char"0303\quad ā ū}
 
-\begin{tabular}{ll}
-	Original & Patched italics (f only)\\
-	tiɣə\char"0301\ ṛf\char"0323 a & tiɣə\char"0301\ ṛf\char"0323 a\\
-	{\itshape tiɣə\char"0301\ ṛf\char"0323 a} & {\LibertinusSerifPatch \itshape tiɣə\char"0301\ ṛf\char"0323 a}\\
-	{\bfseries tiɣə\char"0301\ ṛf\char"0323 a} & {\bfseries tiɣə\char"0301\ ṛf\char"0323 a}\\
-	{\bfseries\itshape tiɣə\char"0301\ ṛf\char"0323 a} & {\LibertinusSerifPatch \itshape \bfseries tiɣə\char"0301\ ṛf\char"0323 a}
+\smallskip
+HarfBuzz composes a + macron into the precomposed ā, so the tilde is attached to ā by ā's above anchor, which must be at stacking height, above the macron.
+Gap between the macron and the tilde (ink to ink, font units) in the patched fonts:
+\begin{center}
+\begin{tabular}{lrrrr}
+	& Regular & Italic & Semibold & Semibold italic \\ \hline
+	ā\char"0303 & 18 & 49 & $-23$ & 1 \\
+	ū\char"0303 & 74 & 48 & $-23$ & 81 \\
+\end{tabular}
+\end{center}
+Not solved.
+Semibold ā and ū have no above anchor, so the tilde is not anchored and overlaps the macron (in the original too).
+Semibold italic ā has a copy of regular's anchor, which puts the tilde on the macron.
+Regular ā and ū have anchors of the designer, 56 units apart in height.
+Only italic is consistent: the patch gives italic ū the anchor of ō, moved to ū; the original italic ū had none, and the tilde overlapped the macron by 40.
+Stacking heights are an open decision of the mark-to-mark work (``Add mark-to-mark positioning'' in \secref{sec:todo}): one stacking clearance for all marks, or one per mark.
+Until then, place the tilde by hand in semibold and semibold italic (\secref{sec:markat}).
+
+\subsection*{Tongue-root tacks: volume 625}\label{sec:issue-tacks}
+
+Source: volume 625 (Güldemann \& Lesage, eds., \emph{African language dynamics between Macro-Sudan Belt and \ldots}), p.~27, l.~5: the left and right tacks below U+0318 U+0319 for advanced and retracted tongue root on a e i o u, also pp.~29, 43 (ɨ\char"0319).
+
+\origpatch{a\char"0318\ e\char"0318\ i\char"0318\ o\char"0318\ u\char"0318\quad a\char"0319\ e\char"0319\ i\char"0319\ o\char"0319\ u\char"0319}
+
+\smallskip
+The designer's tacks had two defects, in all four styles.
+\begin{itemize}
+	\item \textbf{Too high.} Their mark anchors were 82 to 94 units below their tops, against 33 to 77 for the other below marks, so they crowded baseline letters (median gap 7 to 26, against about 40) and overlapped descenders.
+	\item \textbf{Off centre.} The anchors split the difference between the vertical stroke and the whole outline, so neither was centred: the stroke landed 25 to 39 units off centre, the outline 19 to 36 the other way.
+\end{itemize}
+The patch curates their mark anchors (stage 7): the top of the tack 62 units above the anchor, as for the vertical line below U+0329, so a tack hangs 48 units below the baseline on an x-height letter, like the other below marks (2026-11-08); and $X$ centred on the whole outline, along the slant in the italics, as Gentium Plus, Noto Serif and Junicode centre them (2026-11-11).
+The up and down tacks U+031D U+031E were levelled the same way.
+In volume 625 (regular) this moves each tack 25 to 36 units sideways and 30 down.
+Nothing is open: the tacks have no precomposed glyphs, so the model decides.
+
+\subsection*{Upsilon with grave and acute: volume 625}\label{sec:issue-upsilon}
+
+Source: volume 625, ʊ\char"0300\ upright p.~40, l.~20 (also p.~73), italic p.~78, l.~13 (9 times, to p.~286), italic ʊ\char"0301\ p.~38, l.~23 (5 times).
+Langscitinus moved ʊ's above anchor for this book (commit 49f62a7, ``(Lesage)'', 2026-09-28).
+
+\origpatch{ʊ\char"0300\ ʊ\char"0301\ ʊ\char"0303\quad kʊ\char"0300 -ɔ\char"0300}
+
+\smallskip
+In the original, italic and semibold italic ʊ had no above anchor, so the mark was not anchored, and regular ʊ had the above anchor of a, $(209, 645)$, 44 units left of ʊ's middle.
+The patch deletes regular's copied anchor (stage 1) and gives ʊ the metric candidate in regular, italic and semibold italic (stage 6); semibold keeps the designer's anchor.
+An earlier curated anchor of the combining grave in semibold italic, fitted for this case, was removed: the designer's grave conforms to the semibold italic model.
+
+\subsection*{Gban tones: volume 530}\label{sec:issue-gban}
+
+Source: volume 530 (Faller, Vuillermet \& Schultze-Berndt, eds., \emph{Apprehensional constructions in a cross-linguistic perspective}), chapter 4, Fedotov, ``The Apprehensional construction in Gban'', pp.~119--161, a tone language with creaky vowels: a tilde below and a tone mark on the same vowel (\emph{gbá̰}, \emph{nṵ̀}, \emph{nɛ̰̏}).
+LangSci reported these problems (\verb|github.com/langsci/fontforge/issues|).
+The book was set with another release than 7.051, so the ``original'' column is 7.051, not the printed book.
+
+\begin{tabular}{llll}
+	Problem & Example & Original & Patched \\ \hline
+	Dot of i kept under a tone mark, with tilde below & p.~123, l.~18 (written ı) & {\Large ḭ\char"0301\ ḭ\char"0300} & {\LibertinusSerifPatch\Large ḭ\char"0301\ ḭ\char"0300} \\
+	Tone mark on a vowel with tilde below not anchored & p.~130, l.~11; p.~139 & {\Large\itshape ṵ\char"0300\ a\char"0330\char"0300\ ɛ\char"0330\char"030F} & {\LibertinusSerifPatch\Large\itshape ṵ\char"0300\ a\char"0330\char"0300\ ɛ\char"0330\char"030F} \\
+	Capital with tilde below and tone & & {\Large\itshape Ḭ\char"0300} & {\LibertinusSerifPatch\Large\itshape Ḭ\char"0300} \\
+	Acute and grave too low in semibold & p.~126, l.~25; p.~146, l.~12 & {\Large\bfseries ɛ\char"0301\ ɔ\char"0300\ ɛ\char"0300} & {\LibertinusSerifPatch\Large\bfseries ɛ\char"0301\ ɔ\char"0300\ ɛ\char"0300} \\
+	Double acute off centre in the semibold styles & p.~122, l.~17 & {\Large\bfseries a\char"030B\ {\itshape a\char"030B}} & {\LibertinusSerifPatch\Large\bfseries a\char"030B\ {\itshape a\char"030B}} \\
+	Double grave on Ɛ not anchored & p.~120, l.~12; p.~126, l.~20 & {\Large\itshape Ɛ\char"030F\ \bfseries Ɛ\char"030F} & {\LibertinusSerifPatch\Large\itshape Ɛ\char"030F\ \bfseries Ɛ\char"030F} \\
 \end{tabular}
 
-Original (repeated from above)
+\smallskip
+\begin{itemize}
+	\item The vowels with a mark below and a tone: stage 9 gives ḛ ḭ ṵ (and the capitals) an above anchor and á à ǎ ȁ a below anchor, and ccmp removes the dot of ḭ before an above mark. Write i, not ı, and no CGJ is needed (\secref{sec:vowels-two-marks}).
+	\item Semibold acute and grave: composed, they sat 30 units lower than in the designer's á à (gap 30 over the x-height, against 60). The patch moves their mark anchors so that they match á à, as in regular.
+	\item Double acute: semibold set it 63 units right of a's middle and 88 units higher than now; semibold italic, by an above anchor of a that already carried the slant, 130 units further right than now. Both are now on the style's model.
+	\item Ɛ\char"030F: Ɛ had no above anchor in any style. It now has the metric candidate at the capital reference (stage 6), and the double grave takes its capital form after it.
+\end{itemize}
+Where the original fonts must be used, a mark can be placed by hand (\secref{sec:markat}); with the patched fonts this is not needed.
 
-\ribbi{
-	\char"1EA1\ \char"1E05\ \char"1E0D\ \char"1EB9\ \char"1E25\ \char"1ECB\ \char"1E33\ \char"1E37\ \char"1E43\ \char"1E47\ \char"1ECD\ \char"1E5B\ \char"1E63\ \char"1E6D\ \char"1EE5\ \char"1E7F\ \char"1E89\ \char"1EF5\ \char"1E93\
-	\ c\char"0323\ f\char"0323\ g\char"0323\ j\char"0323\ p\char"0323\ q\char"0323\ 
-	x\char"0323}
+\subsection*{Moving a mark by hand}\label{sec:markat}
 
-Patched italics (f only)
+Where a font places a mark badly and the patched fonts cannot be used, the mark can be moved in the \verb|.tex| source.
+This is a last resort: first check the patched fonts, which already place the marks of every example in this section.
 
-{\LibertinusSerifPatch \itshape
-	\char"1EA1\ \char"1E05\ \char"1E0D\ \char"1EB9\ \char"1E25\ \char"1ECB\ \char"1E33\ \char"1E37\ \char"1E43\ \char"1E47\ \char"1ECD\ \char"1E5B\ \char"1E63\ \char"1E6D\ \char"1EE5\ \char"1E7F\ \char"1E89\ \char"1EF5\ \char"1E93\
-	\ c\char"0323\ f\char"0323\ g\char"0323\ j\char"0323\ p\char"0323\ q\char"0323\ 
-	x\char"0323}
+\paragraph{The recommended command.}
+\begin{verbatim}
+\newcommand{\markat}[3]{\kern#1\raisebox{#2}{#3}\kern-#1}
+\end{verbatim}
+\verb|\markat{|$dx$\verb|}{|$dy$\verb|}{|\emph{mark}\verb|}| is written right after the base letter.
+The kern ends HarfBuzz's run, so the mark is shaped on its own: a combining mark has no advance, and its outline is drawn where it lies relative to its origin, which is now at the end of the base letter.
+\verb|\kern#1| moves it right by $dx$, \verb|\raisebox| raises it by $dy$, and \verb|\kern-#1| returns to the end of the base letter, so the text after it is not shifted.
 
-{\LibertinusSerifPatch \itshape \bfseries
-	\char"1EA1\ \char"1E05\ \char"1E0D\ \char"1EB9\ \char"1E25\ \char"1ECB\ \char"1E33\ \char"1E37\ \char"1E43\ \char"1E47\ \char"1ECD\ \char"1E5B\ \char"1E63\ \char"1E6D\ \char"1EE5\ \char"1E7F\ \char"1E89\ \char"1EF5\ \char"1E93\
-	\ c\char"0323\ f\char"0323\ g\char"0323\ j\char"0323\ p\char"0323\ q\char"0323\ 
-	x\char"0323}
+\paragraph{Rules.}
+\begin{itemize}
+	\item \textbf{Keep the combining mark.} Write the same characters as the plain text (base, then the combining mark, U+0300 not the spacing U+02CB), so that the text can still be searched and copied.
+	\item \textbf{Give the values in em}, never in points, so that the mark keeps its place at every text size (footnotes, headings).
+	\item \textbf{Take the target from the font,} not by eye: the designer's precomposed letter with the same mark, or else the same mark on a similar letter.
+	\item \textbf{One command per style,} with that style's values, used only in that style: the styles differ in width and slant.
+	\item \textbf{Move both coordinates.} A mark shaped on its own is at the height of its own outline, not at the height the anchor would give it.
+\end{itemize}
 
-\section*{Ashkun}
+\paragraph{Computing the values.}
+Let the base letter have advance $w$, and let the target put the mark's origin at $(x, y)$ from the base's origin (font units, 1000 per em).
+Then $dx = (x - w)/1000$\,em and $dy = y/1000$\,em.
+For a precomposed letter the \verb|.sfd| source gives $(x, y)$ directly: it refers to the mark with an offset.
+If the font does anchor the mark, HarfBuzz's offsets for the mark (\verb|hb-shape| prints them) are the starting values to correct.
 
-\verb|a\char"0304\char"0303| \ribbiline{a\char"0304\char"0303}
+\paragraph{Example.}
+Volume 530 writes the Gban \emph{nṵ̀} (ex.~(10), p.~129): u with tilde below and a low tone, in italic.
+HarfBuzz composes u + U+0330 into ṵ, and in the original fonts ṵ has no above anchor, so the grave is not anchored, in any style.
+The target is the designer's ù: italic \verb|ugrave| refers to the grave at $(375, -37)$ from the origin of u, whose advance is 521, so
+$dx = (375 - 521)/1000 = -0.146$\,em and $dy = -37/1000 = -0.037$\,em:
+\begin{verbatim}
+\newcommand{\ugravetildeit}{\char"1E75\markat{-0.146em}{-0.037em}{\char"0300}}   % italic only
+\end{verbatim}
+The values for each style (ṵ has the advance of u):
 
-% \verb|a\cgj\char"0304\char"0303| \ribbiline{a\cgj\char"0304\char"0303}
+\begin{tabular}{lllll}
+	& Regular & Italic & Semibold & Semibold italic \\ \hline
+	ù: grave at, advance of u & $(375, -37)$, 531 & $(375, -37)$, 521 & $(375, -37)$, 550 & $(394, -37)$, 561 \\
+	\verb|\markat| values & \verb|{-0.156em}{-0.037em}| & \verb|{-0.146em}{-0.037em}| & \verb|{-0.175em}{-0.037em}| & \verb|{-0.167em}{-0.037em}| \\
+	Original, plain text & {\Large ṵ\char"0300} & {\Large\itshape ṵ\char"0300} & {\Large\bfseries ṵ\char"0300} & {\Large\bfseries\itshape ṵ\char"0300} \\
+	Original, \verb|\markat| & {\Large ṵ\markat{-0.156em}{-0.037em}{\char"0300}} & {\Large\itshape ṵ\markat{-0.146em}{-0.037em}{\char"0300}} & {\Large\bfseries ṵ\markat{-0.175em}{-0.037em}{\char"0300}} & {\Large\bfseries\itshape ṵ\markat{-0.167em}{-0.037em}{\char"0300}} \\
+	Reference ù & {\Large ù} & {\Large\itshape ù} & {\Large\bfseries ù} & {\Large\bfseries\itshape ù} \\
+	Patched, plain text & {\LibertinusSerifPatch\Large ṵ\char"0300} & {\LibertinusSerifPatch\Large\itshape ṵ\char"0300} & {\LibertinusSerifPatch\Large\bfseries ṵ\char"0300} & {\LibertinusSerifPatch\Large\bfseries\itshape ṵ\char"0300} \\
+\end{tabular}
 
-\verb|\char"0101\char"0303| \ribbiline{\char"0101\char"0303}
-
-% \verb|\char"0101\cgj\char"0303| \ribbiline{\char"0101\cgj\char"0303}
-
-\verb|u\char"0304\char"0303| \ribbiline{u\char"0304\char"0303}
-
-% \verb|u\cgj\char"0304\char"0303| \ribbiline{u\cgj\char"0304\char"0303}
-
-\verb|\char"016B\char"0303| \ribbiline{\char"016B\char"0303}
-
-% \verb|\char"016B\cgj\char"0303| \ribbiline{\char"016B\cgj\char"0303}
-
-Patched
-
-{\LibertinusSerifPatch
-\verb|u\char"0304\char"0303| \ribbiline{u\char"0304\char"0303}
-
-\verb|u\cgj\char"0304\char"0303| \ribbiline{u\cgj\char"0304\char"0303}
-
-\verb|\char"016B\cgj\char"0303| \ribbiline{\char"016B\cgj\char"0303}
-
-\verb|\char"016B\char"0303| \ribbiline{\char"016B\char"0303}
-
-}
-
-Move box without patching font
-
-\verb|\char"016B\kern-4.132pt\raisebox{0.88pt}{\char"02DC}| 
-\ribbiline{\char"016B\kern-4.132pt\raisebox{0.88pt}{\char"02DC}
-}
-
-\section*{Tacks}
-
-a\char"0318
-e\char"0318
-i\char"0318
-o\char"0318
-u\char"0318
-a\char"0319
-e\char"0319
-i\char"0319
-o\char"0319
-u\char"0319
-
-{\LibertinusSerifPatch
-a\char"0318
-e\char"0318
-i\char"0318
-o\char"0318
-u\char"0318
-a\char"0319
-e\char"0319
-i\char"0319
-o\char"0319
-u\char"0319
-}
+\smallskip
+With the patched fonts no command is needed: ṵ has an above anchor in every style.
+What remains as a cost: the kern blocks hyphenation and kerning at that point, and the values belong to one font release.
+A second example, with values per style and mark, is in the section on β (``Adjusting a mark by hand'').
 
 \newpage
-\section*{Upsilon and grave}
+\section*{Other checks}
 
-Original, then patched, versions of upsilon and combining grave,
-after setting upsilon's above-anchor.
-
-\ribbiline{\char"028A\char"0300}
-
-{\LibertinusSerifPatch
-\ribbiline{\char"028A\char"0300}
-}
-
-New upsilon above-anchor: 
-regular $(253, 645)$;
-italic $(358, 645)$;
-semibold $(267, 645)$;
-semibold italic $(369, 645)$
-
-Revised combining grave above-anchor: semibold italic $(0, 683)$.
-Moved from $(-142, 683)$, which is far left of the optical center of the mark, 
-which has the effect of attaching the mark too far right.
-
-Spoof to move modifier grave (which has the exact same outline as combining grave) to an anchored position, 
-if upsilon had an above-anchor at $(358, 645)$ (keeping combining grave's above-anchor as is).
-Note upsilon is U+028A and modifier grave is U+02CB.
-
-\verb|\textit{\char"028A\kern-4.66pt\raisebox{-0.38pt}{\char"02CB}}| 
-
-\textit{\char"028A\kern-4.66pt\raisebox{-0.38pt}{\char"02CB}}
-
-
-\newpage
 \subsection*{Patch superscript consonant anchors}
 
 Libertinus serif regular
@@ -1619,8 +1647,6 @@ then the precomposed character should be be produced by the font's GSUB table.
 \newcommand{\Bbi}{\itshape\bfseries}
 \newcommand{\Bhit}[1]{\textbf{#1}}   % a collision: gap of 10 or less
 \newcommand{\Brow}[7]{U+#1 & \char"25CC\char"#1 & #2 & \Bcell{\Bup}{#1}{#3} & \Bcell{\Bit}{#1}{#4} & \Bcell{\Bbf}{#1}{#5} & \Bcell{\Bbi}{#1}{#6} \\}
-% a mark set apart from its base: move right #1, raise #2, set #3 (a combining mark, shaped alone), move back
-\newcommand{\markat}[3]{\kern#1\raisebox{#2}{#3}\kern-#1}
 
 In IPA, Greek β (U+03B2) is the voiced bilabial fricative, and like any consonant letter it takes the below diacritics.
 The commonest by far is the down tack, because β̞ is the usual transcription of the bilabial approximant,
@@ -1697,7 +1723,8 @@ until the mark is below the stem (80--145 units lower). Where a wide mark matter
 \subsection*{Adjusting a mark by hand with \texttt{\textbackslash kern} and \texttt{\textbackslash raisebox}}
 
 Use this macro, with \verb|\kern| and \verb|\raisebox|,
-to change the anchored shaping by TeX and HarfBuzz without actually touching the GPOS table in the font.
+to change the anchored shaping by TeX and HarfBuzz without actually touching the GPOS table in the font
+(how it works and how to compute its values: \secref{sec:markat}).
 \begin{verbatim}
 \newcommand{\markat}[3]{\kern#1\raisebox{#2}{#3}\kern-#1}
 \end{verbatim}

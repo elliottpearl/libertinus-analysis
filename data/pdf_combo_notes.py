@@ -90,7 +90,13 @@ PDF_NOTES = {
             r"p.~223, Table~7, \emph{Sȯu̇th}: italic S and th, with ȯ (precomposed U+022F) and u + U+0307 in "
             r"upright semibold (Buchanan's digraph diacritics, set bold on purpose). In the PDF the two dots "
             r"are level: the PDF's dot on u is 31 units above where 7.051 puts it (see above), and the patch "
-            r"raises it 37, so the patched font also sets them level. Not a problem in the PDF."),
+            r"raises it 37, so the patched font also sets them level. Not a problem in the PDF. "
+            r"Encoding: y with a breve is the Cyrillic letter ў (U+045E), one glyph (\texttt{uni045E}), in "
+            r"Table~7 on p.~223 (the key, and \emph{Pŏlўſ ўʹllable}), p.~226, \emph{aijĕnsў}, and p.~227, "
+            r"\emph{pī-ĭtў}, beside the Latin ŏ ĕ ĭ: it has the Cyrillic letter's breve, and the text has a "
+            r"Cyrillic letter in English words. Latin y + U+0306 cannot compose to ў (U+045E decomposes to "
+            r"Cyrillic у + U+0306) and has no precomposed form, so write y + U+0306, placed by y's above anchor "
+            r"(no CGJ needed); the original semibold y has no above anchor, the patch gives it one."),
     },
     "proofreading-624": {
         "checked": (

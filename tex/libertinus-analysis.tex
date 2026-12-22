@@ -10,6 +10,8 @@
 \usepackage{expl3}
 \usepackage{multirow}
 \usepackage{array}
+\usepackage[colorlinks, linkcolor=blue!60!black, urlcolor=blue!60!black]{hyperref}
+
 
 % Page options
 
@@ -20,6 +22,8 @@
 \setlength{\parindent}{0pt}
 \addtolength{\parskip}{2pt}
 \newcommand{\gs}{\hspace{0.5mm}}	% space between combos
+% internal citation of a (sub)section: ``Title'', p. N, linked
+\newcommand{\secref}[1]{``\nameref{#1}'', p.~\pageref{#1}}
 
 % Load fonts
 % always use `Path = ../fonts/,`
@@ -40,14 +44,6 @@
 	BoldFont       = LibertinusSerif-Semibold-patch.otf,
 	BoldItalicFont = LibertinusSerif-SemiboldItalic-patch.otf
 ]{Libertinus Serif Patch}
-
-\newfontfamily\LibertinusSerifPatchGrave[
-	Path = ../fonts/,
-	UprightFont    = LibertinusSerif-Regular-patch.otf,
-	ItalicFont     = LibertinusSerif-Italic-patch-grave.otf,
-	BoldFont       = LibertinusSerif-Semibold-patch.otf,
-	BoldItalicFont = LibertinusSerif-SemiboldItalic-patch.otf
-]{Libertinus Serif Patch Grave}
 
 \newfontfamily\Gentium[
 	Path = ../fonts/,
@@ -110,14 +106,13 @@
 	{\bfseries #1}
 	{\itshape\bfseries #1}}
 
-
-	% combining grapheme joiner
+% combining grapheme joiner
 \newcommand{\cgj}{\char"034F }
-	% no-break space, the base for a floating mark: \nbsp\char"030F
+% no-break space, the base for a floating mark: \nbsp\char"030F
 \newcommand{\nbsp}{\char"00A0 }
-	% vowel + mark, then the same mark floating on NBSP (a floating tone): \floattone{e}{\char"030F}
+% vowel + mark, then the same mark floating on NBSP (a floating tone): \floattone{e}{\char"030F}
 \newcommand{\floattone}[2]{#1\cgj#2\nbsp#2}
-	% reversed r with fishhook and descender, U+E27F in the patched fonts (PUA)
+% reversed r with fishhook and descender, U+E27F in the patched fonts (PUA)
 \newcommand{\rfishdesc}{\char"E27F }
 
 
@@ -125,7 +120,7 @@
 
 \section*{Libertinus and diacritics}
 
-\subsection*{To do}
+\subsection*{To do}\label{sec:todo}
 
 Details are in \verb|TODO.md| in the repository.
 \begin{itemize}
@@ -133,7 +128,6 @@ Details are in \verb|TODO.md| in the repository.
 	\item Decide the remaining letters of the dot lookup; see \verb|dot_lookup_test_sheet.pdf|.
 	\item Audit the above anchors of the vowels against their precomposed glyphs.
 	\item Revise the heuristic anchors of letters with a hook, tail or stroke so that they clear the mark zone, not the extreme point.
-	\item Write instructions for using CGJ.
 	\item Check GSUB: dot removal from i and j, and composition of base + mark sequences into precomposed letters.
 	\item Fix the left angle above U+031A (class 3): wrong on every base in semibold italic, almost no coverage in italic.
 \end{itemize}
@@ -169,7 +163,7 @@ Its ideal bounding box is its bounding box without the overshoots of bowls and s
 The clearance is the vertical distance between the ideal bounding boxes of base and mark, and it is the same for every glyph at a given reference line.
 So the above-anchor is at the top of the ideal bounding box plus the clearance, and the below-anchor at the bottom minus it:
 645 for x-height letters, 850 for capitals, 885 or 890 for ascenders, $-110$ under the baseline, $-319$ under descenders,
-in every style (see ``Vertical references, anchor $Y$ coordinates and reference, and clearance'').
+in every style (see \secref{sec:vertical-references}).
 
 \paragraph{$X$.}
 In the roman styles the candidate is the midpoint of the glyph's bounding box.
@@ -323,7 +317,7 @@ In semibold italic both the base and the mark anchor carry the shift $K$ (150 ab
 
 \clearpage
 Figures \ref{fig:mark-zones-cap-regular}, \ref{fig:mark-zones-cap-italic}, \ref{fig:mark-zones-cap-semibold} and \ref{fig:mark-zones-cap-semibold-italic}
-show the twelve capital alternates (\verb|grave.cap|, \verb|acute.cap|, \ldots; see ``Capital alternates''), which the figures above do not include, 
+show the twelve capital alternates (\verb|grave.cap|, \verb|acute.cap|, \ldots; see \secref{sec:capital-alternates}), which the figures above do not include, 
 on a solid O, at the same scale and placed in the same way (in semibold italic the blue dot is the anchor plus $K$, the light blue dot the anchor).
 The grave, acute, circumflex and tilde are black outlines; the other eight are gray.
 Marks without a capital form (macron, ring, \ldots) are not shown.
@@ -445,7 +439,7 @@ For semibold's class 1 it is taken from the anchor raised by 96, so it shows how
 
 \input{input/fontmetrics_below.tex}
 
-\subsection*{Vertical references, anchor $Y$ coordinates and reference, and clearance}
+\subsection*{Vertical references, anchor $Y$ coordinates and reference, and clearance}\label{sec:vertical-references}
 
 A font has at least five vertical reference lines where glyph outlines live inside: 
 descender height, baseline, x-height, ascender height, capital height.
@@ -625,6 +619,56 @@ then the correction is 6; otherwise I assume that the glyph must look like a fla
 But for a non-full descender that is closer to the baseline, the bowl correction is 10.
 Full descender bowls tend to be flatter because the lower threhold of the descender really is a hard lower bound.
 
+\newpage
+\section*{Combining grapheme joiner}\label{sec:cgj}
+The combining grapheme joiner (CGJ), U+034F, is a Unicode character whose effect 
+(in a XeLaTeX project with Harfbuzz shaping) is to block canonical reordering of combining marks during normalization (including decomposition and composition).
+Canonical reordering puts below marks before above marks, and precomposed glyphs are substituted when available; the CGJ blocks this.
+
+This document uses the command \verb|\cgj| defined by \verb|\newcommand{\cgj}{\char"034F }|.
+
+By normalization, \verb|a\char"0301| produces a\char"0301, the precomposed glyph of Latin small letter a with acute above (U+00E1).
+With the CGJ, \verb|a\cgj\char"0301| produces a\cgj\char"0301, the glyph of the letter a and the glyph of the combining acute, 
+shaped according to the anchors of a and U+0301. 
+I picked a base and a combining mark whose anchors have surely been defined; 
+otherwise HarfBuzz shaping has a fallback algorthim when anchors are missing.
+For illustrative purposes of anchors, this document sometimes writes e.g. \verb|a\cgj\char"0301| 
+to show the shaping by anchoring instead of the precomposed glyph.
+
+By normalization, (precomposed) characters and combining marks are canonically reordered, 
+sometimes in ways that produce unexpected results.
+Use the CGJ to produce exactly the shaping by anchoring or (precomposed) glyphs that you want, 
+possibly to break precomposed glyphs or force anchoring.
+For example, 
+U+00EC (\char"00EC) is i with grave above (precomposed), 
+U+0330 is combining tilde below, U+0300 is combining grave above, 
+and U+1E2D (\char"1E2D) is i with tilde below (precomposed). 
+If you try to start with i with grave above (precomposed), \char"00EC, and then tilde below (combining), \verb|\char"00EC\char"0330|, 
+normalization and canonical reordering puts the below mark first and precomposes it with the i to produce the same output as 
+i with tilde below (precomposed), \char"1E2D, and then grave above (combining), \verb|\char"1E2D\char"0300|, \char"1E2D\char"0300, 
+which is undesirable because the combining grave collides with the dot of i with tilde below.
+But you have many options with CGJ.
+
+\verb|\char"00EC\cgj\char"0330| produces \char"00EC\cgj\char"0330, which is i with grave above (precomposed) with combining tilde below, shaped according to the anchors of U+00EC (which may not defined properly)
+and U+0300.
+
+Starting with dotless i, U+0131 (\char"0131), 
+\verb|\char"0131\cgj\char"0330\char"0300| produces \char"0131\cgj\char"0330\char"0300, which is the dotless i with tilde below and grave above, 
+shaped by the respective anchors of dotless i and the marks.
+
+The patched fonts have a different recommendation for a base with a below mark and an above mark; 
+see \secref{sec:vowels-two-marks}.
+
+\subsection*{When to use CGJ}
+
+\begin{itemize}
+	\item Floating tones (see \secref{sec:floating-tones}): in \verb|\floattone{e}{\char"030F}| the CGJ stops e + double grave from becoming the precomposed ȅ, so that both double graves are placed by anchors at the same height.
+	Volume 530 writes them with a spacing ‶ (U+2036) instead, e.g.\ \emph{-kȅ‶} (p.~125) and \emph{ȁ‶} (p.~126).
+	\item Stress on ê î û (volume 624, Hewramî): e + U+0302 + CGJ + U+0301 avoids the Vietnamese ế, where the acute sits beside the circumflex, and stacks the acute on the circumflex.
+	This works in regular and semibold italic; stacking in italic and semibold is an open issue in the patch.
+	\item Every mark by anchors, for consistency (see \secref{sec:vowels-cgj}): a CGJ after every vowel with a mark, in a text with many vowels with a mark below and a tone above, such as volume 530 (\emph{gbɛ̰̏}, p.~120; \emph{mı̰̏}, p.~134, typed with ı).
+	\item Showing the anchor placement instead of the precomposed glyph, as in this document.
+\end{itemize}
 
 \newpage
 \section*{Anchor survey, with patches}
@@ -1088,474 +1132,7 @@ Dutch small capital ligature IJ with acute
 In an English LaTeX document, \verb|ij| and \verb|IJ| are kerned by the GPOS table to produce ij and IJ, 
 so they look close together, but they are not substituted by the single glyph for the ligature.
 
-\subsection*{Lowercase i with tilde below and grave above, in italic and semibold italic}
-
-First, start with i with tilde below (precomposed).
-
-\ribbiline{\char"1E2D}\
-\verb|\char"1E2D|\
-i with tilde below (precomposed)
-
-You cannot simply put a grave on it because it collides with the dot.
-
-\ribbiline{\char"1E2D\char"0300}\
-\verb|\char"1E2D\char"0300|\
-i with tilde below (precomposed) with grave
-
-Start over with i with grave (precomposed).
-
-\ribbiline{\char"00EC}\
-\verb|\char"00EC|\
-i with grave (precomposed) 
-
-Try putting a grave below.
-
-\ribbiline{\char"00EC\char"0330}\
-\verb|\char"00EC\char"0330|\
-i with grave (precomposed) with tilde below  
-
-This fails, because normalization breaks down the input 
-``i with grave (precomposed) with tilde below'' into 
-``i with grave with tilde below'', then into canonical order 
-``i with tilde below with grave'', the recomposes it into
-``i with tilde below (precomposed) with grave'', which reintroduces i's dot.
-
-Next, try to block normalization with the combining grapheme joiner (CGJ).
-
-\ribbiline{\char"00EC\cgj\char"0330}\ 
-\verb|\char"00EC\cgj\char"0330|\ 
-i with grave (precomposed) with combining grapheme joiner with tilde below 
-
-This looks bad because i with grave (precomposed) does not have a below-anchor and fallback shaping looks bad.
-
-Finally, try starting with dotless i, which has OK above- and below-anchors. 
-
-\ribbiline{\char"0131\char"0330\char"0300}\ 
-\verb|\char"0131\char"0330\char"0300|\
-dotless i with tilde below with grave 
-
-Normalization does not affect the dotless i, so it looks the same with the CGJ.
-
-\ribbiline{\char"0131\cgj\char"0330\char"0300}\ 
-\verb|\char"0131\cgj\char"0330\char"0300|\
-dotless i with CGJ with tilde below with grave 
-
-All together now, for comparison.
-
-\ribbiline{\char"1E2D\gs \char"00EC\gs \char"0131\char"0330\char"0300}\ 
-\verb|\char"1E2D \char"00EC \char"0131\char"0330\char"0300|\
-i with tilde below (precomposed); i with grave (precomposed); dotless i with tilde below with grave 
-
-The same strategy works with other above marks.
-
-\ribbiline{\char"0131\char"0330\char"030F}\ 
-\verb|\char"0131\char"0330\char"030F|\
-dotless i with tilde below with double grave 
-
-\ribbiline{\char"0131\char"0330\char"0301}\ 
-\verb|\char"0131\char"0330\char"0301|\
-dotless i with tilde below with acute
-
-\ribbiline{\char"0131\char"0330\char"030B}\ 
-\verb|\char"0131\char"0330\char"030B|\
-dotless i with tilde below with double acute
-
-
-\subsection*{Lowercase a with double grave, followed by floating double grave, in italic}
-
-\textit{Superseded by ``Floating tones'' below:} write \verb|\floattone{a}{\char"030F}|.
-
-In italic, we want to produce a (precomposed) vowel with a double grave, followed by floating double grave.
-Ideally, the two double graves should be aligned.
-We cannot use the combining double grave as the floater, because it has nothing to combine to, 
-and we cannot control its height.
-So we use a spacing character, specifically the double prime character (\char"2036\ \verb|\char"2036|), 
-which looks like a double grave, in italic.
-
-\textit{ȁ\char"2036}\ \verb|\textit{ȁ\char"2036}}|
-
-Then we lower it by a few points.
-
-\textit{ȁ\raisebox{-0.05em}{\char"2036}}\ \verb|\textit{ȁ\raisebox{-0.05em}{\char"2036}}|
-
-The distance to move the glyph can be calculated from its SFD splineset, or by trial and error.
-
-Note that only a, e, and i have precomposed glyphs with double acute.
-
-\textit{ȁ\raisebox{-0.05em}{\char"2036}}\ \verb|\textit{ȁ\raisebox{-0.05em}{\char"2036}}|
-
-\textit{ȅ\raisebox{-0.05em}{\char"2036}}\ \verb|\textit{ȅ\raisebox{-0.05em}{\char"2036}}|
-
-\textit{ȅ\raisebox{-0.045em}{\char"2036}}\ \verb|\textit{ȅ\raisebox{-0.045em}{\char"2036}}|
-
-\textit{\char"025B\raisebox{-0.05em}{\char"2036}}\ \verb|\textit{\char"025B\raisebox{-0.05em}{\char"2036}}|
-
-\subsection*{Tilde below, double acute above, double grave above, on vowels, in italic and semibold italic}
-
-Consider the tilde below. 
-There is the combining tilde below, U+0330, encoded in LaTeX as the codepoint \verb|\char"0330|.
-Remember to put the base before the combining mark in LaTeX, e.g. \verb|a\char"0330| a\char"0330.
-Three vowels (e, i, u) have precomposed characters -- lowercase and capital -- 
-encoded in LaTeX as these codepoints:
-
-\verb|\char"1E1A \char"1E1B \char"1E2C \char"1E2D \char"1E74 \char"1E75|
-\ribbiline {\char"1E1A\ \char"1E1B\ \char"1E2C\ \char"1E2D\ \char"1E74\ \char"1E75}
-
-E, e, I, i, U, or u followed by \verb|\char"0330| will produce the precomposed character glyph.
-A, a, O, and o, as well as any other IPA vowel with a below-anchor, followed by \verb|\char"0330| will be shaped 
-by attaching the combining below tilde to that vowel at their below-anchor.
-Note the specific case of i. 
-\verb|i\char"0330 = \char"1E2D| i\char"0330\ = \char"1E2D\ is a dotted i (a precomposed glyph).
-
-Suppose you want a vowel with a tilde below, possibly also with a mark above, 
-especially acute, grave, caron, double acute, or double grave.
-In the specific case of i, the above mark will crash into the dotted i 
-unless you take care to encode the triplet starting with a dotless i, U+0131. 
-For example, consider the combining acute U+0301.
-
-\verb|i\char"0330\char"0301 = \char"1E2D\char"0301| \ribbiline{i\char"0330\char"0301} = \ribbiline{\char"1E2D\char"0301}
-
-\verb|\char"0131\char"0330\char"0301| \ribbiline{\char"0131\char"0330\char"0301}
-
-Recall that the canonical order for a triplet of a base and two combining marks (one below and one above) 
-is base + combining below mark + combining above mark, not base + above + below.
-
-Consider the wrong order:
-
-\verb|i\char"0301\char"0330| \ribbiline{i\char"0301\char"0330} \verb|i\char"0301| \ribbiline{i\char"0301} \verb|i\char"0330| \ribbiline{i\char"0330}
-
-\verb|\char"00EC\char"0330|  \ribbiline{\char"00EC\char"0330} \verb|\char"00EC|  \ribbiline{\char"00EC} 
-
-\verb|\char"1E2D\char"0301| \ribbiline{\char"1E2D\char"0301} \verb|\char"1E2D| \ribbiline{\char"1E2D}
-
-But note that the position of the combining tilde below is bad in italic and semibold italic.
-This is because the below-anchor for the combining tilde below mark is bad.
-For tilde below, the precomposed character glyphs with i, e, and u 
-are sometimes good and sometimes bad in italic and semibold italic.
-
-Precomposed characters are blue and therefore cannot be changed unless their glyph outline is changed.
-Black combinations of vowels and marks are shaped by anchors 
-and therefore can be changed by setting good anchors.
-
-Use the combining grapheme joiner (CGJ) character U+034F, \verb|\char"034F|, 
-or \verb|\cgj| if loaded by some package, to force the shaper to use combining marks instead of precomposed glyphs.
-
-\ribbiline{A E I O U \char"0190\ \char"0186\ a e i o u \char"025B\ \char"0254\ }
-
-% ACUTE (U+0301)
-1 \ribbiline{\PREC{\char"00C1} \PREC{\char"00C9} \PREC{\char"00CD} \PREC{\char"00D3} \PREC{\char"00DA} \char"0190\char"0301\ \char"0186\char"0301\
-\PREC{\char"00E1} \PREC{\char"00E9} \PREC{\char"00ED} \PREC{\char"00F3} \PREC{\char"00FA} \char"025B\char"0301\ \char"0254\char"0301\ }
-
-% GRAVE (U+0300)
-2 \ribbiline{\PREC{\char"00C0} \PREC{\char"00C8} \PREC{\char"00CC} \PREC{\char"00D2} \PREC{\char"00D9} \char"0190\char"0300\ \char"0186\char"0300\
-\PREC{\char"00E0} \PREC{\char"00E8} \PREC{\char"00EC} \PREC{\char"00F2} \PREC{\char"00F9} \char"025B\char"0300\ \char"0254\char"0300\ }
-
-% CARON (U+030C)
-3 \ribbiline{\PREC{\char"01CD} \PREC{\char"011A} \PREC{\char"01CF} \PREC{\char"01D1} \PREC{\char"01D3} \char"0190\char"030C\ \char"0186\char"030C\
-\PREC{\char"01CE} \PREC{\char"011B} \PREC{\char"01D0} \PREC{\char"01D2} \PREC{\char"01D4} \char"025B\char"030C\ \char"0254\char"030C\ }
-
-% DOUBLE ACUTE (U+030B)
-4 \ribbiline{A\char"030B\ E\char"030B\ I\char"030B\ \PREC{\char"0150} \PREC{\char"0170} \char"0190\char"030B\ \char"0186\char"030B\
-a\char"030B\ e\char"030B\ \char"0131\char"030B\ \PREC{\char"0151} \PREC{\char"0171} \char"025B\char"030B\ \char"0254\char"030B\ }
-
-% DOUBLE GRAVE (U+030F)
-5 \ribbiline{\PREC{\char"0200} \PREC{\char"0204} \PREC{\char"0208} \PREC{\char"020C} \PREC{\char"0214} \char"0190\char"030F\ \char"0186\char"030F\
-\PREC{\char"0201} \PREC{\char"0205} \PREC{\char"0209} \PREC{\char"020D} \PREC{\char"0215} \char"025B\char"030F\ \char"0254\char"030F\ }
-
-% TILDE BELOW ONLY (U+0330)
-6 \ribbiline{A\char"0330\ \PREC{\char"1E1A} \PREC{\char"1E2C} O\char"0330\ \PREC{\char"1E74} \char"0190\char"0330\ \char"0186\char"0330\
-a\char"0330\ \PREC{\char"1E1B} \PREC{\char"1E2D} o\char"0330\ \PREC{\char"1E75} \char"025B\char"0330\ \char"0254\char"0330\ }
-
-% TILDE BELOW + ACUTE
-7 \ribbiline{A\char"0330\char"0301\ 
-E\char"0330\char"0301\ 
-I\char"0330\char"0301\ 
-O\char"0330\char"0301\ 
-U\char"0330\char"0301\ 
-\char"0190\char"0330\char"0301\ 
-\char"0186\char"0330\char"0301\
-a\char"0330\char"0301\ 
-e\char"0330\char"0301\ 
-\char"0131\char"0330\char"0301\ 
-o\char"0330\char"0301\ 
-u\char"0330\char"0301\ 
-\char"025B\char"0330\char"0301\ 
-\char"0254\char"0330\char"0301\ }
-
-% TILDE BELOW + ACUTE
-7c \ribbiline{A\cgj\char"0330\char"0301\ 
-E\cgj\char"0330\char"0301\ 
-I\cgj\char"0330\char"0301\ 
-O\cgj\char"0330\char"0301\ 
-U\cgj\char"0330\char"0301\ 
-\char"0190\cgj\char"0330\char"0301\ 
-\char"0186\cgj\char"0330\char"0301\
-a\cgj\char"0330\char"0301\ 
-e\cgj\char"0330\char"0301\ 
-\char"0131\cgj\char"0330\char"0301\ 
-o\cgj\char"0330\char"0301\ 
-u\cgj\char"0330\char"0301\ 
-\char"025B\cgj\char"0330\char"0301\ 
-\char"0254\cgj\char"0330\char"0301\ }
-
-
-% TILDE BELOW + GRAVE
-8 \ribbiline{A\char"0330\char"0300\ 
-E\char"0330\char"0300\ 
-I\char"0330\char"0300\ 
-O\char"0330\char"0300\ 
-U\char"0330\char"0300\ 
-\char"0190\char"0330\char"0300\ 
-\char"0186\char"0330\char"0300\
-a\char"0330\char"0300\ 
-e\char"0330\char"0300\ 
-\char"0131\char"0330\char"0300\ 
-o\char"0330\char"0300\ 
-u\char"0330\char"0300\ 
-\char"025B\char"0330\char"0300\ 
-\char"0254\char"0330\char"0300\ }
-
-% TILDE BELOW + CARON
-9 \ribbiline{A\char"0330\char"030C\ 
-E\char"0330\char"030C\ 
-I\char"0330\char"030C\ 
-O\char"0330\char"030C\ 
-U\char"0330\char"030C\ 
-\char"0190\char"0330\char"030C\ 
-\char"0186\char"0330\char"030C\
-a\char"0330\char"030C\ 
-e\char"0330\char"030C\ 
-\char"0131\char"0330\char"030C\ 
-o\char"0330\char"030C\ 
-u\char"0330\char"030C\ 
-\char"025B\char"0330\char"030C\ 
-\char"0254\char"0330\char"030C\ }
-
-% TILDE BELOW + DOUBLE ACUTE
-10 \ribbiline{A\char"0330\char"030B\ 
-E\char"0330\char"030B\ 
-I\char"0330\char"030B\ 
-O\char"0330\char"030B\ 
-U\char"0330\char"030B\ 
-\char"0190\char"0330\char"030B\ 
-\char"0186\char"0330\char"030B\
-a\char"0330\char"030B\ 
-e\char"0330\char"030B\ 
-\char"0131\char"0330\char"030B\ 
-o\char"0330\char"030B\ 
-u\char"0330\char"030B\ 
-\char"025B\char"0330\char"030B\ 
-\char"0254\char"0330\char"030B\ }
-
-% TILDE BELOW + DOUBLE GRAVE
-11 \ribbiline{A\char"0330\char"030F\ 
-E\char"0330\char"030F\ 
-I\char"0330\char"030F\ 
-O\char"0330\char"030F\ 
-U\char"0330\char"030F\ 
-\char"0190\char"0330\char"030F\ 
-\char"0186\char"0330\char"030F\
-a\char"0330\char"030F\ 
-e\char"0330\char"030F\ 
-\char"0131\char"0330\char"030F\ 
-o\char"0330\char"030F\ 
-u\char"0330\char"030F\ 
-\char"025B\char"0330\char"030F\ 
-\char"0254\char"0330\char"030F\ }
-
-Patched
-
-{\LibertinusSerifPatch
-\ribbiline{A E I O U \char"0190\ \char"0186\ a e i o u \char"025B\ \char"0254\ }
-
-% ACUTE (U+0301)
-\ribbiline{\PREC{\char"00C1} \PREC{\char"00C9} \PREC{\char"00CD} \PREC{\char"00D3} \PREC{\char"00DA} \char"0190\char"0301\ \char"0186\char"0301\
-\PREC{\char"00E1} \PREC{\char"00E9} \PREC{\char"00ED} \PREC{\char"00F3} \PREC{\char"00FA} \char"025B\char"0301\ \char"0254\char"0301\ }
-
-% GRAVE (U+0300)
-\ribbiline{\PREC{\char"00C0} \PREC{\char"00C8} \PREC{\char"00CC} \PREC{\char"00D2} \PREC{\char"00D9} \char"0190\char"0300\ \char"0186\char"0300\
-\PREC{\char"00E0} \PREC{\char"00E8} \PREC{\char"00EC} \PREC{\char"00F2} \PREC{\char"00F9} \char"025B\char"0300\ \char"0254\char"0300\ }
-
-% CARON (U+030C)
-\ribbiline{\PREC{\char"01CD} \PREC{\char"011A} \PREC{\char"01CF} \PREC{\char"01D1} \PREC{\char"01D3} \char"0190\char"030C\ \char"0186\char"030C\
-\PREC{\char"01CE} \PREC{\char"011B} \PREC{\char"01D0} \PREC{\char"01D2} \PREC{\char"01D4} \char"025B\char"030C\ \char"0254\char"030C\ }
-
-% DOUBLE ACUTE (U+030B)
-\ribbiline{A\char"030B\ E\char"030B\ I\char"030B\ \PREC{\char"0150} \PREC{\char"0170} \char"0190\char"030B\ \char"0186\char"030B\
-a\char"030B\ e\char"030B\ \char"0131\char"030B\ \PREC{\char"0151} \PREC{\char"0171} \char"025B\char"030B\ \char"0254\char"030B\ }
-
-% DOUBLE GRAVE (U+030F)
-\ribbiline{\PREC{\char"0200} \PREC{\char"0204} \PREC{\char"0208} \PREC{\char"020C} \PREC{\char"0214} \char"0190\char"030F\ \char"0186\char"030F\
-\PREC{\char"0201} \PREC{\char"0205} \PREC{\char"0209} \PREC{\char"020D} \PREC{\char"0215} \char"025B\char"030F\ \char"0254\char"030F\ }
-
-% TILDE BELOW ONLY (U+0330)
-\ribbiline{A\char"0330\ \PREC{\char"1E1A} \PREC{\char"1E2C} O\char"0330\ \PREC{\char"1E74} \char"0190\char"0330\ \char"0186\char"0330\
-a\char"0330\ \PREC{\char"1E1B} \PREC{\char"1E2D} o\char"0330\ \PREC{\char"1E75} \char"025B\char"0330\ \char"0254\char"0330\ }
-
-cgj % CGJ + TILDE BELOW
-\ribbiline{A\cgj\char"0330\ E\cgj\char"0330\ I\cgj\char"0330\ O\cgj\char"0330\ U\cgj\char"0330\ \char"0190\cgj\char"0330\ \char"0186\cgj\char"0330\
-a\cgj\char"0330\ e\cgj\char"0330\ \char"0131\cgj\char"0330\ o\cgj\char"0330\ u\cgj\char"0330\ \char"025B\cgj\char"0330\ \char"0254\cgj\char"0330\ }
-
-% TILDE BELOW + ACUTE
-\ribbiline{A\char"0330\char"0301\ E\char"0330\char"0301\ I\char"0330\char"0301\ O\char"0330\char"0301\ U\char"0330\char"0301\ \char"0190\char"0330\char"0301\ \char"0186\char"0330\char"0301\
-a\char"0330\char"0301\ e\char"0330\char"0301\ \char"0131\char"0330\char"0301\ o\char"0330\char"0301\ u\char"0330\char"0301\ \char"025B\char"0330\char"0301\ \char"0254\char"0330\char"0301\ }
-
-% CGJ + TILDE BELOW + ACUTE
-cgj \ribbiline{A\cgj\char"0330\char"0301\ E\cgj\char"0330\char"0301\ I\cgj\char"0330\char"0301\ O\cgj\char"0330\char"0301\ U\cgj\char"0330\char"0301\ \char"0190\cgj\char"0330\char"0301\ \char"0186\cgj\char"0330\char"0301\
-a\cgj\char"0330\char"0301\ e\cgj\char"0330\char"0301\ \char"0131\cgj\char"0330\char"0301\ o\cgj\char"0330\char"0301\ u\cgj\char"0330\char"0301\ \char"025B\cgj\char"0330\char"0301\ \char"0254\cgj\char"0330\char"0301\ }
-
-% CGJ + ACUTE + TILDE BELOW
-\ribbiline{A\cgj\char"0301\char"0330\ E\cgj\char"0301\char"0330\ I\cgj\char"0301\char"0330\ O\cgj\char"0301\char"0330\ U\cgj\char"0301\char"0330\ \char"0190\cgj\char"0301\char"0330\ \char"0186\cgj\char"0301\char"0330\
-a\cgj\char"0330\char"0301\ e\cgj\char"0330\char"0301\ \char"0131\cgj\char"0330\char"0301\ o\cgj\char"0330\char"0301\ u\cgj\char"0330\char"0301\ \char"025B\cgj\char"0330\char"0301\ \char"0254\cgj\char"0330\char"0301\ }
-
-% TILDE BELOW + GRAVE
-\ribbiline{A\char"0330\char"0300\ 
-E\char"0330\char"0300\ 
-I\char"0330\char"0300\ 
-O\char"0330\char"0300\ 
-U\char"0330\char"0300\ 
-\char"0190\char"0330\char"0300\ 
-\char"0186\char"0330\char"0300\
-a\char"0330\char"0300\ 
-e\char"0330\char"0300\ 
-\char"0131\char"0330\char"0300\ 
-o\char"0330\char"0300\ 
-u\char"0330\char"0300\ 
-\char"025B\char"0330\char"0300\ 
-\char"0254\char"0330\char"0300\ }
-
-% CGJ + TILDE BELOW + GRAVE
-cgj \ribbiline{A\cgj\char"0330\char"0300\ 
-E\cgj\char"0330\char"0300\ 
-I\cgj\char"0330\char"0300\ 
-O\cgj\char"0330\char"0300\ 
-U\cgj\char"0330\char"0300\ 
-\char"0190\cgj\char"0330\char"0300\ 
-\char"0186\cgj\char"0330\char"0300\
-a\cgj\char"0330\char"0300\ 
-e\cgj\char"0330\char"0300\ 
-\char"0131\cgj\char"0330\char"0300\ 
-o\cgj\char"0330\char"0300\ 
-u\cgj\char"0330\char"0300\ 
-\char"025B\cgj\char"0330\char"0300\ 
-\char"0254\cgj\char"0330\char"0300\ }
-
-% TILDE BELOW + CARON
-\ribbiline{A\char"0330\char"030C\ 
-E\char"0330\char"030C\ 
-I\char"0330\char"030C\ 
-O\char"0330\char"030C\ 
-U\char"0330\char"030C\ 
-\char"0190\char"0330\char"030C\ 
-\char"0186\char"0330\char"030C\
-a\char"0330\char"030C\ 
-e\char"0330\char"030C\ 
-\char"0131\char"0330\char"030C\ 
-o\char"0330\char"030C\ 
-u\char"0330\char"030C\ 
-\char"025B\char"0330\char"030C\ 
-\char"0254\char"0330\char"030C\ }
-
-% CGJ + TILDE BELOW + CARON
-cgj \ribbiline{A\cgj\char"0330\char"030C\ 
-E\cgj\char"0330\char"030C\ 
-I\cgj\char"0330\char"030C\ 
-O\cgj\char"0330\char"030C\ 
-U\cgj\char"0330\char"030C\ 
-\char"0190\cgj\char"0330\char"030C\ 
-\char"0186\cgj\char"0330\char"030C\
-a\cgj\char"0330\char"030C\ 
-e\cgj\char"0330\char"030C\ 
-\char"0131\cgj\char"0330\char"030C\ 
-o\cgj\char"0330\char"030C\ 
-u\cgj\char"0330\char"030C\ 
-\char"025B\cgj\char"0330\char"030C\ 
-\char"0254\cgj\char"0330\char"030C\ }
-
-% TILDE BELOW + DOUBLE ACUTE
-\ribbiline{A\char"0330\char"030B\ 
-E\char"0330\char"030B\ 
-I\char"0330\char"030B\ 
-O\char"0330\char"030B\ 
-U\char"0330\char"030B\ 
-\char"0190\char"0330\char"030B\ 
-\char"0186\char"0330\char"030B\
-a\char"0330\char"030B\ 
-e\char"0330\char"030B\ 
-\char"0131\char"0330\char"030B\ 
-o\char"0330\char"030B\ 
-u\char"0330\char"030B\ 
-\char"025B\char"0330\char"030B\ 
-\char"0254\char"0330\char"030B\ }
-
-% CGJ TILDE BELOW + DOUBLE ACUTE
-cgj \ribbiline{A\cgj\char"0330\char"030B\ 
-E\cgj\char"0330\char"030B\ 
-I\cgj\char"0330\char"030B\ 
-O\cgj\char"0330\char"030B\ 
-U\cgj\char"0330\char"030B\ 
-\char"0190\cgj\char"0330\char"030B\ 
-\char"0186\cgj\char"0330\char"030B\
-a\cgj\char"0330\char"030B\ 
-e\cgj\char"0330\char"030B\ 
-\char"0131\cgj\char"0330\char"030B\ 
-o\cgj\char"0330\char"030B\ 
-u\cgj\char"0330\char"030B\ 
-\char"025B\cgj\char"0330\char"030B\ 
-\char"0254\cgj\char"0330\char"030B\ }
-
-% TILDE BELOW + DOUBLE GRAVE
-\ribbiline{A\char"0330\char"030F\ 
-E\char"0330\char"030F\ 
-I\char"0330\char"030F\ 
-O\char"0330\char"030F\ 
-U\char"0330\char"030F\ 
-\char"0190\char"0330\char"030F\ 
-\char"0186\char"0330\char"030F\
-a\char"0330\char"030F\ 
-e\char"0330\char"030F\ 
-\char"0131\char"0330\char"030F\ 
-o\char"0330\char"030F\ 
-u\char"0330\char"030F\ 
-\char"025B\char"0330\char"030F\ 
-\char"0254\char"0330\char"030F\ }
-
-% CGJ + TILDE BELOW + DOUBLE GRAVE
-cgj \ribbiline{A\cgj\char"0330\char"030F\ 
-E\cgj\char"0330\char"030F\ 
-I\cgj\char"0330\char"030F\ 
-O\cgj\char"0330\char"030F\ 
-U\cgj\char"0330\char"030F\ 
-\char"0190\cgj\char"0330\char"030F\ 
-\char"0186\cgj\char"0330\char"030F\
-a\cgj\char"0330\char"030F\ 
-e\cgj\char"0330\char"030F\ 
-\char"0131\cgj\char"0330\char"030F\ 
-o\cgj\char"0330\char"030F\ 
-u\cgj\char"0330\char"030F\ 
-\char"025B\cgj\char"0330\char"030F\ 
-\char"0254\cgj\char"0330\char"030F\ }
-} % end \LibertinusSerifPatch
-
-
-Patched not grave
-
-{\LibertinusSerifPatch
-% GRAVE (U+0300)
-\ribbiline{\PREC{\char"00C0} B\char"0300 \PREC{\char"00C8} \PREC{\char"00CC} \PREC{\char"00D2} \PREC{\char"00D9} \char"0190\char"0300\ \char"0186\char"0300\
-\PREC{\char"00E0} \PREC{\char"00E8} \PREC{\char"00EC} \PREC{\char"00F2} \PREC{\char"00F9} \char"025B\char"0300\ \char"0254\char"0300\ }
-}
-
-Patched grave
-
-{\LibertinusSerifPatchGrave
-% GRAVE (U+0300)
-\ribbiline{\PREC{\char"00C0} B\char"0300 \PREC{\char"00C8} \PREC{\char"00CC} \PREC{\char"00D2} \PREC{\char"00D9} \char"0190\char"0300\ \char"0186\char"0300\
-\PREC{\char"00E0} \PREC{\char"00E8} \PREC{\char"00EC} \PREC{\char"00F2} \PREC{\char"00F9} \char"025B\char"0300\ \char"0254\char"0300\ }
-}
-
-
-\subsection*{Floating tones}
+\subsection*{Floating tones}\label{sec:floating-tones}
 
 A floating tone is written as a tone mark with no vowel of its own: after a vowel that bears the same tone ({\LibertinusSerifPatch\floattone{e}{\char"030F}}), or standing alone as a morpheme in a gloss.
 By Unicode convention, a mark that stands alone is applied to U+00A0 no-break space (the Unicode Standard prefers NBSP over U+0020 space, which allows a line break between the space and its mark).
@@ -1613,8 +1190,6 @@ Gentium Plus, with \verb|\floattone|
 Note that in Libertinus, the two graves in the U+030F glyph are not translates of an identical outline;
 this is a deliberate design choice by the designer.
 
-\clearpage
-
 \subsubsection*{Showcase}
 Each item is \verb|\floattone{|\emph{vowel}\verb|}{|\emph{mark}\verb|}| for the vowels a e i o u ɛ ɔ ə ɪ ʊ ɨ ʉ ʌ æ and the syllabic nasals m n ŋ, in the patched fonts (regular, italic, semibold, semibold italic), 
 at \verb|\Large| font size.
@@ -1623,7 +1198,7 @@ The floating mark matches the height of the vowel's mark throughout, since every
 \newcommand{\FLv}[2]{\floattone{#1}{\char"#2}\quad}
 \newcommand{\FLvowels}[1]{\FLv{a}{#1}\FLv{e}{#1}\FLv{i}{#1}\FLv{o}{#1}\FLv{u}{#1}\FLv{ɛ}{#1}\FLv{ɔ}{#1}\FLv{ə}{#1}\FLv{ɪ}{#1}\FLv{ʊ}{#1}\FLv{ɨ}{#1}\FLv{ʉ}{#1}\FLv{ʌ}{#1}\FLv{æ}{#1}\quad\FLv{m}{#1}\FLv{n}{#1}\FLv{ŋ}{#1}}
 \newcommand{\FLblock}[2]{\par\smallskip{\normalsize U+#1 #2}\par
-	{\LibertinusSerifPatch\Large
+	{\LibertinusSerifPatch%\Large
 	\FLvowels{#1}\par
 	{\itshape \FLvowels{#1}}\par
 	{\bfseries \FLvowels{#1}}\par
@@ -1639,7 +1214,96 @@ The floating mark matches the height of the vowel's mark throughout, since every
 
 \clearpage
 
-\subsection*{Squat reversed esh (Sinological apical vowels)}
+\subsection*{Vowels with a mark below and a mark above}\label{sec:vowels-two-marks}
+
+Tone languages and IPA transcription often put two marks on one vowel: one below (tilde below for creaky voice, dot below, ring below, diaeresis below, \ldots) and one above (a tone mark: acute, grave, caron, circumflex, macron, double acute, double grave, \ldots).
+HarfBuzz does two things to such a sequence before the font sees it.
+\begin{itemize}
+\item \textbf{Canonical reordering.} The two marks are put in canonical order, the below mark first, whatever order they were typed in: \verb|a\char"0301\char"0330| and \verb|a\char"0330\char"0301| are the same text, and so is \verb|\char"00E1\char"0330| (á + tilde below).
+\item \textbf{Composition.} The vowel is then composed with the first mark for which the font has a precomposed glyph, and the other mark is attached to that glyph by an anchor.
+With the tilde below and an acute: e i u (and E I U) compose with the tilde below (ḛ ḭ ṵ) and take the acute by their above anchor; a o compose with the acute (á ó) and take the tilde by their below anchor; ɛ ɔ have no precomposed glyphs and take both marks by anchors.
+So the same pair of marks is set three ways in one line.
+\end{itemize}
+In the original fonts this fails in three ways.
+Many precomposed glyphs lack the anchor for the second mark (ḛ ḭ ṵ have no above anchor, á à ǎ ȁ have no below anchor in some styles), so that mark is set at HarfBuzz's fallback position;
+ḭ keeps its dot under the above mark;
+and some mark anchors were off (the tilde below in the italic styles).
+The old workaround for the original fonts was to write ı for i and to put a CGJ after the vowel, so that both marks attach to the bare vowel by anchors.
+
+\subsubsection*{What the patch does}
+\begin{itemize}
+\item Stage 9 gives each precomposed Latin letter the anchor its own mark does not use, inherited from the base letter's final anchor by the fit of the base inside the glyph: ḛ ḭ ṵ ẹ ị ụ \ldots\ get an above anchor, á à ǎ ő ȁ ó \ldots\ a below anchor. The second mark lands where it lands on the bare vowel.
+\item The GSUB rebuild (stage 10) removes the dot of ḭ ị į before an above mark: ccmp substitutes their dotless forms, added in stage 2.
+\item After a capital, precomposed or not, the above mark takes its \verb|.cap| form (\verb|@capitals| lists the precomposed capitals).
+\item The mark anchors of the tilde below and the other symmetric below marks are on the marks' axes (the mark-axis rule).
+\end{itemize}
+
+\subsubsection*{How to write a vowel with a mark below and a mark above}
+\begin{enumerate}
+\item Load the patched fonts (see \secref{sec:floating-tones}).
+\item Type the vowel and then its two marks, as plain Unicode, in either order: \verb|e\char"0330\char"0301|, \verb|e\char"0301\char"0330|, \verb|\char"1E1B\char"0301| and the literal ḛ́ all give {\LibertinusSerifPatch e\char"0330\char"0301}.
+No command is needed.
+\item Write i, not ı: \verb|i\char"0330\char"0300| gives {\LibertinusSerifPatch i\char"0330\char"0300}. The font removes the dot, and the text stays i for searching, hyphenation and copying.
+\item Do not put a CGJ after the vowel, unless you put one after every marked vowel in the text (see \secref{sec:vowels-cgj}).
+\end{enumerate}
+With these, each mark sits where it sits when the vowel has that mark alone: the mark drawn in the precomposed glyph is the designer's by construction, and the mark attached to it by the inherited anchor lands where it does on the bare vowel.
+Measured with HarfBuzz on the patched fonts (18 vowels A E I O U Ɛ Ɔ Ə a e i o u ɛ ɔ ə ɪ ʊ, 7 below marks, 10 above marks, 1260 combinations per style; cedilla and ogonek, which are attached to the letter, not measured), the two marks are within 20 units of their single-mark positions in all but 36, 59, 50 and 60 combinations (regular, italic, semibold, semibold italic), and within 40 in all but 8, 11, 7 and 13.
+The larger differences are in the vowels' above anchors, where the anchor puts a mark elsewhere than the designer's precomposed letter with the same mark: semibold italic {\LibertinusSerifPatch\bfseries\itshape Ḛ́ Ẹ́} (the acute 87 units left of {\LibertinusSerifPatch\bfseries\itshape É}'s), {\LibertinusSerifPatch\bfseries\itshape Ḛ̏} (74), regular {\LibertinusSerifPatch Ṵ̏ Ṳ̏ Ụ̏} (58), italic {\LibertinusSerifPatch\itshape ọ́} (the acute 63 right of {\LibertinusSerifPatch\itshape ó}'s).
+That is the open item ``Audit the above anchors of the vowels against their precomposed glyphs'' in \secref{sec:todo}, not a question of encoding.
+In the original fonts, between 151 and 325 combinations per style are off by 40 units or more, and another 294 to 341 cannot be measured, because a mark is not clear of the letter.
+
+\subsubsection*{When to use CGJ with two marks}\label{sec:vowels-cgj}
+Plain Unicode and CGJ follow two different references.
+Plain Unicode sets each mark as the designer's precomposed letters do, wherever one exists for the vowel and one of its marks, and by anchor otherwise.
+A CGJ after the vowel (\verb|e\cgj\char"0330\char"0301|) sets every mark by anchors on the bare vowel.
+The two agree only as far as the anchors agree with the precomposed letters, and they do not agree everywhere: besides the vowels' above anchors above, stage 9 inherits no anchor where the fit of the base is weak or a new overlap would result (the horn letters ơ ư above; semibold ą above; semibold italic ư ứ ừ ử ữ below, curated instead), and letters outside its lists (ɛ ɔ ə, and every IPA vowel) have no precomposed forms at all.
+So which encoding looks more consistent depends on the text.
+\begin{itemize}
+\item \textbf{CGJ on the two-mark vowels only} is the worst choice: their marks then differ from the same vowels' one-mark forms in the same text, which HarfBuzz takes from the precomposed letters.
+On the vowels with tilde below and acute, grave, caron, double acute or double grave, it moves the tilde below of ḛ ḭ ṵ (and capitals) by up to 16 units in regular, 47 in italic, 12 in semibold and 58 in semibold italic from the designer's ḛ ḭ ṵ, and the above mark of á à ǎ ő ȁ ó \ldots\ by up to 36, 63, 28 and 56 units from the designer's á ó.
+\item \textbf{CGJ after every marked vowel}, with one mark or two, sets every mark in the text by anchors.
+A mark then sits in the same relation to a vowel whatever other mark the vowel bears, and on e o a as on ɛ ɔ ə, so the result is consistent by construction, without further patching of the font.
+It suits a text where many vowels carry two marks, or most vowels are IPA letters without precomposed forms, or a combination is visibly off with plain Unicode (semibold italic {\LibertinusSerifPatch\bfseries\itshape Ḛ́}).
+The cost: the designer's precomposed letters are not used, so a mark is placed by the patch's anchor model, which differs from them by the amounts above; and the text contains CGJs, which are invisible but are copied with it and may hinder searching.
+A command keeps it uniform, e.g.\ \verb|\newcommand{\anchored}[2]{#1\cgj#2}|, written \verb|\anchored{e}{\char"0330\char"0301}|.
+With the patched fonts, i works after a CGJ too (the dot is removed), so ı is not needed.
+\item \textbf{Plain Unicode} is the default: no markup, and each mark is the designer's where a precomposed letter has it.
+\end{itemize}
+CGJ also remains the tool for showing an anchor on purpose (as this report does) and for floating tones (see \secref{sec:floating-tones}).
+
+\subsubsection*{Comparison}
+Each cell shows, for each vowel, the vowel with the above mark, with the tilde below, and with both, so that each mark of a two-mark vowel can be checked against the same mark on the one-mark vowel beside it.
+Rows: the original fonts with plain Unicode; the patched fonts with plain Unicode (recommended); the patched fonts with a CGJ after every vowel (all three forms), which sets every mark by anchors.
+
+% vowel #1, above mark #2 (hex): one-mark, one-mark, two-mark; with or without CGJ
+\newcommand{\TBp}[2]{#1\char"#2\,#1\char"0330\,#1\char"0330\char"#2\quad}
+\newcommand{\TBc}[2]{#1\cgj\char"#2\,#1\cgj\char"0330\,#1\cgj\char"0330\char"#2\quad}
+\newcommand{\TBlow}[2]{#1{a}{#2}#1{e}{#2}#1{i}{#2}#1{o}{#2}#1{u}{#2}#1{ɛ}{#2}#1{ɔ}{#2}}
+\newcommand{\TBcap}[2]{#1{A}{#2}#1{E}{#2}#1{I}{#2}#1{O}{#2}#1{U}{#2}#1{Ɛ}{#2}#1{Ɔ}{#2}}
+% #1 = \TBlow or \TBcap, #2 = style switch
+\newcommand{\TBstyle}[3]{%
+	\multirow{3}{*}{#3} & original & {#2#1\TBp{0301}} & {#2#1\TBp{030F}} \\
+	& patched & {\LibertinusSerifPatch#2#1\TBp{0301}} & {\LibertinusSerifPatch#2#1\TBp{030F}} \\
+	& patched, CGJ & {\LibertinusSerifPatch#2#1\TBc{0301}} & {\LibertinusSerifPatch#2#1\TBc{030F}} \\ \hline}
+\newcommand{\TBtable}[1]{%
+	\begin{tabular}{llll}
+	& & acute U+0301 & double grave U+030F \\ \hline
+	\TBstyle{#1}{\upshape\mdseries}{regular}
+	\TBstyle{#1}{\itshape}{italic}
+	\TBstyle{#1}{\bfseries}{semibold}
+	\TBstyle{#1}{\bfseries\itshape}{semibold italic}
+	\end{tabular}}
+
+{\large\renewcommand{\arraystretch}{1.25}
+\TBtable{\TBlow}
+
+\bigskip
+\TBtable{\TBcap}
+}
+
+\clearpage
+
+\subsection*{Squat reversed esh (Sinological apical vowels)}\label{sec:squat-esh}
 
 U+0285 \textsc{latin small letter squat reversed esh} \char"0285\ is the apical vowel of Sinological transcription after retroflex sibilants (Mandarin \emph{shī} [ʂʅ⁵⁵], \emph{zhī} [tʂʅ⁵⁵], \emph{rì} [ʐʅ⁵¹]).
 Its partner \char"027F\ U+027F follows dental sibilants (\emph{sī} [sɿ⁵⁵], \emph{cí} [tsʰɿ³⁵]).
@@ -1668,7 +1332,7 @@ With tone and other marks, patched: {\LibertinusSerifPatch \ribbiline{[ʂʅ̄ ʂ
 
 \subsection*{Reversed r with fishhook}
 
-U+027F \textsc{latin small letter reversed r with fishhook} \char"027F\ is the apical vowel after dental sibilants (see the previous section).
+U+027F \textsc{latin small letter reversed r with fishhook} \char"027F\ is the apical vowel after dental sibilants (see \secref{sec:squat-esh}).
 Fonts draw it in two ways: on the baseline, as \char"027E\ mirrored (Libertinus, Langscitinus, Gentium 1.x, Junicode, STIX Two, DejaVu Serif, EB Garamond), or with a straight descender (Gentium Plus, Charis SIL, Andika, Noto, Tinos, Roboto).
 SIL changed it from the baseline form in Gentium 1.x to the descending form in Gentium Plus, and the current SIL fonts offer no way back: they have one glyph for U+027F, no character variant or stylistic set for it, and no PUA alternate.
 Both forms are established, and the patch keeps Libertinus's baseline \char"027F\ as U+027F.
@@ -2159,7 +1823,7 @@ Here is a catalog of combining marks in Unicode, grouped by the seven GPOS ancho
 }
 
 \newpage
-\subsection*{Adding missing marks}
+\subsection*{Adding missing marks}\label{sec:adding-marks}
 
 Semibold and semibold italic lack many of the combining marks of regular and italic.
 The patch adds them, with mark anchors, in the range U+0332--U+036F.
@@ -2189,7 +1853,7 @@ the dot above right is the bold style's own dot.
 The double marks have no anchors, as in regular.
 In semibold, the overlays and the dot above right have no anchors, because the semibold lookup table has no anchor class for them.
 The half rings above (U+0351, U+0357) already exist in semibold, drawn to the right of the origin, so they sit beside the base; they are left as they are.
-Not added: the custom-width low lines and overlines of the next section, U+0344, U+0345 and U+0483.
+Not added: the custom-width low lines and overlines (see \secref{sec:overline}), U+0344, U+0345 and U+0483.
 
 \begingroup
 \LibertinusSerifPatch
@@ -2219,7 +1883,7 @@ Not added: the custom-width low lines and overlines of the next section, U+0344,
 
 
 \newpage
-\subsection*{Overline and low line}
+\subsection*{Overline and low line}\label{sec:overline}
 
 U+0305 combining overline and U+0332 combining low line are applied by GSUB lookups that substitute a custom-width line mark according to width classes. 
 GSUB lookup 51 effectively classifies the glyphs by width, and GSUB lookups 52--82 provide the appropriate custom-width mark for the base width class. 
@@ -2252,7 +1916,7 @@ If a new glyph is added, and you want to support custom-width line marks for it,
 
 
 \newpage
-\subsection*{Above-right marks -- GPOS anchor 1}
+\subsection*{Above-right marks -- GPOS anchor 1}\label{sec:above-right}
 
 Libertinus has three combining marks with GPOS anchor 1 -- 
 U+031B horn, U+0315 comma above right, and U+0358 dot above right.
@@ -2451,7 +2115,7 @@ The clicks (ǀ ǁ ǂ ǃ ʘ) and the IPA ligatures are not in the group.
 \subsection*{Superscript consonants}
 
 \texttt{BASE\_SUPERSCRIPT\_CONSONANT}: the modifier letters that take the above-right marks U+0315 and U+0358
-(see ``Above-right marks -- GPOS anchor 1'' above).
+(see \secref{sec:above-right}).
 Only regular has ᵜ ᵝ ᵞ ᵟ.
 
 \input{input/bases_superscript.tex}
@@ -2533,7 +2197,7 @@ o\char"0333\gs\ (U+0333 double macron below),
 o\char"033A\gs\ (U+033A inverted bridge below), and
 o\char"033B\gs\ (U+033B square below).
 The patch adds these three marks to both styles
-(see ``Adding missing marks''),
+(see \secref{sec:adding-marks}),
 so in the patched fonts every considered base and mark combination
 can be drawn in XeLaTeX documents without tofu for missing glyphs,
 as in the original regular and italic.
@@ -2550,7 +2214,7 @@ These grids display base and mark rendering in XeLaTeX documents in
 Libertinus serif styles (regular, italic, semibold and semibold italic), original and patched.
 The grids use more complete sets of Latin and IPA bases and above and below marks.
 They leave out the letters whose anchors stage 8 or stage 9 sets, the derived and precomposed letters, which have their own grids after their base letters
-(sections ``Derived letters'' and ``Precomposed characters'').
+(see \secref{sec:derived} and \secref{sec:precomposed}).
 
 \SUPPORTEDPREC{Blue} indicates that XeLaTeX uses a precomposed
 Unicode character glyph.
@@ -2568,7 +2232,7 @@ In this case only the base glyph is shown.
 \input{input/latin_ipa_above_below.tex}
 
 \newpage
-\section*{Capital alternates}
+\section*{Capital alternates}\label{sec:capital-alternates}
 \enlargethispage{\baselineskip}
 
 A capital alternate (\verb|grave.cap|, \verb|acute.cap|, \ldots) is a form of an above-mark, usually flatter, that sits lower over a tall letter, 
@@ -2582,7 +2246,7 @@ hook above, double acute, caron, double grave and inverted breve.
 \item \textbf{Letters with an ascender.} After a lowercase Latin or IPA letter with a full ascender, the patched fonts substitute eleven of the twelve.
 An ordinary accent there rises to about 900, well above the capitals' accents; the alternate ends at about 850, and is usually closer to the letter.
 This is what the designer drew in ĺ (every style) and ĥ (all but regular), and what Brill, STIX Two and TeX Gyre Pagella do in composed text.
-The dot above is an exception on b d h k þ and a few others, where it keeps its ordinary form and is set beside the ascender (``Dots'').
+The dot above is an exception on b d h k þ and a few others, where it keeps its ordinary form and is set beside the ascender (\verb|ANCHOR-HEURISTICS.md|, ``Dots: the dot lookup'').
 The hook above always keeps its ordinary form: its capital form would come within 3--8 units of the ascender.
 The letters i, j and t, which are lower, are not included, nor are the glottal and pharyngeal letters (ʔ ʕ \ldots), which are undecided.
 \item \textbf{Marks without an alternate.} The other above-marks have no capital form and attach with their own anchors; the ring above and the vertical lines above have none by decision.
@@ -2597,8 +2261,8 @@ Composed capitals match the precomposed ones in height (median difference 0), an
 The letters with an ascender keep their own, higher reference (885, or 890 in the italics).
 Beyond that, a capital A--Z keeps the designer's anchor, gets the heuristic candidate where the designer's was missing or bad, the stem's axis (I, T), 
 or a curated anchor (a few per style).
-Derived capitals (Ð, Ø, Ł, \ldots) inherit their base letter's anchors, as described in the next section, 
-and precomposed capitals inherit theirs as described in ``Precomposed characters''.
+Derived capitals (Ð, Ø, Ł, \ldots) inherit their base letter's anchors (see \secref{sec:derived}), 
+and precomposed capitals inherit theirs (see \secref{sec:precomposed}).
 \end{itemize}
 The detail (method, the comparison with the precomposed capitals per mark and style, the curated anchors, and who set each A--Z anchor) is in \verb|CAPITAL-ALTERNATES.md|.
 
@@ -2634,7 +2298,7 @@ In ḱ ǩ ȟ ḧ, and in regular ĥ, the accent is still beside the ascender; re
 \input{input/cap_alt_ascenders.tex}
 
 \newpage
-\section*{Derived letters}
+\section*{Derived letters}\label{sec:derived}
 
 Many Latin and IPA letters are a base letter with a bar, stroke, belt, hook, tail or curl: Đ is D with a bar, Ɗ is D with a hook, ɖ is d with a tail.
 Unlike the precomposed characters of stage 9, they have no Unicode decomposition; the base letter is assigned to each derived letter in \verb|data/derived_letters.py|.
@@ -2718,13 +2382,13 @@ the anchor is curated, in effect the upright letter's opposite anchor turned ove
 \input{input/derived_inherit_below.tex}
 
 \newpage
-\section*{Precomposed characters}
+\section*{Precomposed characters}\label{sec:precomposed}
 
 Stage 9 (\verb|src/libertinus_analysis/font_patching_precomposed_anchors.py|, letter lists in \verb|data/precomposed_letters.py|)
 gives a precomposed Latin character --- a letter with a canonical decomposition into a base letter and marks (é $=$ e\,+\,acute) --- 
 the above- or below-anchor of its base letter where the other side is free, whether or not marks are expected there:
 a character with an above-mark (é, ñ) inherits a below-anchor, and a character with a below-mark or attached below-mark (ẹ, ç, ą) inherits an above-anchor.
-(Letters with a bar or stroke, such as Ø, Ł, Đ, have no Unicode decomposition; they inherit in stage 8, previous section.)
+(Letters with a bar or stroke, such as Ø, Ł, Đ, have no Unicode decomposition; they inherit in stage 8; see \secref{sec:derived}.)
 Stage 9 also tests that the base letter's form is really there, since some precomposed glyphs were redrawn differently from their bases:
 it fits the base glyph's ink on the inherited side to the precomposed glyph (a shift, and a scale of up to 15\%), requires a fit of at least 80\%,
 and moves the anchor by the fitted shift.

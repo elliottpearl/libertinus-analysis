@@ -46,6 +46,21 @@ anchors = {
             0: (451, 890),  # above: the counter apex, the highest point of the underside of the upper arch, right of the stem, carried to the anchor's height at the style's slant; was (346, 890), the candidate; ḟ's dot implies 407 (tex/f_anchor_test_sheet.pdf, 2026-12-03)
             2: (8, -319),  # below: the counter apex, the lowest point of the lower hook's upper edge, left of the stem, carried to the anchor's height at the style's slant; was (30, -319), the counter apex upright (tex/f_anchor_test_sheet.pdf, 2026-12-03)
         },
+        0x017F: { # ſ long s: its descender is f's (f without the crossbar), so f's rule; ẜ ẝ inherit (stage 8)
+            2: (13, -319),  # below: the counter apex, the lowest point of the lower hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, as f; was stage 6's metric candidate, (82, -319), right of f's (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
+        },
+        0x029d: { # ʝ j with crossed tail
+            2: (2, -254),  # below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, as f; Y: its own, under the crossed tail; was (77, -254) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
+        },
+        0x025F: { # ɟ dotless j with stroke: below curated, not inherited from ȷ (stage 8's stem-midline shift does not follow the hook, and in the italics it lowered Y to clear a hook that descends deeper than ȷ's, as deep as f's)
+            2: (-9, -319),  # below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, as f; was (24, -358), inherited (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
+        },
+        0x0284: { # ʄ dotless j with stroke and hook
+            2: (-33, -319),  # below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, as f; was (61, -319) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
+        },
+        0x006a: { # j
+            2: (-11, -319),  # below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, as f; was (0, -319) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
+        },
         0x006C: { # l: above and below on the stem's midline, as regular (2026-11-07); the designer's (292, 890) was 20 left, (115, -110) 16 right.
                   # ɫ ɬ ɭ ɮ inherit from it
             2: (99, -110),  # NOT RELIABLE, to curate (2026-11-12): the curl foot pulls the optical centre right of the stem's axis; stage 7b leaves this anchor out of the rule. Pre-2026-11-12 value
@@ -109,7 +124,7 @@ anchors = {
         },
         0x0192: { # f with hook (florin); no designer anchors, stem ~19 deg
             0: (525, 890),  # mark axis 10 left of the apex centre (494) at the apex
-            2: (35, -257),  # Y: candidate (tail ends at -172); mark axis 37% from foot (22) to stem (106), as italic f
+            2: (14, -257),  # below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, as f; Y: its own, where its shallower hook ends; was (35, -257) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
         },
         0x01B1: { # Upsilon
             0: (513, 850), # italic lane
@@ -149,6 +164,7 @@ anchors = {
         },
         0x0237: { # ȷ dotless j: above on the stem's midline, as j (2026-11-07): j takes this dotless form before nearly every above mark; the designer's (140, 645) was regular's, unslanted, 143 left
             0: (270, 645),  # 2026-11-12: X on the axis of the dot of j (stem-axis rule, stage 7b, which sets it over this value), was 283
+            2: (-11, -319),  # below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, as f; was (70, -281) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
         },
         0x025A: { # ɚ schwa with hook
             2: (161, -110),  # below under the lowest point of the bowl, as ə (2026-11-07)

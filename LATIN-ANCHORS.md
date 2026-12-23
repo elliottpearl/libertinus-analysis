@@ -255,6 +255,9 @@ m: the stem-axis rule (stage 7b) on its middle stem; in the italics m above is l
 
 - i j l: the stem-axis rule (stage 7b, `CENTRAL_STEM` in `font_patching_stemaxis.py`; j above only): X on the stem's axis, over designer and curated anchors. In the italics dotted i and j take the centre of the dot (`DOT_CENTRED`), and the below anchors of i and l are left out (`CURL_FOOT`), to be curated.
 - f above: the counter apex, the highest point of the underside of the upper arch, right of the stem (2026-12-03, `tex/f_anchor_test_sheet.pdf`).
+- f below: in roman, the stem's midline; in the italics, where f descends into a hook, the counter apex, the lowest point of the hook's upper edge, carried at the slant (2026-12-03). Why: the counter apex is the bottom of the cup the hook forms, 3–25 units from the hook's lowest ink point, so a mark there is centred under the lowest part of the letter, as a mark below o is centred under the bottom of the bowl; the stem's axis is about 80 to the right and the hook's tip about 90 to the left, so a mark centred on either would hang off one side of the hook. Every below mark goes there, the dot included (reconfirmed 2026-12-22, `tex/f_dot_below_test_sheet.pdf`).
+- ſ below in the italics: f's anchor (curated at its own counter apex, 13 and 18, 2026-12-22); ẜ ẝ inherit from ſ (stage 8). Its descender is f's; it had the metric candidate, 69 and 105 right of f.
+- j below (and ȷ ɟ ʄ ʝ ƒ): the counter apex, as italic f, in all four styles (2026-12-22, `tex/f_dot_below_test_sheet.pdf`); ɉ inherits from j, ǰ from ȷ. The designer's j was at the counter apex in italic, about halfway to the stem's axis in regular and semibold italic (semibold's a copy of regular's); halfway was compared and not chosen. Y −319, except ƒ outside regular (−255, −257) and ʝ (−252 to −262), whose hooks end higher.
 - t: not yet written.
 
 <!-- BEGIN GENERATED: stems -->
@@ -281,11 +284,11 @@ m: the stem-axis rule (stage 7b) on its middle stem; in the italics m above is l
   - italic (305, 810)
   - semibold (162, 837)
   - semibold italic (186, 823)
-- below, all styles: designer. Not reviewed
-  - regular (109, -319)
-  - italic (0, -319)
-  - semibold (109, -319)
-  - semibold italic (67, -319)
+- below, all styles: curated (stage 7). J
+  - regular (58, -319): below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, as italic f; was (109, -319) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
+  - italic (-11, -319): below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, as f; was (0, -319) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
+  - semibold (58, -319): below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, as italic f; was (109, -319) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
+  - semibold italic (24, -319): below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, plus 12 (K below), as f; was (67, -319) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
 
 **l**
 

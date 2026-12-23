@@ -177,7 +177,9 @@ For the letters in data/dot\_letters.py the dot lookup puts the dot above (U+030
 $X$ is the designer's, from the precomposed letter (\emph{precomposed}); the base letter's, for a derived letter (\emph{derived}); or the centre of the letter's x-height body, pushed sideways until the dot is at least MIN\_GAP from the letter (\emph{model}), MIN\_GAP being the gap of the designer's closest dot in ḃ ḋ ḣ.
 A letter is added only if its dot is clear in all four styles (gap at least MIN\_GAP$-$6, or the designer's own position) and sits over the letter's body.
 
-\emph{What to look at.} Section 1: every candidate (a lowercase Latin or IPA letter whose main anchor is at the ascender reference, or below the baseline reference, in some style), in groups; only the group \emph{Open} needs a decision, and red gaps are the tight cases. Section 2: the letters with a hook, above and below, for decisions consistent across them. Section 3: what the patched font does. All samples use CGJ, so that no precomposed letter replaces them.
+\emph{Status (2026-12-22): no open decisions.} Every candidate is in the dot lookup, excluded with a reason, or left out by the rule; both \emph{Open} groups are empty. The marks below f ſ ƒ ʄ ẜ ẝ (excluded here) are reviewed on their own sheet, \texttt{f\_dot\_below\_test\_sheet.pdf}.
+
+\emph{What to look at.} Section 1: every candidate (a lowercase Latin or IPA letter whose main anchor is at the ascender reference, or below the baseline reference, in some style), in groups; only the group \emph{Open} needs a decision, and red gaps are the tight cases. Section 2: what the patched font does. Section 3: the dot outlines. All samples use CGJ, so that no precomposed letter replaces them.
 """]
 
     L.append(r"\section*{1. The candidates, by group}")
@@ -225,35 +227,8 @@ A letter is added only if its dot is clear in all four styles (gap at least MIN\
         L.append(r"\subsection*{No clear position over the body in any style}")
         L.append(r"{\FPatch\fontsize{14}{16}\selectfont " + r"\ \ ".join(_tex_char(c) for c in groups["none"]) + r"}\par")
 
-    # a family view: every candidate whose name says it has a hook, both sides, with its status
-    hooked = sorted({c for side in (0, 2) for c in cands[side] if "HOOK" in ud.name(chr(c), "")})
-    L.append(r"\clearpage\section*{2. Letters with a hook, above and below}")
-    L.append(r"Every candidate whose Unicode name has HOOK, so that the decisions on them can be made together. "
-             r"Each letter has two rows, above and below, with its status on that side: "
-             r"\emph{in} (in the dot lookup), \emph{excluded}, \emph{some} (clear in some styles only), \emph{open}, \emph{none} (no clear position), "
-             r"or \emph{--} (not a candidate on that side: its main anchor is not at the ascender reference, or below the baseline reference).\par")
-    L.append(r"\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.4cm} p{6cm} p{6cm} p{6cm} p{6cm}@{}}")
-    L.append(r"letter & Regular & Italic & Semibold & Semibold italic \\ \hline \endhead")
-    for cp in hooked:
-        for side, marks in ((0, (0x0307, 0x030D)), (2, (0x0323, 0x0329))):
-            excl = data.EXCLUDED_ABOVE if side == 0 else data.EXCLUDED_BELOW
-            if cp not in cands[side]:
-                status = "--"
-            elif cp in listed[side]:
-                status = "in"
-            elif cp in excl:
-                status = "excluded"
-            else:
-                ok = [_passes(per_style[st], cp, side) for st in STYLES]
-                status = "open" if all(ok) else "some" if any(ok) else "none"
-            label = (rf"{{\FPatch\fontsize{{14}}{{16}}\selectfont {_tex_char(cp)}}} {{\scriptsize\color{{dim}}U+{cp:04X}}}"
-                     rf"\newline{{\scriptsize {'above' if side == 0 else 'below'}: \textbf{{{status}}}}}")
-            cells = ([_cell(per_style[st], st, cp, side, marks) for st in STYLES] if status != "--" else [""] * 4)
-            L.append(label + " & " + " & ".join(cells) + (r" \\[8pt]" if side == 0 else r" \\[14pt] \hline"))
-    L.append(r"\end{longtable}")
-
     # what the patched font itself does: listed letters and their precomposed letters
-    L.append(r"\clearpage\section*{3. The patched font: listed letters and the precomposed letters that inherit}")
+    L.append(r"\clearpage\section*{2. The patched font: listed letters and the precomposed letters that inherit}")
     L.append(r"Each letter with the dot (CGJ), in the patched font, all four styles.\par\medskip")
     for st in STYLES:
         meta = FONTS[st + "_patch"]
@@ -268,7 +243,7 @@ A letter is added only if its dot is clear in all four styles (gap at least MIN\
             L.append(rf"{{\footnotesize {LABEL[st]}, {'above' if side == 0 else 'below'}:}} "
                      rf"{{\FPatch{SHAPE[st]}\fontsize{{20}}{{26}}\selectfont {s}}}\par")
     # the dot outlines of stage 2 (font_patching_dotoutlines.py)
-    L.append(r"\clearpage\section*{4. The dot outlines (stage 2)}")
+    L.append(r"\clearpage\section*{3. The dot outlines (stage 2)}")
     L.append(r"U+0323 and the dot of ṃ take the precomposed letters' dot (U+02D9's); U+0324 takes the diaeresis of U+0308 and ṳ; "
              r"in the italic styles the dot of ỵ moves right (italic +52, semibold italic +12), and composed y, ɏ, ƴ follow it. "
              r"Each new outline keeps the old one's top edge and axis. "

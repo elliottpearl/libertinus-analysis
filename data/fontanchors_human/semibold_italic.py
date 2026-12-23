@@ -35,6 +35,21 @@ anchors = {
             0: (300, 890),  # above: the counter apex, the highest point of the underside of the upper arch, right of the stem, carried to the anchor's height at the style's slant, less K; was (216, 890), the candidate; ḟ's dot implies 275 (tex/f_anchor_test_sheet.pdf, 2026-12-03)
             2: (14, -319),  # below: the counter apex, the lowest point of the lower hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, plus 12 (K below); was (62, -319) (tex/f_anchor_test_sheet.pdf, 2026-12-03)
         },
+        0x017F: { # ſ long s: its descender is f's (f without the crossbar), so f's rule; ẜ ẝ inherit (stage 8)
+            2: (18, -319),  # below: the counter apex, the lowest point of the lower hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, plus 12 (K below), as f; was stage 6's metric candidate, (121, -326), right of f's (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
+        },
+        0x029d: { # ʝ j with crossed tail
+            2: (29, -252),  # below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, plus 12 (K below), as f; Y: its own, under the crossed tail; was (103, -252) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
+        },
+        0x025F: { # ɟ dotless j with stroke: below curated, not inherited from ȷ (stage 8's stem-midline shift does not follow the hook, and in the italics it lowered Y to clear a hook that descends deeper than ȷ's, as deep as f's)
+            2: (29, -319),  # below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, plus 12 (K below), as f; was (28, -341), inherited (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
+        },
+        0x0284: { # ʄ dotless j with stroke and hook
+            2: (-6, -319),  # below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, plus 12 (K below), as f; was (88, -319) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
+        },
+        0x006a: { # j
+            2: (24, -319),  # below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, plus 12 (K below), as f; was (67, -319) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
+        },
         0x006C: { # l: above and below on the stem's midline (less K = 150 above, plus 12 below), as regular (2026-11-07); the designer's (174, 890) was 6 left; (135, -110) was regular's.
                   # ɫ ɬ ɭ ɮ inherit from it
             2: (138, -110),  # NOT RELIABLE, to curate (2026-11-12): the curl foot pulls the optical centre right of the stem's axis; stage 7b leaves this anchor out of the rule. Pre-2026-11-12 value
@@ -89,7 +104,7 @@ anchors = {
         },
         0x0192: { # f with hook (florin); no designer anchors, stem ~19 deg
             0: (386, 890),  # mark axis 10 left of the apex centre (507) at the apex, - K (150)
-            2: (60, -255),  # Y: candidate (tail ends at -170); mark axis 37% from foot (34) to stem (118), - K (-12)
+            2: (45, -255),  # below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, plus 12 (K below), as f; Y: its own, where its shallower hook ends; was (60, -255) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
         },
         # ư and its toned forms Ứ Ừ Ử Ữ (which reference ư at (0, 0)): below as u's (270, -110), shift 0 (2026-11-10; u's was 239 until it was deleted).
         # Stage 9 cannot inherit it: ư's stems lie on u's (shift 0 left, +1 right), but the bottom of the bowl was
@@ -134,6 +149,7 @@ anchors = {
         },
         0x0237: { # ȷ dotless j: above on the stem's midline, as j (2026-11-07): j takes this dotless form before nearly every above mark, less K = 150; the designer's (140, 645) was regular's, 31 left
             0: (150, 645),  # 2026-11-12: X on the axis of the dot of j (stem-axis rule, stage 7b, which sets it over this value), was 171
+            2: (36, -319),  # below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, plus 12 (K below), as f; was (93, -292) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
         },
         0x025A: { # ɚ schwa with hook
             2: (188, -110),  # below under the lowest point of the bowl, as ə (2026-11-07), plus 12 (K below)

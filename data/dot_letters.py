@@ -65,6 +65,29 @@ DOT_BELOW = [
     0x02A0,  # ʠ  q with hook (derived from q; pushed clear in semibold, 2026-11-21)
     0x01A5,  # ƥ  p with hook (derived from p; pushed clear in semibold, 2026-11-21)
     0x1EFF,  # ỿ  y with loop (derived from y); regular only until the other styles are drafted, then it inherits there too
+    # 2026-12-22: clear in all four styles on the sheet, approved
+    0x00F8,  # ø  o with stroke
+    0x0221,  # ȡ  d with curl
+    0x023C,  # ȼ  c with stroke
+    0x0247,  # ɇ  e with stroke
+    0x0256,  # ɖ  d with tail
+    0x025E,  # ɞ  closed reversed open e
+    0x027A,  # ɺ  turned r with long leg
+    0x027B,  # ɻ  turned r with hook
+    0x0290,  # ʐ  z with retroflex hook
+    0x0296,  # ʖ  inverted glottal stop
+    0x2C65,  # ⱥ  a with stroke
+    0x2C66,  # ⱦ  t with diagonal stroke
+    0x2C68,  # ⱨ  h with descender
+    0x2C6A,  # ⱪ  k with descender
+    0x2C6C,  # ⱬ  z with descender
+    # 2026-12-22: the curl letters; the dot stays at the baseline reference, pushed sideways to MIN_GAP (gap measured
+    # as the shortest distance, so along the diagonal to the curl), as for the approved letters
+    0x0234,  # ȴ  l with curl
+    0x0235,  # ȵ  n with curl
+    0x0236,  # ȶ  t with curl
+    0x0255,  # ɕ  c with curl
+    0x0291,  # ʑ  z with curl
 ]
 # A letter belongs in a list only if its dot is clear in all four styles
 # (gap at least MIN_GAP - 6, or the designer's own precomposed position) and
@@ -85,7 +108,10 @@ EXCLUDED_ABOVE = {
     0x00F0: (None, "ð: base not suitable for the x-height position (2026-11-21)"),
     0x0284: (None, "ʄ: base not suitable for the x-height position (2026-11-21)"),
     0x1E9C: (None, "ẜ: base not suitable for the x-height position (2026-11-21)"),
-    0x0180: (None, "ƀ: the bar collides with the dot in too many styles, though b takes the x-height position (2026-11-21)"),
+    0x0180: (None, "ƀ: the bar crosses the stem where the dot lands, which pushes it +72 to +140 off the letter (clear, but detached); keep the ascender position, as every comparison font does for a composed dot (2026-11-21; reason corrected 2026-12-22)"),
+    0x0111: (None, "đ: the bar crosses the stem where the dot lands, which pushes it 68 to 100 left; keep the ascender position, as every comparison font does for a composed dot; no known use (2026-12-22)"),
+    0x0127: (None, "ħ: the bar crosses the stem where the dot lands, which pushes it 108 to 164 right; keep the ascender position, as every comparison font does for a composed dot; no known use (2026-12-22)"),
+    0xA765: (None, "ꝥ: the bar crosses the ascender where the dot lands, which pushes it 116 to 140 right; keep the ascender position, as every comparison font does for a composed dot; no known use (2026-12-22)"),
     0x0199: (None, "ƙ: the hook collides with the dot in too many styles, though k takes the x-height position (2026-11-21)"),
     0x0253: (None, "ɓ: the hook collides with the dot in too many styles, though b takes the x-height position (2026-11-21)"),
     0x01A5: (None, "ƥ: the hook arches over the body, and the dot clears it only pushed onto its far side (+160-190), as ɓ ƙ; hooks that curl away from the body (ɗ ɠ ʠ) are in (2026-11-21)"),
@@ -103,6 +129,7 @@ EXCLUDED_BELOW = {
     0x0284: (None, "ʄ: the dot lands beside the stem"),
     0x027C: (None, "ɼ: the dot lands beside the long leg"),
     0x0267: (None, "ɧ: the dot lands beside the hook"),
+    0x0287: (None, "ʇ: treated as a letter with a central stem; the dot follows the other below marks under the stem (2026-12-22)"),
     0x0249: (None, "ɉ: base not suitable for the baseline position (2026-11-21)"),
     0x1E9C: (None, "ẜ: base not suitable for the baseline position (2026-11-21)"),
     0x1E9D: (None, "ẝ: base not suitable for the baseline position (2026-11-21)"),

@@ -29,6 +29,21 @@ anchors = {
             0: (268, 885),  # above: the counter apex, the highest point of the underside of the upper arch, right of the stem, carried to the anchor's height at the style's slant; equals ḟ's dot (266); was (226, 885), the candidate (tex/f_anchor_test_sheet.pdf, 2026-12-03)
             2: (154, -110),  # below: on the stem's midline, as in the comparison fonts' roman f; was (226, -110), the candidate, 70 right of the stem (tex/f_anchor_test_sheet.pdf, 2026-12-03)
         },
+        0x029d: { # ʝ j with crossed tail
+            2: (72, -252),  # below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, as italic f; Y: its own, under the crossed tail; was (132, -252) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
+        },
+        0x025F: { # ɟ dotless j with stroke: below curated, not inherited from ȷ (stage 8's stem-midline shift does not follow the hook, and in the italics it lowered Y to clear a hook that descends deeper than ȷ's, as deep as f's)
+            2: (88, -319),  # below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, as f; was (76, -319), inherited (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
+        },
+        0x0284: { # ʄ dotless j with stroke and hook
+            2: (52, -319),  # below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, as italic f; was (141, -319) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
+        },
+        0x0237: { # ȷ dotless j
+            2: (58, -319),  # below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, as italic f; was (78, -319) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
+        },
+        0x006a: { # j
+            2: (58, -319),  # below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, as italic f; was (109, -319) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
+        },
         0x0072: { # r: below under the stem, as r in the other styles; the designer's (212, -110) was 60 right of it (2026-11-07)
             2: (152, -110),
         },
@@ -76,7 +91,7 @@ anchors = {
         },
         0x0192: { # f with hook (florin); no designer anchors, stem ~7 deg
             0: (336, 885),  # apex, as regular f: 10 left of the apex centre (346)
-            2: (104, -255), # Y: candidate (tail ends at -170); 37% from foot (73) to stem (156), as italic f
+            2: (88, -255),  # below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, as italic f; Y: its own, where its shallower hook ends; was (104, -255) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
         },
         0x01A9: { # Esh
             0: (283, 850), # xm above

@@ -139,7 +139,7 @@ Details are in \verb|TODO.md| in the repository.
 	\item Check the curated anchors in all styles, especially A--Z and a--z; see \verb|curated_latin_test_sheet.pdf|.
 	\item Audit the above anchors of the vowels against their precomposed glyphs.
 	\item Revise the heuristic anchors of letters with a hook, tail or stroke so that they clear the mark zone, not the extreme point.
-	\item Check GSUB: dot removal from i and j, and composition of base + mark sequences into precomposed letters.
+	\item Decide whether the above-right marks U+0315, U+031A, U+0358 remove the dot of i and j (\secref{sec:dot-removal}).
 	\item Fix the left angle above U+031A (class 3): wrong on every base in semibold italic, almost no coverage in italic.
 \end{itemize}
 Long term:
@@ -273,6 +273,7 @@ Nothing is edited by hand in a font editor; human decisions are in data files th
 	(except the starting point of one contour of semibold f\kern0pt f\kern0pt j, whose outline is the same).
 	\item \textbf{Clean up the anchors.}
 	Semibold's second above class is merged into the first, and wrong anchors are deleted.
+	A mark that the font classes as a base (semibold italic's capital caron) is classed as a mark.
 	\item \textbf{Add and correct glyphs.}
 	Missing letters and combining marks are added; some outlines are corrected (dots, the semibold rings, a few letters).
 	\item \textbf{Set the anchors.}
@@ -284,6 +285,7 @@ Nothing is edited by hand in a font editor; human decisions are in data files th
 	A second lookup places the dots above and below on certain letters.
 	\item \textbf{Rebuild the substitutions (GSUB).}
 	All of Libertinus's features are kept; only \verb|ccmp| (dot removal, capital forms of marks) is replaced by the patch's own version.
+	A ligature (fi, fl, ffi, \ldots) followed by a mark is split again, so that the mark attaches to its own letter: Libertinus's ligatures have no anchors for a mark on one of their letters.
 	\item \textbf{Hint and save.}
 	Glyphs that the patch added or redrew are hinted; the others keep the release's hints.
 	The font is saved under its own family name, Libertinus Serif Patch.
@@ -844,14 +846,6 @@ k has an above-anchor, but it is just below the ascender, so any marks other tha
 These are all legitimate design choices. 
 There are no above-marks, other than those with precomposed characters, the would ever be combined with b, f, or t.
 
-\subsection*{Patch j dot removal for three above-marks}
-
-The dot of i and j should be removed before adding any above-mark.
-But the dot is not removed for three above-marks: x, turned tilde, double macron.
-So the GSUB table should be patched to fir the dotless j substitution in this context.
-
-To do.
-
 \subsection*{Capital mark alternates}
 
 Libertinus has custom glyphs for some marks (acute, grave, cicrumflex, breve, a.o.) that are designed better for capital letters.
@@ -1402,6 +1396,49 @@ Every candidate letter of the dot lookup is decided (2026-12-22, \verb|dot_looku
 
 Letters that descend into a hook curling left (f ſ ẜ ẝ in the italics, ƒ ʄ j ȷ ɉ ɟ ʝ in every style): every below mark, the dot included, goes under the hook, not beside the stem (decided 2026-12-22, \verb|f_dot_below_test_sheet.pdf|; see \secref{sec:issue-schwa-f}). X is the counter apex on every one of these letters: the lowest point of the hook's upper edge, carried at the slant, so the mark is centred under the bottom of the hook.
 
+\clearpage
+\subsection*{Dot removal}\label{sec:dot-removal}
+
+The dot of i and j belongs to the letter, not to a mark: Unicode calls such letters Soft\_Dotted, and an accent above takes the place of the dot (í ĵ).
+Where a precomposed letter exists, HarfBuzz uses it and its glyph has no dot.
+Where none exists ({\LibertinusSerifPatch i\char"030B\ ɨ\char"0300\ j\char"0303}, or any mark after a CGJ), the font removes the dot itself: \verb|ccmp| replaces the letter with a dotless form when an above mark follows.
+
+The original fonts had the rule, with three gaps.
+It listed 25 above marks, and the fonts have more: after x above U+033D, the vertical and turned tildes U+033E U+034B, U+0346 U+034A U+034C U+0350 U+0352 U+035B and the combining letters U+0363--036F the dot stayed.
+It required the above mark to follow the letter directly, so a mark below in between ({\LibertinusSerifPatch i\char"0325\char"030B}, a voiceless vowel with a tone) blocked it.
+And it did not reach the precomposed letters with a mark below, ị ḭ į, which HarfBuzz composes before the font's rules run, nor ʝ and Cyrillic і ј.
+
+The patch closes the three gaps in all four styles.
+\begin{itemize}
+	\item Every above mark of combining class 230 in the font removes the dot, the combining letters included.
+	\item The rule skips any mark that is not an above mark, so a mark below or a CGJ between the letter and the above mark does not block it.
+	\item ị ḭ į ʝ і ј have dotless forms (stage 2), with the above anchors of ı and ȷ, so {\LibertinusSerifPatch ị\char"0301\ ḭ\char"0300\ į\char"0301\ ʝ\char"0301} lose their dot like i.
+\end{itemize}
+
+\origpatch{i\char"030B\ ɨ\char"0300\ j\char"0303\ i\char"033D\ i\char"034B\ i\char"0325\char"030B\ ị\char"0301\ ḭ\char"0300\ į\char"0301\ ʝ\char"0301}
+
+\smallskip
+A box in the original fonts is a mark that font lacks; the patch adds it (stage 3).
+
+\smallskip
+The dot stays, on purpose, under marks that are set above it rather than in its place:
+the overline U+0305 and double overline U+033F, which span the letter;
+the double marks U+035D U+035E U+0360 U+0361 (tie bar, double tilde, \ldots), which span two letters and are not of class 230, so Unicode's rule does not cover them;
+and the Greek and Cyrillic marks U+0342 U+0483, which are not used on Latin i.
+These marks clear the dot by 55 to 122 units in every style.
+Most comparison fonts (Gentium Plus, Noto Serif, Junicode, STIX Two) remove the dot under the overline, and Gentium Plus, Noto Serif, Junicode and Brill under the double marks; both choices are in use.
+
+\origpatch{i\char"0305\ j\char"0305\ i\char"0361{}a\ i\char"035E{}a}
+
+\smallskip
+The above-right marks U+0315 (comma above right), U+031A (left angle above) and U+0358 (dot above right) remove the dot, as in the original fonts, Gentium Plus, Junicode and Brill.
+They sit beside the top of the letter, not over the dot, and Unicode's rule (class 230 only) and Noto Serif keep it; this is undecided (\secref{sec:todo}).
+
+How to write it: type i and j, not ı and ȷ.
+The font removes the dot, and the text stays i for searching, hyphenation and copying.
+Lithuanian, which keeps the dot under an accent, writes it explicitly ({\LibertinusSerifPatch i\char"0307\char"0301}): the font removes the letter's dot and U+0307 puts it back.
+The spacing modifier letters ⁱ ʲ ᵢ keep their dot under a combining mark.
+
 \newpage
 \section*{Issues from Language Science Press books}\label{sec:issues}
 
@@ -1654,18 +1691,6 @@ Gentium Plus
 {\char"0061\char"0300} {\char"0062\char"0300} {\char"0063\char"0300} {\char"0064\char"0300} {\char"0065\char"0300} {\char"0066\char"0300} {\char"0067\char"0300} {\char"0068\char"0300} {\char"0069\char"0300} {\char"006A\char"0300} {\char"006B\char"0300} {\char"006C\char"0300} {\char"006D\char"0300} {\char"006E\char"0300} {\char"006F\char"0300} {\char"0070\char"0300} {\char"0071\char"0300} {\char"0072\char"0300} {\char"0073\char"0300} {\char"0074\char"0300} {\char"0075\char"0300} {\char"0076\char"0300} {\char"0077\char"0300} {\char"0078\char"0300} {\char"0079\char"0300} {\char"007A\char"0300}
 {\char"00C6\char"0300} {\char"00E6\char"0300} {\char"0152\char"0300} {\char"0153\char"0300} {\char"00D8\char"0300} {\char"00F8\char"0300} {\char"00D0\char"0300} {\char"00F0\char"0300} {\char"00DE\char"0300} {\char"00FE\char"0300} {\char"00DF\char"0300} {\char"017F\char"0300} {\char"0110\char"0300} {\char"0111\char"0300} {\char"0126\char"0300} {\char"0127\char"0300} {\char"0131\char"0300} {\char"0237\char"0300} {\char"0141\char"0300} {\char"0142\char"0300} {\char"0181\char"0300} {\char"0182\char"0300}
 }
-
-\subsection*{Dot removal}
-
-To do. 
-Check GSUB to see if dot removal for i and j is complete.
-
-\subsection*{Precomposed characters}
-To do.
-Check GSUB if an available precomposed character is encoded 
-by a doublet of the base and a combining mark, 
-or a triplet of the base and the two combining marks, in either mark order, 
-then the precomposed character should be be produced by the font's GSUB table.
 
 \newpage
 \newpage

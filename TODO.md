@@ -71,15 +71,31 @@ There are 130 such cases among the precomposed letters. It is a decomposition pr
 
 The instructions should say when CGJ is needed, where it goes, and its cost: a precomposed glyph before CGJ has no below-anchor, so the below-mark falls back to a default position.
 
-## Check GSUB: dot removal and composition into precomposed letters
+## Dot removal: decide the above-right marks (opened 2026-12-23)
 
-These come from the stub sections of the report ("Patch j dot removal for three above-marks", "Dot removal", "Precomposed characters"):
-- ~~The dot of i and j should be removed before any above-mark, but it is not removed for three: x above, turned tilde, double macron.~~ Checked 2026-11-27: x above (U+033D) and turned tilde (U+034B) remove it. The double macron U+035E keeps it, deliberately: it is a double mark (class 234) spanning two letters, and Unicode's Soft_Dotted rule covers class 230 only (so do the other double marks U+035C–0362).
-- ~~Check that the dot removal for i and j is complete.~~ Done 2026-11-27 (`ccmp_dotless`, `font_patching_dotless.py`): it skips marks below (mark-filtering set), covers the precomposed ị ḭ į, ʝ and Cyrillic і ј (dotless forms added in stage 2), and the combining Latin letters U+0363–036F. Deliberately left with the dot:
-  - overline U+0305 and double overline U+033F: they span the whole letter and are set above the dot, not in its place;
-  - U+0342 (Greek perispomeni) and U+0483 (Cyrillic titlo): not used on Latin i;
-  - the Soft_Dotted modifier letters ʲ ⁱ ᵢ: a combining accent on them hardly occurs, and each would need a dotless glyph and anchors.
-- Where a precomposed character exists, a doublet (base + combining mark) or a triplet (base + two combining marks, in either mark order) should be turned into it by GSUB. Check that it is.
+Dot removal is done (2026-11-27, `ccmp_dotless`, `font_patching_dotless.py`; report, "Dot removal"). One decision is open:
+- [ ] **Do the above-right marks remove the dot?** U+0315 (comma above right), U+031A (left angle above, IPA unreleased) and U+0358 (dot above right) are of combining class 232 and are in `@accents`, so they remove the dot of i and j, as in the original fonts, Gentium Plus, Junicode and Brill. Unicode's Soft_Dotted rule (SpecialCasing, `More_Above`) covers class 230 only, and Noto Serif keeps the dot under all three (STIX Two under U+0315). They sit beside the top of the letter, not over the dot, so keeping it is arguably right for linguistics notation (Americanist ejective/glottalized i̕, IPA i̚). To keep it: take `uni0315 uni031A uni0358` out of `@accents` in the four `data/fea/{style}/ccmp.fea`; they would then be skipped by the mark filtering set, so a class-230 mark after them still removes the dot. Check first where each lands on dotted i (clear of the dot?), in all four styles; U+031A is also wrong in semibold italic and nearly absent in italic (next section).
+
+Decided, recorded for reference:
+- x above U+033D and turned tilde U+034B remove the dot (2026-11-27); the original fonts did not.
+- Left with the dot on purpose: overline U+0305 and double overline U+033F (set above the dot, not in its place); the double marks U+035D U+035E U+0360 U+0361 (class 234, spanning two letters; Unicode's rule covers class 230 only); U+0342 and U+0483 (not used on Latin i); the modifier letters ʲ ⁱ ᵢ. These marks clear the dot by 55–122 units in every style. Most comparison fonts remove it under the overline (Gentium Plus, Noto, Junicode, STIX Two) and under the double marks (Gentium Plus, Noto, Junicode, Brill), so this is a choice, not a fix.
+- Closed as a misunderstanding: "a base + mark doublet or triplet should be turned into the precomposed letter by GSUB". The shaper does that, not GSUB: HarfBuzz reorders the marks canonically and composes the base with as many marks as Unicode composition allows, wherever the font has the precomposed glyph, before GSUB runs. Two above marks in the other order are not canonically equivalent and are not meant to compose (u + ̀ + ̈ is not ǜ).
+
+## Add/reconcile Langscitinus changes to patch: tone letters, contour tone marks, … (opened 2026-12-23)
+
+Langscitinus (`../langscitinus`, copy in `fonts/LangscitinusSerif-*`, commit 4116197 of 2026-11-30) is Libertinus 6.11 patched book by book for Language Science Press. Go through its commit log and take over, or deliberately reject, each change that the patch does not already cover. Use the OTFs for what Langscitinus does and its SFDs for what LangSci edited (CLAUDE.md). Langscitinus is not a reference for anchoring behaviour; take its outlines and coverage, and give every added glyph anchors by the patch's own stages. Drafted glyphs go through the missing-glyphs sheet as usual (`run_missing_glyphs_sheet.py`).
+
+Characters Langscitinus has and the patched fonts lack (cmap, 2026-12-23):
+- [ ] **Chao tone letters ˥ ˦ ˧ ˨ ˩ (U+02E5–02E9)**: regular only (commit 4116197, "built the five IPA tone symbols", for Ponsonnet). None of the four patched styles has them. Langscitinus has no contour GSUB: ˥˩ is two separate bars. Gentium Plus, Noto Serif and Brill join sequences into one contour (Noto and Brill by ligature glyphs uni02E502E9 …, Gentium by segments uni02E5.1 compTnLtrSeg31 uni02E9.rstaff). To decide: draw the bars in all four styles, and whether to add the contour feature (which approach, which sequences: 2 and 3 levels at least) or leave contours to the separate bars. Also the left-stem tone letters U+A712–A716, which Gentium has.
+- [ ] **Contour tone marks U+1DC4–1DC7** (macron-acute, grave-macron, macron-grave, acute-macron): all four Langscitinus styles (added 2025-12-16, anchor classes fixed 2026-11-30 for Pratchett). Also consider U+1DC8 U+1DC9 U+1DCB U+1DCC, which Gentium, Noto and Brill have. When added, put them in `@accents` of the four `ccmp.fea` (dot removal) and decide their `.cap` forms.
+- [ ] Regular: Cyrillic Ӆ ӆ (U+04C5–04C6, El with tail, for Khanty; semibold too); modifier letters ᴺ ᴿ ᶑ ᶣ ᶮ ᶾ (U+1D3A U+1D3F U+1D91 U+1DA3 U+1DAE U+1DBE; ᶣ in italic too); ⅄ U+2144; insular d ꝺ U+A77A (italic too); ꭖ ꭗ U+AB56–AB57.
+- [ ] Semibold: subscript ₘ ₙ (U+2098–2099).
+
+Changes to anchors and positioning, to check against the patch's own decisions:
+- [ ] Above anchors added or moved: italic lowercase consonants (Ingrian, 2026-09-24 and 09-29), upsilon ʊ and grave and other letters (Lesage, 2026-09-28; semibold italic), above anchor of the lateral click ǁ (Ponsonnet, 2026-11-06, all four styles), the Indo-European diacritic combinations (Grestenberger, 2026-04-02, 06-29, 07-16: stacked marks in italic and semibold italic). For each: does the patched font already place the mark well (the book's examples in the grids or in `run_pdf_combo_sheet.py`)?
+- [ ] Kerning (2026-11-23, "preliminarily corrected kerning issues in all fonts", and a changed default value in one horizontal kerning lookup): find what was wrong and whether Libertinus 7.051 has the same problem.
+- [ ] Bitonals and upstep/downstep (2025-12-18): ꜛ ꜜ (U+A71B–A71C) are in Libertinus 7.051 too; check what "bitonals" were (combining or spacing, which fonts) and whether the patch covers them.
+- [ ] `sinf` (scientific inferiors): in Langscitinus (from 6.11), not in 7.051 or the patch. Probably dropped upstream on purpose; check upstream's history before restoring it.
 
 ## Fix the left angle above U+031A (class 3)
 

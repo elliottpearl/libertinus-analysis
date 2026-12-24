@@ -63,6 +63,7 @@ from .font_patching_deleteanchors import anchors_to_delete, delete_bad_anchors
 from .font_patching_derivedanchors import patch_derived_anchors
 from .font_patching_dotanchors import patch_dot_lookup
 from .font_patching_gsub import patch_gsub_ccmp
+from .font_patching_glyphclasses import fix_glyph_classes
 from .font_patching_heuristicanchors import patch_anchors_heuristic
 from .font_patching_stemaxis import patch_stem_axis
 from .font_patching_roundedletters import patch_rounded_letters
@@ -167,11 +168,15 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset()) -> 
     # 1. Clean up the lookup
     #    Merge semibold's second above class (top_punkt) into above,
     #    before any stage copies or sets a mark anchor.
+    #    Fix GDEF glyph classes (font_patching_glyphclasses.py).
     #    Delete bad anchors: DELETE in data/anchor_deletions.py, and the audit's
     #    bad verdicts if DELETE_BAD_ANCHORS (see above). Stages 6-8
     #    refill them.
     # ------------------------------------------------------------
     for line in merge_anchor_classes(ttfont, font_key, lookup_index):
+        print(f"[{font_key}] {line}")
+    # GDEF: marks the release classes as bases (semibold italic caron.cap).
+    for line in fix_glyph_classes(ttfont, font_key):
         print(f"[{font_key}] {line}")
 
     before_deletion = _base_anchors(ttfont, lookup_index)

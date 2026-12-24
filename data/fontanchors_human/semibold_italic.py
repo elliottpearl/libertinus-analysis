@@ -213,6 +213,13 @@ anchors = {
         },
     },
     "marks": {
+        0x031A: { # left angle above (top-right corner class)
+            3: (-279, 692), # 2026-12-23: the designer's anchor was regular's (18, 580), but the outline is drawn 223 left and 112 higher,
+                            # so the mark landed over the middle of the letter. Fitted so that the designer's corner anchors (most of them
+                            # regular's verbatim) put the mark where regular does: the median shift over the 32 letters of A-Z a-z with a
+                            # corner anchor in both styles (297 right, 112 down; single letters 180 to 382 right, 84 to 128 down).
+                            # The stops get their anchors from the corner rule (stage 7d), which uses this anchor.
+        },
         0x0324: { # diaeresis below
             2: (-210, -82), # 2026-11-12: mark-zone consistency across styles: diaeresis below at +28, as the dot below (ṳ, its only precomposed letter, is unusually tight)
         },

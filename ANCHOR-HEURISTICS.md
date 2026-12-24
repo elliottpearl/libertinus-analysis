@@ -148,6 +148,15 @@ The dot above (U+0307), the vertical line above (U+030D) and the dot below (U+03
 - **Precomposed letters** of `data/precomposed_letters.py` (those without a mark on that side) whose base letter is listed inherit its dot anchor by `fit_base` (ḅ ḍ ḥ ķ above, ý ÿ ṕ … below).
 - The precomposed dots imply a Y 10–32 off the reference (regular above 659, below −128; the curated mark-zone moves of 2026-11-12, `ANCHOR-MODEL-HISTORY.md`), so a composed ḃ matches a composed ȧ in height, not the precomposed ḃ.
 
+### Top-right corner: the left angle above U+031A (stage 7d, 2026-12-23)
+
+U+031A (IPA unreleased stop) is the only mark of the top-right corner class (the designer's `right`; class 3, in semibold class 5, added by the patch). The lowercase stops (`STOPS` in `font_patching_corneranchors.py`: b c d g k p q t ɡ ɖ ɟ ɢ ʈ ʔ ʡ ɓ ɗ ɠ ʛ ʄ ƙ ƥ ƭ ƫ ƈ ʠ ȶ ȡ) get their corner anchor from the **corner rule**, in every style:
+
+- **Y:** the foot of the mark's ink on the x-height (the top of x's ink).
+- **X:** the mark as far left as it can go with its ink at least `MIN_DISTANCE` = 100 from the letter's ink, measured as the nearest distance between the two outlines.
+
+The base anchor is computed from the style's own mark anchor and outline, so it needs no slant term or K. The other letters keep the designer's corner anchors (italic has them on f and w only; semibold has none, so there U+031A is unpositioned on them).
+
 ## 4. Where candidates fail
 
 These need curated anchors (`data/fontanchors_human/{style}.py`):

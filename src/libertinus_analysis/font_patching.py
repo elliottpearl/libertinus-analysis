@@ -67,6 +67,7 @@ from .font_patching_glyphclasses import fix_glyph_classes
 from .font_patching_heuristicanchors import patch_anchors_heuristic
 from .font_patching_stemaxis import patch_stem_axis
 from .font_patching_roundedletters import patch_rounded_letters
+from .font_patching_corneranchors import patch_corner_anchors
 from .font_patching_mergeclasses import merge_anchor_classes
 from .font_patching_normalizeanchors import normalize_anchor_y
 from .font_patching_precomposed_anchors import patch_precomposed_anchors
@@ -284,6 +285,17 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset()) -> 
     snapshots.append(("rounded", _base_anchors(ttfont, lookup_index)))
 
     # ------------------------------------------------------------
+    # 7d. Corner rule: the lowercase stops get the corner anchor of
+    #     U+031A (left angle above) that puts the mark's foot on the
+    #     x-height, 100 units from the letter's ink; semibold gets a
+    #     corner class (font_patching_corneranchors.py)
+    # ------------------------------------------------------------
+    corner_set = set()
+    for line in patch_corner_anchors(ttfont, font_key, lookup_index, touched=corner_set):
+        print(f"[{font_key}] {line}")
+    snapshots.append(("corner", _base_anchors(ttfont, lookup_index)))
+
+    # ------------------------------------------------------------
     # 8. Derived letters inherit their base letter's anchor, plus the
     #    outline shift (data/derived_letters.py)
     # ------------------------------------------------------------
@@ -315,7 +327,7 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset()) -> 
         print(f"[{font_key}] {line}")
 
     PROVENANCE_DIR.mkdir(exist_ok=True)
-    owners = _owners(snapshots, {"curated": _curated_bases(font_key, cmap), "rounded": rounded_set, "derived": derived_set})
+    owners = _owners(snapshots, {"curated": _curated_bases(font_key, cmap), "rounded": rounded_set, "corner": corner_set, "derived": derived_set})
     # Every anchor stage 1 deleted must have been set again by some stage.
     for line in check_deletions(before_deletion, deleted, anchors_to_delete(font_key, DELETE_BAD_ANCHORS),
                                 _base_anchors(ttfont, lookup_index), owners, _curated_bases(font_key, cmap), cmap):

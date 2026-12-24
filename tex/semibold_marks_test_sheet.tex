@@ -1,0 +1,75 @@
+\documentclass[10pt]{article}
+\usepackage{fontspec}\usepackage{geometry}\usepackage{array}
+\geometry{a4paper,landscape,left=1cm,right=1cm,top=1cm,bottom=1.2cm}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setmainfont{LibertinusSerif-Regular-patch.otf}[Path=../fonts/, BoldFont=LibertinusSerif-Semibold-patch.otf, ItalicFont=LibertinusSerif-Italic-patch.otf, BoldItalicFont=LibertinusSerif-SemiboldItalic-patch.otf]
+\newfontfamily\FGentium[Path=../fonts/, UprightFont=GentiumPlus-Regular.ttf, BoldFont=GentiumPlus-Bold.ttf, ItalicFont=GentiumPlus-Italic.ttf, BoldItalicFont=GentiumPlus-BoldItalic.ttf]{Gentium Plus}
+\newfontfamily\DraftA[Path=../fonts/, UprightFont=LibertinusSerif-Semibold-markdraft112.otf, ItalicFont=LibertinusSerif-SemiboldItalic-markdraft112.otf]{Draft 112}
+\newfontfamily\DraftB[Path=../fonts/, UprightFont=LibertinusSerif-Semibold-markdraft121.otf, ItalicFont=LibertinusSerif-SemiboldItalic-markdraft121.otf]{Draft 121}
+\begin{document}
+\section*{Semibold commas and left angle above: drafts}
+Not in the patch. \textbf{Commas} (U+0312--U+0315, U+0326): the style's own outline, pushed outward until it has 1.12 or 1.21 times the ink of the light style's; now it has 0.98--1.05 (comma below U+0326: 0.91 in semibold, 1.11 in semibold italic).
+1.12 is how much bolder the designer made the other above marks; 1.21 is how much more ink the designer's semibold punctuation comma has than regular's.
+\textbf{Left angle} (U+031A): the light style's outline with strokes 1.12 or 1.21 times as thick, in place of the wider semibold drawing.
+Both draft weights are placed by the patch's own rules.
+\subsection*{comma above U+0313, right U+0315}
+\begin{tabular}{@{}>{\footnotesize}p{3.4cm} l@{}}
+regular & {\LARGE p\char"0313 \hspace{0.7em} t\char"0313 \hspace{0.7em} k\char"0313 \hspace{0.7em} č\char"0313 \hspace{0.7em} m\char"0313 \hspace{0.7em} w\char"0313 \hspace{0.7em} p\char"0315 \hspace{0.7em} t\char"0315 \hspace{0.7em} k\char"0315 \hspace{0.7em} č\char"0315 \hspace{0.7em} ƛ\char"0315 \hspace{0.7em} l\char"0315 \hspace{0.7em} T\char"0315 \hspace{0.7em} K\char"0315 } \\[5pt]
+semibold now & {\bfseries\LARGE p\char"0313 \hspace{0.7em} t\char"0313 \hspace{0.7em} k\char"0313 \hspace{0.7em} č\char"0313 \hspace{0.7em} m\char"0313 \hspace{0.7em} w\char"0313 \hspace{0.7em} p\char"0315 \hspace{0.7em} t\char"0315 \hspace{0.7em} k\char"0315 \hspace{0.7em} č\char"0315 \hspace{0.7em} ƛ\char"0315 \hspace{0.7em} l\char"0315 \hspace{0.7em} T\char"0315 \hspace{0.7em} K\char"0315 } \\[5pt]
+draft, 1.12 & {\DraftA\LARGE p\char"0313 \hspace{0.7em} t\char"0313 \hspace{0.7em} k\char"0313 \hspace{0.7em} č\char"0313 \hspace{0.7em} m\char"0313 \hspace{0.7em} w\char"0313 \hspace{0.7em} p\char"0315 \hspace{0.7em} t\char"0315 \hspace{0.7em} k\char"0315 \hspace{0.7em} č\char"0315 \hspace{0.7em} ƛ\char"0315 \hspace{0.7em} l\char"0315 \hspace{0.7em} T\char"0315 \hspace{0.7em} K\char"0315 } \\[5pt]
+draft, 1.21 & {\DraftB\LARGE p\char"0313 \hspace{0.7em} t\char"0313 \hspace{0.7em} k\char"0313 \hspace{0.7em} č\char"0313 \hspace{0.7em} m\char"0313 \hspace{0.7em} w\char"0313 \hspace{0.7em} p\char"0315 \hspace{0.7em} t\char"0315 \hspace{0.7em} k\char"0315 \hspace{0.7em} č\char"0315 \hspace{0.7em} ƛ\char"0315 \hspace{0.7em} l\char"0315 \hspace{0.7em} T\char"0315 \hspace{0.7em} K\char"0315 } \\[5pt]
+Gentium Plus Bold & {\FGentium\bfseries\LARGE p\char"0313 \hspace{0.7em} t\char"0313 \hspace{0.7em} k\char"0313 \hspace{0.7em} č\char"0313 \hspace{0.7em} m\char"0313 \hspace{0.7em} w\char"0313 \hspace{0.7em} p\char"0315 \hspace{0.7em} t\char"0315 \hspace{0.7em} k\char"0315 \hspace{0.7em} č\char"0315 \hspace{0.7em} ƛ\char"0315 \hspace{0.7em} l\char"0315 \hspace{0.7em} T\char"0315 \hspace{0.7em} K\char"0315 } \\[5pt]
+\end{tabular}\par\medskip
+\begin{tabular}{@{}>{\footnotesize}p{3.4cm} l@{}}
+italic & {\LARGE\itshape p\char"0313 \hspace{0.7em} t\char"0313 \hspace{0.7em} k\char"0313 \hspace{0.7em} č\char"0313 \hspace{0.7em} m\char"0313 \hspace{0.7em} w\char"0313 \hspace{0.7em} p\char"0315 \hspace{0.7em} t\char"0315 \hspace{0.7em} k\char"0315 \hspace{0.7em} č\char"0315 \hspace{0.7em} ƛ\char"0315 \hspace{0.7em} l\char"0315 \hspace{0.7em} T\char"0315 \hspace{0.7em} K\char"0315 } \\[5pt]
+semibold now & {\bfseries\LARGE\itshape p\char"0313 \hspace{0.7em} t\char"0313 \hspace{0.7em} k\char"0313 \hspace{0.7em} č\char"0313 \hspace{0.7em} m\char"0313 \hspace{0.7em} w\char"0313 \hspace{0.7em} p\char"0315 \hspace{0.7em} t\char"0315 \hspace{0.7em} k\char"0315 \hspace{0.7em} č\char"0315 \hspace{0.7em} ƛ\char"0315 \hspace{0.7em} l\char"0315 \hspace{0.7em} T\char"0315 \hspace{0.7em} K\char"0315 } \\[5pt]
+draft, 1.12 & {\DraftA\LARGE\itshape p\char"0313 \hspace{0.7em} t\char"0313 \hspace{0.7em} k\char"0313 \hspace{0.7em} č\char"0313 \hspace{0.7em} m\char"0313 \hspace{0.7em} w\char"0313 \hspace{0.7em} p\char"0315 \hspace{0.7em} t\char"0315 \hspace{0.7em} k\char"0315 \hspace{0.7em} č\char"0315 \hspace{0.7em} ƛ\char"0315 \hspace{0.7em} l\char"0315 \hspace{0.7em} T\char"0315 \hspace{0.7em} K\char"0315 } \\[5pt]
+draft, 1.21 & {\DraftB\LARGE\itshape p\char"0313 \hspace{0.7em} t\char"0313 \hspace{0.7em} k\char"0313 \hspace{0.7em} č\char"0313 \hspace{0.7em} m\char"0313 \hspace{0.7em} w\char"0313 \hspace{0.7em} p\char"0315 \hspace{0.7em} t\char"0315 \hspace{0.7em} k\char"0315 \hspace{0.7em} č\char"0315 \hspace{0.7em} ƛ\char"0315 \hspace{0.7em} l\char"0315 \hspace{0.7em} T\char"0315 \hspace{0.7em} K\char"0315 } \\[5pt]
+Gentium Plus Bold & {\FGentium\bfseries\LARGE\itshape p\char"0313 \hspace{0.7em} t\char"0313 \hspace{0.7em} k\char"0313 \hspace{0.7em} č\char"0313 \hspace{0.7em} m\char"0313 \hspace{0.7em} w\char"0313 \hspace{0.7em} p\char"0315 \hspace{0.7em} t\char"0315 \hspace{0.7em} k\char"0315 \hspace{0.7em} č\char"0315 \hspace{0.7em} ƛ\char"0315 \hspace{0.7em} l\char"0315 \hspace{0.7em} T\char"0315 \hspace{0.7em} K\char"0315 } \\[5pt]
+\end{tabular}\par\medskip
+\subsection*{turned and reversed comma, comma below}
+\begin{tabular}{@{}>{\footnotesize}p{3.4cm} l@{}}
+regular & {\LARGE g\char"0312 \hspace{0.7em} o\char"0312 \hspace{0.7em} a\char"0314 \hspace{0.7em} o\char"0314 \hspace{0.7em} ρ\char"0314 \hspace{0.7em} d\char"0326 \hspace{0.7em} l\char"0326 \hspace{0.7em} p\char"0326 \hspace{0.7em} m\char"0326 } \\[5pt]
+semibold now & {\bfseries\LARGE g\char"0312 \hspace{0.7em} o\char"0312 \hspace{0.7em} a\char"0314 \hspace{0.7em} o\char"0314 \hspace{0.7em} ρ\char"0314 \hspace{0.7em} d\char"0326 \hspace{0.7em} l\char"0326 \hspace{0.7em} p\char"0326 \hspace{0.7em} m\char"0326 } \\[5pt]
+draft, 1.12 & {\DraftA\LARGE g\char"0312 \hspace{0.7em} o\char"0312 \hspace{0.7em} a\char"0314 \hspace{0.7em} o\char"0314 \hspace{0.7em} ρ\char"0314 \hspace{0.7em} d\char"0326 \hspace{0.7em} l\char"0326 \hspace{0.7em} p\char"0326 \hspace{0.7em} m\char"0326 } \\[5pt]
+draft, 1.21 & {\DraftB\LARGE g\char"0312 \hspace{0.7em} o\char"0312 \hspace{0.7em} a\char"0314 \hspace{0.7em} o\char"0314 \hspace{0.7em} ρ\char"0314 \hspace{0.7em} d\char"0326 \hspace{0.7em} l\char"0326 \hspace{0.7em} p\char"0326 \hspace{0.7em} m\char"0326 } \\[5pt]
+Gentium Plus Bold & {\FGentium\bfseries\LARGE g\char"0312 \hspace{0.7em} o\char"0312 \hspace{0.7em} a\char"0314 \hspace{0.7em} o\char"0314 \hspace{0.7em} ρ\char"0314 \hspace{0.7em} d\char"0326 \hspace{0.7em} l\char"0326 \hspace{0.7em} p\char"0326 \hspace{0.7em} m\char"0326 } \\[5pt]
+\end{tabular}\par\medskip
+\begin{tabular}{@{}>{\footnotesize}p{3.4cm} l@{}}
+italic & {\LARGE\itshape g\char"0312 \hspace{0.7em} o\char"0312 \hspace{0.7em} a\char"0314 \hspace{0.7em} o\char"0314 \hspace{0.7em} ρ\char"0314 \hspace{0.7em} d\char"0326 \hspace{0.7em} l\char"0326 \hspace{0.7em} p\char"0326 \hspace{0.7em} m\char"0326 } \\[5pt]
+semibold now & {\bfseries\LARGE\itshape g\char"0312 \hspace{0.7em} o\char"0312 \hspace{0.7em} a\char"0314 \hspace{0.7em} o\char"0314 \hspace{0.7em} ρ\char"0314 \hspace{0.7em} d\char"0326 \hspace{0.7em} l\char"0326 \hspace{0.7em} p\char"0326 \hspace{0.7em} m\char"0326 } \\[5pt]
+draft, 1.12 & {\DraftA\LARGE\itshape g\char"0312 \hspace{0.7em} o\char"0312 \hspace{0.7em} a\char"0314 \hspace{0.7em} o\char"0314 \hspace{0.7em} ρ\char"0314 \hspace{0.7em} d\char"0326 \hspace{0.7em} l\char"0326 \hspace{0.7em} p\char"0326 \hspace{0.7em} m\char"0326 } \\[5pt]
+draft, 1.21 & {\DraftB\LARGE\itshape g\char"0312 \hspace{0.7em} o\char"0312 \hspace{0.7em} a\char"0314 \hspace{0.7em} o\char"0314 \hspace{0.7em} ρ\char"0314 \hspace{0.7em} d\char"0326 \hspace{0.7em} l\char"0326 \hspace{0.7em} p\char"0326 \hspace{0.7em} m\char"0326 } \\[5pt]
+Gentium Plus Bold & {\FGentium\bfseries\LARGE\itshape g\char"0312 \hspace{0.7em} o\char"0312 \hspace{0.7em} a\char"0314 \hspace{0.7em} o\char"0314 \hspace{0.7em} ρ\char"0314 \hspace{0.7em} d\char"0326 \hspace{0.7em} l\char"0326 \hspace{0.7em} p\char"0326 \hspace{0.7em} m\char"0326 } \\[5pt]
+\end{tabular}\par\medskip
+\subsection*{left angle above U+031A}
+\begin{tabular}{@{}>{\footnotesize}p{3.4cm} l@{}}
+regular & {\LARGE p\char"031A \hspace{0.7em} t\char"031A \hspace{0.7em} k\char"031A \hspace{0.7em} b\char"031A \hspace{0.7em} d\char"031A \hspace{0.7em} ɡ\char"031A \hspace{0.7em} ʔ\char"031A \hspace{0.7em} ɗ\char"031A \hspace{0.7em} [at\char"031A ]\hspace{0.7em} (ak\char"031A )\hspace{0.7em} ak\char"031A ka} \\[5pt]
+semibold now & {\bfseries\LARGE p\char"031A \hspace{0.7em} t\char"031A \hspace{0.7em} k\char"031A \hspace{0.7em} b\char"031A \hspace{0.7em} d\char"031A \hspace{0.7em} ɡ\char"031A \hspace{0.7em} ʔ\char"031A \hspace{0.7em} ɗ\char"031A \hspace{0.7em} [at\char"031A ]\hspace{0.7em} (ak\char"031A )\hspace{0.7em} ak\char"031A ka} \\[5pt]
+draft, 1.12 & {\DraftA\LARGE p\char"031A \hspace{0.7em} t\char"031A \hspace{0.7em} k\char"031A \hspace{0.7em} b\char"031A \hspace{0.7em} d\char"031A \hspace{0.7em} ɡ\char"031A \hspace{0.7em} ʔ\char"031A \hspace{0.7em} ɗ\char"031A \hspace{0.7em} [at\char"031A ]\hspace{0.7em} (ak\char"031A )\hspace{0.7em} ak\char"031A ka} \\[5pt]
+draft, 1.21 & {\DraftB\LARGE p\char"031A \hspace{0.7em} t\char"031A \hspace{0.7em} k\char"031A \hspace{0.7em} b\char"031A \hspace{0.7em} d\char"031A \hspace{0.7em} ɡ\char"031A \hspace{0.7em} ʔ\char"031A \hspace{0.7em} ɗ\char"031A \hspace{0.7em} [at\char"031A ]\hspace{0.7em} (ak\char"031A )\hspace{0.7em} ak\char"031A ka} \\[5pt]
+Gentium Plus Bold & {\FGentium\bfseries\LARGE p\char"031A \hspace{0.7em} t\char"031A \hspace{0.7em} k\char"031A \hspace{0.7em} b\char"031A \hspace{0.7em} d\char"031A \hspace{0.7em} ɡ\char"031A \hspace{0.7em} ʔ\char"031A \hspace{0.7em} ɗ\char"031A \hspace{0.7em} [at\char"031A ]\hspace{0.7em} (ak\char"031A )\hspace{0.7em} ak\char"031A ka} \\[5pt]
+\end{tabular}\par\medskip
+\begin{tabular}{@{}>{\footnotesize}p{3.4cm} l@{}}
+italic & {\LARGE\itshape p\char"031A \hspace{0.7em} t\char"031A \hspace{0.7em} k\char"031A \hspace{0.7em} b\char"031A \hspace{0.7em} d\char"031A \hspace{0.7em} ɡ\char"031A \hspace{0.7em} ʔ\char"031A \hspace{0.7em} ɗ\char"031A \hspace{0.7em} [at\char"031A ]\hspace{0.7em} (ak\char"031A )\hspace{0.7em} ak\char"031A ka} \\[5pt]
+semibold now & {\bfseries\LARGE\itshape p\char"031A \hspace{0.7em} t\char"031A \hspace{0.7em} k\char"031A \hspace{0.7em} b\char"031A \hspace{0.7em} d\char"031A \hspace{0.7em} ɡ\char"031A \hspace{0.7em} ʔ\char"031A \hspace{0.7em} ɗ\char"031A \hspace{0.7em} [at\char"031A ]\hspace{0.7em} (ak\char"031A )\hspace{0.7em} ak\char"031A ka} \\[5pt]
+draft, 1.12 & {\DraftA\LARGE\itshape p\char"031A \hspace{0.7em} t\char"031A \hspace{0.7em} k\char"031A \hspace{0.7em} b\char"031A \hspace{0.7em} d\char"031A \hspace{0.7em} ɡ\char"031A \hspace{0.7em} ʔ\char"031A \hspace{0.7em} ɗ\char"031A \hspace{0.7em} [at\char"031A ]\hspace{0.7em} (ak\char"031A )\hspace{0.7em} ak\char"031A ka} \\[5pt]
+draft, 1.21 & {\DraftB\LARGE\itshape p\char"031A \hspace{0.7em} t\char"031A \hspace{0.7em} k\char"031A \hspace{0.7em} b\char"031A \hspace{0.7em} d\char"031A \hspace{0.7em} ɡ\char"031A \hspace{0.7em} ʔ\char"031A \hspace{0.7em} ɗ\char"031A \hspace{0.7em} [at\char"031A ]\hspace{0.7em} (ak\char"031A )\hspace{0.7em} ak\char"031A ka} \\[5pt]
+Gentium Plus Bold & {\FGentium\bfseries\LARGE\itshape p\char"031A \hspace{0.7em} t\char"031A \hspace{0.7em} k\char"031A \hspace{0.7em} b\char"031A \hspace{0.7em} d\char"031A \hspace{0.7em} ɡ\char"031A \hspace{0.7em} ʔ\char"031A \hspace{0.7em} ɗ\char"031A \hspace{0.7em} [at\char"031A ]\hspace{0.7em} (ak\char"031A )\hspace{0.7em} ak\char"031A ka} \\[5pt]
+\end{tabular}\par\medskip
+\subsection*{in a line with other marks}
+\begin{tabular}{@{}>{\footnotesize}p{3.4cm} l@{}}
+regular & {\LARGE ṕ\hspace{0.7em} k\char"0313 \hspace{0.7em} ñ\hspace{0.7em} o\char"0315 n\hspace{0.7em} ȧ\hspace{0.7em} p\char"031A \hspace{0.7em} ḗ\hspace{0.7em} t\char"0315 \hspace{0.7em} s, t; ’n’} \\[5pt]
+semibold now & {\bfseries\LARGE ṕ\hspace{0.7em} k\char"0313 \hspace{0.7em} ñ\hspace{0.7em} o\char"0315 n\hspace{0.7em} ȧ\hspace{0.7em} p\char"031A \hspace{0.7em} ḗ\hspace{0.7em} t\char"0315 \hspace{0.7em} s, t; ’n’} \\[5pt]
+draft, 1.12 & {\DraftA\LARGE ṕ\hspace{0.7em} k\char"0313 \hspace{0.7em} ñ\hspace{0.7em} o\char"0315 n\hspace{0.7em} ȧ\hspace{0.7em} p\char"031A \hspace{0.7em} ḗ\hspace{0.7em} t\char"0315 \hspace{0.7em} s, t; ’n’} \\[5pt]
+draft, 1.21 & {\DraftB\LARGE ṕ\hspace{0.7em} k\char"0313 \hspace{0.7em} ñ\hspace{0.7em} o\char"0315 n\hspace{0.7em} ȧ\hspace{0.7em} p\char"031A \hspace{0.7em} ḗ\hspace{0.7em} t\char"0315 \hspace{0.7em} s, t; ’n’} \\[5pt]
+Gentium Plus Bold & {\FGentium\bfseries\LARGE ṕ\hspace{0.7em} k\char"0313 \hspace{0.7em} ñ\hspace{0.7em} o\char"0315 n\hspace{0.7em} ȧ\hspace{0.7em} p\char"031A \hspace{0.7em} ḗ\hspace{0.7em} t\char"0315 \hspace{0.7em} s, t; ’n’} \\[5pt]
+\end{tabular}\par\medskip
+\begin{tabular}{@{}>{\footnotesize}p{3.4cm} l@{}}
+italic & {\LARGE\itshape ṕ\hspace{0.7em} k\char"0313 \hspace{0.7em} ñ\hspace{0.7em} o\char"0315 n\hspace{0.7em} ȧ\hspace{0.7em} p\char"031A \hspace{0.7em} ḗ\hspace{0.7em} t\char"0315 \hspace{0.7em} s, t; ’n’} \\[5pt]
+semibold now & {\bfseries\LARGE\itshape ṕ\hspace{0.7em} k\char"0313 \hspace{0.7em} ñ\hspace{0.7em} o\char"0315 n\hspace{0.7em} ȧ\hspace{0.7em} p\char"031A \hspace{0.7em} ḗ\hspace{0.7em} t\char"0315 \hspace{0.7em} s, t; ’n’} \\[5pt]
+draft, 1.12 & {\DraftA\LARGE\itshape ṕ\hspace{0.7em} k\char"0313 \hspace{0.7em} ñ\hspace{0.7em} o\char"0315 n\hspace{0.7em} ȧ\hspace{0.7em} p\char"031A \hspace{0.7em} ḗ\hspace{0.7em} t\char"0315 \hspace{0.7em} s, t; ’n’} \\[5pt]
+draft, 1.21 & {\DraftB\LARGE\itshape ṕ\hspace{0.7em} k\char"0313 \hspace{0.7em} ñ\hspace{0.7em} o\char"0315 n\hspace{0.7em} ȧ\hspace{0.7em} p\char"031A \hspace{0.7em} ḗ\hspace{0.7em} t\char"0315 \hspace{0.7em} s, t; ’n’} \\[5pt]
+Gentium Plus Bold & {\FGentium\bfseries\LARGE\itshape ṕ\hspace{0.7em} k\char"0313 \hspace{0.7em} ñ\hspace{0.7em} o\char"0315 n\hspace{0.7em} ȧ\hspace{0.7em} p\char"031A \hspace{0.7em} ḗ\hspace{0.7em} t\char"0315 \hspace{0.7em} s, t; ’n’} \\[5pt]
+\end{tabular}\par\medskip
+\end{document}

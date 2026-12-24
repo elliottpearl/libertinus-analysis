@@ -10,7 +10,7 @@ Writes tex/above_right_test_sheet.tex (no fonts). Run after run_patch_font.py.
 
 from pathlib import Path
 
-from .font_patching_aboveright import CONSONANTS, DOT_LETTERS, MIN_GAP
+from .font_patching_aboveright import CAPITALS, CONSONANTS, DOT_LETTERS, MIN_GAP
 from .font_patching_corneranchors import FLOOR_DISTANCE, MIN_DISTANCE, STOPS
 from .font_patching_overhang import MIN_CLEAR
 
@@ -56,8 +56,10 @@ In the patch (2026-12-24). \textbf{{U+0315}}: where it is drawn, moved right onl
 
 \subsection*{{U+0315 on the consonants}}
 {block(row(CONSONANTS, 0x0315))}
+\subsection*{{U+0315 on the capitals}}
+{block(row(CAPITALS, 0x0315))}
 \subsection*{{U+0315 before another character}}
-{block(follow("tlčƛ", 0x0315))}
+{block(follow("tlčTK", 0x0315))}
 \newpage
 \subsection*{{U+031A on the stops}}
 {block(row([chr(c) for c in STOPS], 0x031A))}

@@ -161,9 +161,18 @@ The base anchor is computed from the style's own mark anchor and outline, so it 
 
 Class 1 (`komb_OR`), one base anchor for the horn U+031B, U+0315 and U+0358 (`font_patching_aboveright.py`).
 
-- **U+0315** on the consonants of `CONSONANTS`: at the letter's advance and the drawn height if its ink is then at least `MIN_GAP` = 22 from the letter's; otherwise moved right until it is.
+- **U+0315** on the consonants of `CONSONANTS` and `CAPITALS` (at the same height on both): at the letter's advance and the drawn height if its ink is then at least `MIN_GAP` = 22 from the letter's; otherwise moved right until it is.
 - **U+0358** on O o: the designer's anchor (semibold: regular's relation, right edge − 46, 606 and right edge − 43, 396). The forms with a tone mark take the plain letter's anchor, moved with the letter's right edge below the accent.
 - No anchors on superscript letters. The horn has no anchors of its own (shapers compose ơ ư).
+
+### A second above mark on a precomposed letter (stage 9a, 2026-12-24)
+
+The shaper composes a letter and its first mark (c + caron → č), so the second mark attaches to the precomposed glyph, which needs its own above anchor (`font_patching_stacking.py`). Letters with exactly one above mark, except lowercase letters with an ascender, Ľ and the horn letters:
+
+- **Y** = the glyph's top + 170 for lowercase (the designer's median; 166–173 in every style), + 190 for capitals, after which the second mark takes its flatter `.cap` form (not the hook above).
+- **X** = the axis of the accent drawn on the letter: the style's own mark (ordinary or `.cap`) is laid on it, and its mark anchor there, + (Y − Y_there) tan θ, is the X. K is already in the mark anchors. Where the drawn accent is not the style's mark (ĩ ī ĭ ȋ Å, italic Ḉ), X = the base letter's above anchor (ı ȷ for i j), moved with the base inside the glyph (`fit_base`) and carried up the same way.
+- It replaces the designer's anchors. Where Unicode has the letter with both marks (ǖ ȭ ṓ), the designer's glyph is used and its spacing stands.
+- The base letter's axis was the first version of X for every letter; it was dropped because the designer's accents are often off it (`ANCHOR-MODEL-HISTORY.md`).
 
 ### Space before the next glyph (stage 9c, 2026-12-24)
 

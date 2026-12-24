@@ -1,9 +1,9 @@
 """
-Proposal sheet: the comma above right U+0315 on capitals, which the patch does
-not anchor (2026-12-24). Rows per style: as it is now; the lowercase rule of
-font_patching_aboveright.py (drawn height, moved right to MIN_GAP); and the
+The comma above right U+0315 on capitals: the choice of 2026-12-24 (A, now in
+the patch). Rows per style: the original font; A, the lowercase rule of
+font_patching_aboveright.py (drawn height, moved right to MIN_GAP); and B, the
 comma raised by the designer's difference between capitals and lowercase in
-regular's above-right anchors (606 - 396). The proposals are set with kerns,
+regular's above-right anchors (606 - 396). A and B are set with kerns,
 no fonts are built. Writes tex/comma_capitals_test_sheet.tex; run after
 run_patch_font.py.
 """
@@ -48,7 +48,7 @@ def write_comma_capitals_sheet():
         now = r"\hspace{0.7em}".join(f'{ch}\\char"0315a' for ch in CAPITALS)
         name = style.replace("_", " ")
         rows.append(rf"\textbf{{{name}}}\par\begin{{tabular}}{{@{{}}>{{\footnotesize}}p{{3.2cm}} l@{{}}}}")
-        for label, text in (("now", now), ("A, proposed", set_row(same, 0)), ("B, raised", set_row(raised, RAISE))):
+        for label, text in (("original", rf"\FOrig{switch} {now}"), ("A, in the patch", set_row(same, 0)), ("B, raised", set_row(raised, RAISE))):
             rows.append(rf"{label} & {{\Large{switch} {text}}} \\[5pt]")
         family = "FGentium"
         rows.append(rf"Gentium Plus & {{\{family}\large{switch} {now}}} \\ \end{{tabular}}\par\medskip")
@@ -61,10 +61,11 @@ def write_comma_capitals_sheet():
 \setlength{{\parindent}}{{0pt}}\setlength{{\parskip}}{{3pt}}
 \setmainfont{{LibertinusSerif-Regular-patch.otf}}[Path=../fonts/, BoldFont=LibertinusSerif-Semibold-patch.otf, ItalicFont=LibertinusSerif-Italic-patch.otf, BoldItalicFont=LibertinusSerif-SemiboldItalic-patch.otf]
 \newfontfamily\FGentium[Path=../fonts/, UprightFont=GentiumPlus-Regular.ttf, BoldFont=GentiumPlus-Bold.ttf, ItalicFont=GentiumPlus-Italic.ttf, BoldItalicFont=GentiumPlus-BoldItalic.ttf]{{Gentium Plus}}
+\newfontfamily\FOrig[Path=../fonts/, UprightFont=LibertinusSerif-Regular.otf, BoldFont=LibertinusSerif-Semibold.otf, ItalicFont=LibertinusSerif-Italic.otf, BoldItalicFont=LibertinusSerif-SemiboldItalic.otf]{{Libertinus original}}
 \begin{{document}}
-\section*{{Comma above right U+0315 on capitals: proposal}}
-\textbf{{A, proposed}}: the rule of the lowercase letters, unchanged. The comma stays at the height it is drawn and moves right until it is {MIN_GAP} units from the letter.
-\textbf{{B}}: raised {RAISE}, as the designer's above-right anchors of C G O Q are higher than o's in regular, then moved right where needed; it stands above the capital, and meets the caron of Č Š Ž.
+\section*{{Comma above right U+0315 on capitals}}
+\textbf{{A, in the patch}} (approved 2026-12-24): the rule of the lowercase letters, unchanged. The comma stays at the height it is drawn and moves right until it is {MIN_GAP} units from the letter.
+\textbf{{B}}, not chosen: raised {RAISE}, as the designer's above-right anchors of C G O Q are higher than o's in regular, then moved right where needed; it stands above the capital, and meets the caron of Č Š Ž.
 Each capital is followed by a.
 
 {body}

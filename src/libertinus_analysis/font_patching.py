@@ -24,6 +24,7 @@ Stages, in order (each is its own module):
         rounded letter rule (7c)      font_patching_roundedletters
      8. derived-letter inheritance    font_patching_derivedanchors
      9. precomposed inheritance       font_patching_precomposed_anchors
+        stacking anchors (9a)         font_patching_stacking
     10. GSUB ccmp                     font_patching_gsub
     11. sort mark-to-base coverage   font_patching_sortcoverage
     12. hint the glyphs without hints  font_hinting
@@ -70,9 +71,11 @@ from .font_patching_roundedletters import patch_rounded_letters
 from .font_patching_corneranchors import patch_corner_anchors
 from .font_patching_aboveright import patch_above_right
 from .font_patching_overhang import patch_overhang
+from .font_patching_semibold_marks import patch_semibold_marks
 from .font_patching_mergeclasses import merge_anchor_classes
 from .font_patching_normalizeanchors import normalize_anchor_y
 from .font_patching_precomposed_anchors import patch_precomposed_anchors
+from .font_patching_stacking import patch_stacking_anchors
 from .font_patching_sortcoverage import sort_mark_to_base_coverage
 from .font_hinting import hint_new_glyphs
 from .font_naming import save_renamed
@@ -98,6 +101,7 @@ DELETE_BAD_ANCHORS = False
 #   rounded      stage 7c, the rounded letter rule (X), even where it equals the anchor before it
 #   derived      stage 8, inherited by a derived letter
 #   precomposed  stage 9, inherited by a precomposed letter
+#   stacking     stage 9a, for a second above mark on a precomposed letter
 # The fontmetrics tables of the report read it.
 PROVENANCE_DIR = Path(__file__).resolve().parents[2] / "data" / "anchor_provenance"
 
@@ -147,13 +151,14 @@ def _owners(snapshots, set_by):
         result.setdefault(glyph, {})[str(cls)] = name
     return result
 
-def patch_font(font_key: str, output_path=None, extra_deletions=frozenset()) -> None:
+def patch_font(font_key: str, output_path=None, extra_deletions=frozenset(), mark_weight=None) -> None:
     """
     Patch a Libertinus font in multiple stages.
 
     output_path replaces the default *-patch.otf. extra_deletions is a set of
     (glyph name, class) anchors for stage 1 to delete as well; the anchor
-    review uses both to build the candidate fonts.
+    review uses both to build the candidate fonts. mark_weight replaces
+    the weights of stage 3b (for run_semibold_marks_sheet.py).
     """
 
     meta = FONTS[font_key]
@@ -221,6 +226,13 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset()) -> 
     # ------------------------------------------------------------
     for line in (add_cap_dot(ttfont, font_key) + add_cap_tilde(ttfont, font_key)
                  + add_missing_marks(ttfont, font_key)):
+        print(f"[{font_key}] {line}")
+
+    # ------------------------------------------------------------
+    # 3b. Semibold styles: heavier combining commas, and U+031A redrawn
+    #     from the light style (font_patching_semibold_marks.py)
+    # ------------------------------------------------------------
+    for line in patch_semibold_marks(ttfont, font_key, mark_weight):
         print(f"[{font_key}] {line}")
 
     # Refresh cmap after glyph additions
@@ -333,13 +345,20 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset()) -> 
 
     snapshots.append(("precomposed", _base_anchors(ttfont, lookup_index)))
 
+    # 9a. Above anchors for a second above mark on the precomposed letters
+    #     that have one (č + U+0313), over the designer's
+    stacking_set = set()
+    for line in patch_stacking_anchors(ttfont, font_key, lookup_index, touched=stacking_set):
+        print(f"[{font_key}] {line}")
+    snapshots.append(("stacking", _base_anchors(ttfont, lookup_index)))
+
     # The dotless forms of stage 2 take the dotted glyph's anchors of every
     # class but above (stage 8 gave them their above anchor, from ı / ȷ).
     for line in copy_dotless_anchors(ttfont, lookup_index):
         print(f"[{font_key}] {line}")
 
     PROVENANCE_DIR.mkdir(exist_ok=True)
-    owners = _owners(snapshots, {"curated": _curated_bases(font_key, cmap), "rounded": rounded_set, "corner": corner_set, "above_right": above_right_set, "derived": derived_set})
+    owners = _owners(snapshots, {"curated": _curated_bases(font_key, cmap), "rounded": rounded_set, "corner": corner_set, "above_right": above_right_set, "derived": derived_set, "stacking": stacking_set})
     # Every anchor stage 1 deleted must have been set again by some stage.
     for line in check_deletions(before_deletion, deleted, anchors_to_delete(font_key, DELETE_BAD_ANCHORS),
                                 _base_anchors(ttfont, lookup_index), owners, _curated_bases(font_key, cmap), cmap):

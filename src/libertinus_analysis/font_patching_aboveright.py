@@ -8,11 +8,12 @@ always precomposed in practice), the dot above right U+0358 (Taiwanese o͘) and
 the comma above right U+0315 (glottalized consonants: t̕ č̕ ƛ̕). One base
 anchor places all three, so each letter's anchor is set for its own mark.
 
-    comma  U+0315 on CONSONANTS, in every style: where it is drawn, at the
+    comma  U+0315 on CONSONANTS and CAPITALS, in every style: where it is drawn, at the
            letter's advance, if its ink is then at least MIN_GAP from the
            letter's; otherwise moved right until it is (l č t ...). The height
            is always the drawn one. The designer's few anchors on
-           these letters (d in regular and semibold italic) are overruled.
+           these letters (d; C Q in regular, which raised the mark 210) are
+           overruled.
 
     dot    U+0358 on O o with and without a tone mark. O and o keep the
            designer's anchor; semibold, which had none, gets regular's
@@ -46,6 +47,8 @@ MIN_GAP = 22   # units between the comma's ink and the letter's
 
 # Consonant letters of Americanist notation and North American orthographies.
 CONSONANTS = "ptcčkqƛλlłɬmnŋrsšxywzžʒǯgɡbdhjǰ"
+# Their capitals, by the same rule (2026-12-24): the comma keeps its lowercase height, beside the capital.
+CAPITALS = "PTCČKQLŁMNŊSŠXYWZŽ"
 
 # Taiwanese o͘: the plain letter and its forms with a tone mark (Õ õ as the designer had them).
 DOT_LETTERS = {"O": "ÒÓÔÕŌŎǑŐ", "o": "òóôõōŏǒő"}
@@ -122,7 +125,7 @@ def patch_above_right(ttfont, font_key, lookup_index, touched=None):
     rec = sub.MarkArray.MarkRecord[sub.MarkCoverage.glyphs.index(comma)]
     ax, ay = rec.MarkAnchor.XCoordinate, rec.MarkAnchor.YCoordinate
     mark = glyph_points(glyphset, comma)[::2]
-    for ch in CONSONANTS:
+    for ch in CONSONANTS + CAPITALS:
         glyph = cmap.get(ord(ch))
         if glyph is None:
             lines.append(f"above right: {ch} not in the font")

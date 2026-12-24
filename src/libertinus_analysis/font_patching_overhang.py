@@ -25,7 +25,7 @@ from fontTools.ttLib.tables import otTables
 from data.ipa.ipa_unicode import unicode_groups
 
 from .font_patching_aboveright import CLASS as COMMA_CLASS
-from .font_patching_aboveright import COMMA, CONSONANTS, leftmost_shift
+from .font_patching_aboveright import CAPITALS, COMMA, CONSONANTS, leftmost_shift
 from .font_patching_corneranchors import CORNER_CLASS, STOPS
 from .font_patching_inherit import (
     find_mark_to_base_subtables,
@@ -129,7 +129,7 @@ def patch_overhang(ttfont, font_key, lookup_index):
     main = find_mark_to_base_subtables(ttfont, lookup_index)
     below = [g for s in main for g, r in zip(s.MarkCoverage.glyphs, s.MarkArray.MarkRecord) if r.Class == BELOW_CLASS]
 
-    for cp, cls, letters in ((COMMA, COMMA_CLASS, [ord(c) for c in CONSONANTS]),
+    for cp, cls, letters in ((COMMA, COMMA_CLASS, [ord(c) for c in CONSONANTS + CAPITALS]),
                              (CORNER, CORNER_CLASS[font_key], STOPS)):
         mark = cmap[cp]
         overhang, rise = _overhangs(ttfont, lookup_index, mark, cls, letters)

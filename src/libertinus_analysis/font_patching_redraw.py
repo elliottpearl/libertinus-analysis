@@ -14,6 +14,14 @@ corrected outlines.
                          semibold l with its foot serif replaced by the hook of
                          semibold ɖ, moved onto l's stem (2026-11-08).
 
+    semibold Ṧ (U+1E66)  The designer's glyph has its two accents side by side:
+                         the dot at the left of the caron, and the caron 69
+                         right of Š's (misplaced references in the SFD).
+                         Rebuilt as semibold Š with the dot of semibold ṧ
+                         centred on the caron and dipping into it, as in the
+                         other styles; its top at 894, regular's and the
+                         font's line height (2026-12-24).
+
     ʅ (U+0285), all styles  Squat reversed esh, the Sinological apical vowel
                          after retroflex sibilants (ʂʅ, tʂʅ): ɿ with a retroflex
                          hook. The designer's was 550 high in regular and a
@@ -337,6 +345,40 @@ def _italic_r_stroke(glyphset):
     return outline, r_width
 
 
+# ------------------------------------------------------------
+# Semibold Ṧ
+# ------------------------------------------------------------
+
+S_CARON_DOT_TOP = 894
+
+
+def _split_contours(recording):
+    contours = []
+    for operator, operands in recording:
+        if operator == "moveTo":
+            contours.append([])
+        contours[-1].append((operator, operands))
+    return contours
+
+
+def _semibold_s_caron_dot(glyphset, cmap):
+    """Š with ṧ's dot on its caron. Raises if the designer's Ṧ no longer has the dot beside the caron."""
+    def highest_first(cp):
+        return sorted(_split_contours(_recording(glyphset, cmap[cp])), key=lambda c: -(_bounds(c)[1] + _bounds(c)[3]))
+
+    old = highest_first(0x1E66)
+    boxes = sorted((_bounds(c) for c in old[:2]), key=lambda b: b[0])
+    if len(old) != 3 or boxes[0][2] > boxes[1][0]:
+        raise ValueError("semibold uni1E66: the dot is no longer beside the caron; review this fix")
+    scaron = _recording(glyphset, cmap[0x0160])
+    caron, dot = _bounds(highest_first(0x0160)[0]), highest_first(0x1E67)[0]
+    box = _bounds(dot)
+    dx = round((caron[0] + caron[2] - box[0] - box[2]) / 2)
+    dy = round(S_CARON_DOT_TOP - box[3])
+    moved = [(operator, tuple((x + dx, y + dy) for x, y in operands)) for operator, operands in dot]
+    return list(scaron) + moved
+
+
 def redraw_glyphs(ttfont, font_key):
     """Apply the outline fixes for this style. Returns report lines."""
     report = []
@@ -346,6 +388,11 @@ def redraw_glyphs(ttfont, font_key):
         old = ttfont["hmtx"]["uni026D"][0]
         _replace_outline(ttfont, "uni026D", outline, advance)
         report.append(f"uni026D: rebuilt from l and the hook of uni0256; advance {old} -> {advance}")
+
+        cmap = ttfont.getBestCmap()
+        outline = _semibold_s_caron_dot(glyphset, cmap)
+        _replace_outline(ttfont, cmap[0x1E66], outline, ttfont["hmtx"][cmap[0x0160]][0])
+        report.append(f"{cmap[0x1E66]}: rebuilt from Š and the dot of ṧ; bbox {tuple(round(v) for v in _bounds(outline))}")
 
     if font_key == "italic":
         outline, advance = _italic_r_stroke(glyphset)

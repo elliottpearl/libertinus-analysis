@@ -1846,6 +1846,8 @@ In the original fonts almost no consonant has an anchor for U+0315, so the mark 
 This looks right on most letters, but the comma runs into a tall letter or a caron.
 The patch gives the consonants p t c č k q ƛ λ l ł ɬ m n ŋ r s š x y w z ž ʒ ǯ g ɡ b d h j ǰ an anchor in all four styles:
 the comma stays where it was drawn, and moves right only where it would be less than 22 units from the letter.
+The capitals P T C Č K Q L Ł M N Ŋ S Š X Y W Z Ž follow the same rule: the comma keeps its lowercase height and stands beside the capital ({\LibertinusSerifPatch T\char"0315\ K\char"0315}), as in Gentium Plus, Brill and Noto Serif.
+In the semibold styles the designer drew the combining commas (U+0312--U+0315, and U+0326 in semibold) at about the weight of the light styles; the patch makes all five bolder, to the weight of the semibold punctuation comma.
 
 \smallskip
 \begin{tabular}{@{}>{\footnotesize}l l@{}}
@@ -1901,6 +1903,7 @@ The patch places it on the lowercase stops (b c d g k p q t ɡ ɖ ɟ ɢ ʈ ʔ ʡ
 the foot of the mark is on the x-height, and its ink is 100 units from the letter's.
 Where it would then run into a following bracket, it is closer to the letter, down to 45 units.
 On other letters the designer's anchors are kept; in semibold the mark is not positioned there.
+In the semibold styles the designer's mark was wider than in the light styles and no bolder; the patch redraws it from the light style, with bolder strokes.
 
 \smallskip
 \begin{tabular}{@{}>{\footnotesize}l l@{}}
@@ -2001,8 +2004,9 @@ those with a mark above and none below, ordered by base letter.
 \texttt{BASE\_PRECOMPOSED\_ANCHOR\_RELEVANT}: precomposed letters that linguistic notation often combines with another mark,
 such as a tone mark on a long vowel (ā + acute) or on a vowel with a dot below (ạ + acute),
 so that they need an anchor besides the one their own mark occupies.
-Most are in the two stage 9 lists above; an above mark over the letter's own above mark (ā + acute)
-uses the designer's stacked anchor.
+Most are in the two stage 9 lists above; an above mark over the letter's own above mark (č + comma above)
+uses the anchor that the patch sets above the letters that have one above mark, in line with the slant in the italic styles;
+on a capital the second mark takes its capital form.
 
 \input{input/bases_precomposed_stacked.tex}
 

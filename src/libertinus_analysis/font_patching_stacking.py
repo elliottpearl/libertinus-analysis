@@ -1,0 +1,167 @@
+"""
+Stage 9a (2026-12-24): above anchors on precomposed letters that already
+carry one above mark (č, ä, Ẽ), for a second mark (č̓).
+
+The shaper composes c + caron into č before positioning, so the second mark
+attaches to č by mark-to-base and needs an above anchor on č. The original
+italic and semibold lack nearly all of these; semibold italic has about forty,
+most with regular's X, which leaves the second mark upright over a slanted
+letter. The rule replaces the designer's anchors too.
+
+    Y  CLEARANCE above the glyph's top: the designer's median on the lowercase
+       letters that have such an anchor (166-173 in every style). Capitals:
+       CAPITAL_CLEARANCE, for a second mark in its flatter capital form, which
+       ccmp gives it after the letters of @accented_capitals (all but the hook
+       above; data/fea/{style}/ccmp.fea), and which hangs lower from its anchor.
+    X  the axis of the accent drawn on the letter, carried up along the style's
+       slant: the drawn accent is matched with the style's own mark (ordinary
+       or capital form), whose mark anchor, moved with it, is where the letter
+       would attach that mark. So the second mark sits over the first as both
+       would sit over one letter. In semibold italic the mark anchors contain K.
+       Where the drawn accent is not the style's mark (ĩ ī ĭ ȋ Å, and italic Ḉ:
+       MATCH_TOLERANCE), X is the base letter's own above anchor, moved with the
+       base (fit_base) and carried up the same way. Until later on 2026-12-24
+       that was the rule for every letter, but the designer's accents are often
+       off the base's anchor (Ẽ 34-45, semibold italic É 87), and the second
+       mark then looked displaced (Ẽ + grave).
+
+Lowercase letters with an ascender are left out (their accents sit beside or
+apart from the base's axis: ď ľ ť ĥ ḱ), and so are Ľ and the letters with two
+above marks. Test sheet: tex/stacking_anchors_sheet.pdf.
+Where Unicode has the letter with both marks (ǖ ȭ ṓ), the shaper uses that
+glyph, and the designer's spacing stands.
+"""
+
+import math
+import unicodedata
+
+from fontTools.pens.boundsPen import BoundsPen
+from fontTools.pens.recordingPen import DecomposingRecordingPen, RecordingPen
+
+from .font_patching_inherit import (
+    ensure_base_record_for_glyph, find_mark_to_base_subtables, fit_base,
+    get_anchor_from_baserec, get_base_record_for_glyph, set_anchor_in_baserec,
+)
+
+CLEARANCE = 170
+CAPITAL_CLEARANCE = 190
+ABOVE, BELOW = 0, 2
+MIN_FIT = 0.8
+# Largest difference (width + height) between a drawn accent and the style's mark.
+MATCH_TOLERANCE = 25
+CAP_FORMS = {
+    0x0300: "grave.cap", 0x0301: "acute.cap", 0x0302: "circumflex.cap", 0x0303: "tildecomb.cap", 0x0306: "breve.cap",
+    0x0307: "dotaccent.cap", 0x0308: "dieresis.cap", 0x0309: "hookabovecomb.cap", 0x030B: "hungarumlaut.cap",
+    0x030C: "caron.cap", 0x030F: "uni030F.cap", 0x0311: "breveinvertedcmb.cap",
+}
+ASCENDERS = set("bdfhkltþßſ")
+DOTLESS = {"i": "ı", "j": "ȷ"}
+SLOPE = {"regular": 0.0, "semibold": 0.0, "italic": math.tan(math.radians(12)), "semibold_italic": math.tan(math.radians(11.5))}
+
+
+def precomposed_with_one_above(cmap):
+    """[(letter, its base letter)]: Latin letters with exactly one above mark, not the horn letters."""
+    result = []
+    for cp in [*range(0xC0, 0x250), *range(0x1E00, 0x1F00)]:
+        parts = unicodedata.normalize("NFD", chr(cp))
+        above = [m for m in parts[1:] if unicodedata.combining(m) == 230]
+        if cp in cmap and len(above) == 1 and "\u031b" not in parts:
+            result.append((chr(cp), DOTLESS.get(parts[0], parts[0])))
+    return result
+
+
+def lowercase_letters(cmap):
+    return [(l, b) for l, b in precomposed_with_one_above(cmap) if l.islower() and b not in ASCENDERS]
+
+
+def capital_letters(cmap):
+    """Not Ľ, whose caron is an apostrophe beside the letter. The ccmp class @accented_capitals lists the same letters."""
+    return [(l, b) for l, b in precomposed_with_one_above(cmap) if l.isupper() and l != "Ľ"]
+
+
+def _contour_bounds(glyphs, name):
+    pen, contours = DecomposingRecordingPen(glyphs), []
+    glyphs[name].draw(pen)
+    for operator, operands in pen.value:
+        if operator == "moveTo":
+            contours.append(RecordingPen())
+        getattr(contours[-1], operator)(*operands)
+    bounds = []
+    for contour in contours:
+        pen = BoundsPen(None)
+        contour.replay(pen)
+        bounds.append(pen.bounds)
+    return bounds
+
+
+def _union(bounds):
+    return min(b[0] for b in bounds), min(b[1] for b in bounds), max(b[2] for b in bounds), max(b[3] for b in bounds)
+
+
+def drawn_accent_anchor(cmap, glyphs, mark_anchors, letter):
+    """
+    (mark, (x, y)): the style's mark that the accent drawn on the letter is,
+    and the base anchor at which that mark would lie on it; None if it is
+    not the same drawing.
+    """
+    accent = next(ord(m) for m in unicodedata.normalize("NFD", letter)[1:] if unicodedata.combining(m) == 230)
+    contours = sorted(_contour_bounds(glyphs, cmap[ord(letter)]), key=lambda b: -(b[1] + b[3]))
+    best = None
+    for mark in (cmap[accent], CAP_FORMS.get(accent)):
+        if mark not in mark_anchors:
+            continue
+        parts = _contour_bounds(glyphs, mark)
+        m, d = _union(parts), _union(contours[:len(parts)])
+        difference = abs((d[2] - d[0]) - (m[2] - m[0])) + abs((d[3] - d[1]) - (m[3] - m[1]))
+        if difference <= MATCH_TOLERANCE and (best is None or difference < best[0]):
+            x, y = mark_anchors[mark]
+            best = (difference, mark, (x + (d[0] + d[2] - m[0] - m[2]) / 2, y + (d[1] + d[3] - m[1] - m[3]) / 2))
+    return best and best[1:]
+
+
+def set_stacking_anchors(ttfont, font_key, lookup_index, letters, clearance, touched=None, use_accent=True):
+    """
+    Set the above anchor of each (letter, base). Returns [(letter, glyph, old, new, note)].
+    use_accent=False takes X from the base letter everywhere (the first version of the rule, for the test sheet).
+    """
+    cmap, glyphs = ttfont.getBestCmap(), ttfont.getGlyphSet()
+    sub = next(s for s in find_mark_to_base_subtables(ttfont, lookup_index) if cmap[0x0301] in s.MarkCoverage.glyphs)
+    mark_anchors = {glyph: (record.MarkAnchor.XCoordinate, record.MarkAnchor.YCoordinate)
+                    for glyph, record in zip(sub.MarkCoverage.glyphs, sub.MarkArray.MarkRecord) if record.Class == ABOVE}
+    report = []
+    for letter, base in letters:
+        glyph, base_glyph = cmap[ord(letter)], cmap[ord(base)]
+        found = drawn_accent_anchor(cmap, glyphs, mark_anchors, letter) if use_accent else None
+        if found:
+            mark, xy = found
+            note = f"on the axis of its {mark}"
+        else:
+            record, _ = get_base_record_for_glyph(sub, base_glyph)
+            xy = get_anchor_from_baserec(record, ABOVE) if record is not None else None
+            if xy is None:
+                report.append((letter, glyph, None, None, f"base '{base_glyph}' has no above anchor; SKIPPED"))
+                continue
+            # The accent is on the above side, so the base is fitted on the below side.
+            dx, match, _ = fit_base(ttfont, font_key, glyph, base_glyph, BELOW, xy)
+            if match < MIN_FIT:
+                report.append((letter, glyph, None, None, f"base '{base_glyph}' fits {match:.0%}; SKIPPED"))
+                continue
+            note = f"from '{base_glyph}' {xy}, shift {dx:+d}, fit {match:.0%}"
+            xy = (xy[0] + dx, xy[1])
+        y = round(_union(_contour_bounds(glyphs, glyph))[3]) + clearance
+        x = round(xy[0] + (y - xy[1]) * SLOPE[font_key])
+        new, _ = ensure_base_record_for_glyph(sub, glyph)
+        old = get_anchor_from_baserec(new, ABOVE)
+        set_anchor_in_baserec(new, ABOVE, x, y)
+        if touched is not None:
+            touched.add((glyph, ABOVE))
+        report.append((letter, glyph, old, (x, y), note))
+    return report
+
+
+def patch_stacking_anchors(ttfont, font_key, lookup_index, touched=None):
+    """Stage 9a. Returns report lines."""
+    cmap = ttfont.getBestCmap()
+    report = set_stacking_anchors(ttfont, font_key, lookup_index, lowercase_letters(cmap), CLEARANCE, touched)
+    report += set_stacking_anchors(ttfont, font_key, lookup_index, capital_letters(cmap), CAPITAL_CLEARANCE, touched)
+    return [f"stacking: {letter} {glyph} {old or 'none'} -> {new} {note}" for letter, glyph, old, new, note in report]

@@ -93,7 +93,7 @@ def sample_letter_glyph(cp: int, style_key: str) -> str:
 
 # Tags of the a! and b! rows for patched anchors owned by neither the designer
 # (unmoved), the heuristic nor a curator; see PROVENANCE_DIR in font_patching.py.
-OWNER_TAGS = {"normalized": "n", "derived": "i", "precomposed": "i",
+OWNER_TAGS = {"normalized": "n", "derived": "i", "precomposed": "i", "stacking": "i",
               "designer": "d", "heuristic": "h"}
 
 
@@ -291,7 +291,7 @@ def inherited_only(cps: list[int]) -> set[int]:
             for cls in (0, 2):
                 if cls in owners.get(cp, {}):
                     owner = owners[cp][cls][0]
-                    status[cp]["inherited" if owner in ("derived", "precomposed") else "other"] = True
+                    status[cp]["inherited" if owner in ("derived", "precomposed", "stacking") else "other"] = True
     return {cp for cp, st in status.items() if st["inherited"] and not st["other"]}
 
 

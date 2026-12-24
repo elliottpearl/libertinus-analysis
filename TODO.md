@@ -101,8 +101,8 @@ Changes to anchors and positioning, to check against the patch's own decisions:
 
 Done 2026-12-23: the corner rule (stage 7d, `font_patching_corneranchors.py`; `ANCHOR-HEURISTICS.md`, "Top-right corner") gives the lowercase stops a corner anchor in all four styles, with regular's placement (foot on the x-height, ink 100 from the letter's); semibold has a corner class (5); semibold italic's mark anchor is curated (−279, 692).
 - [x] `tex/above_right_test_sheet.pdf` (`run_above_right_sheet.py`): approved 2026-12-24 (U+0315 on the consonants, U+031A on the stops, the space before the next character, U+0358 on O o).
-- [ ] U+0315 on capitals (T̕ K̕ Č̕ …): not anchored, and the comma touches the letter on all but L Ł. Proposal in `tex/comma_capitals_test_sheet.pdf` (`run_comma_capitals_sheet.py`, 2026-12-24): the lowercase rule, unchanged, on the capitals.
-- [ ] Semibold U+031A is another drawing than regular's: 245 wide against 176, its stem no heavier (39 against 44); semibold italic likewise. Redraw from regular's (italic's) at the weight of the style's other above marks? The weight of U+0315 is under "Commas and horns".
+- [x] U+0315 on capitals (T̕ K̕ Č̕ …): the lowercase rule, in the patch since 2026-12-24 (`tex/comma_capitals_test_sheet.pdf`).
+- [x] Semibold marks (stage 3b, 2026-12-24, `tex/semibold_marks_test_sheet.pdf`): commas U+0312–U+0315 U+0326 at 1.21 × the light style's ink, U+031A redrawn from the light style at 1.12 × its stroke.
 - [ ] Review `tex/corner_test_sheet.pdf` (`run_corner_sheet.py`): the stops against the original fonts and Gentium Plus, and the other letters in regular, semibold and semibold italic.
 - [ ] The other letters: italic has corner anchors only on f and w, semibold none (U+031A is unpositioned there, as it is after any letter without an anchor). Decide whether the rule should cover more than the stops (capitals? every letter?), or whether unreleased stops are the only use worth supporting.
 - [ ] Regular's designer anchors on the other letters are kept, with their outliers: ʞ (−7, 0) and Ⅎ (−22, −85) near the origin; Ь (509, 418) at x-height on a capital-height letter; Ė (519, 732), E's, puts the mark through the dot; R.alt is 200 inside the letter.
@@ -114,6 +114,8 @@ Add stacking for the common above-marks in all four styles: ring, dieresis, macr
 The use case: a user types a letter and two above marks in a chosen order and wants them stacked as typed. Two paths: (1) HarfBuzz composes the letter and the first mark where a precomposed letter exists (a + U+0308 → ä), so the second mark attaches to a precomposed letter, by mark-to-base: it needs an above anchor at stacking height (regular ä ö ü and italic ā have one; italic and semibold ä ö ü do not, and the PDF scans found italic ö̀ and ä̀ crashing into the dots); (2) with CGJ, or a letter with no precomposed form (ŋ̈̀, ɛ̃́), the first mark stays a glyph and the second needs mark-to-mark, which the fonts barely have (regular: grave and breve as first marks; semibold italic: none). Where the whole triplet has a precomposed form (u + ̈ + ̀ → ǜ), normalization takes it and the designer's glyph decides; CGJ after the letter avoids that.
 
 Started 2026-11-18: test sheet `tex/stack_test_sheet.pdf` (`run_stack_sheet.py`, `stack_drafts.py`): the two paths in original and patched fonts and in draft fonts with two candidate stacking clearances. Open decision (clearance, per mark or not) in `ANCHOR-MODEL-HISTORY.md`, "Open decisions".
+
+Path (1): done 2026-12-24 for lowercase letters and capitals (stage 9a, `font_patching_stacking.py`; `ANCHOR-HEURISTICS.md`, "A second above mark"; `tex/stacking_anchors_sheet.pdf`). Left out: Ľ, letters with an ascender (ď ĥ ḱ), letters with two above marks. On lowercase a double acute, breve, hook or double grave as the second mark is tight (medians 6–21; the double acute touches in semibold á, ẃ …).
 
 ## Check the consistency of the shear of the italic marks (opened 2026-12-18)
 
@@ -182,7 +184,7 @@ Every ring of semibold and semibold italic is redrawn in stage 2 (`font_patching
 
 ### Commas and horns, in letters and marks (2026-11-11)
 
-- In semibold and semibold italic the combining commas are drawn at the lighter style's weight. U+0312–U+0315 have 0.98 to 1.05 times the ink of regular's (or italic's), and semibold's comma below U+0326 has 0.91, where the designer's own semibold comma and quotes have 1.21 to 1.27.
+- Done 2026-12-24 (stage 3b) for U+0312–U+0315 and U+0326; the rest of this list is open. In the designer's semibold and semibold italic the combining commas are drawn at the lighter style's weight. U+0312–U+0315 have 0.98 to 1.05 times the ink of regular's (or italic's), and semibold's comma below U+0326 has 0.91, where the designer's own semibold comma and quotes have 1.21 to 1.27.
 - The horn U+031B is regular weight in semibold (1.00).
 - The koronis U+0343 is a reference to `uni0313` in regular and italic, a reference to the horn in semibold (which had no mark anchor), and a horn-sized outline of its own in semibold italic. The patch curates both anchors (report, "Greek koronis U+0343" under "Comma-style marks").
 - The spacing Greek and modifier signs are bolded only in part:

@@ -312,7 +312,7 @@ anchors = {
         },
     },
     "marks_by_name": {
-        # Removed 2026-11-08: acute.cap (-236, 723), grave.cap (-194, 724),
+        # Removed 2026-11-08 (acute.cap curated again 2026-12-24, below): acute.cap (-236, 723), grave.cap (-194, 724),
         # hungarumlaut.cap (-282, 762), uni030F.cap (-214, 767), curated on
         # 2026-11-06 at the mark-axis position (C + Y tan θ + d − K, d from regular).
         # Stage 4 applies instead (-195, -168, -243, -167): it fits the accents to the
@@ -321,6 +321,11 @@ anchors = {
         # only the designer's original capital anchors; with H I J K L N O U V Y Æ moved
         # on 2026-11-07, stage 4 is closer to the precomposed glyphs (median 10/30/6/15
         # against 32/30/45/37 for grave/acute/double acute/double grave).
+        "acute.cap": {
+            0: (-226, 723),  # 2026-12-24: 31 right of stage 4's (-195, 723), which assumes the capitals' anchors in the middle of the
+                             # advance lane; with the final anchors the composed acute then lands, as a median, where the designer drew
+                             # it on A-Z (as italic's was fitted), and leans 12 right of the axis, as semibold's (it leaned 19 left)
+        },
         "hookabovecomb.cap": {
             0: (-182, 816),  # 2026-12-17: 32 lower than stage 4's (-189, 784), X + 32 tan 11.5 to keep its axis.
                              # The designer's precomposed Ả Ẻ Ỉ Ỏ Ủ Ỷ put the hook 32 higher in semibold italic

@@ -108,6 +108,11 @@
 	{\itshape\bfseries #1}}
 
 % combining grapheme joiner
+% sample rows of the above-right marks section
+\newcommand{\commarights}{p\char"0315\hspace{0.45em} t\char"0315\hspace{0.45em} c\char"0315\hspace{0.45em} č\char"0315\hspace{0.45em} k\char"0315\hspace{0.45em} q\char"0315\hspace{0.45em} ƛ\char"0315\hspace{0.45em} l\char"0315\hspace{0.45em} ł\char"0315\hspace{0.45em} m\char"0315\hspace{0.45em} n\char"0315\hspace{0.45em} s\char"0315\hspace{0.45em} š\char"0315\hspace{0.45em} x\char"0315\hspace{0.45em} y\char"0315\hspace{0.45em} w\char"0315\hspace{0.45em} d\char"0315}
+\newcommand{\dotrights}{o\char"0358\hspace{0.45em} ó\char"0358\hspace{0.45em} ò\char"0358\hspace{0.45em} ô\char"0358\hspace{0.45em} ō\char"0358\hspace{0.45em} o\char"030D\char"0358\hspace{0.45em} O\char"0358\hspace{0.45em} Ó\char"0358\hspace{0.45em} Ō\char"0358}
+\newcommand{\corners}{p\char"031A\hspace{0.45em} t\char"031A\hspace{0.45em} k\char"031A\hspace{0.45em} b\char"031A\hspace{0.45em} d\char"031A\hspace{0.45em} ɡ\char"031A\hspace{0.45em} q\char"031A\hspace{0.45em} c\char"031A\hspace{0.45em} ʔ\char"031A\hspace{0.45em} ʈ\char"031A\hspace{0.45em} ɖ\char"031A\hspace{0.45em} ɢ\char"031A\hspace{0.45em} ɓ\char"031A\hspace{0.45em} ɗ\char"031A\hspace{0.45em} ɠ\char"031A}
+\newcommand{\overhangs}{[at\char"031A]\quad (ad\char"031A)\quad ak\char"031Aka\quad at\char"031Alas\quad [aʔ\char"031A]\quad at\char"031Aa\quad l\char"0315la\quad (č\char"0315)}
 \newcommand{\cgj}{\char"034F }
 % no-break space, the base for a floating mark: \nbsp\char"030F
 \newcommand{\nbsp}{\char"00A0 }
@@ -141,7 +146,6 @@ Details are in \verb|TODO.md| in the repository.
 	\item Audit the above anchors of the vowels against their precomposed glyphs.
 	\item Revise the heuristic anchors of letters with a hook, tail or stroke so that they clear the mark zone, not the extreme point.
 	\item Decide whether the above-right marks U+0315, U+031A, U+0358 remove the dot of i and j (\secref{sec:dot-removal}).
-	\item Fix the left angle above U+031A (class 3): wrong on every base in semibold italic, almost no coverage in italic.
 \end{itemize}
 Long term:
 \begin{itemize}
@@ -1650,7 +1654,7 @@ The table gives each class's index in each style, with the number of bases that 
 Semibold has no above-right, top-right corner or overlay class, so its attached-below and cedilla classes are 3 and 4; the patch adds a corner class, 5, for U+031A (\secref{sec:corner}).
 Its class 1 was a second above class, \texttt{top\_punkt}, for the dot-like marks and commas
 (dot above, diaeresis, hook above, ring above, U+0312--U+0315, U+031A, the half rings above, U+0363), with base anchors 96 lower than the above class on 24 bases.
-Stage 1 of the patch merges it into the above class and leaves only U+0315 in class 1, which is then semibold's above-right class, with no bases.
+Stage 1 of the patch merges it into the above class and leaves only U+0315 in class 1, which is then semibold's above-right class; stage 7e adds U+0358 to it, and its bases.
 
 The tables follow the patched fonts. In a style's column:
 $\bullet$ the mark is in this class in the original and patched fonts;
@@ -1668,7 +1672,7 @@ The dot above U+0307 and the vertical line above U+030D are also in the dot look
 
 \input{input/marks_above_right.tex}
 
-See \secref{sec:above-right}. In patched semibold none of the three attach: class 1 has no bases, and U+0358 and the horn U+031B have no anchor.
+See \secref{sec:above-right}.
 
 \input{input/marks_below.tex}
 
@@ -1796,236 +1800,134 @@ If a new glyph is added, and you want to support custom-width line marks for it,
 \newpage
 \subsection*{Above-right marks}\label{sec:above-right}
 
-Three marks sit at a letter's top right: the horn U+031B, the comma above right U+0315 and the dot above right U+0358.
-They share the above-right class: class 1 in regular, italic and semibold italic, named \texttt{komb\_OR} in the SFDs (``kombinierend, oben rechts'', German for ``combining, top right''; catalog in \secref{sec:marks}).
-The left angle above U+031A, which also sits at the top right, has a class of its own, the top-right corner (class 3, \texttt{right}), at the end of this section.
-
-Semibold has neither class. The designer put U+0315 and U+031A in its second above class, \texttt{top\_punkt}; its U+0358 was a copy of \verb|grave.cap|, and its horn has no anchor.
-The patch merges \texttt{top\_punkt} into the above class and leaves U+0315 alone in class 1, with no bases,
-so in patched semibold none of the three above-right marks attaches to a base (open); U+031A gets a corner class of its own (class 5).
-
-The designer gave the above-right class to a few bases: in regular C G O Q d e o Ò Ó Ô Õ ò ó ô õ Ō ō ɋ ɑ ɒ ɔ Є, in italic O Q o and its accented forms, in semibold italic much the same as regular.
-O and o are where these marks are used: the horn makes Ơ ơ, and the dot above right makes the Taiwanese Pe̍h-ōe-jī o͘, also with tone marks (ó͘ ò͘ ô͘ ō͘).
-What the other bases are for is not known.
-Without an anchor of this class a mark is not positioned at all: it is drawn where its outline is, from the end of the base's advance width,
-that is at the base's right edge and at the height it is drawn (U+0315: y 458--640, about a full-size letter's x-height).
+Three marks attach at a letter's top right through one anchor class, class 1, \texttt{komb\_OR} in the SFDs (``kombinierend, oben rechts''):
+the horn U+031B, the comma above right U+0315 and the dot above right U+0358.
+A letter has one anchor for all three, so they cannot be placed separately on it.
+That is convenient and costs little, because they hardly share letters: the horn goes on O and U, the dot on O, the comma on consonants.
+The left angle above U+031A has a class of its own (\secref{sec:corner}).
 
 \subsubsection*{Horn}
 
 The Vietnamese alphabet has two horn vowels -- \char"01A0\gs \char"01A1\gs \char"01AF\gs \char"01B0 -- and these vowels may take tone marks.
-All these combinations are Unicode characters (with code points).
+All these combinations are Unicode characters (with code points), and they are entered in a LaTeX document as Unicode characters.
 
 \ribbi{
 	\char"01A0\gs \char"01A1\gs \char"01AF\gs \char"01B0\gs \char"1EDA\gs \char"1EDB\gs \char"1EDC\gs \char"1EDD\gs \char"1EDE\gs \char"1EDF\gs \char"1EE0\gs \char"1EE1\gs \char"1EE2\gs \char"1EE3\gs \char"1EE8\gs \char"1EE9\gs \char"1EEA\gs \char"1EEB\gs \char"1EEC\gs \char"1EED\gs \char"1EEE\gs \char"1EEF\gs \char"1EF0\gs \char"1EF1\gs
 }
 
-There is a Unicode character for the combining horn mark:
- \char"031B\gs \verb|\char"031B| U+031B,
-but this is not used in practice.
-The Vietnamese vowels are usually entered in a LaTeX document as Unicode characters, also with
-\verb|\usepackage[vietnamese]{babel}| for hyphenation and spacing.
+There is a Unicode character for the combining horn, U+031B, but it is not useful in practice.
+Where a text has O or U with U+031B (decomposed text), the shaper replaces the pair with the precomposed letter, so the mark and its anchors are never used.
+Nor did the designer use them to draw the precomposed letters: those are outlines of their own, U and u have no above-right anchor in any style, and semibold's horn has none either.
+U+031B could be left out of the mark coverage without loss. 
 
 \subsubsection*{Comma above right}
 
-There is a Unicode character for the combining comma above right:
-\char"0315\gs \verb|\char"0315| U+0315.
-It is used in rare cases when another comma-like mark does not fit.
+U+0315 marks a glottalized consonant, as the comma above U+0313 does, in Americanist notation and in orthographies of North America.
+Its best uses are the letters where a comma directly above fits badly:
+a tall letter (t\char"0315\ l\char"0315\ ƛ\char"0315) or a letter with a caron (č\char"0315).
+The Unicode Standard (chapter 7) shows these beside the comma above and the apostrophe U+02BC, which the IPA uses for ejectives, and leaves the choice to local practice:
 
-In Americanist phonetic notation, glottalization is marked by the comma above U+0313 (k\char"0313, w\char"0313); the IPA writes ejectives with the apostrophe ʼ U+02BC instead.
-When the glottalized sound is written with a superscript letter or a cluster of them, the comma above right U+0315 is used, because it sits beside the superscript rather than above it.
-In both examples the comma follows a superscript cluster, ʷᵏˣ in (1) and ᵏˣ in (2), and attaches to its last letter, ˣ.
+{\LibertinusSerifPatch
+\begin{tabular}{@{}l l l l@{}}
+U+0313 & t\char"0313 & č\char"0313 & ƛ\char"0313 \\
+U+0315 & t\char"0315 & č\char"0315 & ƛ\char"0315 \\
+U+02BC & tʼ & čʼ & ƛʼ \\
+\end{tabular}}
 
-(1) {\itshape k\char"0313 wkt}
-[k\char"0313 ʷᵏˣ\char"0315 t]
-`to scrape'
-(Nuxalk)
+A Lushootseed word can have both marks, here with the comma above on č and above right on the tall ƛ (as written in Wikipedia's article on the language):
 
-(2) {\itshape pʼak}
-[pʼᵏˣ\char"0315 ak]
-`he/she cut it'
-(Upper Chehalis)
+{\LibertinusSerifPatch\itshape č\char"0313ƛ\char"0315áʔ} `rock'
 
-Since U+0315 goes on a superscript letter, it should probably be smaller than U+0313,
-but in Libertinus it is the same comma (113 by 182 units), only placed further right.
+In the \texttt{.tex} files of all Language Science Press books, U+0313 occurs 48 times and U+02BC 5390 times, but U+0315 only 8 times, all in one book on South Slavic:
+seven times on l and once on č, where it seems to mark a soft (palatalized) consonant in dialect texts.
+That is better written lʲ in the IPA, or ĺ or ľ in a Slavic transcription, or with the prime U+02B9 (lʹ).
+
+In the original fonts almost no consonant has an anchor for U+0315, so the mark is drawn at the letter's right edge, at a fixed height.
+This looks right on most letters, but the comma runs into a tall letter or a caron.
+The patch gives the consonants p t c č k q ƛ λ l ł ɬ m n ŋ r s š x y w z ž ʒ ǯ g ɡ b d h j ǰ an anchor in all four styles:
+the comma stays where it was drawn, and moves right only where it would be less than 22 units from the letter.
+
+\smallskip
+\begin{tabular}{@{}>{\footnotesize}l l@{}}
+original & {\Large \commarights} \\
+patched & {\LibertinusSerifPatch\Large \commarights} \\
+ & {\LibertinusSerifPatch\Large\itshape \commarights} \\
+ & {\LibertinusSerifPatch\Large\bfseries \commarights} \\
+ & {\LibertinusSerifPatch\Large\bfseries\itshape \commarights} \\
+Gentium Plus & {\Gentium\large \commarights} \\
+\end{tabular}
 
 \subsubsection*{Dot above right}
 
-There is a Unicode character for the combining dot above right:
- \char"0358\gs \verb|\char"0358| U+0358.
-Its main use is the Taiwanese Pe̍h-ōe-jī o͘ (above).
-In Libertinus regular it is a circle 104 units across, about the size of the dot above U+0307 (100).
-The anchors added to the superscript letters below were made for U+0315, but they work for U+0358 too.
-
-\subsubsection*{Superscript letters}
-
-In the original fonts no superscript letter has an above-right anchor, so U+0315 and U+0358 are drawn at the superscript's right edge at full-size height (see the grids below).
-There are three comma or apostrophe glyphs that could mark glottalization:
-U+0313 combining comma above, U+0315 combining comma above right, and U+02BC modifier letter apostrophe.
-In Libertinus U+0315 looks worst, even though it is the one meant for superscript letters.
-In Gentium Plus (SIL Global), U+0315 sits close above and to the right of the superscript letter, as expected.
-
-Libertinus
-
-\verb|[k\char"0313\char"02B7\char"1D4F\char"02E3\char"0313 t]|
-[k\char"0313\char"02B7\char"1D4F\char"02E3\char"0313 t]
-
-\verb|[k\char"0313\char"02B7\char"1D4F\char"02E3\char"0315 t]|
-[k\char"0313\char"02B7\char"1D4F\char"02E3\char"0315 t]
-
-\verb|[k\char"0313\char"02B7\char"1D4F\char"02E3\char"02BC t]|
-[k\char"0313\char"02B7\char"1D4F\char"02E3\char"02BC t]
-
-Gentium Plus
-
-{\Gentium
-\verb|[k\char"0313\char"02B7\char"1D4F\char"02E3\char"0313 t]|
-[k\char"0313\char"02B7\char"1D4F\char"02E3\char"0313 t]
-
-\verb|[k\char"0313\char"02B7\char"1D4F\char"02E3\char"0315 t]|
-[k\char"0313\char"02B7\char"1D4F\char"02E3\char"0315 t]
-
-\verb|[k\char"0313\char"02B7\char"1D4F\char"02E3\char"02BC t]|
-[k\char"0313\char"02B7\char"1D4F\char"02E3\char"02BC t]
-}
-
-Patched Libertinus
+U+0358 is a letter-forming mark of Pe̍h-ōe-jī (``vernacular writing''), the romanization of Taiwanese and other Southern Min.
+Plain o and {\LibertinusSerifPatch o\char"0358} are different vowels: o is [o] or [ə], and {\LibertinusSerifPatch o\char"0358} is [ɔ].
+The dot sits beside the letter because the place above it is for the tone:
 
 {\LibertinusSerifPatch
-\verb|[k\char"0313\char"02B7\char"1D4F\char"02E3\char"0315 t]|
-[k\char"0313\char"02B7\char"1D4F\char"02E3\char"0315 t]
-}
+\begin{tabular}{@{}l l l l l l@{}}
+\footnotesize no mark & \footnotesize acute & \footnotesize grave & \footnotesize circumflex & \footnotesize macron & \footnotesize vertical line \\
+o\char"0358 & ó\char"0358 & ò\char"0358 & ô\char"0358 & ō\char"0358 & o\char"030D\char"0358 h \\
+\end{tabular}}
 
-The patch gives the 25 superscript letters of \texttt{BASE\_SUPERSCRIPT\_CONSONANT} three anchors each, in regular only (curated, \texttt{data/fontanchors\_human/regular.py}):
-above-right (class 1), for U+0315 and U+0358;
-top-right corner (class 3), for U+031A;
-and above (class 0), for the ordinary above marks, which the designer had given only to a few of them.
-The other styles have no above-right anchors on these letters, so there U+0315 and U+0358 are still drawn at the superscript's right edge.
+For example {\LibertinusSerifPatch\itshape só\char"0358-í} `therefore' and {\LibertinusSerifPatch\itshape hoat-tō\char"0358} `way, method'.
+There is no precomposed letter, so the font must place the dot. Before Unicode had U+0358, writers put a middle dot after the letter (o·).
+The mark does not occur in the Language Science Press files.
 
-\begin{longtable}[l]{@{}l l l l l@{}}
- & & above (0) & above-right (1) & corner (3) \\ \hline
-\endhead
-\char"02B0 & U+02B0 & (155, 914) & (347, 648) & (305, 834) \\
-\char"02B1 & U+02B1 & (151, 913) & (339, 648) & (297, 833) \\
-\char"02B2 & U+02B2 & (73, 914) & (193, 648) & (151, 834) \\
-\char"02B3 & U+02B3 & (128, 805) & (284, 648) & (242, 725) \\
-\char"02B4 & U+02B4 & (120, 805) & (274, 648) & (232, 725) \\
-\char"02B5 & U+02B5 & (143, 805) & (319, 648) & (277, 725) \\
-\char"02B6 & U+02B6 & (142, 805) & (308, 648) & (266, 725) \\
-\char"02B7 & U+02B7 & (229, 805) & (497, 648) & (455, 725) \\
-\char"02B8 & U+02B8 & (171, 805) & (368, 648) & (326, 725) \\
-\char"02E0 & U+02E0 & (155, 858) & (341, 648) & (299, 778) \\
-\char"02E1 & U+02E1 & (79, 914) & (193, 648) & (151, 834) \\
-\char"02E2 & U+02E2 & -- & (270, 648) & (228, 725) \\
-\char"02E3 & U+02E3 & -- & (344, 648) & (302, 725) \\
-\char"02E4 & U+02E4 & (131, 914) & (282, 648) & (240, 834) \\
-\char"1D47 & U+1D47 & (139, 914) & (319, 648) & (277, 834) \\
-\char"1D4F & U+1D4F & (153, 914) & (353, 648) & (311, 834) \\
-\char"1D50 & U+1D50 & (248, 805) & (533, 648) & (491, 725) \\
-\char"1D56 & U+1D56 & (144, 805) & (334, 648) & (292, 725) \\
-\char"1D57 & U+1D57 & (105, 901) & (241, 648) & (199, 821) \\
-\char"1D5A & U+1D5A & (240, 805) & (525, 648) & (483, 725) \\
-\char"1D5B & U+1D5B & -- & (354, 648) & (312, 725) \\
-\char"1D5C & U+1D5C & (254, 805) & (508, 648) & (466, 725) \\
-\char"1D5D & U+1D5D & (168, 914) & (335, 648) & (293, 834) \\
-\char"1D5E & U+1D5E & (175, 812) & (372, 648) & (330, 732) \\
-\char"1D5F & U+1D5F & (176, 914) & (353, 648) & (311, 834) \\
-\end{longtable}
+The designer gave O and o, with and without a tone mark, an anchor for it, except in semibold, where the character held a copy of the capital grave; semibold italic had no U+0358 at all.
+In italic, the letters with a tone mark had regular's anchors, so their dot was 71 units (capitals 110) left of the plain letter's.
+In the patch the dot sits at the same place on the letter with every tone mark, in all four styles; semibold follows regular.
+So the above-right anchors of O and o now serve Pe̍h-ōe-jī.
+The Vietnamese horn is in the same class and would use the same anchors, but they are not meant for it, and it does not need one.
+On other letters the dot is not adjusted.
 
 \smallskip
--- in the above column: the designer's anchor, which the rule already gives.
-
-Above-right (class 1).
-The mark anchors of U+0315 and U+0358 are left as they are.
-U+0358's anchor is at the bottom left of its outline, while U+0315's anchor is 26 units right of its left edge and 62 below its bottom.
-The anchors give U+0315 a gap of 12 units to the right of the letter and 80 above the superscript x-height, 630:
-$X = \mathrm{xMax} + 26 + 12$ and $Y = 630 - 62 + 80 = 648$.
-The superscripts without an ascender reach 630--637; ʰ ʱ ʲ ˡ ᵇ ᵏ rise to 739, beside the mark, and the gap to the right keeps them clear.
-These values were set for U+0315 but work for U+0358.
-
-Above (class 0).
-X is the middle of the letter's bounding box; Y is 175 above its top reference line: 805 on the superscript x-height (630), 914 on the superscript ascender (739), and in between for ˠ ᵗ ᵞ.
-
-Top-right corner (class 3).
-X is xMax + 4 and Y is the top reference line + 95, chosen by eye (horizontal and vertical clearances $-20$ and 70 from the mark's anchor offset).
-The offset assumed a bottom edge of 555 for the mark, but its vertical stroke reaches down to 424,
-so the mark's ink starts 20 units left of the letter's right edge and 61 below its top.
-That is where the designer puts it on full-size letters in regular (median 27 left and 72 below, on A--Z a--z):
-the horizontal stroke is above the letter, and the vertical stroke comes down beside its corner.
-
-\subsubsection*{Grids}
-
-Each line is one mark on the 25 superscript letters: U+0315, U+0358, U+031A, then grave, acute and circumflex for comparison.
-
-Libertinus Serif regular
-
-\char"02B0\char"0315\gs \char"02B1\char"0315\gs \char"02B2\char"0315\gs \char"02B3\char"0315\gs \char"02B4\char"0315\gs \char"02B5\char"0315\gs \char"02B6\char"0315\gs \char"02B7\char"0315\gs \char"02B8\char"0315\gs \char"02E0\char"0315\gs \char"02E1\char"0315\gs \char"02E2\char"0315\gs \char"02E3\char"0315\gs \char"02E4\char"0315\gs \char"1D47\char"0315\gs \char"1D4F\char"0315\gs \char"1D50\char"0315\gs \char"1D56\char"0315\gs \char"1D57\char"0315\gs \char"1D5A\char"0315\gs \char"1D5B\char"0315\gs \char"1D5C\char"0315\gs \char"1D5D\char"0315\gs \char"1D5E\char"0315\gs \char"1D5F\char"0315\gs
-
-\char"02B0\char"0358\gs \char"02B1\char"0358\gs \char"02B2\char"0358\gs \char"02B3\char"0358\gs \char"02B4\char"0358\gs \char"02B5\char"0358\gs \char"02B6\char"0358\gs \char"02B7\char"0358\gs \char"02B8\char"0358\gs \char"02E0\char"0358\gs \char"02E1\char"0358\gs \char"02E2\char"0358\gs \char"02E3\char"0358\gs \char"02E4\char"0358\gs \char"1D47\char"0358\gs \char"1D4F\char"0358\gs \char"1D50\char"0358\gs \char"1D56\char"0358\gs \char"1D57\char"0358\gs \char"1D5A\char"0358\gs \char"1D5B\char"0358\gs \char"1D5C\char"0358\gs \char"1D5D\char"0358\gs \char"1D5E\char"0358\gs \char"1D5F\char"0358\gs
-
-\char"02B0\char"031A\gs \char"02B1\char"031A\gs \char"02B2\char"031A\gs \char"02B3\char"031A\gs \char"02B4\char"031A\gs \char"02B5\char"031A\gs \char"02B6\char"031A\gs \char"02B7\char"031A\gs \char"02B8\char"031A\gs \char"02E0\char"031A\gs \char"02E1\char"031A\gs \char"02E2\char"031A\gs \char"02E3\char"031A\gs \char"02E4\char"031A\gs \char"1D47\char"031A\gs \char"1D4F\char"031A\gs \char"1D50\char"031A\gs \char"1D56\char"031A\gs \char"1D57\char"031A\gs \char"1D5A\char"031A\gs \char"1D5B\char"031A\gs \char"1D5C\char"031A\gs \char"1D5D\char"031A\gs \char"1D5E\char"031A\gs \char"1D5F\char"031A\gs
-
-\char"02B0\char"0300\gs \char"02B1\char"0300\gs \char"02B2\char"0300\gs \char"02B3\char"0300\gs \char"02B4\char"0300\gs \char"02B5\char"0300\gs \char"02B6\char"0300\gs \char"02B7\char"0300\gs \char"02B8\char"0300\gs \char"02E0\char"0300\gs \char"02E1\char"0300\gs \char"02E2\char"0300\gs \char"02E3\char"0300\gs \char"02E4\char"0300\gs \char"1D47\char"0300\gs \char"1D4F\char"0300\gs \char"1D50\char"0300\gs \char"1D56\char"0300\gs \char"1D57\char"0300\gs \char"1D5A\char"0300\gs \char"1D5B\char"0300\gs \char"1D5C\char"0300\gs \char"1D5D\char"0300\gs \char"1D5E\char"0300\gs \char"1D5F\char"0300\gs
-
-\char"02B0\char"0301\gs \char"02B1\char"0301\gs \char"02B2\char"0301\gs \char"02B3\char"0301\gs \char"02B4\char"0301\gs \char"02B5\char"0301\gs \char"02B6\char"0301\gs \char"02B7\char"0301\gs \char"02B8\char"0301\gs \char"02E0\char"0301\gs \char"02E1\char"0301\gs \char"02E2\char"0301\gs \char"02E3\char"0301\gs \char"02E4\char"0301\gs \char"1D47\char"0301\gs \char"1D4F\char"0301\gs \char"1D50\char"0301\gs \char"1D56\char"0301\gs \char"1D57\char"0301\gs \char"1D5A\char"0301\gs \char"1D5B\char"0301\gs \char"1D5C\char"0301\gs \char"1D5D\char"0301\gs \char"1D5E\char"0301\gs \char"1D5F\char"0301\gs
-
-\char"02B0\char"0302\gs \char"02B1\char"0302\gs \char"02B2\char"0302\gs \char"02B3\char"0302\gs \char"02B4\char"0302\gs \char"02B5\char"0302\gs \char"02B6\char"0302\gs \char"02B7\char"0302\gs \char"02B8\char"0302\gs \char"02E0\char"0302\gs \char"02E1\char"0302\gs \char"02E2\char"0302\gs \char"02E3\char"0302\gs \char"02E4\char"0302\gs \char"1D47\char"0302\gs \char"1D4F\char"0302\gs \char"1D50\char"0302\gs \char"1D56\char"0302\gs \char"1D57\char"0302\gs \char"1D5A\char"0302\gs \char"1D5B\char"0302\gs \char"1D5C\char"0302\gs \char"1D5D\char"0302\gs \char"1D5E\char"0302\gs \char"1D5F\char"0302\gs
-
-\medskip
-Libertinus Serif regular, patched
-
-{\LibertinusSerifPatch
-\char"02B0\char"0315\gs \char"02B1\char"0315\gs \char"02B2\char"0315\gs \char"02B3\char"0315\gs \char"02B4\char"0315\gs \char"02B5\char"0315\gs \char"02B6\char"0315\gs \char"02B7\char"0315\gs \char"02B8\char"0315\gs \char"02E0\char"0315\gs \char"02E1\char"0315\gs \char"02E2\char"0315\gs \char"02E3\char"0315\gs \char"02E4\char"0315\gs \char"1D47\char"0315\gs \char"1D4F\char"0315\gs \char"1D50\char"0315\gs \char"1D56\char"0315\gs \char"1D57\char"0315\gs \char"1D5A\char"0315\gs \char"1D5B\char"0315\gs \char"1D5C\char"0315\gs \char"1D5D\char"0315\gs \char"1D5E\char"0315\gs \char"1D5F\char"0315\gs
-
-\char"02B0\char"0358\gs \char"02B1\char"0358\gs \char"02B2\char"0358\gs \char"02B3\char"0358\gs \char"02B4\char"0358\gs \char"02B5\char"0358\gs \char"02B6\char"0358\gs \char"02B7\char"0358\gs \char"02B8\char"0358\gs \char"02E0\char"0358\gs \char"02E1\char"0358\gs \char"02E2\char"0358\gs \char"02E3\char"0358\gs \char"02E4\char"0358\gs \char"1D47\char"0358\gs \char"1D4F\char"0358\gs \char"1D50\char"0358\gs \char"1D56\char"0358\gs \char"1D57\char"0358\gs \char"1D5A\char"0358\gs \char"1D5B\char"0358\gs \char"1D5C\char"0358\gs \char"1D5D\char"0358\gs \char"1D5E\char"0358\gs \char"1D5F\char"0358\gs
-
-\char"02B0\char"031A\gs \char"02B1\char"031A\gs \char"02B2\char"031A\gs \char"02B3\char"031A\gs \char"02B4\char"031A\gs \char"02B5\char"031A\gs \char"02B6\char"031A\gs \char"02B7\char"031A\gs \char"02B8\char"031A\gs \char"02E0\char"031A\gs \char"02E1\char"031A\gs \char"02E2\char"031A\gs \char"02E3\char"031A\gs \char"02E4\char"031A\gs \char"1D47\char"031A\gs \char"1D4F\char"031A\gs \char"1D50\char"031A\gs \char"1D56\char"031A\gs \char"1D57\char"031A\gs \char"1D5A\char"031A\gs \char"1D5B\char"031A\gs \char"1D5C\char"031A\gs \char"1D5D\char"031A\gs \char"1D5E\char"031A\gs \char"1D5F\char"031A\gs
-
-\char"02B0\char"0300\gs \char"02B1\char"0300\gs \char"02B2\char"0300\gs \char"02B3\char"0300\gs \char"02B4\char"0300\gs \char"02B5\char"0300\gs \char"02B6\char"0300\gs \char"02B7\char"0300\gs \char"02B8\char"0300\gs \char"02E0\char"0300\gs \char"02E1\char"0300\gs \char"02E2\char"0300\gs \char"02E3\char"0300\gs \char"02E4\char"0300\gs \char"1D47\char"0300\gs \char"1D4F\char"0300\gs \char"1D50\char"0300\gs \char"1D56\char"0300\gs \char"1D57\char"0300\gs \char"1D5A\char"0300\gs \char"1D5B\char"0300\gs \char"1D5C\char"0300\gs \char"1D5D\char"0300\gs \char"1D5E\char"0300\gs \char"1D5F\char"0300\gs
-
-\char"02B0\char"0301\gs \char"02B1\char"0301\gs \char"02B2\char"0301\gs \char"02B3\char"0301\gs \char"02B4\char"0301\gs \char"02B5\char"0301\gs \char"02B6\char"0301\gs \char"02B7\char"0301\gs \char"02B8\char"0301\gs \char"02E0\char"0301\gs \char"02E1\char"0301\gs \char"02E2\char"0301\gs \char"02E3\char"0301\gs \char"02E4\char"0301\gs \char"1D47\char"0301\gs \char"1D4F\char"0301\gs \char"1D50\char"0301\gs \char"1D56\char"0301\gs \char"1D57\char"0301\gs \char"1D5A\char"0301\gs \char"1D5B\char"0301\gs \char"1D5C\char"0301\gs \char"1D5D\char"0301\gs \char"1D5E\char"0301\gs \char"1D5F\char"0301\gs
-
-\char"02B0\char"0302\gs \char"02B1\char"0302\gs \char"02B2\char"0302\gs \char"02B3\char"0302\gs \char"02B4\char"0302\gs \char"02B5\char"0302\gs \char"02B6\char"0302\gs \char"02B7\char"0302\gs \char"02B8\char"0302\gs \char"02E0\char"0302\gs \char"02E1\char"0302\gs \char"02E2\char"0302\gs \char"02E3\char"0302\gs \char"02E4\char"0302\gs \char"1D47\char"0302\gs \char"1D4F\char"0302\gs \char"1D50\char"0302\gs \char"1D56\char"0302\gs \char"1D57\char"0302\gs \char"1D5A\char"0302\gs \char"1D5B\char"0302\gs \char"1D5C\char"0302\gs \char"1D5D\char"0302\gs \char"1D5E\char"0302\gs \char"1D5F\char"0302\gs
-}
-
-\medskip
-Gentium Plus
-
-{\Gentium
-\char"02B0\char"0315\gs \char"02B1\char"0315\gs \char"02B2\char"0315\gs \char"02B3\char"0315\gs \char"02B4\char"0315\gs \char"02B5\char"0315\gs \char"02B6\char"0315\gs \char"02B7\char"0315\gs \char"02B8\char"0315\gs \char"02E0\char"0315\gs \char"02E1\char"0315\gs \char"02E2\char"0315\gs \char"02E3\char"0315\gs \char"02E4\char"0315\gs \char"1D47\char"0315\gs \char"1D4F\char"0315\gs \char"1D50\char"0315\gs \char"1D56\char"0315\gs \char"1D57\char"0315\gs \char"1D5A\char"0315\gs \char"1D5B\char"0315\gs \char"1D5C\char"0315\gs \char"1D5D\char"0315\gs \char"1D5E\char"0315\gs \char"1D5F\char"0315\gs
-
-\char"02B0\char"0358\gs \char"02B1\char"0358\gs \char"02B2\char"0358\gs \char"02B3\char"0358\gs \char"02B4\char"0358\gs \char"02B5\char"0358\gs \char"02B6\char"0358\gs \char"02B7\char"0358\gs \char"02B8\char"0358\gs \char"02E0\char"0358\gs \char"02E1\char"0358\gs \char"02E2\char"0358\gs \char"02E3\char"0358\gs \char"02E4\char"0358\gs \char"1D47\char"0358\gs \char"1D4F\char"0358\gs \char"1D50\char"0358\gs \char"1D56\char"0358\gs \char"1D57\char"0358\gs \char"1D5A\char"0358\gs \char"1D5B\char"0358\gs \char"1D5C\char"0358\gs \char"1D5D\char"0358\gs \char"1D5E\char"0358\gs \char"1D5F\char"0358\gs
-
-\char"02B0\char"031A\gs \char"02B1\char"031A\gs \char"02B2\char"031A\gs \char"02B3\char"031A\gs \char"02B4\char"031A\gs \char"02B5\char"031A\gs \char"02B6\char"031A\gs \char"02B7\char"031A\gs \char"02B8\char"031A\gs \char"02E0\char"031A\gs \char"02E1\char"031A\gs \char"02E2\char"031A\gs \char"02E3\char"031A\gs \char"02E4\char"031A\gs \char"1D47\char"031A\gs \char"1D4F\char"031A\gs \char"1D50\char"031A\gs \char"1D56\char"031A\gs \char"1D57\char"031A\gs \char"1D5A\char"031A\gs \char"1D5B\char"031A\gs \char"1D5C\char"031A\gs \char"1D5D\char"031A\gs \char"1D5E\char"031A\gs \char"1D5F\char"031A\gs
-
-\char"02B0\char"0300\gs \char"02B1\char"0300\gs \char"02B2\char"0300\gs \char"02B3\char"0300\gs \char"02B4\char"0300\gs \char"02B5\char"0300\gs \char"02B6\char"0300\gs \char"02B7\char"0300\gs \char"02B8\char"0300\gs \char"02E0\char"0300\gs \char"02E1\char"0300\gs \char"02E2\char"0300\gs \char"02E3\char"0300\gs \char"02E4\char"0300\gs \char"1D47\char"0300\gs \char"1D4F\char"0300\gs \char"1D50\char"0300\gs \char"1D56\char"0300\gs \char"1D57\char"0300\gs \char"1D5A\char"0300\gs \char"1D5B\char"0300\gs \char"1D5C\char"0300\gs \char"1D5D\char"0300\gs \char"1D5E\char"0300\gs \char"1D5F\char"0300\gs
-
-\char"02B0\char"0301\gs \char"02B1\char"0301\gs \char"02B2\char"0301\gs \char"02B3\char"0301\gs \char"02B4\char"0301\gs \char"02B5\char"0301\gs \char"02B6\char"0301\gs \char"02B7\char"0301\gs \char"02B8\char"0301\gs \char"02E0\char"0301\gs \char"02E1\char"0301\gs \char"02E2\char"0301\gs \char"02E3\char"0301\gs \char"02E4\char"0301\gs \char"1D47\char"0301\gs \char"1D4F\char"0301\gs \char"1D50\char"0301\gs \char"1D56\char"0301\gs \char"1D57\char"0301\gs \char"1D5A\char"0301\gs \char"1D5B\char"0301\gs \char"1D5C\char"0301\gs \char"1D5D\char"0301\gs \char"1D5E\char"0301\gs \char"1D5F\char"0301\gs
-
-\char"02B0\char"0302\gs \char"02B1\char"0302\gs \char"02B2\char"0302\gs \char"02B3\char"0302\gs \char"02B4\char"0302\gs \char"02B5\char"0302\gs \char"02B6\char"0302\gs \char"02B7\char"0302\gs \char"02B8\char"0302\gs \char"02E0\char"0302\gs \char"02E1\char"0302\gs \char"02E2\char"0302\gs \char"02E3\char"0302\gs \char"02E4\char"0302\gs \char"1D47\char"0302\gs \char"1D4F\char"0302\gs \char"1D50\char"0302\gs \char"1D56\char"0302\gs \char"1D57\char"0302\gs \char"1D5A\char"0302\gs \char"1D5B\char"0302\gs \char"1D5C\char"0302\gs \char"1D5D\char"0302\gs \char"1D5E\char"0302\gs \char"1D5F\char"0302\gs
-}
-
-\subsubsection*{Top-right corner: the left angle above}\label{sec:corner}
-
-The left angle above U+031A marks an unreleased stop in the IPA (p\char"031A).
-It is the only mark of the top-right corner class (\texttt{right}: class 3, and class 5 in semibold, where the patch adds it).
-The designer gave it anchors on 48 bases in regular, on f and w only in italic, and on 39 in semibold italic, most of them regular's verbatim; semibold had no such class.
-
-The patch places it on the lowercase stops (b c d g k p q t ɡ ɖ ɟ ɢ ʈ ʔ ʡ ɓ ɗ ɠ ʛ ʄ ƙ ƥ ƭ ƫ ƈ ʠ ȶ ȡ) as regular's designer anchors do on lowercase letters, in all four styles:
-the foot of the mark on the x-height, and the mark as close to the letter as it can be with its ink 100 units from the letter's.
-So it clears an ascender, an arm or a hook at the top.
-Semibold italic's mark anchor is moved so that the designer's anchors on the other letters put the mark where regular does; its outline was drawn 223 units left of regular's and 112 higher, so the mark had landed over the middle of the letter.
-In semibold, U+031A is positioned only on the stops.
-Gentium Plus has no anchor for it: it is a spacing glyph, drawn after the letter above the x-height.
-Test sheet: \texttt{tex/corner\_test\_sheet.pdf}.
-
 \begin{tabular}{@{}>{\footnotesize}l l@{}}
-patched & {\LibertinusSerifPatch\Large \char"0062\char"031A\hspace{0.7em} \char"0063\char"031A\hspace{0.7em} \char"0064\char"031A\hspace{0.7em} \char"0067\char"031A\hspace{0.7em} \char"006B\char"031A\hspace{0.7em} \char"0070\char"031A\hspace{0.7em} \char"0071\char"031A\hspace{0.7em} \char"0074\char"031A\hspace{0.7em} \char"0261\char"031A\hspace{0.7em} \char"0256\char"031A\hspace{0.7em} \char"025F\char"031A\hspace{0.7em} \char"0262\char"031A\hspace{0.7em} \char"0288\char"031A\hspace{0.7em} \char"0294\char"031A\hspace{0.7em} \char"02A1\char"031A\hspace{0.7em} \char"0253\char"031A\hspace{0.7em} \char"0257\char"031A\hspace{0.7em} \char"0260\char"031A\hspace{0.7em} \char"029B\char"031A\hspace{0.7em} \char"0284\char"031A\hspace{0.7em} \char"0199\char"031A\hspace{0.7em} \char"01A5\char"031A\hspace{0.7em} \char"01AD\char"031A\hspace{0.7em} \char"01AB\char"031A\hspace{0.7em} \char"0188\char"031A\hspace{0.7em} \char"02A0\char"031A\hspace{0.7em} \char"0236\char"031A\hspace{0.7em} \char"0221\char"031A\hspace{0.7em}} \\[4pt]
- & {\LibertinusSerifPatch\Large\itshape \char"0062\char"031A\hspace{0.7em} \char"0063\char"031A\hspace{0.7em} \char"0064\char"031A\hspace{0.7em} \char"0067\char"031A\hspace{0.7em} \char"006B\char"031A\hspace{0.7em} \char"0070\char"031A\hspace{0.7em} \char"0071\char"031A\hspace{0.7em} \char"0074\char"031A\hspace{0.7em} \char"0261\char"031A\hspace{0.7em} \char"0256\char"031A\hspace{0.7em} \char"025F\char"031A\hspace{0.7em} \char"0262\char"031A\hspace{0.7em} \char"0288\char"031A\hspace{0.7em} \char"0294\char"031A\hspace{0.7em} \char"02A1\char"031A\hspace{0.7em} \char"0253\char"031A\hspace{0.7em} \char"0257\char"031A\hspace{0.7em} \char"0260\char"031A\hspace{0.7em} \char"029B\char"031A\hspace{0.7em} \char"0284\char"031A\hspace{0.7em} \char"0199\char"031A\hspace{0.7em} \char"01A5\char"031A\hspace{0.7em} \char"01AD\char"031A\hspace{0.7em} \char"01AB\char"031A\hspace{0.7em} \char"0188\char"031A\hspace{0.7em} \char"02A0\char"031A\hspace{0.7em} \char"0236\char"031A\hspace{0.7em} \char"0221\char"031A\hspace{0.7em}} \\[4pt]
- & {\LibertinusSerifPatch\Large\bfseries \char"0062\char"031A\hspace{0.7em} \char"0063\char"031A\hspace{0.7em} \char"0064\char"031A\hspace{0.7em} \char"0067\char"031A\hspace{0.7em} \char"006B\char"031A\hspace{0.7em} \char"0070\char"031A\hspace{0.7em} \char"0071\char"031A\hspace{0.7em} \char"0074\char"031A\hspace{0.7em} \char"0261\char"031A\hspace{0.7em} \char"0256\char"031A\hspace{0.7em} \char"025F\char"031A\hspace{0.7em} \char"0262\char"031A\hspace{0.7em} \char"0288\char"031A\hspace{0.7em} \char"0294\char"031A\hspace{0.7em} \char"02A1\char"031A\hspace{0.7em} \char"0253\char"031A\hspace{0.7em} \char"0257\char"031A\hspace{0.7em} \char"0260\char"031A\hspace{0.7em} \char"029B\char"031A\hspace{0.7em} \char"0284\char"031A\hspace{0.7em} \char"0199\char"031A\hspace{0.7em} \char"01A5\char"031A\hspace{0.7em} \char"01AD\char"031A\hspace{0.7em} \char"01AB\char"031A\hspace{0.7em} \char"0188\char"031A\hspace{0.7em} \char"02A0\char"031A\hspace{0.7em} \char"0236\char"031A\hspace{0.7em} \char"0221\char"031A\hspace{0.7em}} \\[4pt]
- & {\LibertinusSerifPatch\Large\bfseries\itshape \char"0062\char"031A\hspace{0.7em} \char"0063\char"031A\hspace{0.7em} \char"0064\char"031A\hspace{0.7em} \char"0067\char"031A\hspace{0.7em} \char"006B\char"031A\hspace{0.7em} \char"0070\char"031A\hspace{0.7em} \char"0071\char"031A\hspace{0.7em} \char"0074\char"031A\hspace{0.7em} \char"0261\char"031A\hspace{0.7em} \char"0256\char"031A\hspace{0.7em} \char"025F\char"031A\hspace{0.7em} \char"0262\char"031A\hspace{0.7em} \char"0288\char"031A\hspace{0.7em} \char"0294\char"031A\hspace{0.7em} \char"02A1\char"031A\hspace{0.7em} \char"0253\char"031A\hspace{0.7em} \char"0257\char"031A\hspace{0.7em} \char"0260\char"031A\hspace{0.7em} \char"029B\char"031A\hspace{0.7em} \char"0284\char"031A\hspace{0.7em} \char"0199\char"031A\hspace{0.7em} \char"01A5\char"031A\hspace{0.7em} \char"01AD\char"031A\hspace{0.7em} \char"01AB\char"031A\hspace{0.7em} \char"0188\char"031A\hspace{0.7em} \char"02A0\char"031A\hspace{0.7em} \char"0236\char"031A\hspace{0.7em} \char"0221\char"031A\hspace{0.7em}} \\[8pt]
-original & {\Large \char"0062\char"031A\hspace{0.7em} \char"0063\char"031A\hspace{0.7em} \char"0064\char"031A\hspace{0.7em} \char"0067\char"031A\hspace{0.7em} \char"006B\char"031A\hspace{0.7em} \char"0070\char"031A\hspace{0.7em} \char"0071\char"031A\hspace{0.7em} \char"0074\char"031A\hspace{0.7em} \char"0261\char"031A\hspace{0.7em} \char"0256\char"031A\hspace{0.7em} \char"025F\char"031A\hspace{0.7em} \char"0262\char"031A\hspace{0.7em} \char"0288\char"031A\hspace{0.7em} \char"0294\char"031A\hspace{0.7em} \char"02A1\char"031A\hspace{0.7em} \char"0253\char"031A\hspace{0.7em} \char"0257\char"031A\hspace{0.7em} \char"0260\char"031A\hspace{0.7em} \char"029B\char"031A\hspace{0.7em} \char"0284\char"031A\hspace{0.7em} \char"0199\char"031A\hspace{0.7em} \char"01A5\char"031A\hspace{0.7em} \char"01AD\char"031A\hspace{0.7em} \char"01AB\char"031A\hspace{0.7em} \char"0188\char"031A\hspace{0.7em} \char"02A0\char"031A\hspace{0.7em} \char"0236\char"031A\hspace{0.7em} \char"0221\char"031A\hspace{0.7em}} \\[8pt]
-Gentium Plus & {\Gentium\large \char"0062\char"031A\hspace{0.7em} \char"0063\char"031A\hspace{0.7em} \char"0064\char"031A\hspace{0.7em} \char"0067\char"031A\hspace{0.7em} \char"006B\char"031A\hspace{0.7em} \char"0070\char"031A\hspace{0.7em} \char"0071\char"031A\hspace{0.7em} \char"0074\char"031A\hspace{0.7em} \char"0261\char"031A\hspace{0.7em} \char"0256\char"031A\hspace{0.7em} \char"025F\char"031A\hspace{0.7em} \char"0262\char"031A\hspace{0.7em} \char"0288\char"031A\hspace{0.7em} \char"0294\char"031A\hspace{0.7em} \char"02A1\char"031A\hspace{0.7em} \char"0253\char"031A\hspace{0.7em} \char"0257\char"031A\hspace{0.7em} \char"0260\char"031A\hspace{0.7em} \char"029B\char"031A\hspace{0.7em} \char"0284\char"031A\hspace{0.7em} \char"0199\char"031A\hspace{0.7em} \char"01A5\char"031A\hspace{0.7em} \char"01AD\char"031A\hspace{0.7em} \char"01AB\char"031A\hspace{0.7em} \char"0188\char"031A\hspace{0.7em} \char"02A0\char"031A\hspace{0.7em} \char"0236\char"031A\hspace{0.7em} \char"0221\char"031A\hspace{0.7em}} \\
+original & {\Large \dotrights}\quad {\Large\itshape \dotrights} \\
+ & {\Large\bfseries \dotrights}\quad {\Large\bfseries\itshape \dotrights} \\
+patched & {\LibertinusSerifPatch\Large \dotrights}\quad {\LibertinusSerifPatch\Large\itshape \dotrights} \\
+ & {\LibertinusSerifPatch\Large\bfseries \dotrights}\quad {\LibertinusSerifPatch\Large\bfseries\itshape \dotrights} \\
 \end{tabular}
+
+\subsection*{Top-right corner: the left angle above}\label{sec:corner}
+
+The left angle above U+031A marks an unreleased stop in the IPA: {\LibertinusSerifPatch [kæt\char"031A]}.
+It is the only mark of the top-right corner class (\texttt{right}: class 3, and class 5 in semibold, where the patch adds it).
+In the Language Science Press files it occurs 486 times, and wherever it follows a letter the letter is a stop: nearly always t, k or p.
+
+Fonts place it in two ways. Gentium Plus and Noto Serif put it after the letter, as a character with a width of its own; Brill, STIX Two and Junicode centre it above the letter.
+Libertinus puts it at the top right, but the designer gave it anchors on 48 letters in regular, on f and w only in italic, and on 39 in semibold italic, where it landed over the middle of the letter; semibold had no such class.
+
+The patch places it on the lowercase stops (b c d g k p q t ɡ ɖ ɟ ɢ ʈ ʔ ʡ ɓ ɗ ɠ ʛ ʄ ƙ ƥ ƭ ƫ ƈ ʠ ȶ ȡ) as regular's designer anchors do, in all four styles:
+the foot of the mark is on the x-height, and its ink is 100 units from the letter's.
+Where it would then run into a following bracket, it is closer to the letter, down to 45 units.
+On other letters the designer's anchors are kept; in semibold the mark is not positioned there.
+
+\smallskip
+\begin{tabular}{@{}>{\footnotesize}l l@{}}
+original & {\Large \corners} \\
+patched & {\LibertinusSerifPatch\Large \corners} \\
+ & {\LibertinusSerifPatch\Large\itshape \corners} \\
+ & {\LibertinusSerifPatch\Large\bfseries \corners} \\
+ & {\LibertinusSerifPatch\Large\bfseries\itshape \corners} \\
+Gentium Plus & {\Gentium\large \corners} \\
+\end{tabular}
+
+\subsubsection*{Space before the next character}
+
+U+031A and U+0315 add no width, so they can run into a tall character that follows, and an unreleased stop is often the last sound before a bracket.
+The patch adds space after the letter where the mark would be less than 25 units from the next character, and none where it is clear.
+
+\smallskip
+\begin{tabular}{@{}>{\footnotesize}l l@{}}
+original & {\Large \overhangs} \\
+patched & {\LibertinusSerifPatch\Large \overhangs} \\
+ & {\LibertinusSerifPatch\Large\itshape \overhangs} \\
+ & {\LibertinusSerifPatch\Large\bfseries \overhangs} \\
+ & {\LibertinusSerifPatch\Large\bfseries\itshape \overhangs} \\
+\end{tabular}
+
+\smallskip
+Test sheet for both marks: \texttt{tex/above\_right\_test\_sheet.pdf}.
 
 \newpage
 \section*{Bases}
@@ -2068,8 +1970,7 @@ The clicks (ǀ ǁ ǂ ǃ ʘ) and the IPA ligatures are not in the group.
 
 \subsection*{Superscript consonants}
 
-\texttt{BASE\_SUPERSCRIPT\_CONSONANT}: the modifier letters that take the above-right marks U+0315 and U+0358
-(see \secref{sec:above-right}).
+\texttt{BASE\_SUPERSCRIPT\_CONSONANT}: the modifier letters written as superscripts, which in regular take ordinary above marks.
 Only regular has ᵜ ᵝ ᵞ ᵟ.
 
 \input{input/bases_superscript.tex}

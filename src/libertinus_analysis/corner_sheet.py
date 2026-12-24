@@ -16,7 +16,7 @@ import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 
 from .font_context import FONTS
-from .font_patching_corneranchors import MIN_DISTANCE, STOPS
+from .font_patching_corneranchors import FLOOR_DISTANCE, MIN_DISTANCE, STOPS
 from .font_patching_inherit import glyph_points
 
 STYLES = ["regular", "italic", "semibold", "semibold_italic"]
@@ -87,6 +87,7 @@ def write_corner_sheet():
 
 \textbf{In the patch (stage 7d, 2026-12-23).} Each lowercase stop gets a top-right corner anchor for U+031A (p\char"031A, IPA unreleased) that places the mark as regular's designer anchors do on lowercase letters:
 the foot of the mark's ink on the x-height, and the mark as far left as it can go with its ink """ + str(MIN_DISTANCE) + r""" units from the letter's ink (nearest distance between the outlines).
+Since 2026-12-24 the distance is reduced, down to """ + str(FLOOR_DISTANCE) + r""", where the mark would run into a following bracket (d ʔ, hooked letters; t in the semibold styles).
 The designer's lowercase anchors in regular put the foot on the x-height (7 below it, b d h included) and leave a median distance of 106 (capitals 90; single letters from 42 on d to 216 on q).
 So the mark's top stroke may overhang a short letter, well above it, and the mark clears an ascender, a hook at the top (ɗ ɠ ƈ ʠ) or an arm (k).
 Semibold had no corner class: the patch adds one (class 5) for U+031A. Semibold italic's mark anchor is refitted (below).

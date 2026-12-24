@@ -68,6 +68,8 @@ from .font_patching_heuristicanchors import patch_anchors_heuristic
 from .font_patching_stemaxis import patch_stem_axis
 from .font_patching_roundedletters import patch_rounded_letters
 from .font_patching_corneranchors import patch_corner_anchors
+from .font_patching_aboveright import patch_above_right
+from .font_patching_overhang import patch_overhang
 from .font_patching_mergeclasses import merge_anchor_classes
 from .font_patching_normalizeanchors import normalize_anchor_y
 from .font_patching_precomposed_anchors import patch_precomposed_anchors
@@ -296,6 +298,16 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset()) -> 
     snapshots.append(("corner", _base_anchors(ttfont, lookup_index)))
 
     # ------------------------------------------------------------
+    # 7e. Above-right anchors: the comma above right U+0315 on the
+    #     consonants, the dot above right U+0358 on O o and their
+    #     accented forms (font_patching_aboveright.py)
+    # ------------------------------------------------------------
+    above_right_set = set()
+    for line in patch_above_right(ttfont, font_key, lookup_index, touched=above_right_set):
+        print(f"[{font_key}] {line}")
+    snapshots.append(("above_right", _base_anchors(ttfont, lookup_index)))
+
+    # ------------------------------------------------------------
     # 8. Derived letters inherit their base letter's anchor, plus the
     #    outline shift (data/derived_letters.py)
     # ------------------------------------------------------------
@@ -327,7 +339,7 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset()) -> 
         print(f"[{font_key}] {line}")
 
     PROVENANCE_DIR.mkdir(exist_ok=True)
-    owners = _owners(snapshots, {"curated": _curated_bases(font_key, cmap), "rounded": rounded_set, "corner": corner_set, "derived": derived_set})
+    owners = _owners(snapshots, {"curated": _curated_bases(font_key, cmap), "rounded": rounded_set, "corner": corner_set, "above_right": above_right_set, "derived": derived_set})
     # Every anchor stage 1 deleted must have been set again by some stage.
     for line in check_deletions(before_deletion, deleted, anchors_to_delete(font_key, DELETE_BAD_ANCHORS),
                                 _base_anchors(ttfont, lookup_index), owners, _curated_bases(font_key, cmap), cmap):
@@ -350,6 +362,13 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset()) -> 
     lines = [f"{json.dumps(glyph)}: {json.dumps(classes)}" for glyph, classes in dot_owners.items()]
     (PROVENANCE_DIR / f"{font_key}_dot.json").write_text(
         "{\n" + ",\n".join(lines) + "\n}\n", encoding="utf-8")
+
+    # ------------------------------------------------------------
+    # 9c. Space after a letter whose U+0315 or U+031A would run into
+    #     the next glyph (font_patching_overhang.py)
+    # ------------------------------------------------------------
+    for line in patch_overhang(ttfont, font_key, lookup_index):
+        print(f"[{font_key}] {line}")
 
     # ------------------------------------------------------------
     # 10. Patch GSUB using human-curated .fea file

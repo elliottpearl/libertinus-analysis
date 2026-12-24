@@ -132,7 +132,8 @@ def load():
         patched = dict(names)
         if style == "semibold":
             # stage 1 merges top_punkt into class 0 and keeps U+0315 in class 1,
-            # which is then the above-right class of the other styles
+            # which is then the above-right class of the other styles;
+            # stage 7e adds U+0358 and the bases (font_patching_aboveright.py)
             patched[1] = "above_right"
             # stage 7d adds a corner class for U+031A (font_patching_corneranchors.py)
             patched[5] = "corner"

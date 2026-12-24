@@ -153,9 +153,21 @@ The dot above (U+0307), the vertical line above (U+030D) and the dot below (U+03
 U+031A (IPA unreleased stop) is the only mark of the top-right corner class (the designer's `right`; class 3, in semibold class 5, added by the patch). The lowercase stops (`STOPS` in `font_patching_corneranchors.py`: b c d g k p q t ɡ ɖ ɟ ɢ ʈ ʔ ʡ ɓ ɗ ɠ ʛ ʄ ƙ ƥ ƭ ƫ ƈ ʠ ȶ ȡ) get their corner anchor from the **corner rule**, in every style:
 
 - **Y:** the foot of the mark's ink on the x-height (the top of x's ink).
-- **X:** the mark as far left as it can go with its ink at least `MIN_DISTANCE` = 100 from the letter's ink, measured as the nearest distance between the two outlines.
+- **X:** the mark as far left as it can go with its ink at least `MIN_DISTANCE` = 100 from the letter's ink, measured as the nearest distance between the two outlines. Where it would then come within 25 of a following `]`, the distance is reduced in steps of 5, to no less than `FLOOR_DISTANCE` = 45 (2026-12-24).
 
 The base anchor is computed from the style's own mark anchor and outline, so it needs no slant term or K. The other letters keep the designer's corner anchors (italic has them on f and w only; semibold has none, so there U+031A is unpositioned on them).
+
+### Above right: the comma U+0315 and the dot U+0358 (stage 7e, 2026-12-24)
+
+Class 1 (`komb_OR`), one base anchor for the horn U+031B, U+0315 and U+0358 (`font_patching_aboveright.py`).
+
+- **U+0315** on the consonants of `CONSONANTS`: at the letter's advance and the drawn height if its ink is then at least `MIN_GAP` = 22 from the letter's; otherwise moved right until it is.
+- **U+0358** on O o: the designer's anchor (semibold: regular's relation, right edge − 46, 606 and right edge − 43, 396). The forms with a tone mark take the plain letter's anchor, moved with the letter's right edge below the accent.
+- No anchors on superscript letters. The horn has no anchors of its own (shapers compose ơ ư).
+
+### Space before the next glyph (stage 9c, 2026-12-24)
+
+U+0315 and U+031A add no width. A chaining lookup in `mark` adds to the letter's advance what the pair needs to keep `MIN_CLEAR` = 25 between the mark and the next glyph (`font_patching_overhang.py`), nothing where it is clear.
 
 ## 4. Where candidates fail
 

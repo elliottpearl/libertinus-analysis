@@ -148,10 +148,8 @@ Modifiers and superscripts (count: 61)
 """
 
 # Superscript consonants (count: 25)
-# Its combining marks: 
-# dot above right (U+0358) and comma above right (U+0315) at anchor 1 (above-right);
-# acute (U+0301) grave (U+0300) and circumflex (U+0302) at anchor 0 (above); 
-# and right angle (U+031A) at anchor 3 (above-right)
+# Its combining marks: acute (U+0301) grave (U+0300) and circumflex (U+0302) at anchor 0 (above).
+# Not the above-right marks or the left angle above, which go on full-size letters (2026-12-24).
 BASE_SUPERSCRIPT_CONSONANT = [
     0x02B0,  # h                     , base_yMax
     0x02B1,  # h with hook           , base_yMax

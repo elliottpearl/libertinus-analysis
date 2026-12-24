@@ -35,6 +35,12 @@ to its outline (24 right of its left edge, 156 above its bottom). In semibold
 U+031A then attaches only to STOPS; on other letters it is drawn after the
 letter, unpositioned.
 
+Where the mark would run into a following "]" (2026-12-24), the distance is
+reduced in steps of 5, to no less than FLOOR_DISTANCE, until it clears the
+bracket by BRACKET_CLEAR (t d ʔ and the letters with a hook at the top; which
+ones differs by style). What still overhangs gets space from stage 9c
+(font_patching_overhang.py).
+
 The rule overrules the designer's anchors on the stops (regular b d g k p q
 t) and nothing else: the other designer anchors are left. Each anchor it sets
 or moves is reported.
@@ -54,6 +60,8 @@ from .font_patching_inherit import (
 
 MARK = "uni031A"
 MIN_DISTANCE = 100  # units between the mark's ink and the letter's ink
+FLOOR_DISTANCE = 45  # the least it is reduced to where the mark meets a following "]"
+BRACKET_CLEAR = 25  # units between the mark's ink and that bracket's
 
 # The class of U+031A per style (semibold: added by this stage).
 CORNER_CLASS = {"regular": 3, "italic": 3, "semibold": 5, "semibold_italic": 3}
@@ -104,25 +112,34 @@ def x_height(glyphset, cmap):
     return max(y for _, y in _ink_points(glyphset, cmap[0x78]))
 
 
-def corner_offset(letter_pts, mark_pts, foot_shift):
+def corner_offset(letter_pts, mark_pts, foot_shift, distance=MIN_DISTANCE):
     """
     The leftmost horizontal shift s of the mark (its points moved by
-    (s, foot_shift)) at which every mark point is at least MIN_DISTANCE from
+    (s, foot_shift)) at which every mark point is at least distance from
     every letter point, scanning in from the right: the largest
     bx - mx + sqrt(D^2 - dy^2) over pairs closer than D in height.
     """
-    d2 = MIN_DISTANCE * MIN_DISTANCE
+    d2 = distance * distance
     best = -math.inf
     letter = letter_pts[::2]
     for mx, my in mark_pts[::2]:
         my += foot_shift
         for bx, by in letter:
             dy = by - my
-            if -MIN_DISTANCE < dy < MIN_DISTANCE:
+            if -distance < dy < distance:
                 s = bx - mx + math.sqrt(d2 - dy * dy)
                 if s > best:
                     best = s
     return best
+
+
+def fit_corner(letter_pts, mark_pts, foot_shift, limit):
+    """(shift, distance): the corner rule, the distance reduced while the shift passes limit."""
+    for distance in range(MIN_DISTANCE, FLOOR_DISTANCE - 1, -5):
+        s = corner_offset(letter_pts, mark_pts, foot_shift, distance)
+        if s <= limit:
+            break
+    return s, distance
 
 
 def _add_corner_class(ttfont, lookup_index, glyphset):
@@ -177,17 +194,23 @@ def patch_corner_anchors(ttfont, font_key, lookup_index, touched=None):
     xh = x_height(glyphset, cmap)
     foot_shift = xh - mark_foot
 
+    # With the bracket at the origin, the mark must not be right of this shift: the
+    # rule itself, mirrored, with the bracket as the letter.
+    bracket = -corner_offset([(-x, y) for x, y in _ink_points(glyphset, cmap[0x5D])],
+                             [(-x, y) for x, y in mark_pts], foot_shift, BRACKET_CLEAR)
+
     for cp in STOPS:
         glyph = cmap.get(cp)
         if glyph is None:
             lines.append(f"corner: {chr(cp)} U+{cp:04X} not in the font")
             continue
-        s = corner_offset(_ink_points(glyphset, glyph), mark_pts, foot_shift)
+        s, distance = fit_corner(_ink_points(glyphset, glyph), mark_pts, foot_shift,
+                                 ttfont["hmtx"][glyph][0] + bracket)
         x, y = round(s + ax), round(foot_shift + ay)
         baserec, _ = ensure_base_record_for_glyph(sub, glyph)
         old = get_anchor_from_baserec(baserec, cls)
         set_anchor_in_baserec(baserec, cls, x, y)
         if touched is not None:
             touched.add((glyph, cls))
-        lines.append(f"corner: {chr(cp)} {glyph} class {cls} {old or 'none'} -> ({x}, {y})")
+        lines.append(f"corner: {chr(cp)} {glyph} class {cls} {old or 'none'} -> ({x}, {y}), distance {distance}")
     return lines

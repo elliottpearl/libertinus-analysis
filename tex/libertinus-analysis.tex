@@ -149,7 +149,7 @@ Details are in \verb|TODO.md| in the repository.
 \end{itemize}
 Long term:
 \begin{itemize}
-	\item Add mark-to-mark positioning (started); see \verb|stack_test_sheet.pdf|.
+	\item Mark-to-mark positioning for two marks below a letter (two above marks: done, \verb|tilde_stacks_test_sheet.pdf|).
 	\item Audit the SFD sources for consistent component references:
 	\begin{itemize}
 		\item copies that could be references;
@@ -683,7 +683,7 @@ see \secref{sec:vowels-two-marks}.
 	\item Floating tones (see \secref{sec:floating-tones}): in \verb|\floattone{e}{\char"030F}| the CGJ stops e + double grave from becoming the precomposed ȅ, so that both double graves are placed by anchors at the same height.
 	Volume 530 writes them with a spacing ‶ (U+2036) instead, e.g.\ \emph{-kȅ‶} (p.~125) and \emph{ȁ‶} (p.~126).
 	\item Stress on ê î û (volume 624, Hewramî): e + U+0302 + CGJ + U+0301 avoids the Vietnamese ế, where the acute sits beside the circumflex, and stacks the acute on the circumflex.
-	This works in regular and semibold italic; stacking in italic and semibold is an open issue in the patch.
+	This works in the patched fonts in all four styles.
 	\item Every mark by anchors, for consistency (see \secref{sec:vowels-cgj}): a CGJ after every vowel with a mark, in a text with many vowels with a mark below and a tone above, such as volume 530 (\emph{gbɛ̰̏}, p.~120; \emph{mı̰̏}, p.~134, typed with ı).
 	\item Showing the anchor placement instead of the precomposed glyph, as in this document.
 \end{itemize}
@@ -1487,17 +1487,12 @@ Gap between the macron and the tilde (ink to ink, font units) in the patched fon
 \begin{center}
 \begin{tabular}{lrrrr}
 	& Regular & Italic & Semibold & Semibold italic \\ \hline
-	ā\char"0303 & 18 & 49 & $-23$ & 1 \\
-	ū\char"0303 & 74 & 48 & $-23$ & 81 \\
+	ā\char"0303 & 41 & 47 & 39 & 40 \\
+	ū\char"0303 & 41 & 47 & 39 & 40 \\
 \end{tabular}
 \end{center}
-Not solved.
-Semibold ā and ū have no above anchor, so the tilde is not anchored and overlaps the macron (in the original too).
-Semibold italic ā has a copy of regular's anchor, which puts the tilde on the macron.
-Regular ā and ū have anchors of the designer, 56 units apart in height.
-Only italic is consistent: the patch gives italic ū the anchor of ō, moved to ū; the original italic ū had none, and the tilde overlapped the macron by 40.
-Stacking heights are an open decision of the mark-to-mark work (``Add mark-to-mark positioning'' in \secref{sec:todo}): one stacking clearance for all marks, or one per mark.
-Until then, place the tilde by hand in semibold and semibold italic (\secref{sec:markat}).
+The patch sets the above anchor of every letter with one above mark 170 units above its top, on the axis of its accent (capitals 190).
+Where the first mark stays a separate glyph, because no precomposed letter exists (ɔ\char"0303\char"0301), the second mark attaches to it by the same rule, mark-to-mark, so both kinds of stack look alike.
 
 \subsection*{Tongue-root tacks: volume 625}\label{sec:issue-tacks}
 

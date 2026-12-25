@@ -94,13 +94,37 @@ feature ccmp {
     uni0246 uni024A uni024C uni024E uni1EFA uni2132 uni2C6E uni2C6F uni0245 uni0244
   ];
 
+  # The designer's double-accented capitals whose second accent is squeezed in beside or inside the first (2026-12-24):
+  # split into the capital with its first accent and a mark, which ccmp_capital_forms makes flat and stage 9a's anchor
+  # stacks, like Ā́. Not Ṥ Ṧ, whose dot also dips in other fonts, nor the Vietnamese capitals (Ấ Ề Ỗ ...).
+  lookup ccmp_split_capitals {
+    sub uni1E16 by Emacron acutecomb;   # Ḗ
+    sub uni1E14 by Emacron gravecomb;   # Ḕ
+    sub uni1E52 by Omacron acutecomb;   # Ṓ
+    sub uni1E50 by Omacron gravecomb;   # Ṑ
+    sub uni1E4C by Otilde acutecomb;   # Ṍ
+    sub uni1E4E by Otilde uni0308;   # Ṏ
+    sub uni1E78 by Utilde acutecomb;   # Ṹ
+    sub uni1E7A by Umacron uni0308;   # Ṻ
+    sub uni01D5 by Udieresis uni0304;   # Ǖ
+    sub uni01D7 by Udieresis acutecomb;   # Ǘ
+    sub uni01D9 by Udieresis uni030C;   # Ǚ
+    sub uni01DB by Udieresis gravecomb;   # Ǜ
+    sub uni1E2E by Idieresis acutecomb;   # Ḯ
+    sub uni01DE by Adieresis uni0304;   # Ǟ
+    sub uni022A by Odieresis uni0304;   # Ȫ
+    sub uni022C by Otilde uni0304;   # Ȭ
+    sub uni01E0 by uni0226 uni0304;   # Ǡ
+    sub uni0230 by uni022E uni0304;   # Ȱ
+    sub Aringacute by Aring acutecomb;   # Ǻ
+  } ccmp_split_capitals;
+
   # Dot removal skips every mark not in @accents (2026-11-27), so a mark below between the
   # letter and the above mark does not block it: i + U+0325 + U+030B (ni̥̋, volume 634) -> ı̥̋
   lookup ccmp_dotless {
     lookupflag UseMarkFilteringSet @accents;
     sub @dotted' @accents by @dotless;
   } ccmp_dotless;
-  sub @capitals @accents' lookup ccmp_cap_accents;
 
   # Letters with a full ascender (2026-12-19): the above marks take their flatter capital forms after them too,
   # as on the designer's own ĺ and ĥ, and as in Brill, STIX Two and TeX Gyre Pagella. The list is the lowercase
@@ -155,13 +179,29 @@ feature ccmp {
     uni1E8E uni1E90 uni1EA2 uni1EAC uni1EB6 uni1EBA uni1EBC uni1EC6 uni1EC8
     uni1ECE uni1ED8 uni1EE6 Ygrave uni1EF6 uni1EF8
   ];
-  # Marks not in @accents, such as a syllabic line below (l̩ + U+0302), are skipped, as in ccmp_dotless.
-  lookup ccmp_ascender_accents {
-    lookupflag UseMarkFilteringSet @accents;
+  # A second or third above mark takes its capital form wherever the first may (2026-12-24), also after a mark
+  # that has none (macron, ring, comma above: Ɔ̄́ like Ā́), except the hook above, on any letter (Ɔ̃̉ like Ã̉).
+  # The filtering set has the capital forms too, so that the first mark is seen after its substitution; marks
+  # not in it, such as a syllabic line below (l̩ + U+0302), are skipped, as in ccmp_dotless.
+  @capital_forms = [
+    acute.cap grave.cap circumflex.cap tildecomb.cap breve.cap dotaccent.cap dieresis.cap hookabovecomb.cap
+    hungarumlaut.cap caron.cap uni030F.cap breveinvertedcmb.cap
+  ];
+  @above_marks = [@accents @capital_forms];
+  @upper_accents = [@ascender_accents uni0307];
+  lookup ccmp_capital_forms {
+    lookupflag UseMarkFilteringSet @above_marks;
+    sub @capitals @accents' lookup ccmp_cap_accents;
+    sub @capitals @above_marks @upper_accents' lookup ccmp_cap_accents;
+    sub @capitals @above_marks @above_marks @upper_accents' lookup ccmp_cap_accents;
+    sub @accented_capitals @upper_accents' lookup ccmp_cap_accents;
+    sub @accented_capitals @above_marks @upper_accents' lookup ccmp_cap_accents;
     sub @ascenders @ascender_accents' lookup ccmp_cap_accents;
+    sub @ascenders @above_marks @ascender_accents' lookup ccmp_cap_accents;
+    sub @ascenders @above_marks @above_marks @ascender_accents' lookup ccmp_cap_accents;
     sub @ascenders_dot uni0307' lookup ccmp_cap_accents;
-    sub @accented_capitals [@ascender_accents uni0307]' lookup ccmp_cap_accents;
-  } ccmp_ascender_accents;
+    sub @ascenders_dot @above_marks uni0307' lookup ccmp_cap_accents;
+  } ccmp_capital_forms;
 
 } ccmp;
 

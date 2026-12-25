@@ -18,11 +18,11 @@ The other above marks have no capital form and attach with their own anchors. Th
 
 ## After capitals that already have an above mark (2026-12-24)
 
-A second above mark on a precomposed capital (Č̓, Ä́) takes its capital form too, except the hook above (`@accented_capitals` in `ccmp.fea`), at the anchors of stage 9a (`ANCHOR-HEURISTICS.md`, "A second above mark"; `tex/stacking_anchors_sheet.pdf`).
+A second above mark on a precomposed capital (Č̓, Ä́) takes its capital form too, except the hook above (`@accented_capitals` in `ccmp.fea`; since later on 2026-12-24 the same holds for a second or third mark on any letter that gives the first one its capital form, also after a mark without one: Ɔ̄́ had kept the ordinary acute, and Ɔ̃̉ had taken the flat hook), at the anchors of stage 9a (`ANCHOR-HEURISTICS.md`, "A second above mark"; `tex/stacking_anchors_sheet.pdf`).
 
 ## After letters with an ascender (2026-12-19)
 
-Ten of the twelve alternates, and on some letters the dot above, are also substituted after the lowercase letters listed in `@ascenders` of `data/fea/{style}/ccmp.fea` (lookup `ccmp_ascender_accents`): b d f h k l ß þ ð, the long s, the barred, hooked and tailed letters built on them, the tall IPA letters (ʃ ʄ ʆ ɧ ɮ ɺ ɸ β θ ɠ ʠ …) and the precomposed letters with a mark below (ḅ ḍ ḥ ḳ ḷ ẖ …). They are the letters whose above anchor is at the ascender reference (885; 890 in the italics) or a little above it. `BASE_ASCENDER` in `ipa_unicode.py` mirrors the list for the report's grid.
+Ten of the twelve alternates, and on some letters the dot above, are also substituted after the lowercase letters listed in `@ascenders` of `data/fea/{style}/ccmp.fea` (lookup `ccmp_capital_forms`): b d f h k l ß þ ð, the long s, the barred, hooked and tailed letters built on them, the tall IPA letters (ʃ ʄ ʆ ɧ ɮ ɺ ɸ β θ ɠ ʠ …) and the precomposed letters with a mark below (ḅ ḍ ḥ ḳ ḷ ẖ …). They are the letters whose above anchor is at the ascender reference (885; 890 in the italics) or a little above it. `BASE_ASCENDER` in `ipa_unicode.py` mirrors the list for the report's grid.
 
 - **Why.** The ordinary accent on an ascender rises to about 900 and stands above the line of the capitals' accents. The designer used `acute.cap` on ĺ in every style and `circumflex.cap` on ĥ in all but regular. Brill and STIX Two substitute capital forms after the same kinds of letters, Pagella after b d h k l; Gentium Plus, Junicode and Noto Serif do not. None does it after i j p t ŧ.
 - **Gaps.** From the box of h to the mark, the acute goes from 46–58 to 35–40, the circumflex from 34–49 to 27–33, the caron from 40–49 to 34–39, the tilde from 56–69 to 23–40. Measured between the outlines, no letter and mark comes closer than 17 (regular ƥ, double grave); on O the same marks come within 26–31. The alternates lower the accents; they do not add clearance. Over the derived letters with an ascender the median gap shrinks for nearly every mark (regular acute 68 → 55, tilde 62 → 33). The exception is the double acute, the tightest ordinary mark, which gains in most letters (semibold 15 → 28).
@@ -42,6 +42,10 @@ The mark anchor of each capital alternate is set from the designer's precomposed
 - K is 150 in semibold italic and 0 elsewhere.
 
 The precomposed placement is reproduced exactly where a capital's above anchor is on its candidate; where it is not, the composed mark is displaced by the same amount. Human-curated anchors (stage 7) overrule stage 4.
+
+### Double-accented capitals (2026-12-24)
+
+Ṓ Ḗ Ṍ Ǘ and 15 others are split into Ō + acute etc. (`ccmp_split_capitals`), so their second mark is a capital alternate, stacked by stage 9a; Ṥ Ṧ and the Vietnamese capitals are not (`ANCHOR-MODEL-HISTORY.md`; `tex/capital_stacks_test_sheet.pdf`).
 
 ### Composed against precomposed
 

@@ -25,6 +25,9 @@ Stages, in order (each is its own module):
      8. derived-letter inheritance    font_patching_derivedanchors
      9. precomposed inheritance       font_patching_precomposed_anchors
         stacking anchors (9a)         font_patching_stacking
+        dot lookup (9b)               font_patching_dotanchors
+        space after overhangs (9c)    font_patching_overhang
+        mark-to-mark (9d)             font_patching_marktomark
     10. GSUB ccmp                     font_patching_gsub
     11. sort mark-to-base coverage   font_patching_sortcoverage
     12. hint the glyphs without hints  font_hinting
@@ -71,6 +74,7 @@ from .font_patching_roundedletters import patch_rounded_letters
 from .font_patching_corneranchors import patch_corner_anchors
 from .font_patching_aboveright import patch_above_right
 from .font_patching_overhang import patch_overhang
+from .font_patching_marktomark import patch_mark_to_mark
 from .font_patching_semibold_marks import patch_semibold_marks
 from .font_patching_mergeclasses import merge_anchor_classes
 from .font_patching_normalizeanchors import normalize_anchor_y
@@ -387,6 +391,13 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset(), mar
     #     the next glyph (font_patching_overhang.py)
     # ------------------------------------------------------------
     for line in patch_overhang(ttfont, font_key, lookup_index):
+        print(f"[{font_key}] {line}")
+
+    # ------------------------------------------------------------
+    # 9d. A second above mark over a first that stays a glyph (ɔ̃́):
+    #     stage 9a's rule, mark-to-mark. Its lookup must stay the last.
+    # ------------------------------------------------------------
+    for line in patch_mark_to_mark(ttfont, font_key, lookup_index):
         print(f"[{font_key}] {line}")
 
     # ------------------------------------------------------------

@@ -174,6 +174,10 @@ The shaper composes a letter and its first mark (c + caron → č), so the secon
 - It replaces the designer's anchors. Where Unicode has the letter with both marks (ǖ ȭ ṓ), the designer's glyph is used and its spacing stands.
 - The base letter's axis was the first version of X for every letter; it was dropped because the designer's accents are often off it (`ANCHOR-MODEL-HISTORY.md`).
 
+### A second above mark on a first mark (stage 9d, 2026-12-24)
+
+Where no precomposed letter exists (ɔ̃́), or a CGJ keeps it apart, the first mark stays a glyph and the second attaches to it by mark-to-mark (`font_patching_marktomark.py`), by the rule of stage 9a: **Y** = the first mark's top + 170 (+ 190 if either mark is a `.cap` form); **X** = the first mark's mark-to-base anchor X + (Y − its Y) tan θ. The second mark attaches by its mark-to-base anchor. Every mark of the above class but the `.sups` forms.
+
 ### Space before the next glyph (stage 9c, 2026-12-24)
 
 U+0315 and U+031A add no width. A chaining lookup in `mark` adds to the letter's advance what the pair needs to keep `MIN_CLEAR` = 25 between the mark and the next glyph (`font_patching_overhang.py`), nothing where it is clear.

@@ -32,6 +32,13 @@ fonts/Brill*
 *:Zone.Identifier
 fonts/*.zip
 
-# LangSci proofreading PDFs (tex/proofreading/): not to be redistributed.
-# The combo reports built from them (tex/proofreading/pdf_combos_*) are committed.
+# Source material from LangSci and Glossa (PDF, TeX, XML): local copies, kept out of the repo.
+# Everything in tex/proofreading/ is ignored except the combo reports built from it (pdf_combos_*).
+/tex/proofreading/*
+!/tex/proofreading/pdf_combos_*.tex
+!/tex/proofreading/pdf_combos_*.pdf
 proofreading-*.pdf
+# LangSci TeX sources, if ever cloned or copied inside this repo (the clone is ../raw_texfiles)
+raw_texfiles/
+/langsci/
+/glossa/

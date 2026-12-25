@@ -117,6 +117,10 @@ Started 2026-11-18: test sheet `tex/stack_test_sheet.pdf` (`run_stack_sheet.py`,
 
 Path (1): done 2026-12-24 for lowercase letters and capitals (stage 9a, `font_patching_stacking.py`; `ANCHOR-HEURISTICS.md`, "A second above mark"; `tex/stacking_anchors_sheet.pdf`). Left out: Ľ, letters with an ascender (ď ĥ ḱ), letters with two above marks. On lowercase a double acute, breve, hook or double grave as the second mark is tight (medians 6–21; the double acute touches in semibold á, ẃ …).
 
+Path (2): done 2026-12-24 (stage 9d, `font_patching_marktomark.py`; `ANCHOR-HEURISTICS.md`, "A second above mark on a first mark"; `tex/tilde_stacks_test_sheet.pdf`). Not covered: two below marks (d̪̥).
+
+- [ ] Kerning (flag 0 in every kern lookup) stops at a mark, so a pair after a letter with a separate mark is not kerned (Ɔ́V, and since 2026-12-24 semibold ṒV, 24 wider). Decide whether the patch should make the kern lookups ignore marks.
+
 ## Check the consistency of the shear of the italic marks (opened 2026-12-18)
 
 The marks of the italic styles are not all sheared alike. The shear that makes a mark mirror-symmetric (measured 2026-12-18 on the original and patched fonts, same values; design slant italic 12°, semibold italic 11.5°):
@@ -143,6 +147,7 @@ Built, not in the patch: `src/libertinus_analysis/precomposed_redraw.py`, which 
   2. Add italic ĥ? Its circumflex is above the ascender already, but 37 left of h's anchor and 14 lower, so it will not line up with the redrawn ȟ.
   3. Semibold italic ḧ ḱ ǩ are narrower than h and k (542 against 600, 552 against 570), with the letter 12 further right. Give them the width and position of h and k?
 - [ ] After that, add it as a patch stage: after stage 10 (it shapes with the final anchors and ccmp) and before stage 12 (the redrawn glyphs need hints). None of these letters has an above anchor of its own, so no anchor moves.
+- [ ] **In the same stage: a second above mark on the precomposed letters with an ascender** (to be fixed, Elliott 2026-12-24). ĥ + acute, ĺ + tilde, ḱ + macron have no anchor for the second mark, which collides (shown on `tex/capital_stacks_test_sheet.pdf`, page 4). Stage 9a left out ď ĥ ĺ ľ ť ǩ ȟ ḃ ḋ ḟ ḣ ḧ ḱ ḹ ṫ ẗ (and ẛ was not in its list) because many of the accents stand beside the ascender. Once ḱ ǩ ȟ ḧ ĥ are redrawn above it, give them, ĺ and ḹ the anchor by stage 9a's rule (190 above the top, on the accent's axis; the second mark flat, so add them to `ccmp`'s rule for `@accented_capitals`). To look at separately: the dot letters ḃ ḋ ḣ ḟ ṫ ẛ and ẗ, and the apostrophe carons ď ľ ť (Ľ). None occurs in the 330 LangSci books, so it can wait for the redraw.
 - [ ] The other precomposed letters (sections 2 to 4 of the sheet): 271 of the 387 with one accent per side are 20 or more units off the patched anchors in some style. Undecided. Most differ by a rule (the patterns table).
 
 Why:

@@ -213,3 +213,11 @@ Other ideas from that design:
 - attach counter-dominant glyphs (b d p q k y) by the counter and stem-dominant glyphs (f g j l t) by the stem;
 - for diagonal-stress glyphs (v w y ʋ ɯ ɰ), use a centre that depends on height;
 - use the counter centroid or stem centre as an X candidate.
+
+## Small capitals (2026-12-24, stage 9g)
+
+- **Y above: 645**, the x-height's reference, in every style (clearance 183 over the small-cap height, 462). Not a scaled capital reference: the designer's 56 accented small capitals have the ordinary accents, not the flat ones, at the lowercase height. The anchor heights they imply have a median of 648 (regular, italic), 654 and 652 (semibold, semibold italic). The designer's own anchors were at 685 in regular and 645 in semibold.
+- **Y below**: the capital's distance under the letter: -110; J and Q lower, by their own depth.
+- **X**: the capital's final anchor at the same fraction of the letter's de-slanted width, `x = x0' + (X + K - Y tan θ - x0) / w * w' + Y' tan θ - K`. Against the designer's drawn accents: median difference 3 (regular), -10 (italic), -2 (semibold), -14 (semibold italic); median absolute difference 7, 12, 15, 22.
+- **Raised after a small capital**: a mark whose foot would stand below 505 is raised so that it stands at 509, the designer's height for most accents: double acute 32-40, double grave about 28, hook 17, caron and circumflex 7 in italic, 11-17 in the semibold styles. The breve takes the designer's own height on ğ ă (20, 20, 39, 36).
+- A second mark follows stage 9d. On ơ the above mark stands 35 (semibold styles 40) further left, on ư 20, clear of the horn: the tilde of ỡ keeps 21-28 from it (the designer's least distance is 19).

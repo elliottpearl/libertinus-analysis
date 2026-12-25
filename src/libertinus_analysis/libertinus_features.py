@@ -12,6 +12,7 @@ ligature followed by a mark (`_ligatures_before_marks`, 2026-12-23).
 """
 
 import re
+import unicodedata
 from pathlib import Path
 
 FEATURES_DIR = Path("data/fea/libertinus")
@@ -146,6 +147,61 @@ def _ligatures_before_marks(ttfont, lines):
     return "\n".join(text)
 
 
+def small_cap_accents(ttfont, lines):
+    """The accented small capitals (2026-12-24; stage 9g, font_patching_smallcapaccents.py).
+    Adds to upstream's smcp and c2sc lookups every accented Latin letter they leave out, as a
+    small capital with its marks; changes `lines` in place and returns the text to append:
+    - a drawn accented small capital (é) followed by another mark is split, so that the marks stack;
+    - a mark that ccmp made flat because of the capital or tall letter before it (B̃, b̃) is the
+      ordinary one again on a small capital, as on the designer's É Ñ."""
+    from .font_patching_smallcapaccents import TOUCHING_MARKS, decomposition
+    from .font_patching_stacking import CAP_FORMS
+
+    cmap, glyphs = ttfont.getBestCmap(), set(ttfont.getGlyphOrder())
+    if "uni0137.sc" not in glyphs:  # not a patched font
+        return ""
+    rule = re.compile(r"^\s*sub\s+(\S+)\s+by\s+([^;]+);")
+    drawn = {}
+    for lookup, upper in (("smcp_smallcap", False), ("c2sc_smallcap_fromcaps", True)):
+        end = next(i for i, line in enumerate(lines) if re.match(rf"\s*}}\s*{lookup}\s*;", line))
+        start = next(i for i, line in enumerate(lines) if re.match(rf"\s*lookup\s+{lookup}\s*{{", line))
+        known = {m.group(1): m.group(2).split() for m in map(rule.match, lines[start:end]) if m}
+        added = []
+        for code, name in sorted(cmap.items()):
+            char = chr(code)
+            if not (0xC0 <= code < 0x250 or 0x1E00 <= code < 0x1F00) or char.isupper() != upper:
+                continue
+            low = char.lower()
+            if len(low) != 1 or len(unicodedata.normalize("NFD", low)) < 2:
+                continue
+            out = decomposition(low, cmap, glyphs)
+            if name in known:
+                if out and len(known[name]) == 1 and len(out) > 1 and not TOUCHING_MARKS & set(unicodedata.normalize("NFD", low)):
+                    drawn[known[name][0]] = out
+            elif out:
+                added.append(f"  sub {name} by {' '.join(out)};")
+        if not upper:
+            for name, char in (("uni1ECB.dotless", "ị"), ("uni1E2D.dotless", "ḭ"), ("iogonek.dotless", "į"), ("uni0237", "ȷ")):
+                if name in glyphs and name not in known:
+                    added.append(f"  sub {name} by {' '.join(decomposition(char, cmap, glyphs))};")
+        lines[end:end] = added
+        # The designer's ż had its dot 52 higher (semibold styles) or 28 lower (italic) than ė ṁ: z and the dot
+        for i in range(start, end):
+            lines[i] = re.sub(r"\bby\s+zdotaccent\.sc\s*;", f"by z.sc {cmap[0x307]};", lines[i])
+    classes = ttfont["GDEF"].table.GlyphClassDef.classDefs
+    marks = [n for n in ttfont.getGlyphOrder() if classes.get(n) == 3]
+    small = [n for n in ttfont.getGlyphOrder() if n.endswith(".sc") and classes.get(n) != 3]
+    flat = {form: cmap[code] for code, form in CAP_FORMS.items() if form in glyphs and code in cmap}
+    text = [f"@sc_letters = [{' '.join(small)}];", f"@sc_marks = [{' '.join(marks)}];", f"@sc_flat = [{' '.join(flat)}];",
+            "lookup sc_split_one {", *(f"  sub {n} by {' '.join(out)};" for n, out in drawn.items()), "} sc_split_one;",
+            "lookup sc_ordinary_one {", *(f"  sub {f} by {n};" for f, n in flat.items()), "} sc_ordinary_one;",
+            "lookup sc_split {", f"  sub [{' '.join(drawn)}]' lookup sc_split_one @sc_marks;", "} sc_split;",
+            "lookup sc_ordinary {", "  lookupflag UseMarkFilteringSet @sc_flat;", "  sub @sc_letters @sc_flat' lookup sc_ordinary_one;", "} sc_ordinary;"]
+    for tag in ("smcp", "c2sc"):
+        text += [f"feature {tag} {{", "  lookup sc_split;", "  lookup sc_ordinary;", f"}} {tag};"]
+    return "\n".join(text)
+
+
 def gsub_feature_text(ttfont, font_key, ccmp_path=None):
     """The whole GSUB of `font_key` as feature text; `ccmp_path` replaces
     upstream's ccmp.fea (None: upstream's own, to rebuild the release's GSUB).
@@ -159,4 +215,5 @@ def gsub_feature_text(ttfont, font_key, ccmp_path=None):
     if after:
         slot = out.index(_LIGATURE_MARK_SLOT)
         out[slot] = _ligatures_before_marks(ttfont, out[:slot])
-    return "\n".join(out) + "\n" + _line_feature(ttfont) + "\n"
+    small_caps = small_cap_accents(ttfont, out) if after else ""
+    return "\n".join(out) + "\n" + small_caps + "\n" + _line_feature(ttfont) + "\n"

@@ -2,6 +2,32 @@
 
 The report's "To do" section (`tex/libertinus-analysis.tex`) is the short list; this file holds the details. Keep the headings here in step with the items there.
 
+## Small capitals for accented letters (opened 2026-12-24)
+
+Done: stage 9g (`font_patching_smallcapaccents.py`) and `small_cap_accents` in `libertinus_features.py`: 188 of the 189 missing letters, and their capitals under `c2sc`; `tex/small_cap_accents_test_sheet.pdf`. Model: `ANCHOR-HEURISTICS.md`, "Small capitals". ǯ is left (ʒ has no small capital; nor have ɔ ə ɛ).
+- [ ] Review the test sheet.
+- Decided 2026-12-24: ż is z + dot (the designer's dot was 52 higher in the semibold styles, 14 higher in regular, 28 lower in italic). The horns of ơ ư are the designer's capitals' horns, grafted into the outline.
+- Decided 2026-12-25: left as it is, possibly to fix later: the top of A. In the semibold styles the capital is round and the small capital notched; regular is notched and italic round in both (sheet, page 10).
+- [ ] **Next (2026-12-26): the top edge of P and R** (`tex/bowl_outlines_sheet.pdf`, 5 pages: D, P, R enlarged; black now, red proposed). The edge rises 7 units from a point over the stem to the bowl; D's rises 2. Proposal, provisionally approved 2026-12-25: one curve from the serif to the bowl in the small capitals P and R of the semibold styles, as the semibold capitals have (`_one_curve` in `bowl_outlines_sheet.py`); the bowl does not change. To do: review the sheet; decide whether regular's (and italic's) capitals P and R, which have the same 7 units, get it too; then add it to stage 2 for every accented form. The counter's corner (`COUNTER_CORNERS`) is settled.
+- Decided 2026-12-25: Ḑ ḑ have the comma in every style (stage 2, `comma_below_d`); the horn of italic and semibold italic Ư and its accented forms is nearer the stem (stage 2, `move_u_horn`).
+- Seen, left: regular has an `A.alt` with a flagged top, which no feature reaches.
+- Seen, left: in the semibold styles the designer's è é ê ò ó ô have the accent about 25-40 higher than ć ń ś.
+
+## Small-cap kerning (opened and closed 2026-12-24)
+
+Done: stage 9f (`font_patching_smallcaps.py`), the widths of D E Æ Œ in stage 2b, the bowl of P in stage 2; `tex/small_caps_test_sheet.pdf`. Left: Ą Ę before J touch (rare).
+
+## Kerning (opened and closed 2026-12-24)
+
+Done: stages 2b (`font_patching_widths.py`) and 9e (`font_patching_kerning.py`), described in `CLAUDE.md`; `tex/kerning_test_sheet.pdf`, `tex/spacing_test_sheet.pdf`, `tex/odd_letters_test_sheet.pdf`. Left as they are, by decision or as minor:
+- Greek and Cyrillic kerning (decided: left for now).
+- J is not spread before any capital; T T is +55 in regular and italic, +24 in the semibold styles.
+- A wide mark on a lowercase letter before a capital can touch it (italic ḛ̃V; à̤A), rare.
+- Letters without a decomposition that the designer did not class (ɓ ɗ ƙ …) have no kerning.
+- The ink of g f touches in the italic styles, of g j in all but regular.
+- Widths of ď ľ ť Ľ and the horn letters, which need their own.
+- An italic letter beside an upright bracket: kerning does not cross fonts. `\textit` adds the italic correction after it (ʃ] then has a gap of 33), but nothing before: upright [ and italic ʃ overlap by 68, so write `[\kern.1em\textit{ʃ}]` or set the brackets in italic.
+
 ## Check the curated anchors in all styles, especially A–Z and a–z
 
 (2026-11-12) Curated anchors were made style by style and at different times, and some disagree between styles about where an anchor belongs. For example, regular p has its below anchor (120, −319) under the stem, but the other styles do not. For each letter, compare the four styles' curated anchors (and the scripted ones they overrule) against the anchor model and the test sheets, and make them agree, or note why they differ.
@@ -119,7 +145,7 @@ Path (1): done 2026-12-24 for lowercase letters and capitals (stage 9a, `font_pa
 
 Path (2): done 2026-12-24 (stage 9d, `font_patching_marktomark.py`; `ANCHOR-HEURISTICS.md`, "A second above mark on a first mark"; `tex/tilde_stacks_test_sheet.pdf`). Not covered: two below marks (d̪̥).
 
-- [ ] Kerning (flag 0 in every kern lookup) stops at a mark, so a pair after a letter with a separate mark is not kerned (Ɔ́V, and since 2026-12-24 semibold ṒV, 24 wider). Decide whether the patch should make the kern lookups ignore marks.
+- [x] Kerning stops at a separate mark: done 2026-12-24 (stage 9e; "Kerning").
 
 ## Check the consistency of the shear of the italic marks (opened 2026-12-18)
 
@@ -416,7 +442,7 @@ Found 2026-11-15, in the review of the report's "Precomposed characters" section
 | semibold italic | flag, tail to −164 | **flat**: Ĳ's J, tail to −196, no crossbar | flag (J's) | flat |
 
 - Ɉ already follows J: the draft keeps J's flag, and the candidate made from Ĳ's J was rejected (`missing_glyphs.py`, `draft_J_bar`).
-- Fix: revise semibold italic Ĵ as J + the style's circumflex, and italic Ĵ with J's tail. Show both on the sheet as revisions of the designer's glyphs (as for ɋ Ɋ ẝ Ɉ). Then remove Ĵ from `EXCLUDED_BELOW` and its curated below anchors in `data/fontanchors_human/{italic,semibold_italic}.py`, so that it inherits from J in stage 9.
+- Italic Ĵ: done 2026-12-24 (stage 2b, rebuilt from J; it inherits J's below anchor). Semibold italic Ĵ: done the same day (stage 2b, J with `circumflex.cap`; `tex/odd_letters_test_sheet.pdf`). The table shows the released fonts.
 - Leave Ĳ as it is: a ligature, with its own J.
 - Ʝ (U+A7B2, capital J with crossed-tail), not in any style yet: when drafted, give it J's flag in the italics.
 

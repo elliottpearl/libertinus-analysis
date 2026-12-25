@@ -85,12 +85,6 @@ anchors = {
             2: (504, -110),  # 2026-11-18: as regular's (549, -110), 78 right of the centre of the stroke shared by A and E
                              # (de-slanted 449 at y 150); the designer's was regular's numbers copied without the slant
         },
-        0x0134: { # Ĵ: below, the italic-model candidate from Ĵ's own metrics (2026-11-10): W 367, ymin -166 (d+66),
-                  # by = -319 + 66 + 2 = -251, bx = W/2 + by tan θ = 130. Stage 6 skips it (decomposable) and stage 9
-                  # cannot inherit J's: the body is J's moved -47, but the tail was redrawn shallower (-166, J -200)
-                  # and matches no other glyph, so the fit fails (65%)
-            2: (130, -251),
-        },
         0x014B: { # ŋ eng: above and below on the counter's midline (de-slanted 267, y 100-300), carried to each anchor's
                   # height at the slant, at the reference Y (2026-11-18). Above was (411, 645), n's anchor widened with
                   # ŋ (2026-11-07); below was the candidate (177, -319), under the hook's lowest point

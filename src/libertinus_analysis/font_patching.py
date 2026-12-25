@@ -28,6 +28,9 @@ Stages, in order (each is its own module):
         dot lookup (9b)               font_patching_dotanchors
         space after overhangs (9c)    font_patching_overhang
         mark-to-mark (9d)             font_patching_marktomark
+        Latin kerning (9e)            font_patching_kerning
+        small-cap kerning (9f)        font_patching_smallcaps
+        accented small capitals (9g)  font_patching_smallcapaccents
     10. GSUB ccmp                     font_patching_gsub
     11. sort mark-to-base coverage   font_patching_sortcoverage
     12. hint the glyphs without hints  font_hinting
@@ -57,7 +60,7 @@ from .font_patching_drafts import add_draft_glyphs
 from .font_patching_dotoutlines import patch_dot_outlines
 from .font_patching_dotless import add_dotless_glyphs, copy_dotless_anchors
 from .font_patching_addmarks import add_cap_dot, add_cap_tilde, add_missing_marks
-from .font_patching_redraw import redraw_glyphs
+from .font_patching_redraw import redraw_glyphs, comma_below_d, move_u_horn, round_counter_corners, trim_eogonek
 from .font_patching_rings import patch_rings
 from .font_patching_anchors import load_human_anchors, patch_anchors_human
 from .font_patching_capmarks import patch_cap_mark_anchors
@@ -75,6 +78,10 @@ from .font_patching_corneranchors import patch_corner_anchors
 from .font_patching_aboveright import patch_above_right
 from .font_patching_overhang import patch_overhang
 from .font_patching_marktomark import patch_mark_to_mark
+from .font_patching_kerning import patch_kerning
+from .font_patching_smallcaps import patch_small_caps
+from .font_patching_smallcapaccents import patch_small_cap_accents
+from .font_patching_widths import patch_widths
 from .font_patching_semibold_marks import patch_semibold_marks
 from .font_patching_mergeclasses import merge_anchor_classes
 from .font_patching_normalizeanchors import normalize_anchor_y
@@ -211,6 +218,9 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset(), mar
     # written by run_missing_glyphs_sheet.py), before the anchor stages.
     for line in add_draft_glyphs(ttfont, font_key):
         print(f"[{font_key}] {line}")
+    # The counter of P and R (capital and small) in the semibold styles
+    for line in (line for stage in (round_counter_corners, trim_eogonek, comma_below_d, move_u_horn) for line in stage(ttfont, font_key)):
+        print(f"[{font_key}] {line}")
     # Dot outlines: U+0323 and the dot of ṃ take the precomposed letters' dot
     # (U+02D9), U+0324 the diaeresis of U+0308 / ṳ; italic ỵ's dot moves right.
     for line in patch_dot_outlines(ttfont, font_key):
@@ -221,6 +231,14 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset(), mar
         print(f"[{font_key}] {line}")
     # Heavier rings in the semibold styles (1.25 / 1.20 x the light style's stroke).
     for line in patch_rings(ttfont, font_key):
+        print(f"[{font_key}] {line}")
+
+    # ------------------------------------------------------------
+    # 2b. Advance widths, semibold styles: W; semibold italic's
+    #     accented letters (font_patching_widths.py). Before the anchor
+    #     stages: the italic candidates use the advance width.
+    # ------------------------------------------------------------
+    for line in patch_widths(ttfont, font_key, lookup_index):
         print(f"[{font_key}] {line}")
 
     # ------------------------------------------------------------
@@ -398,6 +416,28 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset(), mar
     #     stage 9a's rule, mark-to-mark. Its lookup must stay the last.
     # ------------------------------------------------------------
     for line in patch_mark_to_mark(ttfont, font_key, lookup_index):
+        print(f"[{font_key}] {line}")
+
+    # ------------------------------------------------------------
+    # 9e. Latin kerning (font_patching_kerning.py). It edits the kern
+    #     lookup in place, so 9d's stays the last.
+    # ------------------------------------------------------------
+    for line in patch_kerning(ttfont, font_key):
+        print(f"[{font_key}] {line}")
+
+    # ------------------------------------------------------------
+    # 9f. Small-cap kerning (font_patching_smallcaps.py), after 9e,
+    #     which starts again from the source font's lookup.
+    # ------------------------------------------------------------
+    for line in patch_small_caps(ttfont, font_key):
+        print(f"[{font_key}] {line}")
+
+    # ------------------------------------------------------------
+    # 9g. Accented small capitals (font_patching_smallcapaccents.py):
+    #     anchors on the small capitals, and 13 glyphs. After 9f,
+    #     whose kerning the new glyphs copy; stage 10 has the rules.
+    # ------------------------------------------------------------
+    for line in patch_small_cap_accents(ttfont, font_key, lookup_index):
         print(f"[{font_key}] {line}")
 
     # ------------------------------------------------------------

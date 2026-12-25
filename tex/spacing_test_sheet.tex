@@ -1,0 +1,58 @@
+\documentclass[10pt]{article}
+\usepackage{fontspec}\usepackage{geometry}\usepackage{array}\usepackage{xcolor}
+\geometry{a4paper,landscape,left=1cm,right=1cm,top=0.8cm,bottom=0.6cm}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\pagestyle{empty}
+\setmainfont[Path=../fonts/, UprightFont=LibertinusSerif-Regular-patch.otf, ItalicFont=LibertinusSerif-Italic-patch.otf, BoldFont=LibertinusSerif-Semibold-patch.otf, BoldItalicFont=LibertinusSerif-SemiboldItalic-patch.otf]{LibertinusSerifPatch}
+\newfontfamily\Orig[Path=../fonts/, UprightFont=LibertinusSerif-Regular.otf, ItalicFont=LibertinusSerif-Italic.otf, BoldFont=LibertinusSerif-Semibold.otf, BoldItalicFont=LibertinusSerif-SemiboldItalic.otf]{Released}
+\newfontfamily\Stix[Path=../fonts/, UprightFont=STIXTwoText-Regular.ttf, ItalicFont=STIXTwoText-Italic.ttf, BoldFont=STIXTwoText-SemiBold.ttf, BoldItalicFont=STIXTwoText-SemiBoldItalic.ttf]{Stix}
+\begin{document}
+\section*{1. H I N and the other straight capitals: the designer's inconsistencies}
+\textbf{A. Regular and italic: spread in one order only.} H T gets 37 and H V 24, but T H and V H get nothing, though the shapes are mirror images. In regular the ink of H V was 45 apart and of V H 17; in italic V H was 5 apart and W H 2, almost touching. In the patch: T 37 and U V W Y 24 before B D E F H I K L N P R.\par\medskip
+\begin{tabular}{@{}>{\footnotesize}p{3.6cm} l@{}}
+regular, released & {\Orig\fontsize{26}{31}\selectfont THE{}\hspace{0.5em}HT{}\hspace{0.5em}TIME{}\hspace{0.5em}IT{}\hspace{0.5em}VIEW{}\hspace{0.5em}IV{}\hspace{0.5em}UN{}\hspace{0.5em}NU{}\hspace{0.5em}WHY{}\hspace{0.5em}VP{}} \\[0pt]
+regular, patch & {\fontsize{26}{31}\selectfont THE{}\hspace{0.5em}HT{}\hspace{0.5em}TIME{}\hspace{0.5em}IT{}\hspace{0.5em}VIEW{}\hspace{0.5em}IV{}\hspace{0.5em}UN{}\hspace{0.5em}NU{}\hspace{0.5em}WHY{}\hspace{0.5em}VP{}} \\[7pt]
+italic, released & {\Orig\fontsize{26}{31}\selectfont\itshape THE{}\hspace{0.5em}HT{}\hspace{0.5em}TIME{}\hspace{0.5em}IT{}\hspace{0.5em}VIEW{}\hspace{0.5em}IV{}\hspace{0.5em}UN{}\hspace{0.5em}NU{}\hspace{0.5em}WHY{}\hspace{0.5em}VP{}} \\[0pt]
+italic, patch & {\fontsize{26}{31}\selectfont\itshape THE{}\hspace{0.5em}HT{}\hspace{0.5em}TIME{}\hspace{0.5em}IT{}\hspace{0.5em}VIEW{}\hspace{0.5em}IV{}\hspace{0.5em}UN{}\hspace{0.5em}NU{}\hspace{0.5em}WHY{}\hspace{0.5em}VP{}} \\[7pt]
+\end{tabular}\par
+\medskip\textbf{B. Semibold and semibold italic: M is left out.} H H and H N are spread by 24, H M and M H were not; K X before straight letters 37, before M nothing. In the patch: the same values for M (not N M, which is wide already).\par\medskip
+\begin{tabular}{@{}>{\footnotesize}p{3.6cm} l@{}}
+semibold, released & {\Orig\fontsize{26}{31}\selectfont\bfseries HIM{}\hspace{0.5em}HIN{}\hspace{0.5em}IMMINENT{}\hspace{0.5em}MIME{}\hspace{0.5em}MEN{}\hspace{0.5em}KM{}\hspace{0.5em}KN{}} \\[0pt]
+semibold, patch & {\fontsize{26}{31}\selectfont\bfseries HIM{}\hspace{0.5em}HIN{}\hspace{0.5em}IMMINENT{}\hspace{0.5em}MIME{}\hspace{0.5em}MEN{}\hspace{0.5em}KM{}\hspace{0.5em}KN{}} \\[7pt]
+semibold italic, released & {\Orig\fontsize{26}{31}\selectfont\bfseries\itshape HIM{}\hspace{0.5em}HIN{}\hspace{0.5em}IMMINENT{}\hspace{0.5em}MIME{}\hspace{0.5em}MEN{}\hspace{0.5em}KM{}\hspace{0.5em}KN{}} \\[0pt]
+semibold italic, patch & {\fontsize{26}{31}\selectfont\bfseries\itshape HIM{}\hspace{0.5em}HIN{}\hspace{0.5em}IMMINENT{}\hspace{0.5em}MIME{}\hspace{0.5em}MEN{}\hspace{0.5em}KM{}\hspace{0.5em}KN{}} \\[7pt]
+\end{tabular}\par
+\newpage
+\section*{2. Pairs the other fonts tighten}
+F before e o a: −40 (released 0; median of the other fonts −40). P before e o a: −25 (−28). A U: −45 in regular and italic (semibold has −59). Only in the semibold styles: A before v w −55 (released −34), A y −50, A u −30, K y −40 (released 0, though regular has −54 and more).\par\medskip
+\begin{tabular}{@{}>{\footnotesize}p{3.6cm} l@{}}
+regular, released & {\Orig\fontsize{25}{30}\selectfont Fon{}\hspace{0.5em}Fe{}\hspace{0.5em}Fante{}\hspace{0.5em}Persian{}\hspace{0.5em}Polish{}\hspace{0.5em}Palau{}\hspace{0.5em}AUX{}} \\[0pt]
+regular, patch & {\fontsize{25}{30}\selectfont Fon{}\hspace{0.5em}Fe{}\hspace{0.5em}Fante{}\hspace{0.5em}Persian{}\hspace{0.5em}Polish{}\hspace{0.5em}Palau{}\hspace{0.5em}AUX{}} \\[0pt]
+regular, STIX Two & {\Stix\fontsize{25}{30}\selectfont Fon{}\hspace{0.5em}Fe{}\hspace{0.5em}Fante{}\hspace{0.5em}Persian{}\hspace{0.5em}Polish{}\hspace{0.5em}Palau{}\hspace{0.5em}AUX{}} \\[7pt]
+italic, released & {\Orig\fontsize{25}{30}\selectfont\itshape Fon{}\hspace{0.5em}Fe{}\hspace{0.5em}Fante{}\hspace{0.5em}Persian{}\hspace{0.5em}Polish{}\hspace{0.5em}Palau{}\hspace{0.5em}AUX{}} \\[0pt]
+italic, patch & {\fontsize{25}{30}\selectfont\itshape Fon{}\hspace{0.5em}Fe{}\hspace{0.5em}Fante{}\hspace{0.5em}Persian{}\hspace{0.5em}Polish{}\hspace{0.5em}Palau{}\hspace{0.5em}AUX{}} \\[0pt]
+italic, STIX Two & {\Stix\fontsize{25}{30}\selectfont\itshape Fon{}\hspace{0.5em}Fe{}\hspace{0.5em}Fante{}\hspace{0.5em}Persian{}\hspace{0.5em}Polish{}\hspace{0.5em}Palau{}\hspace{0.5em}AUX{}} \\[7pt]
+\end{tabular}\par
+\begin{tabular}{@{}>{\footnotesize}p{3.6cm} l@{}}
+semibold, released & {\Orig\fontsize{25}{30}\selectfont\bfseries Fon{}\hspace{0.5em}Fe{}\hspace{0.5em}Fante{}\hspace{0.5em}Polish{}\hspace{0.5em}Avar{}\hspace{0.5em}Aymara{}\hspace{0.5em}Awa{}\hspace{0.5em}Aux{}\hspace{0.5em}Kyrgyz{}} \\[0pt]
+semibold, patch & {\fontsize{25}{30}\selectfont\bfseries Fon{}\hspace{0.5em}Fe{}\hspace{0.5em}Fante{}\hspace{0.5em}Polish{}\hspace{0.5em}Avar{}\hspace{0.5em}Aymara{}\hspace{0.5em}Awa{}\hspace{0.5em}Aux{}\hspace{0.5em}Kyrgyz{}} \\[0pt]
+semibold, STIX Two & {\Stix\fontsize{25}{30}\selectfont\bfseries Fon{}\hspace{0.5em}Fe{}\hspace{0.5em}Fante{}\hspace{0.5em}Polish{}\hspace{0.5em}Avar{}\hspace{0.5em}Aymara{}\hspace{0.5em}Awa{}\hspace{0.5em}Aux{}\hspace{0.5em}Kyrgyz{}} \\[7pt]
+semibold italic, released & {\Orig\fontsize{25}{30}\selectfont\bfseries\itshape Fon{}\hspace{0.5em}Fe{}\hspace{0.5em}Fante{}\hspace{0.5em}Polish{}\hspace{0.5em}Avar{}\hspace{0.5em}Aymara{}\hspace{0.5em}Awa{}\hspace{0.5em}Aux{}\hspace{0.5em}Kyrgyz{}} \\[0pt]
+semibold italic, patch & {\fontsize{25}{30}\selectfont\bfseries\itshape Fon{}\hspace{0.5em}Fe{}\hspace{0.5em}Fante{}\hspace{0.5em}Polish{}\hspace{0.5em}Avar{}\hspace{0.5em}Aymara{}\hspace{0.5em}Awa{}\hspace{0.5em}Aux{}\hspace{0.5em}Kyrgyz{}} \\[0pt]
+semibold italic, STIX Two & {\Stix\fontsize{25}{30}\selectfont\bfseries\itshape Fon{}\hspace{0.5em}Fe{}\hspace{0.5em}Fante{}\hspace{0.5em}Polish{}\hspace{0.5em}Avar{}\hspace{0.5em}Aymara{}\hspace{0.5em}Awa{}\hspace{0.5em}Aux{}\hspace{0.5em}Kyrgyz{}} \\[7pt]
+\end{tabular}\par
+\newpage
+\section*{3. The width of W}
+Semibold W had 20 units of empty space at its right, semibold italic's 19; V has none, nor has regular's W. In semibold italic Ẃ Ẁ Ŵ Ẅ had semibold's width, 998, where W had 957. The kerns of W before e o a A and a full stop are 10 less tight than V's (We −65, Ve −75), so that both letters stand equally near.\par\medskip
+\begin{tabular}{@{}>{\footnotesize}p{3.6cm} l@{}}
+semibold, released & {\Orig\fontsize{24}{29}\selectfont\bfseries Will{}\hspace{0.5em}Vim{}\hspace{0.5em}Which{}\hspace{0.5em}Write{}\hspace{0.5em}\char"0174 V{}\hspace{0.5em}\char"1E82 i{}\hspace{0.5em}We{}\hspace{0.5em}Ve{}\hspace{0.5em}Wo{}\hspace{0.5em}Vo{}\hspace{0.5em}WAVA{}\hspace{0.5em}W.V.{}} \\[0pt]
+semibold, patch & {\fontsize{24}{29}\selectfont\bfseries Will{}\hspace{0.5em}Vim{}\hspace{0.5em}Which{}\hspace{0.5em}Write{}\hspace{0.5em}\char"0174 V{}\hspace{0.5em}\char"1E82 i{}\hspace{0.5em}We{}\hspace{0.5em}Ve{}\hspace{0.5em}Wo{}\hspace{0.5em}Vo{}\hspace{0.5em}WAVA{}\hspace{0.5em}W.V.{}} \\[7pt]
+semibold italic, released & {\Orig\fontsize{24}{29}\selectfont\bfseries\itshape Will{}\hspace{0.5em}Vim{}\hspace{0.5em}Which{}\hspace{0.5em}Write{}\hspace{0.5em}\char"0174 V{}\hspace{0.5em}\char"1E82 i{}\hspace{0.5em}We{}\hspace{0.5em}Ve{}\hspace{0.5em}Wo{}\hspace{0.5em}Vo{}\hspace{0.5em}WAVA{}\hspace{0.5em}W.V.{}} \\[0pt]
+semibold italic, patch & {\fontsize{24}{29}\selectfont\bfseries\itshape Will{}\hspace{0.5em}Vim{}\hspace{0.5em}Which{}\hspace{0.5em}Write{}\hspace{0.5em}\char"0174 V{}\hspace{0.5em}\char"1E82 i{}\hspace{0.5em}We{}\hspace{0.5em}Ve{}\hspace{0.5em}Wo{}\hspace{0.5em}Vo{}\hspace{0.5em}WAVA{}\hspace{0.5em}W.V.{}} \\[7pt]
+\end{tabular}\par
+\section*{4. Accented letters of semibold italic that are wider or narrower than the letter: corrected}
+209 letters, with the plain letter's space at the right again: Ź was 715 and is 598, Ń 809 and 742, Ŕ 680 and 584, ŕ 404 and 444.\par\medskip
+\begin{tabular}{@{}>{\footnotesize}p{3.6cm} l@{}}
+semibold italic, released & {\Orig\fontsize{23}{28}\selectfont\bfseries\itshape ZI\char"0179 I{}\hspace{0.5em}Za\char"0179 a\char"017B a{}\hspace{0.5em}NIN\char"0143 I\char"0143 {}\hspace{0.5em}RIR\char"0154 I{}\hspace{0.5em}Sa\char"015A a\char"0160 a{}\hspace{0.5em}ror\char"0155 o{}\hspace{0.5em}Ca\char"0106 a{}\hspace{0.5em}Ka\char"0136 a{}\hspace{0.5em}EI\char"00C9 I{}} \\[0pt]
+semibold italic, patch & {\fontsize{23}{28}\selectfont\bfseries\itshape ZI\char"0179 I{}\hspace{0.5em}Za\char"0179 a\char"017B a{}\hspace{0.5em}NIN\char"0143 I\char"0143 {}\hspace{0.5em}RIR\char"0154 I{}\hspace{0.5em}Sa\char"015A a\char"0160 a{}\hspace{0.5em}ror\char"0155 o{}\hspace{0.5em}Ca\char"0106 a{}\hspace{0.5em}Ka\char"0136 a{}\hspace{0.5em}EI\char"00C9 I{}} \\[7pt]
+\end{tabular}\par
+\end{document}

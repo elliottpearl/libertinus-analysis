@@ -57,7 +57,7 @@
 "Itilde": {"0": "stacking", "2": "precomposed"},
 "J": {"0": "heuristic", "2": "heuristic", "6": "designer"},
 "J.alt": {"0": "designer", "6": "designer"},
-"Jcircumflex": {"0": "stacking", "2": "curated"},
+"Jcircumflex": {"0": "stacking", "2": "precomposed"},
 "K": {"0": "heuristic", "1": "above_right", "2": "designer", "3": "designer", "5": "designer"},
 "L": {"0": "curated", "1": "above_right", "2": "designer", "3": "designer", "5": "designer", "6": "designer"},
 "Lacute": {"0": "stacking", "2": "precomposed"},

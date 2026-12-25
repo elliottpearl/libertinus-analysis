@@ -61,11 +61,6 @@ anchors = {
         0x00C6: { # Æ: above between the macron of Ǣ and the acute of Ǽ, which the designer's (500, 850) misses by 75 and 16
             0: (545, 850),
         },
-        0x0134: { # Ĵ: below, the semibold italic candidate from Ĵ's own metrics (2026-11-10): W 340, ymin -196 (d+36),
-                  # by = -319 + 36 + 2 = -281, bx = W/2 + by tan θ + 12 = 125. Stage 9 cannot inherit J's: the stem was
-                  # redrawn (Ĵ has a flat top serif, J the italic swash) and the tail is deeper (-196, J -164) (match 64%)
-            2: (125, -281),
-        },
         0x0071: { # q: below at the descender, on the stem's axis (at the bottom of its straight part, carried down at the
                   # slant, less K), as in regular and italic (2026-11-18); the designer's (348, -319) is regular's, 11 right
             2: (337, -319),

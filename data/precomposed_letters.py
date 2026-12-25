@@ -20,7 +20,7 @@
 #   - the shift of the anchor that follows from the fit. Stage 9 must add it: semibold italic
 #     builds most precomposed glyphs with the base 12 right, the italic capitals with an accent
 #     above are drawn about 5% wider (Ǡ Ǣ Ǧ Ǩ Ą: scale 1.03-1.06), and a few glyphs are offset
-#     (italic Ĵ -50, ṏ -40). 35 glyphs need the scale in some style;
+#     (italic Ĵ -50, ṏ -40; these and italic Ǧ Ǩ Ą Ǡ corrected 2026-12-24, stage 2b). 35 glyphs need the scale in some style;
 #   - collisions: no IPA mark on that side may overlap the precomposed glyph more than it
 #     overlaps the base letter at the same anchor.
 # Stage 9 never replaces an anchor the glyph already has (designer or curated).
@@ -97,7 +97,6 @@ EXCLUDED_ABOVE = {
 }
 
 EXCLUDED_BELOW = {
-    0x0134: (('italic', 'semibold_italic'), "italic (match 65%); semibold_italic (match 64%)"),  # Ĵ
     0x01B0: (('semibold_italic',), "semibold_italic (match 75%)"),  # ư
     0x1EE9: (('semibold_italic',), "semibold_italic (match 75%)"),  # ứ
     0x1EEB: (('semibold_italic',), "semibold_italic (match 75%)"),  # ừ

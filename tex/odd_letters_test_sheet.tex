@@ -1,0 +1,39 @@
+\documentclass[10pt]{article}
+\usepackage{fontspec}\usepackage{geometry}\usepackage{array}\usepackage{xcolor}
+\geometry{a4paper,landscape,left=1cm,right=1cm,top=0.8cm,bottom=0.6cm}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\pagestyle{empty}
+\setmainfont[Path=../fonts/, UprightFont=LibertinusSerif-Regular-patch.otf, ItalicFont=LibertinusSerif-Italic-patch.otf, BoldFont=LibertinusSerif-Semibold-patch.otf, BoldItalicFont=LibertinusSerif-SemiboldItalic-patch.otf]{LibertinusSerifPatch}
+\newfontfamily\Orig[Path=../fonts/, UprightFont=LibertinusSerif-Regular.otf, ItalicFont=LibertinusSerif-Italic.otf, BoldFont=LibertinusSerif-Semibold.otf, BoldItalicFont=LibertinusSerif-SemiboldItalic.otf]{Released}
+\begin{document}
+\section*{1. Semibold italic Ĵ}
+Its J was another letter than J: a flat serif at the top, no crossbar, a deeper tail, and 141 narrower. In the patch: the style's own J with the flat circumflex.\par\medskip
+\begin{tabular}{@{}>{\footnotesize}p{3.6cm} l@{}}
+semibold italic, released & {\Orig\fontsize{34}{41}\selectfont\bfseries\itshape J{}\hspace{0.5em}\char"0134 {}\hspace{0.5em}J\char"0134 {}\hspace{0.5em}\char"0134 urnalo{}\hspace{0.5em}JA\char"0134 O{}\hspace{0.5em}\char"0134 a\char"016D do{}} \\[0pt]
+semibold italic, patch & {\fontsize{34}{41}\selectfont\bfseries\itshape J{}\hspace{0.5em}\char"0134 {}\hspace{0.5em}J\char"0134 {}\hspace{0.5em}\char"0134 urnalo{}\hspace{0.5em}JA\char"0134 O{}\hspace{0.5em}\char"0134 a\char"016D do{}} \\[7pt]
+\end{tabular}\par
+\begin{tabular}{@{}>{\footnotesize}p{3.6cm} l@{}}
+italic, released & {\Orig\fontsize{34}{41}\selectfont\itshape J{}\hspace{0.5em}\char"0134 {}\hspace{0.5em}J\char"0134 {}\hspace{0.5em}\char"0134 urnalo{}\hspace{0.5em}JA\char"0134 O{}\hspace{0.5em}\char"0134 a\char"016D do{}} \\[0pt]
+italic, patch & {\fontsize{34}{41}\selectfont\itshape J{}\hspace{0.5em}\char"0134 {}\hspace{0.5em}J\char"0134 {}\hspace{0.5em}\char"0134 urnalo{}\hspace{0.5em}JA\char"0134 O{}\hspace{0.5em}\char"0134 a\char"016D do{}} \\[7pt]
+\end{tabular}\par
+\section*{2. Semibold italic ǫ ǭ}
+ǫ is o with o's width; only the measurement was misled, by the ogonek. ǭ was 10 wider and now has the same width.\par\medskip
+\begin{tabular}{@{}>{\footnotesize}p{3.6cm} l@{}}
+semibold italic, released & {\Orig\fontsize{34}{41}\selectfont\bfseries\itshape o{}\hspace{0.5em}\char"01EB {}\hspace{0.5em}\char"014D {}\hspace{0.5em}\char"01ED {}\hspace{0.5em}non\char"01EB n\char"01ED n{}} \\[0pt]
+semibold italic, patch & {\fontsize{34}{41}\selectfont\bfseries\itshape o{}\hspace{0.5em}\char"01EB {}\hspace{0.5em}\char"014D {}\hspace{0.5em}\char"01ED {}\hspace{0.5em}non\char"01EB n\char"01ED n{}} \\[7pt]
+\end{tabular}\par
+\newpage
+\section*{3. Italic Ǧ Ǩ Ǐ Ą Ĵ ṏ}
+Ǧ Ǩ Ǐ Ą (and Ǡ) had an old drawing of the letter, up to 28 wider than G K A; Ĵ stood 47 too far left, with a shorter tail; ṏ 40 too far left. Now each is the plain letter with the accent or ogonek it had.\par\medskip
+\begin{tabular}{@{}>{\footnotesize}p{3.6cm} l@{}}
+italic, released & {\Orig\fontsize{46}{55}\selectfont\itshape G\char"01E6 {}\hspace{0.5em}K\char"01E8 {}\hspace{0.5em}I\char"01CF {}\hspace{0.5em}A\char"0104 {}\hspace{0.5em}J\char"0134 {}\hspace{0.5em}o\char"1E4F {}} \\[0pt]
+italic, patch & {\fontsize{46}{55}\selectfont\itshape G\char"01E6 {}\hspace{0.5em}K\char"01E8 {}\hspace{0.5em}I\char"01CF {}\hspace{0.5em}A\char"0104 {}\hspace{0.5em}J\char"0134 {}\hspace{0.5em}o\char"1E4F {}} \\[7pt]
+\end{tabular}\par
+\begin{tabular}{@{}>{\footnotesize}p{3.6cm} l@{}}
+italic, released & {\Orig\fontsize{27}{32}\selectfont\itshape HGa\char"01E6 a\char"011C a{}\hspace{0.5em}Ka\char"01E8 a{}\hspace{0.5em}II\char"01CF I{}\hspace{0.5em}An\char"0104 n{}\hspace{0.5em}HJa\char"0134 a{}\hspace{0.5em}non\char"1E4F n{}} \\[0pt]
+italic, patch & {\fontsize{27}{32}\selectfont\itshape HGa\char"01E6 a\char"011C a{}\hspace{0.5em}Ka\char"01E8 a{}\hspace{0.5em}II\char"01CF I{}\hspace{0.5em}An\char"0104 n{}\hspace{0.5em}HJa\char"0134 a{}\hspace{0.5em}non\char"1E4F n{}} \\[7pt]
+\end{tabular}\par
+\begin{tabular}{@{}>{\footnotesize}p{3.6cm} l@{}}
+italic, released & {\Orig\fontsize{27}{32}\selectfont\itshape \char"0104 dam{}\hspace{0.5em}KSI\char"0104 \char"017B KA{}\hspace{0.5em}\char"01E6 abal{}\hspace{0.5em}\char"01E8 ola{}\hspace{0.5em}\char"0134 urnalo{}} \\[0pt]
+italic, patch & {\fontsize{27}{32}\selectfont\itshape \char"0104 dam{}\hspace{0.5em}KSI\char"0104 \char"017B KA{}\hspace{0.5em}\char"01E6 abal{}\hspace{0.5em}\char"01E8 ola{}\hspace{0.5em}\char"0134 urnalo{}} \\[7pt]
+\end{tabular}\par
+\end{document}

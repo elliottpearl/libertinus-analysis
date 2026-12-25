@@ -142,6 +142,7 @@
 
 Details are in \verb|TODO.md| in the repository.
 \begin{itemize}
+	\item Kerning: the Latin kerning is corrected (\verb|kerning_test_sheet.pdf|, \verb|spacing_test_sheet.pdf|), and that of the small capitals (\verb|small_caps_test_sheet.pdf|). The accented small capitals that were missing are added (\verb|small_cap_accents_test_sheet.pdf|); decide on the top edge of the small capitals P and R in the semibold styles (\verb|bowl_outlines_sheet.pdf|).
 	\item Check the curated anchors in all styles, especially A--Z and a--z; see \verb|curated_latin_test_sheet.pdf|.
 	\item Audit the above anchors of the vowels against their precomposed glyphs.
 	\item Revise the heuristic anchors of letters with a hook, tail or stroke so that they clear the mark zone, not the extreme point.
@@ -605,7 +606,7 @@ In italic and semibold italic the designer's $X$ of Ŋ Ƅ Ƣ Ⱪ Ⱬ was regular
 Ћ, outside the Latin/IPA scope, keeps regular's $X$ there.
 These capitals are also in \verb|@capitals|, so the twelve marks with a capital alternate take it on them.
 
-Of the other designer anchors more than 5 from a reference (stage 5 lists them), most are legitimate: stacked marks on precomposed glyphs, superscripts at 805--815, small capitals at their own height, 685.
+Of the other designer anchors more than 5 from a reference (stage 5 lists them), most are legitimate: stacked marks on precomposed glyphs, superscripts at 805--815, small capitals at their own height, 685 (in the patch they are at 645, stage 9g).
 Fixed on 2026-11-08: above and below swapped on ʮ ʯ (regular, italic, semibold italic) and Ⅎ (regular), now deleted in stage 1 and given the candidates;
 and į ị ɨ, whose above-anchors were 9--59 units below i's, so that a mark keeping the dot crowded it, now curated at i's anchor.
 
@@ -1028,9 +1029,11 @@ use the Latvian \textit{komatiņš}
 which is proper for Latvian orthography, but the result of a historical mistake in Unicode naming.
 
 The Unicode characters of D and d with cedilla exist for scholarly and historical reasons, not Latvian orthography.
-Fonts design these Unicode characters differently. 
+They are used in Livonian, where the mark is comma-style as in Latvian.
+Despite their names, the Unicode names list says that they should normally be displayed with a comma below.
+Some fonts have a hook-style cedilla instead (Noto Serif).
 Libertinus designs them inconsistently: comma-style in regular and italic, and hook-style in (semi)bold and (semi)bold italic.
-I think the cedilla on a D or d should be hook-like, but I do not really know.
+The patched fonts have the comma in every style.
 
 The other characters -- c, e, h, s, t -- with a cedilla should definitely be hook-like, and they are so in Libertinus.
 
@@ -1942,8 +1945,7 @@ The precomposed letters are those that inherit an anchor from their base letter 
 The other groups take marks less often or not at all,
 and are here for completeness: superscript consonants, small capitals,
 letters that never take marks, and Greek and Cyrillic, whose combinations with marks are mostly precomposed.
-The lists are set in the patched fonts, which have the drafted letters of stage 2,
-except the small capitals (the patched fonts have no \texttt{smcp}).
+The lists are set in the patched fonts, which have the drafted letters of stage 2.
 A letter missing from a style is left out of that line.
 
 \subsection*{Latin}
@@ -2274,16 +2276,6 @@ In italic ({\itshape ą}) and semibold italic ({\bfseries\itshape ą}), the fit 
 as well as te anchor of semibold a, with macron above:
 
 \verb|ą\cgj\char"0304\ a\cgj\char"0304| {\LibertinusSerifPatch\bfseries ą\cgj\char"0304\ a\cgj\char"0304}
-\item Ĵ (U+0134, latin capital letter j with circumflex) italic and semibold italic do not inherit a below-anchor from J because the fit is bad.
-In italic, Ĵ ({\itshape Ĵ}) has a shallower tail than J {\itshape J} (65\% fit);
-in semibold italic, Ĵ ({\itshape\bfseries Ĵ}) has a flat top serif and a deeper tail, unlike J ({\itshape\bfseries J})
-which has tilde serif top and a shallow tail  (64\% fit). 
-[This is arguably a designer mistake and semibold italic Ĵ could be redesigned to have a shallow tail and a tilde serif top.]
-The below-anchors of italic and semibold italic Ĵ are curated at the resp. anchor model candidate from Ĵ's own metrics.
-
-\verb|Ĵ\cgj\char"0331\ J\cgj\char"0331| {\LibertinusSerifPatch\itshape Ĵ\cgj\char"0331\ J\cgj\char"0331}
-\quad
-\verb|Ĵ\cgj\char"0331\ J\cgj\char"0331| {\LibertinusSerifPatch\bfseries\itshape Ĵ\cgj\char"0331\ J\cgj\char"0331}
 \item  ư ứ ừ ử ữ (U+01B0, U+1EE9, U+1EEB, U+1EED, U+1EEF) semibold italic do not inherit the below-anchor from u 
 because the fit is bad (75\% fit).
 These precomposed u-horn glyphs have slab serifs in semibold italic, unlike u, and the bottom-bowl of u is narrower than 
@@ -2299,7 +2291,7 @@ instead of hard-coding this edge case into stage 9.
 
 The grids show the IPA above-marks on the precomposed characters that inherit above and the below-marks on those that inherit below, 
 in the patched fonts only, ordered as the derived-letter grids, by base letter (A--Z, a--z, then by code point), then by code point.
-For completeness they include the characters whose anchor is curated instead of inherited (ą Ĵ ư ứ ừ ử ữ).
+For completeness they include the characters whose anchor is curated instead of inherited (ą ư ứ ừ ử ữ).
 Samples and grid cells put the combining grapheme joiner (\verb|\cgj|) between the character and the mark, 
 so that the mark is positioned by the glyph's anchor and the shaper does not decompose and recompose the character.
 The exception is a character and mark that compose to one of the 24 precomposed characters with both an above- and a below-mark (e.g. Ç\,+\,acute $=$ Ḉ, ạ\,+\,circumflex $=$ ậ, Ơ\,+\,dot below $=$ Ợ):

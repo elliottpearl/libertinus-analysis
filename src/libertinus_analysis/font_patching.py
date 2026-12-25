@@ -60,7 +60,7 @@ from .font_patching_drafts import add_draft_glyphs
 from .font_patching_dotoutlines import patch_dot_outlines
 from .font_patching_dotless import add_dotless_glyphs, copy_dotless_anchors
 from .font_patching_addmarks import add_cap_dot, add_cap_tilde, add_missing_marks
-from .font_patching_redraw import redraw_glyphs, comma_below_d, move_u_horn, round_counter_corners, trim_eogonek
+from .font_patching_redraw import redraw_glyphs, comma_below_d, move_u_horn, round_counter_corners, round_d_serifs, trim_eogonek
 from .font_patching_rings import patch_rings
 from .font_patching_anchors import load_human_anchors, patch_anchors_human
 from .font_patching_capmarks import patch_cap_mark_anchors
@@ -82,13 +82,14 @@ from .font_patching_kerning import patch_kerning
 from .font_patching_smallcaps import patch_small_caps
 from .font_patching_smallcapaccents import patch_small_cap_accents
 from .font_patching_widths import patch_widths
+from .slant import normalize_slant
 from .font_patching_semibold_marks import patch_semibold_marks
 from .font_patching_mergeclasses import merge_anchor_classes
 from .font_patching_normalizeanchors import normalize_anchor_y
 from .font_patching_precomposed_anchors import patch_precomposed_anchors
 from .font_patching_stacking import patch_stacking_anchors
 from .font_patching_sortcoverage import sort_mark_to_base_coverage
-from .font_hinting import hint_new_glyphs
+from .font_hinting import fix_serif_hints, hint_new_glyphs
 from .font_naming import save_renamed
 from .font_source import get_source, open_original
 
@@ -219,8 +220,11 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset(), mar
     for line in add_draft_glyphs(ttfont, font_key):
         print(f"[{font_key}] {line}")
     # The counter of P and R (capital and small) in the semibold styles
-    for line in (line for stage in (round_counter_corners, trim_eogonek, comma_below_d, move_u_horn) for line in stage(ttfont, font_key)):
+    for line in (line for stage in (round_counter_corners, round_d_serifs, trim_eogonek, comma_below_d, move_u_horn) for line in stage(ttfont, font_key)):
         print(f"[{font_key}] {line}")
+    # Semibold italic small capitals H I K U Þ Ŋ at the slant of the others (slant.py)
+    if slanted := normalize_slant(ttfont, font_key):
+        print(f"[{font_key}] slant of the small capitals: {', '.join(slanted)}")
     # Dot outlines: U+0323 and the dot of ṃ take the precomposed letters' dot
     # (U+02D9), U+0324 the diaeresis of U+0308 / ṳ; italic ỵ's dot moves right.
     for line in patch_dot_outlines(ttfont, font_key):
@@ -457,7 +461,8 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset(), mar
     # 12. Hint the glyphs that have no hints: those the patch added
     #     or redrew. The others keep the release's hints.
     # ------------------------------------------------------------
-    ttfont, hinted = hint_new_glyphs(ttfont)
+    #     Semibold italic small-cap B P R: one hint for serif and bowl.
+    ttfont, hinted = hint_new_glyphs(ttfont, fix_serif_hints if font_key == "semibold_italic" else None)
     print(f"[{font_key}] hinted {len(hinted)} glyphs that had no hints")
 
     # ------------------------------------------------------------

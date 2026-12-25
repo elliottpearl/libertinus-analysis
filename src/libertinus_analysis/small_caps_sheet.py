@@ -58,7 +58,7 @@ def write_sheet():
         page,
         r"\section*{2. D of semibold italic}",
         note(r"It is 551 wide, as in italic, though its drawing is bolder, and stands 12 from its left edge where the other letters stand about 36: it touches the next letter or hyphen. "
-             r"Patch: 594 wide, moved 24 to the right; Ð Ď Đ too."),
+             r"Patch: 608 wide, moved 38 to the right, with the left serifs of P; Ð Ď Đ too."),
         words("ded ind-dat add-def cond dist indf mid.dd", 28, three, ("semibold_italic",)),
         r"\section*{3. Semibold styles: small capitals with the lowercase letters' kerning}",
         note(r"The small capitals share classes with other letters, so L T, L Y and T A have no kern, and a capital T V W Y is drawn over T V W X Y as over lowercase letters. "

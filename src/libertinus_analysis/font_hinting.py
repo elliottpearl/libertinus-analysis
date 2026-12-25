@@ -50,8 +50,68 @@ def unhinted_glyphs(path):
     return found
 
 
-def hint_new_glyphs(font):
-    """A copy of `font` with hints on the glyphs that have none, and their names."""
+# Semibold italic small-cap B P R and the letters built on R (2026-12-25). The bowl's top (467) is 5 above the serif's
+# (462) and the counter's top is level with the serif's underside (428), so the hinter gives the bowl a stem (428-467)
+# and the serif's top an edge hint of its own, and switches between them; in the release's B and R it switches back in
+# the middle of the serif, whose underside then follows the bowl: 0.4 of its thickness from 39 pixels per em. One stem
+# for both, as high as the serif, leaves nothing to switch; the bowl's top follows it, 5 higher.
+SERIF_GLYPHS = ("b.sc", "p.sc", "r.sc", "racute.sc", "rcaron.sc", "uni0157.sc")
+SERIF_TOP, BOWL_TOP = 462, 467
+
+
+def fix_serif_hints(font):
+    """Replace the bowl's stem hint and the serif's edge hint by one stem in SERIF_GLYPHS."""
+    font["CFF "].cff.desubroutinize()
+    strings = font["CFF "].cff.topDictIndex[0].CharStrings
+    for name in SERIF_GLYPHS:
+        strings[name].decompile()
+        program = strings[name].program
+        h = program.index("hstemhm")
+        first = program.index("hintmask")
+        head, vertical = program[:h], program[h + 1:first]
+        width, pairs = head[:len(head) % 2], head[len(head) % 2:]
+        stems, y = [], 0
+        for d, w in zip(pairs[::2], pairs[1::2]):
+            stems.append((y + d, w))
+            y += d + w
+        bowl = [i for i, (a, w) in enumerate(stems) if a + w == BOWL_TOP and w > 0]
+        edge = [i for i, (a, w) in enumerate(stems) if a == SERIF_TOP and w == -20]
+        if len(bowl) != 1 or len(edge) != 1:
+            raise ValueError(f"{name}: hints not as expected: {stems}")
+        b, e = bowl[0], edge[0]
+        count = len(stems) + len(vertical) // 2
+        stems[b] = (stems[b][0], SERIF_TOP - stems[b][0])
+        del stems[e]
+
+        def mask(old):
+            bits = [old[i // 8] >> (7 - i % 8) & 1 for i in range(count)]
+            bits[b] |= bits[e]
+            del bits[e]
+            bits += [0] * (-len(bits) % 8)
+            return bytes(sum(bit << (7 - k) for k, bit in enumerate(bits[i:i + 8])) for i in range(0, len(bits), 8))
+
+        new, y = list(width), 0
+        for a, w in stems:
+            new += [a - y, w]
+            y = a + w
+        out, last = [*new, "hstemhm", *vertical], None
+        rest = program[first:]
+        k = 0
+        while k < len(rest):
+            if rest[k] == "hintmask":
+                m = mask(rest[k + 1])
+                if m != last:
+                    out += ["hintmask", m]
+                last, k = m, k + 2
+            else:
+                out.append(rest[k])
+                k += 1
+        strings[name].program = out
+    return list(SERIF_GLYPHS)
+
+
+def hint_new_glyphs(font, fix=None):
+    """A copy of `font` with hints on the glyphs that have none, and their names; `fix` is run on the hinted font."""
     with tempfile.TemporaryDirectory() as tmp:
         plain, hinted = Path(tmp) / "plain.otf", Path(tmp) / "hinted.otf"
         font.save(plain)
@@ -59,6 +119,9 @@ def hint_new_glyphs(font):
         if glyphs:
             hint_file(plain, hinted, glyphs)
         # psautohint writes the CFF table without subroutines; put them back, as in the release.
-        result = cffsubr.subroutinize(TTFont(hinted if glyphs else plain, lazy=False), keep_glyph_names=True)
+        result = TTFont(hinted if glyphs else plain, lazy=False)
+        if fix is not None:
+            fix(result)
+        result = cffsubr.subroutinize(result, keep_glyph_names=True)
         result.ensureDecompiled()
         return result, glyphs

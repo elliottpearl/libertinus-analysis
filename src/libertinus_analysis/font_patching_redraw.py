@@ -446,6 +446,37 @@ def round_counter_corners(ttfont, font_key):
     return [f"counter corner rounded: {', '.join(done)}"]
 
 
+# Small-cap D of semibold italic (2026-12-25): its left serifs were italic's, with straight edges and corners; every
+# other small capital of the style has round, bracketed ones. It and Ð Đ Ď (ḑ is built from it in stage 9g) get p.sc's,
+# moved so that P's straight stem edge falls on D's, the upper one raised to D's top edge. Source coordinates; stage 2b
+# then moves the letter to where P stands.
+D_SERIFS = ("d.sc", "eth.sc", "dcroat.sc", "dcaron.sc")
+D_SERIF_DX, D_SERIF_DY = -38, 3
+D_BAR = ((132, 247), (78, 247), (70, 208), (123, 208))  # Ð Đ: the bar left of the stem
+
+
+def round_d_serifs(ttfont, font_key):
+    if font_key != "semibold_italic":
+        return []
+    glyphset = ttfont.getGlyphSet()
+    ends = lambda contour: [p[-1] if p else None for _, p in contour]
+    p = _split_contours(_recording(glyphset, "p.sc"))[0]
+    a, b = ends(p).index((270, 460)), ends(p).index((172, 0))
+    serifs = [(op, tuple((x + D_SERIF_DX, y + (D_SERIF_DY if y > 300 else 0)) for x, y in pts)) for op, pts in p[a + 1:b + 1]]
+    foot = next(i for i, (op, _) in enumerate(serifs) if op == "lineTo")  # down the stem
+    for name in D_SERIFS:
+        contours = _split_contours(_recording(glyphset, name))
+        k = next(k for k, c in enumerate(contours) if (103, 439) in ends(c))
+        old = contours[k]
+        i, j = ends(old).index((169, 0)), ends(old).index((227, 463))
+        bar = [("lineTo", (q,)) for q in D_BAR] if D_BAR[1] in ends(old) else []
+        start = serifs[-1][1][-1]
+        contours[k] = [("moveTo", (start,)), ("lineTo", ((169, 0),)), *old[i + 1:j + 1], ("lineTo", ((270 + D_SERIF_DX, 460 + D_SERIF_DY),)),
+                       *serifs[:foot], *bar, *serifs[foot:], ("closePath", ())]
+        _replace_outline(ttfont, name, [s for c in contours for s in c], ttfont["hmtx"][name][0])
+    return [f"left serifs as p.sc's: {', '.join(D_SERIFS)}"]
+
+
 # Ę in italic and semibold italic, small-cap Ę in semibold italic (2026-12-25): the ogonek's upper end stuck out at
 # the right of the lower arm. Its inner edge now ends at the corner of the plain letter.
 # {style: {glyph: (plain letter, old end of the inner edge, its new last control point and end)}}

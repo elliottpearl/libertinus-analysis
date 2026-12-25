@@ -2,13 +2,16 @@
 
 The report's "To do" section (`tex/libertinus-analysis.tex`) is the short list; this file holds the details. Keep the headings here in step with the items there.
 
-## Small capitals for accented letters (opened 2026-12-24)
+## Small capitals (opened 2026-12-24, closed 2026-12-25)
 
 Done: stage 9g (`font_patching_smallcapaccents.py`) and `small_cap_accents` in `libertinus_features.py`: 188 of the 189 missing letters, and their capitals under `c2sc`; `tex/small_cap_accents_test_sheet.pdf`. Model: `ANCHOR-HEURISTICS.md`, "Small capitals". ǯ is left (ʒ has no small capital; nor have ɔ ə ɛ).
-- [ ] Review the test sheet.
 - Decided 2026-12-24: ż is z + dot (the designer's dot was 52 higher in the semibold styles, 14 higher in regular, 28 lower in italic). The horns of ơ ư are the designer's capitals' horns, grafted into the outline.
 - Decided 2026-12-25: left as it is, possibly to fix later: the top of A. In the semibold styles the capital is round and the small capital notched; regular is notched and italic round in both (sheet, page 10).
-- [ ] **Next (2026-12-26): the top edge of P and R** (`tex/bowl_outlines_sheet.pdf`, 5 pages: D, P, R enlarged; black now, red proposed). The edge rises 7 units from a point over the stem to the bowl; D's rises 2. Proposal, provisionally approved 2026-12-25: one curve from the serif to the bowl in the small capitals P and R of the semibold styles, as the semibold capitals have (`_one_curve` in `bowl_outlines_sheet.py`); the bowl does not change. To do: review the sheet; decide whether regular's (and italic's) capitals P and R, which have the same 7 units, get it too; then add it to stage 2 for every accented form. The counter's corner (`COUNTER_CORNERS`) is settled.
+- Decided 2026-12-25: the top edge of P, R and B is left as the designer drew it, in every style (`tex/bowl_outlines_sheet.pdf`); neither lowered nor made one curve.
+- Done 2026-12-25: the left serifs of semibold italic small-cap D (and Ð Đ Ď Ḑ) are P's (stage 2, `round_d_serifs`; `tex/small_cap_d_test_sheet.pdf`).
+- Done 2026-12-25: the upper left serif of semibold italic small-cap B and R, squeezed on screen by a hinting fault of the release (stage 12, `fix_serif_hints`: one hint for serif and bowl). Confirmed on screen by the user.
+- **Slant of the small caps, outliers** (measured 2026-12-25 on the straight stems; O Q and the diagonal letters by the axis of the ink, against the roman). Norms: italic declared 12, capitals 11.0, small capitals 12.0; semibold italic declared 11.5, capitals 10.0, small capitals 12.0. Outliers, worst first: semibold italic small-cap H I K U Þ 10.2 (and their accented forms, Ĳ's I, the left stem of Ŋ; Ŋ's right stem 11.6); the right stem of semibold italic capital Ŋ 12.2 (left 9.9); italic capital J 9.5; italic small-cap Æ 13.0; semibold italic small-cap Æ Œ 11.1. T's left edge is 11.3, its right 12.0. C G S Z not measured reliably. Semibold italic small-cap stems: E F 101-104, R 107, B L P 110, D J T 117, I 118, H K U 123. Decided: semibold italic small-cap H I K U Þ Ŋ to 12 (stage 2, `slant.py`; `tex/slant_test_sheet.pdf`); Æ Œ in both styles left, and italic J, whose wavy stem has no clear slant.
+- Decided 2026-12-25: semibold italic capital Ŋ (left stem 9.9, right 12.2; the set leans 10) is left as the designer drew it (`tex/slant_test_sheet.pdf`, page 3).
 - Decided 2026-12-25: Ḑ ḑ have the comma in every style (stage 2, `comma_below_d`); the horn of italic and semibold italic Ư and its accented forms is nearer the stem (stage 2, `move_u_horn`).
 - Seen, left: regular has an `A.alt` with a flagged top, which no feature reaches.
 - Seen, left: in the semibold styles the designer's è é ê ò ó ô have the accent about 25-40 higher than ć ń ś.

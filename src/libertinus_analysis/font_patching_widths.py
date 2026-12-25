@@ -16,7 +16,8 @@ the anchor stages, because the italic anchor candidates use the advance width.
 5. Semibold italic Ĵ: its J had a flat serif, no crossbar and a deeper tail; rebuilt from the
    style's J with circumflex.cap where the patched font sets it on J (J_CIRCUMFLEX).
 6. Small capitals (SMALL_CAPS). Semibold italic D had italic's width, 551, around a bolder
-   drawing 12 from its left edge: 594, moved 24. E in the semibold styles had about 20 more
+   drawing 12 from its left edge: 608, moved 38, so that its stem stands where P's does (594 and 24
+   until its serifs were redrawn, 2026-12-25). E in the semibold styles had about 20 more
    space at its right than the other small capitals suggest (the comparison fonts, and the
    light styles): 20 less, and Æ Œ the same space at the right as E.
 """
@@ -49,7 +50,7 @@ _AE = ("ae.sc", "aeacute.sc", "uni01E3.sc")
 SMALL_CAPS = {
     "semibold": {**{n: (564, 544, 0) for n in _E}, **{n: (824, 810, 0) for n in _AE}, "oe.sc": (856, 819, 0)},
     "semibold_italic": {
-        **{n: (551, 594, 24) for n in ("d.sc", "eth.sc", "dcaron.sc")}, "dcroat.sc": (569, 594, 24),
+        **{n: (551, 608, 38) for n in ("d.sc", "eth.sc", "dcaron.sc")}, "dcroat.sc": (569, 608, 38),
         **{n: (539, 519, 0) for n in _E}, **{n: (824, 797, 0) for n in _AE}, "oe.sc": (856, 806, 0),
     },
 }

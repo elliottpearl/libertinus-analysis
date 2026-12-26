@@ -1,0 +1,145 @@
+# To do: archive
+
+Closed sections and decided items moved out of `TODO.md` (first on 2026-12-26), newest work first, with their text little changed, so "above" and "below" in a reference to another section may no longer hold. Nothing here is waiting to be done: what a section lists as "left" was left by decision or as minor, and what it calls pending is in `TODO.md`.
+
+# Closed sections
+
+## Decide the remaining letters of the dot lookup (stage 9b, started 2026-11-20, closed 2026-12-26)
+
+`data/dot_letters.py` lists the letters whose dot above / below is placed at the x-height / baseline reference (`ANCHOR-HEURISTICS.md` §3, "Dots"). Decided 2026-11-21 (`ANCHOR-MODEL-HISTORY.md`, "The dot lookup"): ȡ ɖ above and ʠ ƥ ỿ below added, a derived letter's inherited dot under MIN_GAP now pushed sideways like a model dot; excluded f ð ʄ ẜ ƀ ƙ ɓ ƥ ɮ above and ɉ ẜ ẝ below. Decided 2026-12-22: the open group below added (ø ȡ ȴ ȵ ȶ ȼ ɇ ɕ ɖ ɞ ɺ ɻ ʐ ʑ ʖ ⱥ ⱦ ⱨ ⱪ ⱬ), ʇ below and đ ħ ꝥ above excluded; the sheet's open group is empty (`tex/dot_lookup_test_sheet.pdf`, `run_dot_lookup_sheet.py`). Nothing is open.
+- Decided 2026-12-26: U+0329 is left out of the dot lookup (`LINE_BELOW` off), with the other below marks; reasons and gaps in `ANCHOR-MODEL-HISTORY.md`, "The dot lookup".
+
+## Write instructions for using CGJ (closed 2026-12-26)
+
+Done: the report's sections "Combining grapheme joiner" (what CGJ does, where it goes, "When to use CGJ") and "When to use CGJ with two marks". Two statements of the old entry no longer hold in the patched fonts: ì + tilde below does not bring back the dot of i (dot removal, 2026-11-27), and a precomposed letter before CGJ has a below anchor (stage 9).
+
+## Dot removal (closed 2026-12-25)
+
+Dot removal is done (2026-11-27, `ccmp_dotless`, `font_patching_dotless.py`; report, "Dot removal"). Nothing is open.
+- [x] **The above-right marks remove the dot** (decided 2026-12-25: `ccmp` left as it is). U+0315, U+031A and U+0358 (class 232) stay in `@accents`, as in the original fonts, Gentium Plus, Junicode and Brill; Unicode's Soft_Dotted rule (class 230 only) and Noto Serif keep the dot (STIX Two under U+0315). None of them has a use on i or j: U+0315 marks glottalized consonants, U+031A an unreleased stop, and U+0358 goes only on o, for Taiwanese. With no meaning at stake, removing the dot is tolerable.
+
+Decided, recorded for reference:
+- x above U+033D and turned tilde U+034B remove the dot (2026-11-27); the original fonts did not.
+- Left with the dot on purpose: overline U+0305 and double overline U+033F (set above the dot, not in its place); the double marks U+035D U+035E U+0360 U+0361 (class 234, spanning two letters; Unicode's rule covers class 230 only); U+0342 and U+0483 (not used on Latin i); the modifier letters ʲ ⁱ ᵢ. These marks clear the dot by 55–122 units in every style. Most comparison fonts remove it under the overline (Gentium Plus, Noto, Junicode, STIX Two) and under the double marks (Gentium Plus, Noto, Junicode, Brill), so this is a choice, not a fix.
+- Closed as a misunderstanding: "a base + mark doublet or triplet should be turned into the precomposed letter by GSUB". The shaper does that, not GSUB: HarfBuzz reorders the marks canonically and composes the base with as many marks as Unicode composition allows, wherever the font has the precomposed glyph, before GSUB runs. Two above marks in the other order are not canonically equivalent and are not meant to compose (u + ̀ + ̈ is not ǜ).
+
+## Small capitals (opened 2026-12-24, closed 2026-12-25)
+
+Done: stage 9g (`font_patching_smallcapaccents.py`) and `small_cap_accents` in `libertinus_features.py`: 188 of the 189 missing letters, and their capitals under `c2sc`; `tex/small_cap_accents_test_sheet.pdf`. Model: `ANCHOR-HEURISTICS.md`, "Small capitals". ǯ is left (ʒ has no small capital; nor have ɔ ə ɛ).
+- Decided 2026-12-24: ż is z + dot (the designer's dot was 52 higher in the semibold styles, 14 higher in regular, 28 lower in italic). The horns of ơ ư are the designer's capitals' horns, grafted into the outline.
+- Decided 2026-12-25: left as it is, possibly to fix later: the top of A. In the semibold styles the capital is round and the small capital notched; regular is notched and italic round in both (sheet, page 10).
+- Decided 2026-12-25: the top edge of P, R and B is left as the designer drew it, in every style (`tex/bowl_outlines_sheet.pdf`); neither lowered nor made one curve.
+- Done 2026-12-25: the left serifs of semibold italic small-cap D (and Ð Đ Ď Ḑ) are P's (stage 2, `round_d_serifs`; `tex/small_cap_d_test_sheet.pdf`).
+- Done 2026-12-25: the upper left serif of semibold italic small-cap B and R, squeezed on screen by a hinting fault of the release (stage 12, `fix_serif_hints`: one hint for serif and bowl). Confirmed on screen by the user.
+- **Slant of the small caps, outliers** (measured 2026-12-25 on the straight stems; O Q and the diagonal letters by the axis of the ink, against the roman). Norms: italic declared 12, capitals 11.0, small capitals 12.0; semibold italic declared 11.5, capitals 10.0, small capitals 12.0. Outliers, worst first: semibold italic small-cap H I K U Þ 10.2 (and their accented forms, Ĳ's I, the left stem of Ŋ; Ŋ's right stem 11.6); the right stem of semibold italic capital Ŋ 12.2 (left 9.9); italic capital J 9.5; italic small-cap Æ 13.0; semibold italic small-cap Æ Œ 11.1. T's left edge is 11.3, its right 12.0. C G S Z not measured reliably. Semibold italic small-cap stems: E F 101-104, R 107, B L P 110, D J T 117, I 118, H K U 123. Decided: semibold italic small-cap H I K U Þ Ŋ to 12 (stage 2, `slant.py`; `tex/slant_test_sheet.pdf`); Æ Œ in both styles left, and italic J, whose wavy stem has no clear slant.
+- Decided 2026-12-25: semibold italic capital Ŋ (left stem 9.9, right 12.2; the set leans 10) is left as the designer drew it (`tex/slant_test_sheet.pdf`, page 3).
+- Decided 2026-12-25: Ḑ ḑ have the comma in every style (stage 2, `comma_below_d`); the horn of italic and semibold italic Ư and its accented forms is nearer the stem (stage 2, `move_u_horn`).
+- Seen, left: regular has an `A.alt` with a flagged top, which no feature reaches.
+- Seen, left: in the semibold styles the designer's è é ê ò ó ô have the accent about 25-40 higher than ć ń ś.
+
+## Small-cap kerning (opened and closed 2026-12-24)
+
+Done: stage 9f (`font_patching_smallcaps.py`), the widths of D E Æ Œ in stage 2b, the bowl of P in stage 2; `tex/small_caps_test_sheet.pdf`. Left: Ą Ę before J touch (rare).
+
+## Kerning (opened and closed 2026-12-24)
+
+Done: stages 2b (`font_patching_widths.py`) and 9e (`font_patching_kerning.py`), described in `CLAUDE.md`; `tex/kerning_test_sheet.pdf`, `tex/spacing_test_sheet.pdf`, `tex/odd_letters_test_sheet.pdf`. Left as they are, by decision or as minor:
+- Greek and Cyrillic kerning (decided: left for now).
+- J is not spread before any capital; T T is +55 in regular and italic, +24 in the semibold styles.
+- A wide mark on a lowercase letter before a capital can touch it (italic ḛ̃V; à̤A), rare.
+- Letters without a decomposition that the designer did not class (ɓ ɗ ƙ …) have no kerning.
+- The ink of g f touches in the italic styles, of g j in all but regular.
+- Widths of ď ľ ť Ľ and the horn letters, which need their own.
+- An italic letter beside an upright bracket: kerning does not cross fonts. `\textit` adds the italic correction after it (ʃ] then has a gap of 33), but nothing before: upright [ and italic ʃ overlap by 68, so write `[\kern.1em\textit{ʃ}]` or set the brackets in italic.
+
+# Closed items of sections still open in `TODO.md`
+
+## Check the curated anchors in all styles
+
+The example that opened the section, regular p below at (120, −319) under the stem and the other styles not, was settled on 2026-11-18: p takes the candidate in every style.
+
+Semibold italic designer anchors far from the candidate:
+
+- Above: Decided on the far-anchor test sheet (2026-11-18, `tex/far_anchor_test_sheet.pdf`): R and q kept, Q and y take the candidate (Q's is O's anchor). Since then stage 7c (2026-12-17) sets q and c (+39) by the rounded letter rule and Q by the peak rule.
+- Below: decided 2026-11-18: r kept, t and p take the candidate, Ƣ ƣ curated (as in all styles). Since then: Æ (+123) under the stroke shared by A and E (2026-12-25), q (+115) curated on its stem (2026-11-18), j (−60) at the counter apex (2026-12-22), C (55 off) and d (−47) by stage 7c (2026-12-17), A (−41) the candidate.
+- p and q below (decided 2026-11-18; on 2026-11-20 the dot below of p and q moved to the dot lookup, at the baseline, see "The dot lookup"): p takes the candidate in every style; q is on the stem's axis at the descender in every style (curated). A baseline anchor beside the descender (as in Gentium Plus and Charis SIL) was rejected: the bridge, tilde and macron below overlap the descender unless the anchor is pushed to the bowl's outer edge.
+- Both italic styles, "the above-anchor of f is still the candidate and the below-anchor of j the designer's; check by eye": both are curated at the counter apex, f on 2026-12-03, j on 2026-12-22 (`ANCHOR-MODEL-HISTORY.md`, "Semibold italic").
+- Regular f below 136: on the stem's midline, decided 2026-12-03.
+- Regular d below (235, −110), against the designer's 221; semibold e above (249, 645), against the candidate's 232. Both settled by the rounded letter rule (stage 7c, 2026-12-17).
+
+## Left angle above U+031A (class 3): the corner rule
+
+Done 2026-12-23: the corner rule (stage 7d, `font_patching_corneranchors.py`; `ANCHOR-HEURISTICS.md`, "Top-right corner") gives the lowercase stops a corner anchor in all four styles, with regular's placement (foot on the x-height, ink 100 from the letter's); semibold has a corner class (5); semibold italic's mark anchor is curated (−279, 692).
+- [x] `tex/above_right_test_sheet.pdf` (`run_above_right_sheet.py`): approved 2026-12-24 (U+0315 on the consonants, U+031A on the stops, the space before the next character, U+0358 on O o).
+- [x] U+0315 on capitals (T̕ K̕ Č̕ …): the lowercase rule, in the patch since 2026-12-24 (`tex/comma_capitals_test_sheet.pdf`).
+- [x] Semibold marks (stage 3b, 2026-12-24, `tex/semibold_marks_test_sheet.pdf`): commas U+0312–U+0315 U+0326 at 1.21 × the light style's ink, U+031A redrawn from the light style at 1.12 × its stroke.
+
+## Mark-to-mark positioning: two above marks (2026-11-18 to 2026-12-24)
+
+Add stacking for the common above-marks in all four styles: ring, dieresis, macron, acute, grave, circumflex, caron, tilde, breve. The designer's stacked precomposed glyphs (ḕ, ṏ, ẫ, …) could supply the mark-to-mark anchors, as the precomposed capitals do for stage 4.
+
+The use case: a user types a letter and two above marks in a chosen order and wants them stacked as typed. Two paths: (1) HarfBuzz composes the letter and the first mark where a precomposed letter exists (a + U+0308 → ä), so the second mark attaches to a precomposed letter, by mark-to-base: it needs an above anchor at stacking height (regular ä ö ü and italic ā have one; italic and semibold ä ö ü do not, and the PDF scans found italic ö̀ and ä̀ crashing into the dots); (2) with CGJ, or a letter with no precomposed form (ŋ̈̀, ɛ̃́), the first mark stays a glyph and the second needs mark-to-mark, which the fonts barely have (regular: grave and breve as first marks; semibold italic: none). Where the whole triplet has a precomposed form (u + ̈ + ̀ → ǜ), normalization takes it and the designer's glyph decides; CGJ after the letter avoids that.
+
+Started 2026-11-18: test sheet `tex/stack_test_sheet.pdf` (`run_stack_sheet.py`, `stack_drafts.py`): the two paths in original and patched fonts and in draft fonts with two candidate stacking clearances. The clearance was settled by stages 9a and 9d (`ANCHOR-MODEL-HISTORY.md`, "Open decisions").
+
+Path (1): done 2026-12-24 for lowercase letters and capitals (stage 9a, `font_patching_stacking.py`; `ANCHOR-HEURISTICS.md`, "A second above mark"; `tex/stacking_anchors_sheet.pdf`). Left out: Ľ, letters with an ascender (ď ĥ ḱ), letters with two above marks. On lowercase a double acute, breve, hook or double grave as the second mark is tight (medians 6–21; the double acute touches in semibold á, ẃ …).
+
+Path (2): done 2026-12-24 (stage 9d, `font_patching_marktomark.py`; `ANCHOR-HEURISTICS.md`, "A second above mark on a first mark"; `tex/tilde_stacks_test_sheet.pdf`). Not covered: two below marks (d̪̥).
+
+- [x] Kerning stops at a separate mark: done 2026-12-24 (stage 9e; "Kerning").
+
+## SFD sources: dots, below and in ỵ
+
+Fixed in the patch, not in the SFDs (stage 2, `font_patching_dotoutlines.py`, 2026-11-21; `ANCHOR-MODEL-HISTORY.md`, "Dot outlines"):
+- The precomposed dot-below letters reference the dot above, moved below the letter (`uni0307` in regular and semibold, the spacing `dotaccent` in italic and semibold italic). The exceptions are ṃ (and regular ṇ), which reference the combining dot below `dotbelowcomb`, of another size: regular 100 against 108, italic 98 against 110, semibold 124 against 109, semibold italic 120 against 122. The patch gives U+0323 and ṃ's dot the outline of U+02D9, so composed and precomposed dots below now match in size and shape.
+- The diaeresis below U+0324 is two `dotbelowcomb` 198 apart in every style, but the precomposed ṳ is built from a diaeresis (`uni0308`, or the spacing `dieresis` in italic), with smaller dots. The patch gives U+0324 the outline of U+0308.
+- The dot of ỵ in the italics kept the roman offset from ạ's dot, leaving a gap of 14 to the italic tail. The patch moves it right (italic +52, semibold italic +12).
+
+## SFD sources: combining commas
+
+- Done 2026-12-24 (stage 3b) for U+0312–U+0315 and U+0326. In the designer's semibold and semibold italic the combining commas are drawn at the lighter style's weight. U+0312–U+0315 have 0.98 to 1.05 times the ink of regular's (or italic's), and semibold's comma below U+0326 has 0.91, where the designer's own semibold comma and quotes have 1.21 to 1.27.
+- Of the options, the first was taken: embolden the combining commas (stage 3b), not derive them from the style's own comma.
+
+## SFD sources: errors already fixed in the patch (stages 2 and 3)
+
+- italic ɍ (U+024D): a stray reference to Ĳ and to two acutes
+- semibold ɭ (U+026D): a regular-weight stem
+- semibold U+0358–U+0363: copies of the capital accents
+- U+0323, U+0324, ṃ: dots unlike the precomposed letters' dots; italic and semibold italic ỵ: the dot's position
+- the rings of semibold and semibold italic: no heavier than the light style's
+
+## Missing glyphs: phase 1, and the approved drafts of phase 2
+
+- **Drafts in the patch** (stage 2, `data/draft_glyphs/`, approved 2026-11-14):
+  - italic (16): Ʌ Ɇ Ɉ Ɋ ɋ Ɍ Ɏ ɏ Ỻ ỻ Ɱ Ɐ ꝥ ꞓ ꭒ Ⅎ;
+  - semibold (17): the same without Ɉ, plus ẜ ẝ;
+  - semibold italic (18): the same plus Ɉ ẜ ẝ.
+- **Revised designer glyphs** (stage 2): semibold ɭ; ʅ (all styles); italic ɍ; U+E27F ɿ with descender; U+034F CGJ.
+  - The sheet also carries revisions that are not in the patch: regular ɋ and Ɋ (U+F630, U+F631), semibold Ɉ (U+F632), italic ẝ (U+F633).
+- **Marks** (stage 3): about 45 in semibold, 63 in semibold italic, from U+0332–036F; semibold U+0358–0363 replaced.
+- **Ʉ** (approved 2026-11-14): U with the style's own U+0336 across both stems, placed as in regular's Ʉ; the recipe reproduces regular's at 0.2% mismatch.
+  - It is in `BASE_LATIN`, `BASE_CAP`, `@capitals` (all four styles) and `data/derived_letters.py` (from U, above and below).
+  - It inherits U's anchors in every style. Regular's own Ʉ had no anchors before.
+- **Phase 2 drafts of 2026-11-14.** None of these is in Langscitinus.
+  - ꭤ (all four styles), approved: ɑ flipped top to bottom in de-slanted coordinates (`flipped()`). Gentium's ꭤ is its ɑ flipped (0.1% mismatch; rotated: 74%). In `BASE_LATIN`; stage 6 gives it the candidate (x-height).
+  - ⱻ (all four styles), approved: `e.sc` turned (`turned()`). In `BASE_LATIN`; stage 6 gives it the candidate (small-capital height).
+  - ˪ ˫ ˯–˸ (12, semibold and semibold italic), approved; ˹–˿ (7) pending. The lighter style's outline, pushed outward as stage 3 pushes the above marks it copies (`draft_modifier()`).
+    - ˹–˿ wait for the decision below ("Slant of the geometric modifiers in the italics").
+  - ꭤ in the semibold styles inherits the fat foot serif of the designer's ɑ (see "Fat serifs in semibold ɑ ɒ ʊ ʠ" below).
+    - The designer's own semibold modifiers have 1.0–1.25 times the ink of the lighter style's; this gives about 1.12.
+    - `copied()`, which pushes out by the stems' difference, gave 1.7–2.9 times, so it is not used.
+- The sheet's "All drafts in context" now lists, under "revised:", the designer's glyphs revised because of problems found while drafting: regular ɋ Ɋ, italic ẝ, semibold Ɉ. These revisions are only in the draft fonts (PUA U+F630–F633), not in the patch.
+- ỿ was drawn by hand, approved and put in the patch on 2026-12-26 (`y_loop_sheet.py`, `tex/y_loop_test_sheet.pdf`): each style's own y with a loop of few points, regular's teardrop counter with its tip on the descender's left edge, heaviest at the left. Splicing regular's loop and sweeping a nib of fixed angle (2026-11-14) had both failed. Ỿ is still to be drawn, in the same way.
+
+## Capital J forms in the italics
+
+Found 2026-11-15, in the review of the report's "Precomposed characters" section: stage 9 cannot fit Ĵ to J in the italics (italic 65%, semibold italic 64%). In both italics, J (U+004A) has a tilde-like flag at the top and a short crossbar on the stem. `J.alt` has a flat top serif, and so does the J of the ligature Ĳ (U+0132, also `I_J` and `IJacute`).
+
+| | J | Ĵ | Ɉ (draft) | Ĳ |
+|---|---|---|---|---|
+| italic | flag, tail to −200 | flag, J moved 47 left, tail only to −166 | flag (J's) | flat (`J.alt`) |
+| semibold italic | flag, tail to −164 | **flat**: Ĳ's J, tail to −196, no crossbar | flag (J's) | flat |
+
+- Ɉ already follows J: the draft keeps J's flag, and the candidate made from Ĳ's J was rejected (`missing_glyphs.py`, `draft_J_bar`).
+- Italic Ĵ: done 2026-12-24 (stage 2b, rebuilt from J; it inherits J's below anchor). Semibold italic Ĵ: done the same day (stage 2b, J with `circumflex.cap`; `tex/odd_letters_test_sheet.pdf`). The table shows the released fonts.
+- Leave Ĳ as it is: a ligature, with its own J.

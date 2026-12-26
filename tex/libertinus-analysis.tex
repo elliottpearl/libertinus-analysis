@@ -142,9 +142,13 @@
 
 Details are in \verb|TODO.md| in the repository.
 \begin{itemize}
-	\item Check the curated anchors in all styles, especially A--Z and a--z; see \verb|curated_latin_test_sheet.pdf|.
+	\item Redraw the precomposed letters {\LibertinusSerifPatch ḱ ǩ ȟ ḧ}, and regular {\LibertinusSerifPatch ĥ}, with the accent above the ascender; to be reviewed first, see \verb|precomposed_redraw_sheet.pdf|.
+	\item Left angle above (U+031A): review \verb|corner_test_sheet.pdf|, and decide whether the corner rule covers more than the lowercase stops.
+	\item Revise the heuristic anchors of letters with a hook, tail or stroke so that they clear the mark zone, not the extreme point;\newline see \verb|hook_clearance_test_sheet.pdf| and \verb|hooked_letters_test_sheet.pdf|.
+	\item Check the curated anchors in all styles, especially A--Z and a--z; see \verb|curated_latin_test_sheet.pdf| and \verb|anchor_grid_test_sheet.pdf|.
 	\item Audit the above anchors of the vowels against their precomposed glyphs.
-	\item Revise the heuristic anchors of letters with a hook, tail or stroke so that they clear the mark zone, not the extreme point.
+	\item Take over or reject the changes made in Langscitinus: tone letters, contour tone marks, a few other characters, anchors and kerning.
+	\item Check the consistency of the shear of the italic marks.
 \end{itemize}
 Long term:
 \begin{itemize}
@@ -152,13 +156,16 @@ Long term:
 	\item Audit the SFD sources for consistent component references:
 	\begin{itemize}
 		\item copies that could be references;
-		\item consistency of dots, rings, commas and horns.
+		\item consistency of dots, scaled accents, rings, commas and horns.
 	\end{itemize}
 	\item Fix errors in the Libertinus SFD sources in the patch, whether or not they concern anchors: stray points, specks, doubled parts.
 	\item Add missing glyphs, phase 2: coverage as broad as Langscitinus, toward Gentium Plus; see \verb|missing_glyphs_test_sheet.pdf|.
-	\item Revise the fat slab serifs of semibold and semibold italic ɑ ɒ ʊ ʠ, then redraft {\LibertinusSerifPatch ꭤ}.
-	\item Decide whether the geometric modifiers (˹ ˺ ˻ ˼ ˽ ˾ ˿, …) are upright in the italics.
-	\item Decide the drafts of the modifier letters ᵜ ᵝ ᵞ ᵟ in italic, semibold and semibold italic: the style's own β γ δ reduced, or regular's modifiers slanted or emboldened;\newline see \verb|missing_glyphs_test_sheet.pdf|.
+	\begin{itemize}
+		\item Decide whether the geometric modifiers (˹ ˺ ˻ ˼ ˽ ˾ ˿, …) are upright in the italics.
+		\item Decide the drafts of the modifier letters ᵜ ᵝ ᵞ ᵟ in italic, semibold and semibold italic: the style's own β γ δ reduced, or regular's modifiers slanted or emboldened.
+		\item Revise the fat slab serifs of semibold and semibold italic ɑ ɒ ʊ ʠ, then redraft {\LibertinusSerifPatch ꭤ}.
+		\item Take the drafted revisions of regular ɋ Ɋ, semibold Ɉ and italic ẝ into the patch, or drop them.
+	\end{itemize}
 \end{itemize}
 
 

@@ -919,49 +919,57 @@ Libertinus even has a custom glyph for a small capital L with a caron, and it is
 
 Here are all precomposed characters with a cedilla.
 
-\begin{tabular}{ll}
+\begin{tabular}{llll}
 %c
 \verb|\char"00C7| \ribbiline{\char"00C7} & 
-\verb|\char"00E7| \ribbiline{\char"00E7} \\
-%c acute
-\verb|\char"1E08| \ribbiline{\char"1E08} &
-\verb|\char"1E08| \ribbiline{\char"1E09} \\
+\verb|\char"00E7| \ribbiline{\char"00E7} &
 %d
 \verb|\char"1E10| \ribbiline{\char"1E10} &
 \verb|\char"1E11| \ribbiline{\char"1E11} \\
-%e
-\verb|\char"0228| \ribbiline{\char"0228} &
-\verb|\char"0229| \ribbiline{\char"0229} \\
-%e breve
-\verb|\char"1E1C| \ribbiline{\char"1E1C} &
-\verb|\char"1E1D| \ribbiline{\char"1E1D} \\
+
+%c acute
+\verb|\char"1E08| \ribbiline{\char"1E08} &
+\verb|\char"1E08| \ribbiline{\char"1E09} &
 %g
 \verb|\char"0122| \ribbiline{\char"0122} &
 \verb|\char"0123| \ribbiline{\char"0123} \\
-%h
-\verb|\char"1E28| \ribbiline{\char"1E28} &
-\verb|\char"1E29| \ribbiline{\char"1E29} \\
+
+%e
+\verb|\char"0228| \ribbiline{\char"0228} &
+\verb|\char"0229| \ribbiline{\char"0229} &
 %k
 \verb|\char"0136| \ribbiline{\char"0136} &
 \verb|\char"0137| \ribbiline{\char"0137} \\
+
+%e breve
+\verb|\char"1E1C| \ribbiline{\char"1E1C} &
+\verb|\char"1E1D| \ribbiline{\char"1E1D} &
 %l
 \verb|\char"013B| \ribbiline{\char"013B} &
 \verb|\char"013C| \ribbiline{\char"013C} \\
+
+%h
+\verb|\char"1E28| \ribbiline{\char"1E28} &
+\verb|\char"1E29| \ribbiline{\char"1E29} &
 %n
 \verb|\char"0145| \ribbiline{\char"0145} &
 \verb|\char"0146| \ribbiline{\char"0146} \\
+
+%s
+\verb|\char"015E| \ribbiline{\char"015E} &
+\verb|\char"015F| \ribbiline{\char"015F} &
 %r
 \verb|\char"0156| \ribbiline{\char"0156} &
 \verb|\char"0157| \ribbiline{\char"0157} \\
-%s
-\verb|\char"015E| \ribbiline{\char"015E} &
-\verb|\char"015F| \ribbiline{\char"015F} \\
+
 %t
 \verb|\char"0162| \ribbiline{\char"0162} &
-\verb|\char"0163| \ribbiline{\char"0163} \\
+\verb|\char"0163| \ribbiline{\char"0163} & 
+&
+\\
 \end{tabular}
 
-These characters  -- 
+These characters -- 
 % G K L N R
 \char"0122\ \char"0123\
 \char"0136\ \char"0137\
@@ -969,47 +977,33 @@ These characters  --
 \char"0145\ \char"0146\
 \char"0156\ \char"0157\
 -- 
-use the Latvian \textit{komatiņš}
-which is proper for Latvian orthography, but the result of a historical mistake in Unicode naming.
+use the Latvian \textit{komatiņš} which looks comma-like. 
+This is proper for Latvian orthography (even the mark above the g). 
+But it is a known historical mistake in Unicode for these characters to be formally named 
+e.g. Latin capital letter G with cedilla.
 
-The Unicode characters of D and d with cedilla exist for scholarly and historical reasons, not Latvian orthography.
-They are used in Livonian, where the mark is comma-style as in Latvian.
-Despite their names, the Unicode names list says that they should normally be displayed with a comma below.
-Some fonts have a hook-style cedilla instead (Noto Serif).
-Libertinus designs them inconsistently: comma-style in regular and italic, and hook-style in (semi)bold and (semi)bold italic.
-The patched fonts have the comma in every style.
+U+1E10 and U+1E11 are used in Livonian, where the mark is comma-like as in Latvian.
+Libertinus is inconsistent: comma-like in regular and italic, 
+but hook-like in semibold and semibold italic
+The patched fonts are comma-like in every style.
+
+Original \ribbiline{\char"1E10\ \char"1E11}
+
+Patched {\LibertinusSerifPatch\ribbiline{\char"1E10\ \char"1E11}}
 
 The other characters -- c, e, h, s, t -- with a cedilla should definitely be hook-like, and they are so in Libertinus.
 
-Somewhat mysteriously, if the LaTeX source tries to combine any of these letters -- c, d, e, g, h, k, l, n, r, s, t -- 
-with the combining cedilla, U+0327, then the precomposed character is produced. 
+By normalization, if the LaTeX source tries to combine any of these letters -- c, d, e, g, h, k, l, n, r, s, t -- 
+with the combining cedilla, U+0327, then the precomposed character is produced, 
+and that character will be comma-like or comma-like, e.g.  
 
 \verb|c\char"0327| \ribbiline{c\char"0327}
 
-\verb|d\char"0327| \ribbiline{d\char"0327}
-
-\verb|e\char"0327| \ribbiline{e\char"0327}
-
 \verb|g\char"0327| \ribbiline{g\char"0327}
 
-\verb|h\char"0327| \ribbiline{h\char"0327}
-
-\verb|k\char"0327| \ribbiline{k\char"0327}
-
-\verb|l\char"0327| \ribbiline{l\char"0327}
-
-\verb|n\char"0327| \ribbiline{n\char"0327}
-
-\verb|r\char"0327| \ribbiline{r\char"0327}
-
-\verb|s\char"0327| \ribbiline{s\char"0327}
-
-\verb|t\char"0327| \ribbiline{t\char"0327}
-
-This behavior does not make sense for the Latvian \textit{komatiņš} bases -- g, k, l, n, r  -- 
-because any person trying to produce Latvian g with \textit{komatiņš} would not try \verb|g\char"0327| or \verb|\c{g}|.
-
-This behavior is tolerable for the other bases --  c, d, e, h, s, t.
+This behavior does not make sense for the Livonian d and Latvian \textit{komatiņš} bases -- g, k, l, n, r  -- 
+because any person trying to produce Latvian g with \textit{komatiņš} would simply enter the 
+Unicode character itself in the LaTeX source, not try \verb|g\char"0327| g\char"0327\ or \verb|\c{g}| \c{g}.
 
 \subsubsection*{Greek koronis U+0343}
 

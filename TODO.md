@@ -96,17 +96,9 @@ Alternatives measured on 2026-11-11 with every IPA mark:
 
 Test sheet opened 2026-12-17 (`tex/hook_clearance_test_sheet.pdf`) for the above anchors of hooks that rise above the x-height, with o's clearance as the target: ʠ and ɠ can come down from the ascender reference to about 805–833; ƥ ƭ stay there (the hook stands over the axis); ʛ collides now (needs 693–725); ƈ ƴ ɚ ɝ are mostly over-cleared; ẚ's ring is in the zone in regular and semibold. For ɚ and ƈ a proposal with Y at the reference (a few units' tighter gap tolerated): `tex/hooked_letters_test_sheet.pdf` (ɚ the metric candidate without its hook; ƈ c's halfway rule on its hookless outline, since italic ƈ is slanted roman ƈ, not italic c).
 
-## Write instructions for using CGJ
+## Write instructions for using CGJ (closed 2026-12-26)
 
-These are general instructions for using CGJ U+034F to block unwanted normalization. A below-mark typed after a precomposed letter that already has an above-mark is reordered and recomposed by normalization:
-- ì + tilde below becomes ḭ + grave, which brings back the dot of i;
-- Ǻ + dot below becomes Ạ + ring + acute.
-
-(The ì case no longer brings back the dot: since 2026-11-27, ccmp's dot removal also covers ḭ, ị, į, which take their dotless forms before an above mark.)
-
-There are 130 such cases among the precomposed letters. It is a decomposition problem, to be avoided with a CGJ (or a dotless base) whether or not the font has mark-to-mark positioning. The report's sections "Lowercase i with tilde below and grave above, in italic and semibold italic" and following explore it, and "Floating tones" uses CGJ for a similar reason.
-
-The instructions should say when CGJ is needed, where it goes, and its cost: a precomposed glyph before CGJ has no below-anchor, so the below-mark falls back to a default position.
+Done: the report's sections "Combining grapheme joiner" (what CGJ does, where it goes, "When to use CGJ") and "When to use CGJ with two marks". Two statements of the old entry no longer hold in the patched fonts: ì + tilde below does not bring back the dot of i (dot removal, 2026-11-27), and a precomposed letter before CGJ has a below anchor (stage 9).
 
 ## Dot removal (closed 2026-12-25)
 

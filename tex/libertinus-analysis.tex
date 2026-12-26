@@ -648,7 +648,7 @@ By normalization, \verb|a\char"0301| produces a\char"0301, the precomposed glyph
 With the CGJ, \verb|a\cgj\char"0301| produces a\cgj\char"0301, the glyph of the letter a and the glyph of the combining acute, 
 shaped according to the anchors of a and U+0301. 
 I picked a base and a combining mark whose anchors have surely been defined; 
-otherwise HarfBuzz shaping has a fallback algorthim when anchors are missing.
+otherwise HarfBuzz shaping has a fallback algorithm when anchors are missing.
 For illustrative purposes of anchors, this document sometimes writes e.g. \verb|a\cgj\char"0301| 
 to show the shaping by anchoring instead of the precomposed glyph.
 
@@ -656,24 +656,24 @@ By normalization, (precomposed) characters and combining marks are canonically r
 sometimes in ways that produce unexpected results.
 Use the CGJ to produce exactly the shaping by anchoring or (precomposed) glyphs that you want, 
 possibly to break precomposed glyphs or force anchoring.
-For example, 
-U+00EC (\char"00EC) is i with grave above (precomposed), 
-U+0330 is combining tilde below, U+0300 is combining grave above, 
-and U+1E2D (\char"1E2D) is i with tilde below (precomposed). 
-If you try to start with i with grave above (precomposed), \char"00EC, and then tilde below (combining), \verb|\char"00EC\char"0330|, 
-normalization and canonical reordering puts the below mark first and precomposes it with the i to produce the same output as 
-i with tilde below (precomposed), \char"1E2D, and then grave above (combining), \verb|\char"1E2D\char"0300|, \char"1E2D\char"0300, 
-which is undesirable because the combining grave collides with the dot of i with tilde below.
-But you have many options with CGJ.
+Two examples, in the patched fonts:
+\begin{itemize}
+	\item \textbf{Å with dot below.}
+	\verb|\char"00C5\char"0323| starts with Å (precomposed), but the below mark is reordered before the ring and composes with the A, 
+	so the result is Ạ (precomposed) with a combining ring: {\LibertinusSerifPatch\char"00C5\char"0323}.
+	The ring of the precomposed Å is lost, and the combining ring sits 34 to 51 units higher.
+	Å with macron below, {\LibertinusSerifPatch\char"00C5\char"0331}, keeps its ring, because there is no precomposed A with macron below.
+	With the CGJ, \verb|\char"00C5\cgj\char"0323| keeps Å and attaches the dot by the anchor of Å: {\LibertinusSerifPatch\char"00C5\cgj\char"0323}.
+	\item \textbf{ü with acute.}
+	\verb|\char"00FC\char"0301| composes to ǘ (U+01D8), in which the designer set the acute low, between the dots: {\LibertinusSerifPatch\char"00FC\char"0301}.
+	With the CGJ, \verb|\char"00FC\cgj\char"0301| stacks the acute above the dots: {\LibertinusSerifPatch\char"00FC\cgj\char"0301}.
+\end{itemize}
 
-\verb|\char"00EC\cgj\char"0330| produces \char"00EC\cgj\char"0330, which is i with grave above (precomposed) with combining tilde below, shaped according to the anchors of U+00EC (which may not defined properly)
-and U+0300.
+The place of the CGJ matters. 
+After a precomposed letter, as in these examples, it keeps that letter, and only the marks after the CGJ are placed by anchors.
+After the plain letter, \verb|u\cgj\char"0308\char"0301|, it prevents every precomposed glyph, and all the marks are placed by anchors.
 
-Starting with dotless i, U+0131 (\char"0131), 
-\verb|\char"0131\cgj\char"0330\char"0300| produces \char"0131\cgj\char"0330\char"0300, which is the dotless i with tilde below and grave above, 
-shaped by the respective anchors of dotless i and the marks.
-
-The patched fonts have a different recommendation for a base with a below mark and an above mark; 
+For a base with a below mark and an above mark, 
 see \secref{sec:vowels-two-marks}.
 
 \subsection*{When to use CGJ}
@@ -683,7 +683,23 @@ see \secref{sec:vowels-two-marks}.
 	Volume 530 writes them with a spacing ‶ (U+2036) instead, e.g.\ \emph{-kȅ‶} (p.~125) and \emph{ȁ‶} (p.~126).
 	\item Stress on ê î û (volume 624, Hewramî): e + U+0302 + CGJ + U+0301 avoids the Vietnamese ế, where the acute sits beside the circumflex, and stacks the acute on the circumflex.
 	This works in the patched fonts in all four styles.
-	\item Every mark by anchors, for consistency (see \secref{sec:vowels-cgj}): a CGJ after every vowel with a mark, in a text with many vowels with a mark below and a tone above, such as volume 530 (\emph{gbɛ̰̏}, p.~120; \emph{mı̰̏}, p.~134, typed with ı).
+	\item Consistent mark height.
+	The designer did not draw a mark at exactly the same height in every precomposed letter, and a letter without a precomposed form takes the mark by its anchor, at a height of its own.
+	Most differences are too small to see, but some show when the letters meet in a word or on a page.
+	The clearest is the italic macron, about 30 units higher in ī ō ū ȳ than in ā ē, and than on ɛ ɔ, which have no precomposed form.
+	With a CGJ between the letter and the mark, the mark is placed by anchors, at one height on all letters of the same height:
+
+	\smallskip
+	{\LibertinusSerifPatch\itshape
+	\begin{tabular}{ll}
+		\textup{plain Unicode} & {\Large āēīōūɛ\char"0304ɔ\char"0304} \\
+		\textup{with CGJ} & {\Large a\cgj\char"0304e\cgj\char"0304i\cgj\char"0304o\cgj\char"0304u\cgj\char"0304ɛ\cgj\char"0304ɔ\cgj\char"0304} \\
+	\end{tabular}}
+
+	\smallskip
+	Use it on every letter that takes the mark, throughout the text, not only where the difference was noticed; otherwise it adds another inconsistency.
+	The exception is the ring of Å and Ů, which the designer set close to the letter on purpose: a CGJ raises it.
+	For vowels with a mark below and a mark above, such as volume 530's \emph{gbɛ̰̏} (p.~120) and \emph{mı̰̏} (p.~134, typed with ı), see \secref{sec:vowels-cgj}.
 	\item Showing the anchor placement instead of the precomposed glyph, as in this document.
 \end{itemize}
 
@@ -1197,6 +1213,7 @@ So which encoding looks more consistent depends on the text.
 On the vowels with tilde below and acute, grave, caron, double acute or double grave, it moves the tilde below of ḛ ḭ ṵ (and capitals) by up to 16 units in regular, 47 in italic, 12 in semibold and 58 in semibold italic from the designer's ḛ ḭ ṵ, and the above mark of á à ǎ ő ȁ ó \ldots\ by up to 36, 63, 28 and 56 units from the designer's á ó.
 \item \textbf{CGJ after every marked vowel}, with one mark or two, sets every mark in the text by anchors.
 A mark then sits in the same relation to a vowel whatever other mark the vowel bears, and on e o a as on ɛ ɔ ə, so the result is consistent by construction, without further patching of the font.
+This includes the height of a mark, which varies among the precomposed letters: plain Unicode sets the italic macron of {\LibertinusSerifPatch\itshape ī} about 30 units higher than that of {\LibertinusSerifPatch\itshape ḭ\char"0304} or {\LibertinusSerifPatch\itshape ē}, and with a CGJ after each vowel all three are level (see \secref{sec:cgj}).
 It suits a text where many vowels carry two marks, or most vowels are IPA letters without precomposed forms, or a combination is visibly off with plain Unicode (semibold italic {\LibertinusSerifPatch\bfseries\itshape Ḛ́}).
 The cost: the designer's precomposed letters are not used, so a mark is placed by the patch's anchor model, which differs from them by the amounts above; and the text contains CGJs, which are invisible but are copied with it and may hinder searching.
 A command keeps it uniform, e.g.\ \verb|\newcommand{\anchored}[2]{#1\cgj#2}|, written \verb|\anchored{e}{\char"0330\char"0301}|.

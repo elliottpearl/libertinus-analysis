@@ -75,8 +75,14 @@ anchors = {
                   # stacking height is an open decision (ANCHOR-MODEL-HISTORY.md, "Stacked above marks"; 2026-11-19)
             0: (215, 834),
         },
-        0x00C6: { # Æ: above between the macron of Ǣ and the acute of Ǽ, which the designer's (480, 850) misses by 81 and 68
+        0x00C6: { # Æ: above between the macron of Ǣ and the acute of Ǽ, which the designer's (480, 850) misses
             0: (555, 850),
+            2: (471, -110),  # 2026-12-25: under the stroke shared by A and E (429-513), as in every style; the
+                             # designer's (549, -107) is 78 right of it
+        },
+        0x0152: { # Œ: below under the stroke shared by O and E (418-503), where the designer's above anchor
+                  # is too, not the candidate's midpoint (436) (2026-12-25)
+            2: (460, -110),
         },
         0x014A: {  # Ŋ: above and below on the counter's midline (inner stem edges 191 and 526, y 100-450), at the
                    # reference Y; below over the hook, which curls left under the counter (2026-11-18). Was (346, 850)
@@ -102,7 +108,7 @@ anchors = {
             2: (295, -110),
         },
         0x0153: {  # œ oe ligature
-            2: (408, -110),  # center of vertical band
+            2: (408, -110),  # under the stroke shared by o and e
         },
         0x0186: { # Ɔ open O
             0: (290, 850), # xmid bowl, capital aspect

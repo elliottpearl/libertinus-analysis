@@ -58,8 +58,18 @@ anchors = {
             0: (118, 645), # x-height aspect; x = W/2 + Y tan 11.5 - K
             2: (127, -110),
         },
-        0x00C6: { # Æ: above between the macron of Ǣ and the acute of Ǽ, which the designer's (500, 850) misses by 75 and 16
+        0x00C6: { # Æ: above between the macron of Ǣ and the acute of Ǽ, which the designer's (500, 850) misses
             0: (545, 850),
+            2: (476, -110),  # 2026-12-25: under the stroke shared by A and E (de-slanted 486 at y 150, less K), as in every
+                             # style; the designer's (549, -107) is regular's, copied
+        },
+        0x0152: { # Œ: below under the stroke shared by O and E (de-slanted 457, less K), where the designer's above anchor
+                  # is too, not the candidate's midpoint (417) (2026-12-25)
+            2: (447, -110),
+        },
+        0x0153: { # œ: below under the stroke shared by o and e (de-slanted 434, less K), as the designer's above anchor,
+                  # not the candidate's midpoint (393) (2026-12-25)
+            2: (424, -110),
         },
         0x0071: { # q: below at the descender, on the stem's axis (at the bottom of its straight part, carried down at the
                   # slant, less K), as in regular and italic (2026-11-18); the designer's (348, -319) is regular's, 11 right

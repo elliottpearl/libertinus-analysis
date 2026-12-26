@@ -80,10 +80,15 @@ anchors = {
             0: (262, 645), # x-height aspect; x = W/2 + Y tan 12
             2: (102, -110),
         },
-        0x00C6: { # Æ: above between the macron of Ǣ and the acute of Ǽ, which the designer's (615, 850) misses by 88 and 30
+        0x00C6: { # Æ: above between the macron of Ǣ and the acute of Ǽ, which the designer's (615, 850) misses
             0: (674, 850),
-            2: (504, -110),  # 2026-11-18: as regular's (549, -110), 78 right of the centre of the stroke shared by A and E
-                             # (de-slanted 449 at y 150); the designer's was regular's numbers copied without the slant
+            2: (426, -110),  # 2026-12-25: under the stroke shared by A and E (de-slanted 449 at y 150), as in every style;
+                             # the designer's (549, -107) is regular's, copied without the slant (504 from 2026-11-18)
+        },
+        0x0152: { # Œ: below under the stroke shared by O and E (de-slanted 418), where the designer's above anchor
+                  # is in the other styles, not the candidate's midpoint (383) (2026-12-25)
+            0: (599, 850),  # over the same stroke; the designer's (575, 850) is 24 left
+            2: (395, -110),
         },
         0x014B: { # ŋ eng: above and below on the counter's midline (de-slanted 267, y 100-300), carried to each anchor's
                   # height at the slant, at the reference Y (2026-11-18). Above was (411, 645), n's anchor widened with
@@ -112,6 +117,7 @@ anchors = {
         0x0153: { # œ: above over the stroke shared by o and e (2026-11-07), as the designer's œ in the other styles
                   # (regular 405 on 405, semibold 430 on 427, semibold italic 415 on 416); the designer's (480, 645) is æ's, 27 left
             0: (507, 645),
+            2: (351, -110),  # under the same stroke (de-slanted 374), not the candidate's midpoint (329) (2026-12-25)
         },
         0x016B: { # u with macron
             0: (396, 785),  # translated from o with macron

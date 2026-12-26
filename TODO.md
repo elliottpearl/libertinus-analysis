@@ -53,7 +53,7 @@ Left over from the curated-anchor reviews of 2026-10-29 and 2026-11-07 (the rest
 - Semibold italic Ƶ U+01B5: above (312, 850) is italic's 462 − 150; the model gives (332, 873), because Ƶ's top is about 23 above the capline. Below (267, −110) matches the old bbox-centre slide; the model gives 299.
 - Semibold italic below anchors without K below (−12): Y (277, −110) against the designer's 295, and others about 12 off. Invisible in practice, but adding 12 would make them consistent.
 - Regular small X adjustments of 4–10 units on designer anchors (f below 136, r below 140, superscripts ʳ ʷ ʸ ᵐ ᵖ above): deliberate, or only rounding?
-- Regular d below (235, −110), against the designer's 221; œ below (408, −110), against the candidate's 388; semibold e above (249, 645), against the candidate's 232.
+- Regular d below (235, −110), against the designer's 221; semibold e above (249, 645), against the candidate's 232.
 
 Capitals whose anchor disagrees between styles (2026-12-25, `tex/anchor_grid_test_sheet.pdf`, page 1): the anchor's distance from the middle of the letter's ink, across the slant, K taken out; regular / italic / semibold / semibold italic. The outlier is in bold; each has the designer's own X. Semibold's zeros here are metric candidates (no designer anchor). Start with P F below in italic and V W below in semibold italic.
 - [ ] P below: −20 / **−72** / 0 / +2

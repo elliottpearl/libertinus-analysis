@@ -51,10 +51,18 @@ anchors = {
             0: (125, 645), # x-height aspect; x = W/2
             2: (125, -110),
         },
-        0x00C6: { # Æ: above between the macron of Ǣ and the acute of Ǽ, which the designer's (510, 850) misses by 55 and 34;
+        0x00C6: { # Æ: above between the macron of Ǣ and the acute of Ǽ, which the designer's (510, 850) misses;
                   # below under the common stroke, not the candidate's midpoint (446)
             0: (555, 850),
             2: (510, -110),
+        },
+        0x0152: { # Œ: below under the stroke shared by O and E (389-512), where the designer's above anchor
+                  # is too, not the candidate's midpoint (432) (2026-12-25)
+            2: (450, -110),
+        },
+        0x0153: { # œ: below under the stroke shared by o and e (428), as the designer's above anchor,
+                  # not the candidate's midpoint (402) (2026-12-25)
+            2: (428, -110),
         },
         0x0105: { # ą: above as a's (219, 645), plus the shift of ą's upper part (+12: bowl +9..+15) (2026-11-07);
                   # the designer redrew ą, so stage 9's fit is weak (69%), but it is still an a with an ogonek

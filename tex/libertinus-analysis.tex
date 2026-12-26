@@ -851,6 +851,36 @@ k has an above-anchor, but it is just below the ascender, so any marks other tha
 These are all legitimate design choices. 
 There are no above-marks, other than those with precomposed characters, the would ever be combined with b, f, or t.
 
+\subsection*{Patch Æ, all styles, above- and below-anchor}
+
+The midpoint of Æ is not where its accents go.
+The left leg of the A slopes in from the baseline, so the top edge, from the apex of the A to the arm of the E, lies to the right:
+its middle is about 100 units right of the midpoint of the glyph (108, 100, 122, 103 in regular, italic, semibold, semibold italic, measured across the slant).
+The designer's precomposed Ǣ and Ǽ have their accents there, and so do other fonts:
+Charis SIL, Gentium Plus, EB Garamond, Junicode, DejaVu Serif and Andika put the above-anchor at the macron of Ǣ, within 5 units.
+
+\paragraph{Above.}
+The designer's own above-anchors (480, 615, 510, 500) miss these accents: a composed macron lands 55--88 units left of the one in Ǣ.
+They are replaced by curated anchors between the macron of Ǣ and the acute of Ǽ (555, 674, 555, 545).
+A composed macron or acute now lands within 3 units of the precomposed one in regular and within 15 in the semibold styles;
+in italic the macron is 28 left and the acute 12 right.
+
+\paragraph{Below.}
+The below-anchor is curated in every style (471, 426, 510, 476), under the middle of the stroke shared by A and E.
+The designer's (549 in regular, italic and semibold italic, none in semibold) is about 75 units to the right of that stroke in regular and semibold italic, and more in italic.
+Œ and œ follow the same rule: their below-anchors are under the shared stroke in every style, in line with their above-anchors.
+
+\newcommand{\aesample}{Æ\cgj\char"0304\ \ Æ\cgj\char"0301\ \ Æ\cgj\char"0300\ \ Æ\cgj\char"0302\ \ Æ\cgj\char"0323}
+\begin{center}
+	\begin{tabular}{llll}
+		& Precomposed & Original & Patched \\ \hline
+		regular\rule{0pt}{5ex} & {\LARGE Ǣ\ \ Ǽ} & {\LARGE\aesample} & {\LibertinusSerifPatch\LARGE\aesample} \\[1ex]
+		italic\rule{0pt}{4ex} & {\LARGE\itshape Ǣ\ \ Ǽ} & {\LARGE\itshape\aesample} & {\LibertinusSerifPatch\LARGE\itshape\aesample} \\[1ex]
+		semibold\rule{0pt}{4ex} & {\LARGE\bfseries Ǣ\ \ Ǽ} & {\LARGE\bfseries\aesample} & {\LibertinusSerifPatch\LARGE\bfseries\aesample} \\[1ex]
+		semibold italic\rule{0pt}{4ex} & {\LARGE\bfseries\itshape Ǣ\ \ Ǽ} & {\LARGE\bfseries\itshape\aesample} & {\LibertinusSerifPatch\LARGE\bfseries\itshape\aesample} \\
+	\end{tabular}
+\end{center}
+
 \newpage
 \subsection*{Comma-style marks}
 
@@ -1018,47 +1048,30 @@ The glyph a reader actually sees on a letter is U+0313, which in semibold and se
 The precomposed Greek letters reference neither mark: ἀ ἐ Ἀ ῤ are built from the modifier apostrophe U+02BC (U+1FBD in semibold italic ἀ), and italic draws its own.
 The outlines are an item of the to-do list (commas and horns).
 
-\subsection*{\AE: a letter the midpoint cannot centre}
-
-Why Æ has curated anchors in every style rather than the anchor model's candidate (see ``Where candidates fail'' in \verb|ANCHOR-HEURISTICS.md|).
-
-Over \AE, accents do not go at the midpoint of the glyph. The left leg of the A stops short of the top, so the top edge runs from the apex of the A to the end of the arm of the E, and its centre lies well to the right.
-Other fonts agree: Charis SIL, Gentium Plus, EB Garamond, Junicode, DejaVu Serif and Andika put the above-anchor at the macron of Ǣ, within 5 units, and below they use the common stroke or the same $X$.
-In Libertinus the designer's above-anchors missed the accents of Ǣ and Ǽ by 55--88 and 16--68 units, so the curated above-anchors lie between the two (555, 674, 555, 545 for regular, italic, semibold, semibold italic).
-In the italic styles the macron and the acute cannot both be met, and each lands about 30 units from its precomposed position.
-Below, semibold's anchor is curated under the common stroke, at 510. The designer's 549 of the other three styles stands: nothing collides there.
-
 \subsection*{IJ}
 
-The ij and IJ ligatures are Unicode characters (with code points) and are supported by Libertinus.
-
-\char"0132\
-\verb|\char"0132| 
-U+0132 capital ligature IJ
-
-\char"0133\
-\verb|\char"0133|
-U+0133 small ligature ij
-
-Libertinus has custom glyphs for these ligatures with an acute, and the small capital ligature with an acute.
-The GSUB table that activates these custom glyphs only works when the language is set to Dutch by a font loading command. For example, 
+Dutch \emph{ij} is written with two letters, or with the single Unicode characters U+0132 \char"0132\ and U+0133 \char"0133.
+Libertinus gives these ligatures no anchors, and they do not need any.
+The only accent expected on them is the acute, which marks stress in Dutch and goes on both halves of the ligature,
+and Libertinus has ready-made glyphs for that: a capital, a lowercase and a small capital.
+They have no Unicode code points, so they can be reached only through a GSUB substitution (\texttt{locl}), which works only when the language of the font is set to Dutch:
 
 \verb|\newfontfamily\SerifRegularDutch[Language = Dutch]{LibertinusSerif-Regular.otf}|
 
-{\SerifRegularDutch \char"0132\char"0301} 
-\verb|{\SerifRegularDutch \char"0132\char"0301}|
-Dutch capital ligature IJ with acute
+Then the ligature followed by a combining acute gives the accented glyph:
 
-{\SerifRegularDutch \char"0133\char"0301} 
-\verb|{\SerifRegularDutch \char"0133\char"0301}|
-Dutch small ligature ij with acute
+\begin{center}
+	\begin{tabular}{lll}
+		& Dutch & No language set \\ \hline
+		\verb|\char"0132\char"0301|\rule{0pt}{4ex} & {\SerifRegularDutch\LARGE\char"0132\char"0301} & {\LARGE\char"0132\char"0301} \\[1ex]
+		\verb|\char"0133\char"0301| & {\SerifRegularDutch\LARGE\char"0133\char"0301} & {\LARGE\char"0133\char"0301} \\[1ex]
+		\verb|\textsc{\char"0133\char"0301}| & {\SerifRegularDutch\LARGE\textsc{\char"0133\char"0301}} & {\LARGE\textsc{\char"0133\char"0301}} \\
+	\end{tabular}
+\end{center}
 
-{\SerifRegularDutch\textsc{\char"0133\char"0301}}
-\verb|{\SerifRegularDutch \textsc{\char"0133\char"0301}}|
-Dutch small capital ligature IJ with acute
-
-In an English LaTeX document, \verb|ij| and \verb|IJ| are kerned by the GPOS table to produce ij and IJ, 
-so they look close together, but they are not substituted by the single glyph for the ligature.
+In Dutch, two plain letters work too: \verb|ij| gives the ligature {\SerifRegularDutch ij}, and \verb|íj| gives {\SerifRegularDutch íj}, with both acutes.
+Without the Dutch setting, the letters stay separate, and an acute after the ligature is misplaced, as the last column shows.
+The patch changes none of this.
 
 \subsection*{Floating tones}\label{sec:floating-tones}
 

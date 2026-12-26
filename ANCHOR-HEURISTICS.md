@@ -189,6 +189,7 @@ These need curated anchors (`data/fontanchors_human/{style}.py`):
 - letters that overhang their advance width, such as f and j, in every italic style (the lane midline comes from W);
 - the above-anchor of j in every style: the hook pulls the bbox midpoint left of the stem, so X is put on the stem's axis (section 3, central-stem letters). Its Y (and i's) is the candidate's, from the dot: only marks that skip the ccmp dotless swap (U+033F) attach to i or j, so the anchor must clear the dot;
 - Æ, whose top edge lies right of the glyph's midpoint: the above-anchor belongs where Ǣ and Ǽ put their accents, the below-anchor under the common stroke;
+- Œ and œ, whose anchors, above and below, belong on the stroke shared by the two letters, right of the midpoint;
 - in semibold italic, the non-conforming glyphs listed in `ANCHOR-MODEL-HISTORY.md`, "Semibold italic" (bowl capitals and others still open).
 
 ## 5. What the code implements

@@ -213,6 +213,7 @@ DELETE = {
         "uni1EE5": {0: ((272, 646), INHERITED)},  # ụ
     },
     "semibold_italic": {
+        "ae": {2: ((327, -109), REGULAR_COPY)},  # æ
         "d": {0: ((218, 645), ASCENDER)},  # d
         "h": {0: ((469, 645), ASCENDER)},  # h
         "k": {0: ((306, 784), ASCENDER), 2: ((290, -214), OFF_REFERENCE)},  # k

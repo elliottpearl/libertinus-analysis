@@ -138,4 +138,4 @@ EXCLUDED_BELOW = {
 # The vertical line above (U+030D) and below (U+0329) go into the dot lookup
 # too, with the dot's anchor, where listed here (tested on the sheet).
 LINE_ABOVE = True    # 2026-11-20: every listed letter's line gap within 1 of its gap on o (semibold d 42 vs 52)
-LINE_BELOW = False   # 2026-11-20: collides on the italic y family (y ɏ 17, ƴ 9); semibold p q þ ƴ ꝥ 26-30 vs 39 on o
+LINE_BELOW = False   # left as it is (2026-12-26): tight on ȴ ȶ and, in some styles, ƴ ȵ ɕ ɇ ɞ ʖ; rare on the listed letters

@@ -177,7 +177,7 @@ For the letters in data/dot\_letters.py the dot lookup puts the dot above (U+030
 $X$ is the designer's, from the precomposed letter (\emph{precomposed}); the base letter's, for a derived letter (\emph{derived}); or the centre of the letter's x-height body, pushed sideways until the dot is at least MIN\_GAP from the letter (\emph{model}), MIN\_GAP being the gap of the designer's closest dot in ḃ ḋ ḣ.
 A letter is added only if its dot is clear in all four styles (gap at least MIN\_GAP$-$6, or the designer's own position) and sits over the letter's body.
 
-\emph{Status (2026-12-22): no open decisions.} Every candidate is in the dot lookup, excluded with a reason, or left out by the rule; both \emph{Open} groups are empty. The marks below f ſ ƒ ʄ ẜ ẝ (excluded here) are reviewed on their own sheet, \texttt{f\_dot\_below\_test\_sheet.pdf}.
+\emph{Status (2026-12-26): no open decisions.} Every candidate is in the dot lookup, excluded with a reason, or left out by the rule; both \emph{Open} groups are empty. ỿ is now in all four styles. The vertical line below, U+0329, does not follow the dot (decided 2026-12-26); the samples of it below show where it would go. The marks below f ſ ƒ ʄ ẜ ẝ (excluded here) are reviewed on their own sheet, \texttt{f\_dot\_below\_test\_sheet.pdf}.
 
 \emph{What to look at.} Section 1: every candidate (a lowercase Latin or IPA letter whose main anchor is at the ascender reference, or below the baseline reference, in some style), in groups; only the group \emph{Open} needs a decision, and red gaps are the tight cases. Section 2: what the patched font does. Section 3: the dot outlines. All samples use CGJ, so that no precomposed letter replaces them.
 """]

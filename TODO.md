@@ -64,10 +64,10 @@ Capitals whose anchor disagrees between styles (2026-12-25, `tex/anchor_grid_tes
 - [ ] P above: +17 / +9 / 0 / **+45**
 - [ ] A above: +15 / −9 / 0 / **−30**
 
-## Decide the remaining letters of the dot lookup (stage 9b, started 2026-11-20)
+## Decide the remaining letters of the dot lookup (stage 9b, started 2026-11-20, closed 2026-12-26)
 
-`data/dot_letters.py` lists the letters whose dot above / below is placed at the x-height / baseline reference (`ANCHOR-HEURISTICS.md` §3, "Dots"). Decided 2026-11-21 (`ANCHOR-MODEL-HISTORY.md`, "The dot lookup"): ȡ ɖ above and ʠ ƥ ỿ below added, a derived letter's inherited dot under MIN_GAP now pushed sideways like a model dot; excluded f ð ʄ ẜ ƀ ƙ ɓ ƥ ɮ above and ɉ ẜ ẝ below. Decided 2026-12-22: the open group below added (ø ȡ ȴ ȵ ȶ ȼ ɇ ɕ ɖ ɞ ɺ ɻ ʐ ʑ ʖ ⱥ ⱦ ⱨ ⱪ ⱬ), ʇ below and đ ħ ꝥ above excluded; the sheet's open group is empty. Still to decide on `tex/dot_lookup_test_sheet.pdf` (`run_dot_lookup_sheet.py`):
-- U+0329 in the dot lookup (`LINE_BELOW`): free except the italic y family and semibold p q þ ƴ ꝥ; a separate class for the line, without those letters, would allow it.
+`data/dot_letters.py` lists the letters whose dot above / below is placed at the x-height / baseline reference (`ANCHOR-HEURISTICS.md` §3, "Dots"). Decided 2026-11-21 (`ANCHOR-MODEL-HISTORY.md`, "The dot lookup"): ȡ ɖ above and ʠ ƥ ỿ below added, a derived letter's inherited dot under MIN_GAP now pushed sideways like a model dot; excluded f ð ʄ ẜ ƀ ƙ ɓ ƥ ɮ above and ɉ ẜ ẝ below. Decided 2026-12-22: the open group below added (ø ȡ ȴ ȵ ȶ ȼ ɇ ɕ ɖ ɞ ɺ ɻ ʐ ʑ ʖ ⱥ ⱦ ⱨ ⱪ ⱬ), ʇ below and đ ħ ꝥ above excluded; the sheet's open group is empty (`tex/dot_lookup_test_sheet.pdf`, `run_dot_lookup_sheet.py`). Nothing is open.
+- Decided 2026-12-26: U+0329 is left out of the dot lookup (`LINE_BELOW` off), with the other below marks; reasons and gaps in `ANCHOR-MODEL-HISTORY.md`, "The dot lookup".
 
 ## Audit the above anchors of the vowels against their precomposed glyphs
 

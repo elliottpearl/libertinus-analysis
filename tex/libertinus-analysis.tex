@@ -851,90 +851,6 @@ k has an above-anchor, but it is just below the ascender, so any marks other tha
 These are all legitimate design choices. 
 There are no above-marks, other than those with precomposed characters, the would ever be combined with b, f, or t.
 
-\subsection*{Capital mark alternates}
-
-Libertinus has custom glyphs for some marks (acute, grave, cicrumflex, breve, a.o.) that are designed better for capital letters.
-These alternates are flatter.
-GSUB lookups 23 and 24 implement the substitution.
-This substitution is not fired on some capital consonants (T, V, W, X) because these marks are not expected on these bases.
-
-Libertinus has custom glyphs for some marks that are designed better for superscripts.
-These alternates are smaller.
-Regrettably?, no GSUB table implements their substitution.
-
-A cirmumflex \char"00C2\ \ribbiline{\char"00C2\char"0300\ }
-
-O circumflex \char"00D4\ \ribbiline{\char"00D4\char"0300\ }
-
-AE ligature \char"00C6\  \ribbiline{\char"00C6\char"0300\ }
-
-\ribbiline{S\char"0309\ T\char"0309\ V\char"0309}
-
-{\LibertinusSerifPatch
-	\ribbiline{S\char"0309\ T\char"0309\ V\char"0309}
-}
-
-\subsection*{Regular, above-anchor, capitals, $X$ coordinate}
-
-Figure \ref{fig:above-anchor-X-coordintate-alignment} (left panel) shows pairs of bases aligned at their above-anchor.
-If a capital letter has a bad $X$ coordinate for its above-anchor, then it will look always off, 
-right or left, in its black column relative to the gray letters that it overlays.
-Note that the above-anchor $X$ coordinate is not in the geometric (horizontal) center of the glyph, by design.
-The above-anchor $X$ coordinate is always off center by a few UPM units, sometimes left and sometimes right.
-But it very hard to discern a few UPM units. 
-See the right panel of Figure \ref{fig:above-anchor-X-coordintate-alignment} for an illustration of increasingly bad (spoofed) $X$ coordinates of N's above-anchor.
-
-Note that the above-anchor of L is above the major (vertical) stem of the L. 
-For E, F, P and R, the above-anchor is optically centered above the glyph, not above the major stem.
-
-% Precomputed shifts
-\def\ShiftA{-0.354em} \def\ShiftB{-0.267em} \def\ShiftC{-0.340em} \def\ShiftD{-0.306em}
-\def\ShiftE{-0.281em} \def\ShiftF{-0.284em} \def\ShiftG{-0.365em} \def\ShiftH{-0.361em}
-\def\ShiftI{-0.150em} \def\ShiftJ{-0.182em} \def\ShiftK{-0.336em} \def\ShiftL{-0.151em}
-\def\ShiftM{-0.431em} \def\ShiftN{-0.346em} \def\ShiftO{-0.335em} \def\ShiftP{-0.277em}
-\def\ShiftQ{-0.348em} \def\ShiftR{-0.269em} \def\ShiftS{-0.232em} \def\ShiftT{-0.307em}
-\def\ShiftU{-0.346em} \def\ShiftV{-0.336em} \def\ShiftW{-0.450em} \def\ShiftX{-0.332em}
-\def\ShiftY{-0.295em} \def\ShiftZ{-0.320em}
-%\def\ShiftN{-0.3em} % bad test
-% Access macro: \Shift{A} → -0.354em
-\def\Shift#1{\csname Shift#1\endcsname}
-\def\Alphabet{A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z}
-\def\BaseBadNShift{-0.349}
-
-\begin{figure}[htbp]
-\captionsetup{justification=raggedright, singlelinecheck=false}
-\begin{tikzpicture}[baseline, x=1.1em, y=1em,
-	every node/.style={anchor=base west,inner sep=0}]
-	\foreach \Row [count=\r] in \Alphabet {
-		\foreach \Col [count=\c] in \Alphabet {
-			\node[text=black!30] at ([xshift=\Shift{\Row}]\c,-\r) {\Row};
-			\node[text=black] at ([xshift=\Shift{\Col}]\c,-\r) {\Col};
-		}
-	}
-	\foreach \k in {1,...,20} {
-		\pgfmathsetmacro{\Xoff}{30 + (\k-1)}
-		\pgfmathsetmacro{\BadShift}{\BaseBadNShift + 0.005*(\k-1)}
-		\begin{scope}[xshift=\Xoff em]
-			\foreach \Row [count=\r] in \Alphabet {
-				\node[text=black!30] at ([xshift=\Shift{\Row}]1,-\r) {\Row};
-				\node[text=black] at ([xshift=\BadShift em]1,-\r) {N};
-			}
-		\end{scope}
-	}
-\end{tikzpicture}
-\caption{Above-anchor $X$ coordinate alignment.
-	 In the left panel, the 26×26 grid shows letters A--Z aligned at the their above-anchor.
-	 The right panel shows how hard it is to discern bad $X$ coordinates.
-	 The right panel shows N aligned with letters at their above-anchor, 
-	 starting at the first column with Ns above-anchor as currently set by the font, 
-	 and then spoofing increasing bad values for the $X$ coordinate of N's above-anchor, 
-	 by 5 UPM per column. At the rightmost column, it becomes evident that 
-	 the (spoofed) $X$ coordinate of N's above-anchor is bad, because 
-	 in that column the black Ns are too far right of the gray letters below them.
-}
-\label{fig:above-anchor-X-coordintate-alignment}
-\end{figure}
-
 \newpage
 \subsection*{Comma-style marks}
 
@@ -2095,6 +2011,7 @@ as the accents of the designer's precomposed capitals do.
 The patched fonts use them after capitals and, for eleven of the twelve marks, after lowercase letters with an ascender (b d f h k l \ldots).
 The patch changes the alternates, and the capitals' anchors, as follows.
 \begin{itemize}
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
 \item \textbf{Substitution.} The original fonts substitute four capital alternates (grave, acute, circumflex, breve).
 The patched fonts substitute twelve, after every capital: grave, acute, circumflex, tilde, breve, dot above, dieresis, 
 hook above, double acute, caron, double grave and inverted breve.
@@ -2120,6 +2037,10 @@ Derived capitals (Ð, Ø, Ł, \ldots) inherit their base letter's anchors (see \
 and precomposed capitals inherit theirs (see \secref{sec:precomposed}).
 \end{itemize}
 The detail (method, the comparison with the precomposed capitals per mark and style, the curated anchors, and who set each A--Z anchor) is in \verb|CAPITAL-ALTERNATES.md|.
+
+Libertinus Serif regular also has five smaller above-marks for superscript letters
+(grave, acute, circumflex, tilde, macron:~\mbox{\Large\kern0.2em\kern0.4em\XeTeXglyph\XeTeXglyphindex"gravecomb.sups" \kern0.4em\XeTeXglyph\XeTeXglyphindex"acutecomb.sups" \kern0.4em\XeTeXglyph\XeTeXglyphindex"uni0302.sups" \kern0.4em\XeTeXglyph\XeTeXglyphindex"tildecomb.sups" \kern0.4em\XeTeXglyph\XeTeXglyphindex"uni0304.sups" }; \verb|acutecomb.sups| etc.), with mark anchors, but no feature substitutes them
+and no other glyph is built from them, so superscript letters take the ordinary marks, in the original and the patched fonts.
 
 The alternates after letters with an ascender, with the substitution off (upper line) and on (lower line):
 

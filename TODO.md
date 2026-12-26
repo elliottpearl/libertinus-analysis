@@ -55,6 +55,15 @@ Left over from the curated-anchor reviews of 2026-10-29 and 2026-11-07 (the rest
 - Regular small X adjustments of 4–10 units on designer anchors (f below 136, r below 140, superscripts ʳ ʷ ʸ ᵐ ᵖ above): deliberate, or only rounding?
 - Regular d below (235, −110), against the designer's 221; œ below (408, −110), against the candidate's 388; semibold e above (249, 645), against the candidate's 232.
 
+Capitals whose anchor disagrees between styles (2026-12-25, `tex/anchor_grid_test_sheet.pdf`, page 1): the anchor's distance from the middle of the letter's ink, across the slant, K taken out; regular / italic / semibold / semibold italic. The outlier is in bold; each has the designer's own X. Semibold's zeros here are metric candidates (no designer anchor). Start with P F below in italic and V W below in semibold italic.
+- [ ] P below: −20 / **−72** / 0 / +2
+- [ ] F below: −35 / **−65** / 0 / −30
+- [ ] V below: −7 / +3 / −16 / **+40**
+- [ ] W below: +6 / +9 / −19 / **+37**
+- [ ] L below: +1 / **+34** / 0 / −21
+- [ ] P above: +17 / +9 / 0 / **+45**
+- [ ] A above: +15 / −9 / 0 / **−30**
+
 ## Decide the remaining letters of the dot lookup (stage 9b, started 2026-11-20)
 
 `data/dot_letters.py` lists the letters whose dot above / below is placed at the x-height / baseline reference (`ANCHOR-HEURISTICS.md` §3, "Dots"). Decided 2026-11-21 (`ANCHOR-MODEL-HISTORY.md`, "The dot lookup"): ȡ ɖ above and ʠ ƥ ỿ below added, a derived letter's inherited dot under MIN_GAP now pushed sideways like a model dot; excluded f ð ʄ ẜ ƀ ƙ ɓ ƥ ɮ above and ɉ ẜ ẝ below. Decided 2026-12-22: the open group below added (ø ȡ ȴ ȵ ȶ ȼ ɇ ɕ ɖ ɞ ɺ ɻ ʐ ʑ ʖ ⱥ ⱦ ⱨ ⱪ ⱬ), ʇ below and đ ħ ꝥ above excluded; the sheet's open group is empty. Still to decide on `tex/dot_lookup_test_sheet.pdf` (`run_dot_lookup_sheet.py`):

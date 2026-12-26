@@ -109,10 +109,10 @@ There are 130 such cases among the precomposed letters. It is a decomposition pr
 
 The instructions should say when CGJ is needed, where it goes, and its cost: a precomposed glyph before CGJ has no below-anchor, so the below-mark falls back to a default position.
 
-## Dot removal: decide the above-right marks (opened 2026-12-23)
+## Dot removal (closed 2026-12-25)
 
-Dot removal is done (2026-11-27, `ccmp_dotless`, `font_patching_dotless.py`; report, "Dot removal"). One decision is open:
-- [ ] **Do the above-right marks remove the dot?** U+0315 (comma above right), U+031A (left angle above, IPA unreleased) and U+0358 (dot above right) are of combining class 232 and are in `@accents`, so they remove the dot of i and j, as in the original fonts, Gentium Plus, Junicode and Brill. Unicode's Soft_Dotted rule (SpecialCasing, `More_Above`) covers class 230 only, and Noto Serif keeps the dot under all three (STIX Two under U+0315). They sit beside the top of the letter, not over the dot, so keeping it is arguably right for linguistics notation (Americanist ejective/glottalized i̕, IPA i̚). To keep it: take `uni0315 uni031A uni0358` out of `@accents` in the four `data/fea/{style}/ccmp.fea`; they would then be skipped by the mark filtering set, so a class-230 mark after them still removes the dot. Check first where each lands on dotted i (clear of the dot?), in all four styles; U+031A: see the next section.
+Dot removal is done (2026-11-27, `ccmp_dotless`, `font_patching_dotless.py`; report, "Dot removal"). Nothing is open.
+- [x] **The above-right marks remove the dot** (decided 2026-12-25: `ccmp` left as it is). U+0315, U+031A and U+0358 (class 232) stay in `@accents`, as in the original fonts, Gentium Plus, Junicode and Brill; Unicode's Soft_Dotted rule (class 230 only) and Noto Serif keep the dot (STIX Two under U+0315). None of them has a use on i or j: U+0315 marks glottalized consonants, U+031A an unreleased stop, and U+0358 goes only on o, for Taiwanese. With no meaning at stake, removing the dot is tolerable.
 
 Decided, recorded for reference:
 - x above U+033D and turned tilde U+034B remove the dot (2026-11-27); the original fonts did not.

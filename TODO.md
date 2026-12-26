@@ -67,7 +67,6 @@ Capitals whose anchor disagrees between styles (2026-12-25, `tex/anchor_grid_tes
 ## Decide the remaining letters of the dot lookup (stage 9b, started 2026-11-20)
 
 `data/dot_letters.py` lists the letters whose dot above / below is placed at the x-height / baseline reference (`ANCHOR-HEURISTICS.md` §3, "Dots"). Decided 2026-11-21 (`ANCHOR-MODEL-HISTORY.md`, "The dot lookup"): ȡ ɖ above and ʠ ƥ ỿ below added, a derived letter's inherited dot under MIN_GAP now pushed sideways like a model dot; excluded f ð ʄ ẜ ƀ ƙ ɓ ƥ ɮ above and ɉ ẜ ẝ below. Decided 2026-12-22: the open group below added (ø ȡ ȴ ȵ ȶ ȼ ɇ ɕ ɖ ɞ ɺ ɻ ʐ ʑ ʖ ⱥ ⱦ ⱨ ⱪ ⱬ), ʇ below and đ ħ ꝥ above excluded; the sheet's open group is empty. Still to decide on `tex/dot_lookup_test_sheet.pdf` (`run_dot_lookup_sheet.py`):
-- ỿ in the other styles: it inherits from y once drafted (see "ỿ (U+1EFF) and Ỿ" under the missing glyphs).
 - U+0329 in the dot lookup (`LINE_BELOW`): free except the italic y family and semibold p q þ ƴ ꝥ; a separate class for the line, without those letters, would allow it.
 
 ## Audit the above anchors of the vowels against their precomposed glyphs
@@ -369,7 +368,7 @@ Styles in parentheses are those that lack the character; none means all four.
 **Latin Extended Additional**
 - ẟ (SB SBI): easy to medium. Regular's ẟ is not δ: it is wider at the top (479 against 456), and italic's likewise, so the top stroke has to be fitted.
 - Ỽ ỽ (I SB SBI): medium. Regular's shape has no ready part in the other styles.
-- Ỿ ỿ (I SB SBI): hard. A broad-nib pen loop; see the ỿ notes below.
+- Ỿ (I SB SBI): hard. A broad-nib pen loop, drawn by hand as ỿ was (2026-12-26); see below.
 
 **Latin Extended-C** (13; in Gentium, not in Langscitinus)
 - Easy:
@@ -465,9 +464,6 @@ Found 2026-11-15, in the review of the report's "Precomposed characters" section
 - Latin Extended-D: African/phonetic, saltillo and the modifiers, and the newer letters.
 - Leave out: the medievalist (Junicode's field) and Egyptological letters, Combining Diacritical Marks Extended, and Latin Extended-F beyond Gentium's 8.
 
-### ỿ (U+1EFF) and Ỿ, in italic, semibold and semibold italic
+### Ỿ, in italic, semibold and semibold italic
 
-The loop should be drawn as a broad-nib pen stroke, as Noto Serif's and Junicode's are, while respecting the counter of regular's ỿ. Components, the method of the drafts, do not work for it.
-- First attempts (2026-11-14, `pen_stroke.py`, `draft_y_pen` in `missing_glyphs.py`) show that no fixed nib angle fits. Libertinus's y descender is nearly a hairline (43 in regular, against o's 34 and 88), so a fixed nib draws either a nearly monoline loop or a heavy one.
-- The pen has to turn along the stroke: steep where it leaves the descender, at o's stress round the bottom, and along the return stroke at the end.
-- Open: that pen twist, and which part of regular's counter to keep (its teardrop shape, its size, or the loop's overall size).
+ỿ was drawn by hand, approved and put in the patch on 2026-12-26 (`y_loop_sheet.py`, `tex/y_loop_test_sheet.pdf`): each style's own y with a loop of few points, regular's teardrop counter with its tip on the descender's left edge, heaviest at the left. Splicing regular's loop and sweeping a nib of fixed angle (2026-11-14) had both failed. Ỿ is still to be drawn, in the same way.

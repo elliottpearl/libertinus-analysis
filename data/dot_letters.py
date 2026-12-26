@@ -64,7 +64,7 @@ DOT_BELOW = [
     0xA765,  # ꝥ  thorn with stroke (derived from þ)
     0x02A0,  # ʠ  q with hook (derived from q; pushed clear in semibold, 2026-11-21)
     0x01A5,  # ƥ  p with hook (derived from p; pushed clear in semibold, 2026-11-21)
-    0x1EFF,  # ỿ  y with loop (derived from y); regular only until the other styles are drafted, then it inherits there too
+    0x1EFF,  # ỿ  y with loop (derived from y; in all four styles since 2026-12-26)
     # 2026-12-22: clear in all four styles on the sheet, approved
     0x00F8,  # ø  o with stroke
     0x0221,  # ȡ  d with curl

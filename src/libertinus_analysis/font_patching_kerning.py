@@ -14,7 +14,8 @@ The kern lookup of the source font, with:
    the marks of STOPS, wide or beside the letter, which would run into the next glyph;
 5. a pair subtable before the class table, for the pairs that need another value: an accent
    that would come nearer the other letter than MIN_GAP (the kern is reduced), and COLLIDE,
-   brackets, f and tailed letters moved apart to MIN_GAP.
+   brackets, f and tailed letters moved apart to MIN_GAP; G_J and APART, g before j and f,
+   ogoneks and ¿ ¡ before j.
 
 The designer's own spreading of H I N (and T U V W Y) before T U V W Y is kept, and made
 symmetrical (T H like H T).
@@ -57,9 +58,20 @@ SEMIBOLD_CHANGED = {**{"V" + b: -75 for b in "eocdq"}, **{"V" + b: -60 for b in 
                     **{"W" + b: -75 + W_LOOSER for b in "eocdq"}, **{"W" + b: -60 + W_LOOSER for b in "ags"},
                     "Ay": -50, "Av": -55, "Aw": -55, "Au": -30, "Ky": -40,
                     "HM": 24, "IM": 24, "KM": 37, "XM": 37, **{"M" + b: 24 for b in STRAIGHT}}
-LOOKALIKE = {"ɔ": "o", "ə": "e", "ɛ": "e", "ʋ": "v", "ɣ": "y", "ɵ": "o", "ɸ": "o", "ɑ": "a", "ʌ": "v", "Ɔ": "O"}
+# f before round letters: the released font had +36 before a and -36 before e, semibold's lookup has 0, and f stood
+# farther from them than italic's does (tex/j_f_spacing_test_sheet.pdf, 2026-12-26).
+SEMIBOLD_ITALIC_CHANGED = {"f" + b: -25 for b in "aeocdq"}
+LOOKALIKE = {"ɔ": "o", "ə": "e", "ɛ": "e", "ʋ": "v", "ɣ": "y", "ɵ": "o", "ɸ": "o", "ɑ": "a", "ʌ": "v", "Ɔ": "O", "ỿ": "y"}
 TAILED = "ʃʒɲʄʆɟʝjɳɖɭʂʐɽŋɠʠʈɻɱ"
 COLLIDE = [a + b for a in "([" for b in TAILED + "f"] + [a + b for a in TAILED for b in ")]"] + ["f" + c for c in "BDEFHIKLMNPRUXZ"]
+# g before j, whose tail runs into g's lower bowl (tex/gj_kerning_test_sheet.pdf, 2026-12-26): the nearest
+# distance, not the horizontal one, becomes at least MIN_GAP. For the accented forms of both letters too.
+G_J = {"regular": 10, "italic": 55, "semibold": 50, "semibold_italic": 75}
+# Other pairs moved apart to MIN_GAP by the nearest distance (same sheet, approved 2026-12-26): the italic f descends
+# into g; an ogonek, and the foot of ¿ and ¡, meet j's tail. The accented forms of g and j have the kern too.
+_STYLES = ("regular", "italic", "semibold", "semibold_italic")
+APART = {"gf": (0, 40, 0, 75), "ąj": (65, 95, 85, 105), "ęj": (0, 35, 25, 30), "įj": (50, 100, 60, 45), "ǫj": (0, 5, 0, 15),
+         "ųj": (30, 90, 30, 100), "Įj": (35, 110, 60, 65), "¿j": (10, 50, 35, 50), "¡j": (0, 30, 30, 30)}
 STOPS = "\u030B\u030F\u0315\u031A\u0358"
 
 
@@ -308,7 +320,8 @@ def _whole_cell(pair, left, right, cmap, changed):
 def patch_kerning(ttfont, style, extra=None):
     """extra: {pair: value} over CHANGED, for a test sheet. Starts from the source font's
     lookup, so it can also be run on a font that is already patched."""
-    changed = {**CHANGED, **(SEMIBOLD_CHANGED if style.startswith("semibold") else LIGHT_CHANGED), **(extra or {})}
+    changed = {**CHANGED, **(SEMIBOLD_CHANGED if style.startswith("semibold") else LIGHT_CHANGED),
+               **(SEMIBOLD_ITALIC_CHANGED if style == "semibold_italic" else {}), **(extra or {})}
     lines = []
     gpos, cmap = ttfont["GPOS"].table, ttfont.getBestCmap()
     index = latin_lookup(gpos)
@@ -344,6 +357,12 @@ def patch_kerning(ttfont, style, extra=None):
                     added[k] += 1
     install()
     values = _pair_values(before, Gaps(ttfont), changed)
+    gs, js = ([chr(c) for c in cmap if chr(c) == x or base(chr(c)) == x] for x in "gj")
+    js += [c for c in "ȷ" if ord(c) in cmap]
+    values.update({a + b: G_J[style] for a in gs for b in js})
+    for (a, b), kerns in APART.items():
+        if kern := kerns[_STYLES.index(style)]:
+            values.update({x + y: kern for x in (gs if a == "g" else [a]) for y in (js if b == "j" else [b])})
     pairs = {(cmap[ord(a)], cmap[ord(b)]): (buildValue({"XAdvance": v}), None) for (a, b), v in values.items()}
     lookup.SubTable[:0] = buildPairPosGlyphs(pairs, ttfont.getReverseGlyphMap())
     lookup.SubTableCount = len(lookup.SubTable)

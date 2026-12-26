@@ -1,0 +1,42 @@
+\documentclass[10pt]{article}
+\usepackage{fontspec}\usepackage{geometry}
+\geometry{a4paper,landscape,left=1.1cm,right=0.9cm,top=0.9cm,bottom=0.7cm}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\pagestyle{empty}\raggedright
+\setmainfont[Path=../fonts/, UprightFont=LibertinusSerif-Regular-patch.otf, ItalicFont=LibertinusSerif-Italic-patch.otf, BoldFont=LibertinusSerif-Semibold-patch.otf, BoldItalicFont=LibertinusSerif-SemiboldItalic-patch.otf]{LibertinusSerifPatch}
+\newfontfamily\Orig[Path=../fonts/, UprightFont=LibertinusSerif-Regular.otf, ItalicFont=LibertinusSerif-Italic.otf, BoldFont=LibertinusSerif-Semibold.otf, BoldItalicFont=LibertinusSerif-SemiboldItalic.otf]{Released}
+\begin{document}
+\section*{Semibold italic: the space after j, and after f before a e o}
+\textbf{Approved 2026-12-26, in the patch.} j is 28 narrower (advance 321, was 349), so that it stands to every next letter as i does; ĵ and ǰ follow. ɉ keeps its width: its bar fills the space at the right. f before a e o c d q has a kern of −25; the released font had +36 before a, −36 before e and nothing before o.\par
+Italic, regular and semibold needed nothing: their j already stands to the next letter as i does.\par\medskip
+Mean white space between the letters, baseline to x-height, in thousandths of the type size:\par
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+ & j a & i a & j e & i e & j o & i o & f a & f e & f o & n a & n o\\\hline\rule{0pt}{2.6ex}
+Regular & 159 & 159 & 148 & 150 & 153 & 155 & 188 & 186 & 191 & 158 & 152\\
+Italic & 155 & 155 & 150 & 151 & 145 & 146 & 190 & 185 & 180 & 165 & 157\\
+Semibold & 158 & 154 & 147 & 143 & 149 & 145 & 180 & 177 & 179 & 164 & 155\\
+Semibold italic, released & 199 & 171 & 192 & 163 & 186 & 157 & 247 & 189 & 212 & 183 & 172\\
+\textbf{Semibold italic, patch} & \textbf{175} & 171 & \textbf{167} & 163 & \textbf{160} & 157 & \textbf{208} & \textbf{199} & \textbf{191} & 183 & 172\\
+Gentium, bold italic & 136 & 127 & 143 & 134 & 132 & 123 & 157 & 163 & 152 & 125 & 121\\
+Noto, bold italic & 177 & 170 & 180 & 174 & 176 & 171 & 214 & 214 & 211 & 172 & 173\\
+STIX, bold italic & 145 & 141 & 146 & 143 & 146 & 143 & 154 & 155 & 155 & 142 & 144\\
+Junicode, bold italic & 105 & 131 & 104 & 125 & 96 & 118 & 120 & 121 & 118 & 127 & 115\\
+Pagella, bold italic & 200 & 193 & 182 & 175 & 195 & 188 & 196 & 198 & 211 & 185 & 180\\
+Brill, bold italic & 122 & 127 & 124 & 129 & 124 & 129 & 145 & 147 & 147 & 132 & 133\\
+\end{tabular}\par
+\newpage
+\section*{Text}
+\begin{tabular}{@{}ll@{}}
+Italic & {\fontsize{31}{37}\selectfont\itshape jazyk projekt major jeden joli injure ja ia}\\
+Semibold italic, released & {\fontsize{31}{37}\selectfont\Orig\bfseries\itshape jazyk projekt major jeden joli injure ja ia}\\
+Semibold italic, patch & {\fontsize{31}{37}\selectfont\bfseries\itshape jazyk projekt major jeden joli injure ja ia}\\[2ex]
+Italic & {\fontsize{12}{14}\selectfont\itshape jazyk projekt major jeden joli injure ja ia}\\
+Semibold italic, released & {\fontsize{12}{14}\selectfont\Orig\bfseries\itshape jazyk projekt major jeden joli injure ja ia}\\
+Semibold italic, patch & {\fontsize{12}{14}\selectfont\bfseries\itshape jazyk projekt major jeden joli injure ja ia}\\[2ex]
+Italic & {\fontsize{31}{37}\selectfont\itshape fama facto fauna fero feudal fossa forma infans}\\
+Semibold italic, released & {\fontsize{31}{37}\selectfont\Orig\bfseries\itshape fama facto fauna fero feudal fossa forma infans}\\
+Semibold italic, patch & {\fontsize{31}{37}\selectfont\bfseries\itshape fama facto fauna fero feudal fossa forma infans}\\[2ex]
+Italic & {\fontsize{12}{14}\selectfont\itshape fama facto fauna fero feudal fossa forma infans}\\
+Semibold italic, released & {\fontsize{12}{14}\selectfont\Orig\bfseries\itshape fama facto fauna fero feudal fossa forma infans}\\
+Semibold italic, patch & {\fontsize{12}{14}\selectfont\bfseries\itshape fama facto fauna fero feudal fossa forma infans}\\[2ex]
+\end{tabular}
+\end{document}

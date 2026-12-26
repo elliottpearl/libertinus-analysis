@@ -2669,7 +2669,7 @@ LETTERS = [
     ("ꞓ", "overlay", lambda d, S: draft_bar(d, S, "ꞓ")),
     ("Ɱ", "splice", lambda d, S: draft_M_hook_c(d)),
     ("ꭒ", "splice", lambda d, S: draft_u_hook_c(d)),
-    # ỿ moved to the report's to-do item "Add even more glyphs" (2026-11-14); draft_y_pen is a start.
+    # ỿ is drawn by hand in y_loop_sheet.py, which writes it to data/draft_glyphs (2026-12-26).
     ("Ɋ", "splice", lambda d, S: draft_Q_c(d, S)),
     ("Ỻ", "reference", lambda d, S: draft_LL_c(d, S)),
     ("Ⅎ", "turn", lambda d, S: turned_c(d, "F")),
@@ -2709,7 +2709,7 @@ DECISIONS = {
     "ꞓ": ("approved", "2026-11-14 (c + U+0335)"),
     "Ɱ": ("approved", "2026-11-14 (M and J spliced)"),
     "ꭒ": ("approved", "2026-11-14 (u and ɿ spliced)"),
-    "ỿ": ("rejected", "2026-11-14: wanted a broad-nib pen loop like Noto Serif's and Junicode's, respecting regular's counter (in progress)"),
+    "ỿ": ("approved", "2026-12-26 (drawn by hand, y_loop_sheet.py; the recipes in this file were rejected 2026-11-14)"),
     "Ɋ": ("approved", "2026-11-14, after the tail and counter corners were smoothed as ɋ's"),
     "Ỻ": ("approved", "2026-11-14 (I and L merged where their serifs overlap, counter drawn as regular's)"),
     "Ⅎ": ("approved", "2026-11-14 (a turned reference)"),
@@ -3076,7 +3076,9 @@ def _write_approved(key, status):
     """
     font = TTFont(FONTS_DIR / f"{STYLES[key]}-draft-merged.otf")
     gs = font.getGlyphSet()
-    out = {}
+    # Drawn by hand elsewhere and not rebuilt here (ỿ, y_loop_sheet.py): kept as they are.
+    old = APPROVED_DIR / f"{key}.json"
+    out = {n: e for n, e in json.loads(old.read_text(encoding="utf-8")).items() if e.get("hand")} if old.exists() else {}
     for char, _, _ in LETTERS + EXTRAS:
         if status[char][key] != "draft" or DECISIONS[char][0] != "approved":
             continue

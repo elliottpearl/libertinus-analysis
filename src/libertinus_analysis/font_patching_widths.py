@@ -20,6 +20,8 @@ the anchor stages, because the italic anchor candidates use the advance width.
    until its serifs were redrawn, 2026-12-25). E in the semibold styles had about 20 more
    space at its right than the other small capitals suggest (the comparison fonts, and the
    light styles): 20 less, and Æ Œ the same space at the right as E.
+7. Semibold italic j (2026-12-26, tex/j_f_spacing_test_sheet.pdf): 349, where its own ȷ has 280; it stood 28
+   farther from every next letter than i does, unlike the other styles' j. 321; ĵ ǰ follow by 2.
 """
 
 import unicodedata as ud
@@ -35,6 +37,7 @@ W_WIDTHS = {
     "semibold": {"W": (998, 978), "W.alt": (1088, 1068)},
     "semibold_italic": {"W": (957, 938), "W.alt": (1050, 1039)},
 }
+J_WIDTH = (349, 321)  # semibold italic
 MOVE = {"semibold_italic": ("uni1E5F", "r", -50), "italic": ("uni1E4F", "o", 40)}
 # Italic: {glyph: (base letter, width in the source, shift of the accent contours)}. Caron:
 # centred where the designer's circumflex is on G and I; on K, half of what the letter loses.
@@ -166,7 +169,8 @@ def patch_widths(ttfont, style, lookup_index):
             raise ValueError(f"Jcircumflex: width {metrics['Jcircumflex'][0]}, expected {width}")
         compose(ttfont, "Jcircumflex", "J", _contours(ttfont, "circumflex.cap"), x, y)
         lines.append(f"Jcircumflex: rebuilt from J, width {width} -> {metrics['Jcircumflex'][0]}")
-    for name, (old, new) in W_WIDTHS[style].items():
+    narrower = {**W_WIDTHS[style], **({"j": J_WIDTH} if style == "semibold_italic" else {})}
+    for name, (old, new) in narrower.items():
         if metrics[name][0] != old:
             raise ValueError(f"{name}: width {metrics[name][0]}, expected {old}")
         _set(ttfont, name, new)

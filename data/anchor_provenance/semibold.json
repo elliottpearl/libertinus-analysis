@@ -753,6 +753,7 @@
 "uni1EF9": {"0": "stacking", "2": "precomposed"},
 "uni1EFA": {"0": "heuristic", "2": "heuristic"},
 "uni1EFB": {"0": "heuristic", "2": "heuristic"},
+"uni1EFF": {"0": "derived", "2": "derived"},
 "uni2132": {"0": "stem", "2": "heuristic"},
 "uni2139": {"2": "normalized", "3": "designer", "4": "designer"},
 "uni2C60": {"0": "derived", "2": "derived"},

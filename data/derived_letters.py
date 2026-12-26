@@ -158,7 +158,7 @@ derived = {
     0x2C69: (0x004B, (0, 2)),    # Ⱪ K with descender < K (regular only matches)
     0x2C6A: (0x006B, (0, 2)),    # ⱪ k with descender < k (regular only matches)
     0x2C6E: (0x004D, (0, 2)),    # Ɱ M with hook < M (regular only)
-    0x1EFF: (0x0079, (0, 2)),    # ỿ y with loop < y (regular only)
+    0x1EFF: (0x0079, (0, 2)),    # ỿ y with loop < y
     # Not derived: Ⱬ ⱬ (Z and z have no stems, so a stem match is chance); stage 6 gives them candidates
 }
 

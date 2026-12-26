@@ -1,0 +1,85 @@
+\documentclass[10pt]{article}
+\usepackage{fontspec}\usepackage{geometry}\usepackage{array}
+\geometry{a4paper,landscape,left=1.1cm,right=0.9cm,top=0.9cm,bottom=0.7cm}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\pagestyle{empty}\raggedright
+\setmainfont[Path=../fonts/, UprightFont=LibertinusSerif-Regular-patch.otf, ItalicFont=LibertinusSerif-Italic-patch.otf, BoldFont=LibertinusSerif-Semibold-patch.otf, BoldItalicFont=LibertinusSerif-SemiboldItalic-patch.otf]{LibertinusSerifPatch}
+\newfontfamily\Orig[Path=../fonts/, UprightFont=LibertinusSerif-Regular.otf, ItalicFont=LibertinusSerif-Italic.otf, BoldFont=LibertinusSerif-Semibold.otf, BoldItalicFont=LibertinusSerif-SemiboldItalic.otf]{Released}
+\begin{document}
+\section*{1. g before j: approved 2026-12-26, in the patch}
+The tail of j runs left into the lower bowl of g. The kern leaves at least 30 (thousandths of the type size) between them. The accented forms of g and j have it too.\par
+\begin{tabular}{@{}lrrr@{\qquad}rrrrrr@{}}& \multicolumn{3}{l}{Libertinus} & \multicolumn{6}{l}{Distance in the comparison fonts}\\
+& released & kern & patch & Gentium & Noto & STIX & Junicode & Pagella & Brill\\\hline\rule{0pt}{2.6ex}
+Regular & \textbf{24} & +10 & 31 & \textbf{overlap} & 35 & \textbf{overlap} & 55 & \textbf{6} & \textbf{overlap}\\
+Italic & \textbf{overlap} & +55 & 33 & \textbf{2} & 25 & \textbf{overlap} & \textbf{13} & 50 & \textbf{14}\\
+Semibold & \textbf{overlap} & +50 & 31 & \textbf{overlap} & \textbf{20} & \textbf{overlap} & 72 & 56 & \textbf{overlap}\\
+Semibold italic & \textbf{overlap} & +75 & 32 & \textbf{overlap} & \textbf{17} & \textbf{overlap} & \textbf{5} & 46 & \textbf{5}\\
+\end{tabular}\par\medskip
+\begin{tabular}{@{}l*{4}{p{5.7cm}}@{}}
+ & Regular & Italic & Semibold & Semibold italic\\
+released & {\fontsize{88}{106}\selectfont\Orig gj} & {\fontsize{88}{106}\selectfont\Orig\itshape gj} & {\fontsize{88}{106}\selectfont\Orig\bfseries gj} & {\fontsize{88}{106}\selectfont\Orig\bfseries\itshape gj}\\
+ & {\fontsize{19}{23}\selectfont\Orig igjen gjuhë ğj ģj} & {\fontsize{19}{23}\selectfont\Orig\itshape igjen gjuhë ğj ģj} & {\fontsize{19}{23}\selectfont\Orig\bfseries igjen gjuhë ğj ģj} & {\fontsize{19}{23}\selectfont\Orig\bfseries\itshape igjen gjuhë ğj ģj}\\[1ex]
+patch & {\fontsize{88}{106}\selectfont gj} & {\fontsize{88}{106}\selectfont\itshape gj} & {\fontsize{88}{106}\selectfont\bfseries gj} & {\fontsize{88}{106}\selectfont\bfseries\itshape gj}\\
+ & {\fontsize{19}{23}\selectfont igjen gjuhë ğj ģj} & {\fontsize{19}{23}\selectfont\itshape igjen gjuhë ğj ģj} & {\fontsize{19}{23}\selectfont\bfseries igjen gjuhë ğj ģj} & {\fontsize{19}{23}\selectfont\bfseries\itshape igjen gjuhë ğj ģj}\\[1ex]
+\end{tabular}
+\newpage
+\section*{2. Other pairs: approved 2026-12-26, in the patch}
+g before, and j after, every Latin and phonetic letter and punctuation mark were tested. Many pairs collide, but most never occur. These occur in books of Language Science Press or in the spelling of a language. Each entry gives the distance in the released fonts, the kern in brackets, and the distance in the patch. Entries without a kern were clear already.\par\medskip
+\begin{tabular}{@{}llrlllll@{}}& & books & Regular & Italic & Semibold & Semibold italic & comparison fonts that overlap, of 24\\\hline\rule{0pt}{2.6ex}
+g f & g f & 303 & 42 & \textbf{overlap} (+40) → 34 & 44 & \textbf{overlap} (+75) → 33 & 3\\[0.8ex]
+Ogonek before j & ą j & 5 & \textbf{overlap} (+65) → 32 & \textbf{overlap} (+95) → 34 & \textbf{overlap} (+85) → 34 & \textbf{overlap} (+105) → 30 & 16\\
+ & ę j & 3 & 42 & \textbf{6} (+35) → 32 & \textbf{9} (+25) → 34 & \textbf{3} (+30) → 32 & 11\\
+ & į j & 5 & \textbf{overlap} (+50) → 32 & \textbf{overlap} (+100) → 34 & \textbf{overlap} (+60) → 34 & \textbf{overlap} (+45) → 33 & 16\\
+ & ǫ j & 1 & 84 & 29 (+5) → 34 & 50 & \textbf{16} (+15) → 31 & 3 (4 lack a letter)\\
+ & ų j & 0 & \textbf{6} (+30) → 30 & \textbf{overlap} (+90) → 30 & \textbf{5} (+30) → 34 & \textbf{overlap} (+100) → 33 & 14\\
+ & Į j & 0 & \textbf{3} (+35) → 31 & \textbf{overlap} (+110) → 31 & \textbf{overlap} (+60) → 34 & \textbf{overlap} (+65) → 34 & 13\\[0.8ex]
+Spanish marks before j & ¿ j & 2 & \textbf{21} (+10) → 30 & \textbf{overlap} (+50) → 31 & \textbf{overlap} (+35) → 31 & \textbf{overlap} (+50) → 30 & 8\\
+ & ¡ j & 1 & 45 & \textbf{4} (+30) → 34 & \textbf{3} (+30) → 33 & \textbf{0} (+30) → 30 & 5\\[0.8ex]
+\end{tabular}\par\medskip
+Books: of the 335 in the sources, those whose files contain the pair; the count for g f includes file and package names.\par
+\textbf{Left alone:} ʈj ɖj ɳj ɭj ɻj ʐj ɽj qj ǥj ɠj Qj, among others. The hook or tail under the first letter reaches the j; the phonetic ones would need kerns of up to 190, which would tear words apart, and they overlap in most of the comparison fonts too. Each is in one book or none, except q j, in 7, mostly codes. Also left: g before ʃ ɟ ɲ ʝ, and ʒ before j, which collide in some styles but are rare.\par
+\newpage
+\section*{g f: released, and patch}
+The italic f descends and runs into g. Common in English and German. Regular and semibold need nothing.\par\medskip
+\begin{tabular}{@{}ll@{}}
+Italic, released & {\fontsize{30}{36}\selectfont\Orig\itshape meaningful Jungfrau sorgfältig wegfallen}\\
+Italic, patch & {\fontsize{30}{36}\selectfont\itshape meaningful Jungfrau sorgfältig wegfallen}\\
+ & {\fontsize{11}{13}\selectfont\Orig\itshape meaningful Jungfrau sorgfältig wegfallen}\quad released\\ & {\fontsize{11}{13}\selectfont\itshape meaningful Jungfrau sorgfältig wegfallen}\quad patch\\[2ex]
+Semibold italic, released & {\fontsize{30}{36}\selectfont\Orig\bfseries\itshape meaningful Jungfrau sorgfältig wegfallen}\\
+Semibold italic, patch & {\fontsize{30}{36}\selectfont\bfseries\itshape meaningful Jungfrau sorgfältig wegfallen}\\
+ & {\fontsize{11}{13}\selectfont\Orig\bfseries\itshape meaningful Jungfrau sorgfältig wegfallen}\quad released\\ & {\fontsize{11}{13}\selectfont\bfseries\itshape meaningful Jungfrau sorgfältig wegfallen}\quad patch\\[2ex]
+\end{tabular}
+\newpage
+\section*{Ogonek before j: released, and patch}
+Lithuanian, Navajo, Winnebago, Cayuga.\par\medskip
+\begin{tabular}{@{}ll@{}}
+Regular, released & {\fontsize{30}{36}\selectfont\Orig tąja įjungti jųjų nąąju dęjogęnhǫ́ Įjungti}\\
+Regular, patch & {\fontsize{30}{36}\selectfont tąja įjungti jųjų nąąju dęjogęnhǫ́ Įjungti}\\
+ & {\fontsize{11}{13}\selectfont\Orig tąja įjungti jųjų nąąju dęjogęnhǫ́ Įjungti}\quad released\\ & {\fontsize{11}{13}\selectfont tąja įjungti jųjų nąąju dęjogęnhǫ́ Įjungti}\quad patch\\[2ex]
+Italic, released & {\fontsize{30}{36}\selectfont\Orig\itshape tąja įjungti jųjų nąąju dęjogęnhǫ́ Įjungti}\\
+Italic, patch & {\fontsize{30}{36}\selectfont\itshape tąja įjungti jųjų nąąju dęjogęnhǫ́ Įjungti}\\
+ & {\fontsize{11}{13}\selectfont\Orig\itshape tąja įjungti jųjų nąąju dęjogęnhǫ́ Įjungti}\quad released\\ & {\fontsize{11}{13}\selectfont\itshape tąja įjungti jųjų nąąju dęjogęnhǫ́ Įjungti}\quad patch\\[2ex]
+Semibold, released & {\fontsize{30}{36}\selectfont\Orig\bfseries tąja įjungti jųjų nąąju dęjogęnhǫ́ Įjungti}\\
+Semibold, patch & {\fontsize{30}{36}\selectfont\bfseries tąja įjungti jųjų nąąju dęjogęnhǫ́ Įjungti}\\
+ & {\fontsize{11}{13}\selectfont\Orig\bfseries tąja įjungti jųjų nąąju dęjogęnhǫ́ Įjungti}\quad released\\ & {\fontsize{11}{13}\selectfont\bfseries tąja įjungti jųjų nąąju dęjogęnhǫ́ Įjungti}\quad patch\\[2ex]
+Semibold italic, released & {\fontsize{30}{36}\selectfont\Orig\bfseries\itshape tąja įjungti jųjų nąąju dęjogęnhǫ́ Įjungti}\\
+Semibold italic, patch & {\fontsize{30}{36}\selectfont\bfseries\itshape tąja įjungti jųjų nąąju dęjogęnhǫ́ Įjungti}\\
+ & {\fontsize{11}{13}\selectfont\Orig\bfseries\itshape tąja įjungti jųjų nąąju dęjogęnhǫ́ Įjungti}\quad released\\ & {\fontsize{11}{13}\selectfont\bfseries\itshape tąja įjungti jųjų nąąju dęjogęnhǫ́ Įjungti}\quad patch\\[2ex]
+\end{tabular}
+\newpage
+\section*{Spanish marks before j: released, and patch}
+Only before a lowercase j.\par\medskip
+\begin{tabular}{@{}ll@{}}
+Regular, released & {\fontsize{30}{36}\selectfont\Orig ¿juega? ¡jajaja!}\\
+Regular, patch & {\fontsize{30}{36}\selectfont ¿juega? ¡jajaja!}\\
+ & {\fontsize{11}{13}\selectfont\Orig ¿juega? ¡jajaja!}\quad released\\ & {\fontsize{11}{13}\selectfont ¿juega? ¡jajaja!}\quad patch\\[2ex]
+Italic, released & {\fontsize{30}{36}\selectfont\Orig\itshape ¿juega? ¡jajaja!}\\
+Italic, patch & {\fontsize{30}{36}\selectfont\itshape ¿juega? ¡jajaja!}\\
+ & {\fontsize{11}{13}\selectfont\Orig\itshape ¿juega? ¡jajaja!}\quad released\\ & {\fontsize{11}{13}\selectfont\itshape ¿juega? ¡jajaja!}\quad patch\\[2ex]
+Semibold, released & {\fontsize{30}{36}\selectfont\Orig\bfseries ¿juega? ¡jajaja!}\\
+Semibold, patch & {\fontsize{30}{36}\selectfont\bfseries ¿juega? ¡jajaja!}\\
+ & {\fontsize{11}{13}\selectfont\Orig\bfseries ¿juega? ¡jajaja!}\quad released\\ & {\fontsize{11}{13}\selectfont\bfseries ¿juega? ¡jajaja!}\quad patch\\[2ex]
+Semibold italic, released & {\fontsize{30}{36}\selectfont\Orig\bfseries\itshape ¿juega? ¡jajaja!}\\
+Semibold italic, patch & {\fontsize{30}{36}\selectfont\bfseries\itshape ¿juega? ¡jajaja!}\\
+ & {\fontsize{11}{13}\selectfont\Orig\bfseries\itshape ¿juega? ¡jajaja!}\quad released\\ & {\fontsize{11}{13}\selectfont\bfseries\itshape ¿juega? ¡jajaja!}\quad patch\\[2ex]
+\end{tabular}
+\end{document}

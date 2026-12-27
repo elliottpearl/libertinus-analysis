@@ -46,7 +46,7 @@ OWNER = {
     "heuristic": "metric candidate (stage 6)",
     "curated": "curated (stage 7)",
     "stem": "stem-axis rule (stage 7b)",
-    "rounded": "rounded letter rule, or the peak rule for O C G Q (stage 7c)",
+    "rounded": "rounded letter rule, or the peak rule for O C G Q and U below (stage 7c)",
     "derived": "inherited from its base letter (stage 8)",
     "precomposed": "inherited (stage 9)",
 }

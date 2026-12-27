@@ -279,7 +279,7 @@ def stem_candidates(glyphset, glyph_name):
         out.append(((lambda y, le=le, d=d: le(y) + d), lo, hi, "edge"))
     return out
 
-def stem_line(glyphset, glyph_name, central=False):
+def stem_line(glyphset, glyph_name, central=False, foot=False):
     """
     The straight part of the glyph's stem, from its control points (stem_candidates).
 
@@ -287,7 +287,8 @@ def stem_line(glyphset, glyph_name, central=False):
     single edge (i, j, l, combining i). With central=True it is the candidate
     whose midline, at mid-height of its straight part, is nearest the centre of
     the glyph's ink bounds with the slant of the stem removed (the middle stem
-    of m). midline(y) is exact on the straight part and extends it linearly
+    of m). With foot=True it is the pair of edges that reaches lowest (the stem
+    of Y, whose arms are taller). midline(y) is exact on the straight part and extends it linearly
     beyond, at the stem's own angle.
     Returns (midline, y_bottom, y_top), or None if the glyph has no stem.
     """
@@ -304,6 +305,11 @@ def stem_line(glyphset, glyph_name, central=False):
             centre_at = lambda y: (xmin + xmax) / 2 + slope * (y - (ymin + ymax) / 2)
             return abs(m((lo + hi) / 2) - centre_at((lo + hi) / 2))
         best = min(cands, key=dist)
+    elif foot:
+        pairs = [c for c in cands if c[3] == "pair"]
+        if not pairs:
+            return None
+        best = min(pairs, key=lambda c: c[1])
     else:
         best = max(cands, key=lambda c: (c[3] == "pair", c[2] - c[1]))
     return best[:3]

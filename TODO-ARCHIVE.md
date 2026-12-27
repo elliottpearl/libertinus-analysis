@@ -4,6 +4,42 @@ Closed sections and decided items moved out of `TODO.md` (first on 2026-12-26), 
 
 # Closed sections
 
+## Below anchors of U, Y and semibold D (opened and closed 2026-12-26)
+
+In the patch: U by the peak rule of O C G Q (X 328 → 326, 308 → 284, 339 → 336, 328 → 336), Y on its stem (295 → 294, 270 → 258, 316 → 315, 277 → 290), semibold D 27 left of the middle (352 → 325). The letters that inherit from them moved too, the small capitals included, and with U the circumflex of Ṷ, which the patch redraws in semibold italic (8 right). T was already on its stem in all four styles. Evidence: `ANCHOR-MODEL-HISTORY.md`, "U, Y and semibold D below".
+
+## Hints of P and R (opened and closed 2026-12-26)
+
+A fault of the release in all four styles, in P R and the letters built on them (Ŕ Ř Ŗ Ȑ Ȓ Ṙ Ṛ Ṝ Ṟ Ṕ Ṗ Ƥ Ᵽ Ɍ Ɽ, Ρ, Р). Fixed in stage 12 (`fix_bowl_hints` in `font_hinting.py`); sheet `tex/cap_hint_test_sheet.pdf`.
+- The bowl is drawn 5 to 8 units above H's flat top, and its hint ended at the bowl's top. From about 38 pixels per em (29 pt at 100 % zoom) a rasterizer gives such an overshoot at least a pixel. In regular and italic the bowl stood a pixel above the upper left serif (drawn: a third of a pixel at 40); in the semibold styles the whole top stood about 0.7 pixel above H's.
+- The hint now ends at H's flat top. Measured with FreeType at 10 to 120 pixels per em, P and R follow H within 0.03 pixel. The outlines are the same. Below 38 pixels the bowl's top row gets a faint gray that was suppressed before.
+- Left as they are: E F in regular and D E F N in semibold round differently from H at a few sizes, because their flat tops are 1 or 2 units lower than H's.
+
+## Apostrophe carons and horn letters: fine as they are (decided 2026-12-26)
+
+- **ď Ľ ľ ť:** custom drawings, not a letter with the ordinary caron. They could be built with a comma above right, which is not worth a redraw.
+- **Ơ ơ Ư ư with an accent above** (Ớ … ữ): the designer's own compositions for Vietnamese, left as they are. No above anchor is added to Ơ ơ ư.
+  - LangSci's sources give no reason for one: every mark on a horn letter there is Vietnamese and has a precomposed letter, except one ơ̆ (Bahnar, in a title in the bibliography of volume 48), which collides with the horn.
+  - Why the redraw sheet showed numbers for Ứ: its base letter Ư has an above anchor, inherited from U in stage 9. The overlap test left out Ơ ơ ư Ợ ợ ự (1 to 12 marks ran into the horn), but on Ư it found none. The anchor stays.
+- Both groups are listed in `data/precomposed_fine.py`, which keeps them out of the measurements of `tex/precomposed_redraw_sheet.pdf`; they are shown there under "Fine as they are".
+
+## Redraw Ḓ Ḙ Ḽ Ṋ Ṱ Ṷ and Ḍ in semibold italic (closed 2026-12-26)
+
+Done in stage 11b, in this style only: the accent below moves to where the patched below anchors put it (`data/precomposed_redraw.py`; `tex/precomposed_redraw_sheet.pdf`, "Accents below"). The letters and their widths stay, and the kerning (9e) and the space after overhangs (9c) are the same with the new accents.
+
+- **Why:** the designer set the accent too far right of the letter's middle, by a different amount under each (across the slant): circumflex +115, +79, +41, +50, +48, +24 (Ḓ Ḙ Ḽ Ṋ Ṱ Ṷ), dot of Ḍ +144, though the macron of Ḏ is at −23. Now −35, +29, −4, +1, +11, −4, and −36 for Ḍ. The designer's italic has the circumflexes at −37 to +31, Brill bold italic at −30 to +26.
+- The mark was not the cause (within 27 on the lowercase), nor the below anchors, which are the designer's own on D E N U. The SFD of this style builds these letters from the spacing circumflex, placed letter by letter; the other three styles use U+0302 at a nearly constant height.
+- **Ḍ's dot keeps the designer's height:** its top is at −60, as in Ḅ Ḥ Ḳ Ḷ Ṃ Ṇ Ṛ Ṣ Ṭ Ẓ, which are not redrawn (`EDGE`); the patched anchor would have put it 27 lower than theirs. It was at −48.
+- In the LangSci sources (any style): Ḍ in volume 235, Ḽ in 236, none of the others.
+
+## L's below anchor in the italic styles (closed 2026-12-26)
+
+Done: the designer's below anchor of L is deleted in italic (252, −110) and semibold italic (260, −110), and stage 6 sets the metric candidate: 236 and 277. Regular keeps the designer's (262; the candidate is 260.5), and semibold has the candidate (267). Ł Ƚ Ɫ Ⱡ Ŀ Ĺ Ľ and the small capitals l and ł follow L; nothing else in the fonts changed.
+
+- A mark's distance from the middle of the letter's ink, across the slant (regular / italic / semibold / semibold italic): before +1 / +35 / 0 / −21, now +1 / +19 / 0 / −4. Small capital: before +1 / +27 / 0 / −20, now +1 / +14 / 0 / −4.
+- The middle of the ink is the middle of the whole bottom stroke, foot serif to tip (within 11). The comparison fonts put marks at or near it: Gentium Plus and Noto Serif's combining marks within 5, Brill −2 to 0 in roman and +16 to +21 in italic, STIX Two about −13 in roman and +7 to +18 in italic, Junicode +12 to +23 in roman and −12 to −36 in italic.
+- Not chosen: the middle of the arm alone (about 90 to 105 further right) and a point halfway to the stem (about 55 left), which no comparison font uses; the stem's axis, where only TeX Gyre Pagella's combining marks go (its own Ḷ has the dot in the middle).
+
 ## Redraw the precomposed letters on h and k (decided 2026-12-19, closed 2026-12-26)
 
 Done: ḱ ǩ ȟ ḧ ĥ have their accent where the patched above anchors of h and k put it, above the ascender, in its capital form, in all four styles (stage 11b, `src/libertinus_analysis/precomposed_redraw.py`; list in `data/precomposed_redraw.py`; `tex/precomposed_redraw_sheet.pdf`). ĥ outside regular was added on 2026-12-26, to be consistent with the others. Only the accent is replaced; the letter and its width stay. The test fonts from before the stage (`-patch-redrawn`) were deleted on 2026-12-26; the sheet compares the released fonts with the patch. The decision is for these letters only; there is no wholesale redraw of precomposed letters.

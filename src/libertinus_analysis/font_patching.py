@@ -33,7 +33,7 @@ Stages, in order (each is its own module):
         accented small capitals (9g)  font_patching_smallcapaccents
     10. GSUB ccmp                     font_patching_gsub
     11. sort mark-to-base coverage   font_patching_sortcoverage
-        redraw accents on h k (11b)  precomposed_redraw
+        redraw accents (11b)          precomposed_redraw
     12. hint the glyphs without hints  font_hinting
     13. save
 
@@ -92,7 +92,7 @@ from .font_patching_precomposed_anchors import patch_precomposed_anchors
 from .font_patching_stacking import patch_stacking_anchors
 from .font_patching_sortcoverage import sort_mark_to_base_coverage
 from .precomposed_redraw import patch_precomposed_redraw
-from .font_hinting import fix_serif_hints, hint_new_glyphs
+from .font_hinting import fix_hints, hint_new_glyphs
 from .font_naming import save_renamed
 from .font_source import get_source, open_original
 
@@ -461,9 +461,10 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset(), mar
         print(f"[{font_key}] {line}")
 
     # ------------------------------------------------------------
-    # 11b. Redraw the accents of ḱ ǩ ȟ ḧ ĥ (data/precomposed_redraw.py)
-    #     where the finished font puts them on h and k: above the
-    #     ascender, in the capital form. The letter and its width stay.
+    # 11b. Redraw the accents of ḱ ǩ ȟ ḧ ĥ, and in semibold italic of
+    #     Ḓ Ḙ Ḽ Ṋ Ṱ Ṷ Ḍ (data/precomposed_redraw.py), where the finished
+    #     font puts them: above the ascender in the capital form; under
+    #     the capital's middle. The letter and its width stay.
     # ------------------------------------------------------------
     for line in patch_precomposed_redraw(ttfont, font_key):
         print(f"[{font_key}] {line}")
@@ -473,7 +474,8 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset(), mar
     #     or redrew. The others keep the release's hints.
     # ------------------------------------------------------------
     #     Semibold italic small-cap B P R: one hint for serif and bowl.
-    ttfont, hinted = hint_new_glyphs(ttfont, fix_serif_hints if font_key == "semibold_italic" else None)
+    #     P and R, every style: the bowl's hint ends at H's flat top.
+    ttfont, hinted = hint_new_glyphs(ttfont, lambda font: fix_hints(font, font_key))
     print(f"[{font_key}] hinted {len(hinted)} glyphs that had no hints")
 
     # ------------------------------------------------------------

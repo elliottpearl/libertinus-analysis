@@ -110,6 +110,60 @@ def fix_serif_hints(font):
     return list(SERIF_GLYPHS)
 
 
+# P and R, and the letters built on them (Ŕ Ṛ Ƥ Ρ Р ...), in every style (2026-12-26). The bowl stands 5 (regular), 7
+# (italic, semibold) or 8 (semibold italic) above H's flat top, and the hinter ends its stem hint at the bowl's top,
+# which lies in the capitals' alignment zone as an overshoot. From about 38 pixels per em an overshoot gets at least a
+# whole pixel: in regular and italic the bowl then stood a pixel above the serif, in the semibold styles the whole top
+# of the letter, serif included, about 0.7 pixel above H's. Ended at the flat top, as in H and B, the serif lines up
+# with H and the bowl rises by what is drawn.
+BOWL_TOPS = {"regular": (652, 647), "italic": (654, 647), "semibold": (654, 647), "semibold_italic": (654, 646)}
+BOWL_COUNTER = range(613, 621)  # the bottom of the stem hint: the counter's top
+NOT_BOWLS = {"ampersand"}
+
+
+def fix_bowl_hints(font, style):
+    """End the bowl's stem hint at H's flat top in P, R and the letters built on them; returns the names of those
+    changed. In a font made from the patch only the glyphs hinted anew have the fault."""
+    font["CFF "].cff.desubroutinize()
+    bowl, flat = BOWL_TOPS[style]
+    strings, changed, right = font["CFF "].cff.topDictIndex[0].CharStrings, [], set()
+    for name in font.getGlyphOrder():
+        strings[name].decompile()
+        program = strings[name].program
+        at = next((i for i, token in enumerate(program) if token in ("hstem", "hstemhm")), None)
+        if at is None or name in NOT_BOWLS:
+            continue
+        head = program[:at]
+        width, pairs = head[:len(head) % 2], head[len(head) % 2:]
+        stems, y = [], 0
+        for gap, height in zip(pairs[::2], pairs[1::2]):
+            stems.append((y + gap, y + gap + height))
+            y += gap + height
+        if not any(top == bowl and bottom in BOWL_COUNTER for bottom, top in stems):
+            if any(top == flat and bottom in BOWL_COUNTER for bottom, top in stems):
+                right.add(name)
+            continue
+        new, y = list(width), 0
+        for bottom, top in stems:
+            if bottom in BOWL_COUNTER and top in (bowl, 645):  # 645: italic's separate hint for the serif
+                top = flat
+            new += [bottom - y, top - bottom]
+            y = top
+        strings[name].program = new + program[at:]
+        changed.append(name)
+    if not {"P", "R"} <= right | set(changed):
+        raise ValueError(f"{style}: the hints of P and R are not as expected")
+    return changed
+
+
+def fix_hints(font, style):
+    """The hint repairs of a style, for the patch, whose source has the release's hints. A font made from the patch needs
+    only fix_bowl_hints, for the glyphs hinted anew."""
+    if style == "semibold_italic":
+        fix_serif_hints(font)
+    return fix_bowl_hints(font, style)
+
+
 def hint_new_glyphs(font, fix=None):
     """A copy of `font` with hints on the glyphs that have none, and their names; `fix` is run on the hinted font."""
     with tempfile.TemporaryDirectory() as tmp:

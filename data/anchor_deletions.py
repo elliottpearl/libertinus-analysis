@@ -196,6 +196,7 @@ DELETE = {
         "uni1E73": {0: ((255, 646), INHERITED)},  # ṳ
         "uni0195": {0: ((299, 645), copied("h")), 2: ((259, -111), copied("h"))},  # ƕ
         "a": {2: ((174, -108), "under the bowl, not between the bowl and the stem")},  # a
+        "L": {2: ((252, -110), OFF_CENTRE)},  # L
     },
     "semibold": {
         "S": {0: ((252, 802), BELOW_CAPITAL)},  # S
@@ -293,6 +294,7 @@ DELETE = {
         "g": {0: ((291, 645), "right of the upper bowl")},  # g
         "p": {2: ((179, -319), "under neither the stem nor the letter's middle")},  # p
         "uni0265": {2: ((219, -129), "beside the stem's descender")},  # ɥ
+        "L": {2: ((260, -110), OFF_CENTRE)},  # L
     },
 }
 

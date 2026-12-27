@@ -72,6 +72,8 @@ It replaces the round rule (decided 2026-12-04, never in the patch) and the coun
 
 X only, measured across the slant (de-slanted about half the cap height) and carried at the slant: halfway between O's middle and the letter's peak, its highest outline point for the above anchor, its lowest for the below anchor (in the patch, the mean x of the on-curve points within 2 units of that extreme; the sheet measures it on the outline, within 1–5 units of it, 8 at G's flat bottom). O's middle is O's bbox middle; in C and G, the middle of a copy of O set against the letter's left edge. Q takes O's X (its lowest point is the tail). The peak carries the designer's humanist stress (O's top lies left of its middle, C's and G's tops rise toward the terminal); halving it keeps that stress from tipping the marks. Not O's counter peaks, which slant further and fit the designer's placements worse.
 
+U takes the rule for its below anchor (approved 2026-12-26), with its own bbox middle in the place of O's: X 326 / 284 / 336 / 336 (regular / italic / semibold / semibold italic). Above, U keeps its designer and curated anchors.
+
 ### Roman (regular, semibold)
 
 The candidate is the midpoint of the bounding box. It suits mostly symmetric letterforms.
@@ -131,7 +133,7 @@ The patch enforces this for the X of symmetric above marks and, since 2026-11-12
 
 ### Central-stem letters
 
-Letters with a central stem and no curl (i, ı, j, ȷ, l, m by its middle stem, I, T, ɪ) have their above anchor, and all but j and ȷ their below anchor, on the stem's axis (stem-axis rule, stage 7b, 2026-11-12): `X = m(y_ref) + (Y − y_ref) tan θ − K`, where `m` is the stem's midline, the mean of its two straight edges read from the control points, and `y_ref` the top of their overlap in height for the above anchor and its bottom for the below anchor. Y is not touched. The rule runs after the curated anchors and sets X over them; derived letters (ɨ ɩ ɫ Ŧ ɱ …) move with their base letter in stage 8, and ɾ ɿ are not in the group (hooked top).
+Letters with a central stem and no curl (i, ı, j, ȷ, l, m by its middle stem, I, T, ɪ; Y below only, since 2026-12-26) have their above anchor, and all but j and ȷ their below anchor, on the stem's axis (stem-axis rule, stage 7b, 2026-11-12): `X = m(y_ref) + (Y − y_ref) tan θ − K`, where `m` is the stem's midline, the mean of its two straight edges read from the control points, and `y_ref` the top of their overlap in height for the above anchor and its bottom for the below anchor. Y is not touched. The rule runs after the curated anchors and sets X over them; derived letters (ɨ ɩ ɫ Ŧ ɱ …) move with their base letter in stage 8, and ɾ ɿ are not in the group (hooked top).
 
 The anchor is carried at the declared θ, not at the stem's own angle (lowercase italic stems are steeper, 12.1–13.5°; I and T shallower, 10–11°): the stem's own angle was tested and rejected, because the designer's dots and precomposed accents sit left of the θ line, not right of it.
 

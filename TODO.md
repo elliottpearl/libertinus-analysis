@@ -2,12 +2,13 @@
 
 Open items only. What is closed or decided is in `TODO-ARCHIVE.md`; when an item closes, move it there with its date.
 
-**Three places list what is open, and every revision of this file updates all three in the same change:** the sections below (the details), "At a glance" (every open item once, by who acts next), and the "To do" section at the top of the report (`tex/libertinus-analysis.tex`: one item per section, in the same order; rebuild the PDF).
+Every revision of this file updates both the section it concerns (the details) and "At a glance" (every open item once, by who acts next). The report has no to-do list since 2026-12-26.
 
 ## At a glance
 
 Waiting for Elliott (a review or a decision):
-- **Other precomposed letters:** redraw any besides ḱ ǩ ȟ ḧ ĥ, which are done? 268 of 387 are 20 or more units off (`tex/precomposed_redraw_sheet.pdf`) ("Decide whether to redraw other precomposed letters").
+- **Accents to move sideways** (`tex/accent_shift_test_sheet.pdf`): Ḛ Ỵ Ṭ Ẓ Ụ Ự Ṛ Ṝ Ṟ in semibold italic; I above and below; i above, with some kerning; ĺ in semibold italic; Ḓ ḓ. Recommended ("Decide whether to redraw other precomposed letters").
+- **The rest of the precomposed letters:** redraw any? 260 of 367 are 20 or more units off (`tex/precomposed_redraw_sheet.pdf`) (same section).
 - **U+031A:** review `tex/corner_test_sheet.pdf`; decide whether the corner rule covers more than the stops ("Left angle above").
 - **Letters with a hook, tail or stroke:** rule A, rule B or no change for the letters stage 8 moves; the proposal for ɚ ƈ (`tex/hooked_letters_test_sheet.pdf`) and the lower anchors for ʠ ɠ ʛ … (`tex/hook_clearance_test_sheet.pdf`) ("Revise the heuristic anchors of letters with a hook").
 - **Semibold j:** move the dot onto the stem, or put the above anchor over the dot ("Check the curated anchors"; "Dots, in letters and marks").
@@ -19,9 +20,10 @@ Waiting for Elliott (a review or a decision):
 Ready to work on:
 - **A second above mark on ĥ ḱ ǩ ȟ ḧ ĺ ḹ:** they need an anchor for it ("Add an anchor for a second above mark").
 - **Side bearings of semibold italic's accented letters:** about 90 stand 12 too far right ("Normalize the side bearings").
-- **Curated anchors, A–Z and a–z:** start with the seven capitals that disagree between styles (P F below in italic, V W below in semibold italic); then i ı l below and m above in the italics, semibold italic's designer anchors far from the candidate, and the small leftovers ("Check the curated anchors").
+- **Curated anchors, A–Z and a–z:** start with the capitals that disagree between styles (P F below in italic, V W below in semibold italic; then P A above in semibold italic); then i ı l below and m above in the italics, semibold italic's designer anchors far from the candidate, and the small leftovers ("Check the curated anchors").
 - **Above anchors of the vowels:** measure again, then audit against the precomposed glyphs ("Audit the above anchors of the vowels").
 - **Langscitinus:** contour tone marks, a few letters, and its anchor and kerning changes to check ("Add/reconcile Langscitinus changes").
+- **Semibold U+032C and U+032D:** as light as regular's; make them as heavy as the other semibold below marks ("Semibold caron and circumflex below").
 - **Shear of the italic marks:** the semibold italic capital forms lean about 3° too little; the asymmetric marks are not measured ("Check the consistency of the shear").
 
 Long term: mark-to-mark for two marks below, and tight second marks on lowercase; component references in the SFD sources; errors in the SFD sources; missing glyphs, phase 2.
@@ -35,8 +37,20 @@ Long term: mark-to-mark for two marks below, and tight second marks on lowercase
 
 ## Decide whether to redraw other precomposed letters
 
-The redraw of ḱ ǩ ȟ ḧ ĥ is approved and in the patch (stage 11b, 2026-12-26; archive). This is about the others.
-- [ ] Elliott: decide from sections 2 to 4 of `tex/precomposed_redraw_sheet.pdf`. Of the 387 with one accent per side, 268 are 20 or more units off the patched anchors in some style. Most differ by a rule (the patterns table), so they are a few decisions, not 268.
+Twelve are approved and in the patch (stage 11b, 2026-12-26; archive): ḱ ǩ ȟ ḧ ĥ in all four styles, and Ḓ Ḙ Ḽ Ṋ Ṱ Ṷ Ḍ in semibold italic. This is about the others.
+- [ ] **Accents to move sideways** (proposed 2026-12-26; review `tex/accent_shift_test_sheet.pdf`, `run_accent_shift_sheet.py`). The designer's own accent moves to the patched anchor; its drawing and height stay (Ī level with Ā Ē Ō Ū, Ṭ with Ḥ Ṣ). This is not stage 11b's method, which replaces the accent by the combining mark.
+  - **Ḛ Ỵ Ṭ Ẓ Ụ Ự Ṛ Ṝ Ṟ, semibold italic,** 33 to 56 left (Ụ Ự Ỵ to the anchors of U and Y as corrected 2026-12-26). Compared with Brill, Gentium Plus, Noto Serif, STIX Two, Junicode and Pagella, italic and bold italic: the patch's places are within the fonts' range (Ḛ at its edge); the designer's are further right than every font's, except Noto Serif's R letters.
+  - **I, above and below, all styles.** Every comparison font centres the accents on the stem, as the patch does. Regular moves 6 or less; the largest are italic Ì (+41) and Ǐ (+25).
+  - **i, above, all styles.** In the roman styles the designer's accents are mostly 12 to 23 left of the stem, though i's dot is on it; this follows the stem-axis decision for ı. ì and ȉ move only as far as î in the roman styles (the patch's grave would be right of the comparison fonts').
+    - Needs kerning: fï would touch in semibold italic (ʃï does already), and ï] ĩ] í] come very close in semibold. So the move has to run before stages 9c and 9e, with kerns for these pairs.
+  - **ĺ, semibold italic** (+28). No other l with an accent above is more than 8 off (ḹ is a stack).
+  - **Ḓ (regular, semibold) and ḓ (all styles),** 27 to 47 right. The other letters with a circumflex below are within about 26 and stay, so there is no redraw of all of them for consistency. Semibold Ḓ goes to D's anchor as corrected 2026-12-26.
+- [ ] **i and l with an accent below** (ị ḭ ḷ ḻ ḽ): wait for the below anchors of i ı l in the italics ("Letters the stem-axis rule leaves to a human"). In the roman styles all are within 7 of the stem except semibold ḻ (−20).
+- [ ] **The rest:** decide from sections 2 to 4 of `tex/precomposed_redraw_sheet.pdf`. Of the 367 with one accent per side, 260 are 20 or more units off the patched anchors in some style. Horizontally (229 letters) they differ one by one: no group of letters with the same accent has a dx range under 20. Vertically (103 letters, 31 of them only vertically) most groups differ by a rule, so those are a few decisions. The apostrophe carons and the horn letters are fine as they are and are not counted (`data/precomposed_fine.py`; archive).
+
+## Semibold caron and circumflex below (opened 2026-12-26)
+
+- [ ] In semibold, U+032C and U+032D have the same ink as in regular (areas 12969 and 13205), while the style's other below marks are bolder. U+032C is the IPA voicing mark. Make them bolder, as stages 3 and 3b do for other marks. The precomposed letters with a circumflex below have the heavier one already (16781).
 
 ## Normalize the side bearings of the accented letters of semibold italic (opened 2026-12-26)
 
@@ -77,7 +91,6 @@ Curated anchors were made style by style and at different times, and some disagr
 - [ ] F below: −35 / **−65** / 0 / −30
 - [ ] V below: −7 / +3 / −16 / **+40**
 - [ ] W below: +6 / +9 / −19 / **+37**
-- [ ] L below: +1 / **+34** / 0 / −21
 - [ ] P above: +17 / +9 / 0 / **+45**
 - [ ] A above: +15 / −9 / 0 / **−30**
 
@@ -85,6 +98,7 @@ Curated anchors were made style by style and at different times, and some disagr
 
 (Report, "Stem-axis rule" under "Patch j regular, above-anchor".)
 - In italic and semibold italic, the below anchors of i, ı and l and the above anchor of m, where a curl moves the optical centre off the stem (the curled foot of i ı l, right; the arches of m). None of the existing values (the designer's i, ı and m, the curated l) is known to be reliable.
+- Evidence from other italics (2026-12-26, `tex/accent_shift_test_sheet.pdf`, last page): the designer's ị ḭ ḷ ḻ ḽ are 10 left to 28 right of the stem. Brill, STIX Two and Noto Serif (except ị) put them 32 to 80 right, under the middle of the foot; Gentium Plus 6 to 19 right.
 - Evidence from the precomposed glyphs, composed minus precomposed with the anchor on the stem: italic ị −14, ḷ +4 (median of the other dot-below letters +11); semibold italic ị −33, ḷ −22 (median −19, spread about ±30); italic ṁ +7, semibold italic −21.
 - The ink-area centroid of the bottom zone (baseline to 100 above the stem's straight part) came within 4 units of ị and ḷ in three of four cases.
 - Test sheets: `tex/stem_axis_test_sheet.pdf`, `tex/stem_angle_test_sheet.pdf`.

@@ -17,12 +17,12 @@ Rejected: the designer's o anchors (left of the middle; regular also tilted with
 
 **o**
 
-- above, all styles: rounded letter rule, or the peak rule for O C G Q (stage 7c). X by the rounded letter rule
+- above, all styles: rounded letter rule, or the peak rule for O C G Q and U below (stage 7c). X by the rounded letter rule
   - regular (253, 645)
   - italic (361, 645)
   - semibold (257, 645)
   - semibold italic (230, 645)
-- below, all styles: rounded letter rule, or the peak rule for O C G Q (stage 7c). X by the rounded letter rule
+- below, all styles: rounded letter rule, or the peak rule for O C G Q and U below (stage 7c). X by the rounded letter rule
   - regular (253, -110)
   - italic (201, -110)
   - semibold (258, -110)
@@ -30,12 +30,12 @@ Rejected: the designer's o anchors (left of the middle; regular also tilted with
 
 **c**
 
-- above, all styles: rounded letter rule, or the peak rule for O C G Q (stage 7c). X by the rounded letter rule
+- above, all styles: rounded letter rule, or the peak rule for O C G Q and U below (stage 7c). X by the rounded letter rule
   - regular (233, 645)
   - italic (356, 645)
   - semibold (243, 645)
   - semibold italic (219, 645)
-- below, all styles: rounded letter rule, or the peak rule for O C G Q (stage 7c). X by the rounded letter rule
+- below, all styles: rounded letter rule, or the peak rule for O C G Q and U below (stage 7c). X by the rounded letter rule
   - regular (233, -110): the designer's was deleted: no defect found; to review
   - italic (196, -110)
   - semibold (243, -110)
@@ -43,12 +43,12 @@ Rejected: the designer's o anchors (left of the middle; regular also tilted with
 
 **e**
 
-- above, all styles: rounded letter rule, or the peak rule for O C G Q (stage 7c). X by the rounded letter rule
+- above, all styles: rounded letter rule, or the peak rule for O C G Q and U below (stage 7c). X by the rounded letter rule
   - regular (235, 645)
   - italic (357, 645)
   - semibold (246, 645)
   - semibold italic (228, 645)
-- below, all styles: rounded letter rule, or the peak rule for O C G Q (stage 7c). X by the rounded letter rule
+- below, all styles: rounded letter rule, or the peak rule for O C G Q and U below (stage 7c). X by the rounded letter rule
   - regular (235, -110)
   - italic (197, -110)
   - semibold (246, -110)
@@ -67,12 +67,12 @@ Rejected: the designer's o anchors (left of the middle; regular also tilted with
 
 **b**
 
-- above, all styles: rounded letter rule, or the peak rule for O C G Q (stage 7c). X by the rounded letter rule
+- above, all styles: rounded letter rule, or the peak rule for O C G Q and U below (stage 7c). X by the rounded letter rule
   - regular (246, 885)
   - italic (423, 890)
   - semibold (250, 885)
   - semibold italic (287, 890)
-- below, all styles: rounded letter rule, or the peak rule for O C G Q (stage 7c). X by the rounded letter rule
+- below, all styles: rounded letter rule, or the peak rule for O C G Q and U below (stage 7c). X by the rounded letter rule
   - regular (246, -110)
   - italic (211, -110)
   - semibold (251, -121)
@@ -80,12 +80,12 @@ Rejected: the designer's o anchors (left of the middle; regular also tilted with
 
 **d**
 
-- above, all styles: rounded letter rule, or the peak rule for O C G Q (stage 7c). X by the rounded letter rule
+- above, all styles: rounded letter rule, or the peak rule for O C G Q and U below (stage 7c). X by the rounded letter rule
   - regular (258, 885): the designer's was deleted: ascender reference preferred
   - italic (440, 890): the designer's was deleted: ascender reference preferred
   - semibold (267, 885)
   - semibold italic (305, 890): the designer's was deleted: ascender reference preferred
-- below, all styles: rounded letter rule, or the peak rule for O C G Q (stage 7c). X by the rounded letter rule
+- below, all styles: rounded letter rule, or the peak rule for O C G Q and U below (stage 7c). X by the rounded letter rule
   - regular (258, -110)
   - italic (229, -110)
   - semibold (268, -110)
@@ -93,7 +93,7 @@ Rejected: the designer's o anchors (left of the middle; regular also tilted with
 
 **p**
 
-- above, all styles: rounded letter rule, or the peak rule for O C G Q (stage 7c). X by the rounded letter rule
+- above, all styles: rounded letter rule, or the peak rule for O C G Q and U below (stage 7c). X by the rounded letter rule
   - regular (253, 645)
   - italic (383, 645)
   - semibold (260, 645)
@@ -108,7 +108,7 @@ Rejected: the designer's o anchors (left of the middle; regular also tilted with
 
 **q**
 
-- above, all styles: rounded letter rule, or the peak rule for O C G Q (stage 7c). X by the rounded letter rule
+- above, all styles: rounded letter rule, or the peak rule for O C G Q and U below (stage 7c). X by the rounded letter rule
   - regular (252, 645)
   - italic (385, 645)
   - semibold (261, 645)
@@ -481,12 +481,12 @@ Not yet written.
 
 **O**
 
-- above, all styles: rounded letter rule, or the peak rule for O C G Q (stage 7c). X by the peak rule
+- above, all styles: rounded letter rule, or the peak rule for O C G Q and U below (stage 7c). X by the peak rule
   - regular (347, 850)
   - italic (494, 850)
   - semibold (364, 850)
   - semibold italic (388, 850): the designer's was deleted: regular's anchor, copied
-- below, all styles: rounded letter rule, or the peak rule for O C G Q (stage 7c). X by the peak rule
+- below, all styles: rounded letter rule, or the peak rule for O C G Q and U below (stage 7c). X by the peak rule
   - regular (351, -110)
   - italic (308, -110)
   - semibold (365, -110)
@@ -494,12 +494,12 @@ Not yet written.
 
 **C**
 
-- above, all styles: rounded letter rule, or the peak rule for O C G Q (stage 7c). X by the peak rule
+- above, all styles: rounded letter rule, or the peak rule for O C G Q and U below (stage 7c). X by the peak rule
   - regular (354, 850)
   - italic (501, 850)
   - semibold (367, 850)
   - semibold italic (370, 850)
-- below, all styles: rounded letter rule, or the peak rule for O C G Q (stage 7c). X by the peak rule
+- below, all styles: rounded letter rule, or the peak rule for O C G Q and U below (stage 7c). X by the peak rule
   - regular (354, -110)
   - italic (312, -110)
   - semibold (367, -110)
@@ -507,12 +507,12 @@ Not yet written.
 
 **G**
 
-- above, all styles: rounded letter rule, or the peak rule for O C G Q (stage 7c). X by the peak rule
+- above, all styles: rounded letter rule, or the peak rule for O C G Q and U below (stage 7c). X by the peak rule
   - regular (364, 850)
   - italic (508, 850)
   - semibold (370, 850)
   - semibold italic (373, 850)
-- below, all styles: rounded letter rule, or the peak rule for O C G Q (stage 7c). X by the peak rule
+- below, all styles: rounded letter rule, or the peak rule for O C G Q and U below (stage 7c). X by the peak rule
   - regular (352, -110)
   - italic (317, -110)
   - semibold (372, -110)
@@ -520,12 +520,12 @@ Not yet written.
 
 **Q**
 
-- above, all styles: rounded letter rule, or the peak rule for O C G Q (stage 7c). X by the peak rule
+- above, all styles: rounded letter rule, or the peak rule for O C G Q and U below (stage 7c). X by the peak rule
   - regular (347, 850)
   - italic (494, 850)
   - semibold (364, 850)
   - semibold italic (388, 850): the designer's was deleted: regular's anchor, copied
-- below, all styles: rounded letter rule, or the peak rule for O C G Q (stage 7c). X by the peak rule
+- below, all styles: rounded letter rule, or the peak rule for O C G Q and U below (stage 7c). X by the peak rule
   - regular (351, -294)
   - italic (269, -294)
   - semibold (365, -319)
@@ -535,7 +535,7 @@ Not yet written.
 
 ## Bowl capitals: B D P R
 
-No bowl-capital rule (an upper-ink-centroid rule for B D P R was declined on 2026-11-06); curated one by one (`TODO.md`). R kept on the far-anchor sheet (2026-11-18).
+No bowl-capital rule (an upper-ink-centroid rule for B D P R was declined on 2026-11-06); curated one by one (`TODO.md`). Semibold D below: 27 left of the middle, as regular's (curated, 2026-12-26; `ANCHOR-MODEL-HISTORY.md`, "U, Y and semibold D below"). R kept on the far-anchor sheet (2026-11-18).
 
 <!-- BEGIN GENERATED: bowl capitals -->
 
@@ -571,8 +571,8 @@ No bowl-capital rule (an upper-ink-centroid rule for B D P R was declined on 202
   - semibold italic (279, -110)
 - below, italic: designer, Y snapped to the reference (stage 5). Not reviewed
   - italic (279, -110)
-- below, semibold: metric candidate (stage 6). No designer anchor
-  - semibold (352, -110)
+- below, semibold: curated (stage 7). No designer anchors. Below 27 left of the bbox midpoint (352), as regular's designer anchor, since the stem side is the heavier; the comparison fonts put it 10 to 46 left (tex/accent_shift_test_sheet.pdf, 2026-12-26)
+  - semibold (325, -110)
 
 **P**
 
@@ -611,7 +611,7 @@ No bowl-capital rule (an upper-ink-centroid rule for B D P R was declined on 202
 
 ## Stem capitals: E F H I J L T
 
-I T: the stem-axis rule (stage 7b). The rest not yet written.
+I T: the stem-axis rule (stage 7b). L below: under the middle of the whole bottom stroke, foot serif to tip, which is the middle of the letter: the metric candidate in every style but regular, whose designer anchor is within 2 of it (decided 2026-12-26; evidence in `TODO-ARCHIVE.md`, "L's below anchor in the italic styles"). The rest not yet written.
 
 <!-- BEGIN GENERATED: stem capitals -->
 
@@ -704,10 +704,11 @@ I T: the stem-axis rule (stage 7b). The rest not yet written.
   - semibold (161, 850)
 - above, semibold italic: curated (stage 7). Above on the stem's axis, less K = 150 (2026-11-07), where the designer centred the acute of Ĺ (8 left)
   - semibold italic (209, 850)
-- below, regular, italic, semibold italic: designer. Not reviewed
+- below, regular: designer. Not reviewed
   - regular (262, -110)
-  - italic (252, -110)
-  - semibold italic (260, -110)
+- below, italic, semibold italic: metric candidate (stage 6). The designer's was deleted: off the letter's centre
+  - italic (236, -110)
+  - semibold italic (277, -110)
 - below, semibold: metric candidate (stage 6). No designer anchor
   - semibold (267, -110)
 
@@ -728,7 +729,7 @@ I T: the stem-axis rule (stage 7b). The rest not yet written.
 
 ## Diagonal capitals: A K M N V W X Y Z
 
-Not yet written.
+Y below: on its stem (stem-axis rule, stage 7b, approved 2026-12-26; `ANCHOR-MODEL-HISTORY.md`, "U, Y and semibold D below"). The rest is not yet written.
 
 <!-- BEGIN GENERATED: diagonal capitals -->
 
@@ -854,13 +855,11 @@ Not yet written.
   - semibold italic (291, 850): on the bisector of the upper arms, as italic V, U, Y (2026-11-07): shaped marks land on it
 - above, semibold: designer, Y snapped to the reference (stage 5). Not reviewed
   - semibold (316, 850)
-- below, regular: designer. Not reviewed
-  - regular (295, -110)
-- below, italic, semibold: designer, Y snapped to the reference (stage 5). Not reviewed
-  - italic (270, -110)
-  - semibold (316, -110)
-- below, semibold italic: curated (stage 7). Y
-  - semibold italic (277, -110): italic lane
+- below, all styles: stem-axis rule (stage 7b). X on the stem's axis
+  - regular (294, -110)
+  - italic (258, -110)
+  - semibold (315, -110)
+  - semibold italic (290, -110)
 
 **Z**
 
@@ -882,7 +881,7 @@ Not yet written.
 
 ## S U
 
-Not yet written.
+U below: the peak rule, halfway between the letter's middle and its lowest point (stage 7c, approved 2026-12-26; `ANCHOR-MODEL-HISTORY.md`, "U, Y and semibold D below"). U above is open, and S.
 
 <!-- BEGIN GENERATED: S U -->
 
@@ -911,12 +910,10 @@ Not yet written.
   - semibold (339, 850)
 - above, semibold italic: curated (stage 7). Above on the letter's axis, as italic V (2026-11-07): marks shaped with dot, macron, circumflex land on it (the midline between the stems); the designer's (346, 850), regular's, put them 30 left
   - semibold italic (376, 850)
-- below, regular, semibold italic: designer. Not reviewed
-  - regular (328, -110)
-  - semibold italic (328, -110)
-- below, italic: designer, Y snapped to the reference (stage 5). Not reviewed
-  - italic (308, -110)
-- below, semibold: metric candidate (stage 6). No designer anchor
-  - semibold (339, -110)
+- below, all styles: rounded letter rule, or the peak rule for O C G Q and U below (stage 7c). X by the rounded letter rule
+  - regular (326, -110)
+  - italic (284, -110)
+  - semibold (336, -110)
+  - semibold italic (336, -110)
 
 <!-- END GENERATED: S U -->

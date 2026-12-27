@@ -4,9 +4,10 @@ Stem-axis rule for central-stem letters, stage 7b of the patching pipeline
 (after the human-curated anchors, before the derived letters).
 
 A central-stem letter (CENTRAL_STEM: i, ı, j, ȷ, l, m by its middle stem, I,
-T, ɪ; the basest letters with a central stem and no curl, never the letters
-derived from them, which stage 8 moves with their base letter) has its above
-anchor, and all but j and ȷ their below anchor, on the axis of its stem:
+T, ɪ; Y below only, Ⅎ above only; the basest letters with a central stem and no
+curl, never the letters derived from them, which stage 8 moves with their base
+letter) has its above anchor, and all but j and ȷ their below anchor, on the
+axis of its stem:
 
     X = m(y_ref) + (Y - y_ref) tan(theta) - K
 
@@ -60,11 +61,14 @@ CENTRAL_STEM = {
     0x006D: (0, 2),  # m: its middle stem (above in the upright styles only, CURL_ABOVE)
     0x0049: (0, 2),  # I
     0x0054: (0, 2),  # T
+    0x0059: (2,),    # Y: below, its stem (2026-12-26); above, its arms' bisector (designer and curated)
     0x026A: (0, 2),  # ɪ small capital I
     0x2132: (0,),    # Ⅎ turned F: above, where its top is the bare stem (as Noto Serif; 2026-11-14)
 }
 # Letters whose stem is found as the one nearest the centre of the glyph, not the tallest.
 CENTRAL = (0x006D,)
+# Letters whose stem is found as the one that reaches lowest: Y, whose arms are taller.
+FOOT = (0x0059,)
 # Not central-stem letters (2026-11-12, test sheets): ɾ U+027E and ɿ U+027F, whose hooked top puts
 # the optical centre 40-55 units off the stem; never letters derived from the basest ones.
 CLASS_NAMES = {0: "above", 2: "below"}
@@ -89,9 +93,9 @@ CURL_ABOVE = (0x006D,)
 ANGLE = "declared"
 
 
-def stem_axis_x(ttfont, font_key, glyph_name, anchor_class, y, angle=ANGLE, central=False):
+def stem_axis_x(ttfont, font_key, glyph_name, anchor_class, y, angle=ANGLE, central=False, foot=False):
     """The anchor X on the stem's axis at height y, or None if the stem is not found."""
-    found = stem_line(ttfont.getGlyphSet(), glyph_name, central=central)
+    found = stem_line(ttfont.getGlyphSet(), glyph_name, central=central, foot=foot)
     if found is None:
         return None
     midline, y_bottom, y_top = found
@@ -164,7 +168,7 @@ def patch_stem_axis(ttfont, font_key, lookup_index):
                 x, where = dot_centre_x(ttfont, font_key, dotted, xy[1]), f"axis of the dot of {dotted}"
             else:
                 x, where = stem_axis_x(ttfont, font_key, glyph_name, anchor_class, xy[1],
-                                       central=cp in CENTRAL), "stem's axis"
+                                       central=cp in CENTRAL, foot=cp in FOOT), "stem's axis"
             if x is None:
                 report.append(f"{name}: stem not found; anchor {xy} left; SKIPPED")
                 continue

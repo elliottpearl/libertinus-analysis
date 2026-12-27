@@ -19,6 +19,10 @@ anchors = {
                   # regular (267), italic (447) and semibold italic (267); semibold has none
             0: (283, 850),
         },
+        0x0044: { # D: no designer anchors. Below 27 left of the bbox midpoint (352), as regular's designer anchor, since the
+                  # stem side is the heavier; the comparison fonts put it 10 to 46 left (tex/accent_shift_test_sheet.pdf, 2026-12-26)
+            2: (325, -110),
+        },
         0x004C: { # L: above on the stem's axis (2026-11-07), where the designer centred the acute of Ĺ (8 left)
             0: (161, 850),
         },

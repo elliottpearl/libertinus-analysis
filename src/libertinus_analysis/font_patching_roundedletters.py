@@ -32,7 +32,7 @@ The round capitals O C G Q take the peak rule (approved 2026-12-17, tex/round_ca
 same pass: halfway between O's middle (O's bbox middle; in C and G, a copy of O set against the letter's left
 edge) and the letter's peak, the mean x of its on-curve points within 2 units of its highest point (above) or its
 lowest point (below), all across the slant. Q takes O's position relative to O's middle (its lowest point is the
-tail). The probe above is the circumflex's .cap form, which the capitals take.
+tail). U takes the rule below (approved 2026-12-26, tex/accent_shift_test_sheet.pdf), with its own bbox middle for O's. The probe above is the circumflex's .cap form, which the capitals take.
 
 The rule overrules the designer's anchors, stage 6's and the curated ones (stage 7) in X; each curated X it
 changes is reported. Letters missing from the font or without the anchor are reported and left.
@@ -87,7 +87,9 @@ CAPITALS = {
     0x004F: (0, 2),  # O
     0x0043: (0, 2),  # C
     0x0047: (0, 2),  # G
+    0x0055: (2,),    # U: its bowl; above it is on the letter's axis (designer and curated)
 }
+OWN_MIDDLE = (0x0055,)  # not drawn from O: the letter's own bbox middle stands for O's
 CAP_O = 0x004F
 Q = 0x0051
 ITALIC_STYLES = ("italic", "semibold_italic")
@@ -174,8 +176,13 @@ def peak(ttfont, font_key, glyph_name, anchor_class):
 
 
 def peak_rule(ttfont, font_key, glyph_name, anchor_class):
-    """De-slanted target x of the peak rule: halfway between O's middle and the peak."""
-    return (_o_middle(ttfont, font_key, glyph_name) + peak(ttfont, font_key, glyph_name, anchor_class)) / 2
+    """De-slanted target x of the peak rule: halfway between O's middle (OWN_MIDDLE: the letter's) and the peak."""
+    if glyph_name in {ttfont.getBestCmap().get(cp) for cp in OWN_MIDDLE}:
+        left, _, right, _ = _path(ttfont.getGlyphSet(), glyph_name, _frame(ttfont, font_key)[2]).bounds
+        middle = (left + right) / 2
+    else:
+        middle = _o_middle(ttfont, font_key, glyph_name)
+    return (middle + peak(ttfont, font_key, glyph_name, anchor_class)) / 2
 
 
 def _mark_anchor(sub, mark_glyph):

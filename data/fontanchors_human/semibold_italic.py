@@ -29,7 +29,6 @@ anchors = {
         },
         0x0059: { # Y
             0: (291, 850), # on the bisector of the upper arms, as italic V, U, Y (2026-11-07): shaped marks land on it
-            2: (277, -110) # italic lane
         },
         0x0066: { # f
             0: (300, 890),  # above: the counter apex, the highest point of the underside of the upper arch, right of the stem, carried to the anchor's height at the style's slant, less K; was (216, 890), the candidate; ḟ's dot implies 275 (tex/f_anchor_test_sheet.pdf, 2026-12-03)

@@ -65,7 +65,7 @@
 "Ldot": {"0": "derived", "2": "derived"},
 "Lslash": {"0": "derived", "1": "above_right", "2": "derived"},
 "M": {"0": "designer", "1": "above_right", "2": "designer", "5": "designer"},
-"N": {"0": "designer", "1": "above_right", "2": "normalized", "5": "designer"},
+"N": {"0": "designer", "1": "above_right", "2": "heuristic", "5": "designer"},
 "Nacute": {"0": "stacking", "2": "precomposed"},
 "Ncaron": {"0": "stacking", "2": "precomposed"},
 "Ntilde": {"0": "stacking", "2": "precomposed"},

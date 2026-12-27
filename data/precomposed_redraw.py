@@ -60,6 +60,8 @@ ROMANS, ITALICS = ("regular", "semibold"), ("italic", "semibold_italic")
 SHIFT = [
     ("ṚṜ", ("regular", "semibold_italic"), "below", OFF_CENTRE),
     ("Ṟ", ("regular", "italic", "semibold_italic"), "below", OFF_CENTRE),
+    ("ṆṈ", ITALICS, "below", OFF_ANCHOR),
+    ("Ṋ", ("italic",), "below", OFF_ANCHOR),   # semibold italic: REDRAW
     ("ḚỴṬẒỤỰ", SEMIBOLD_ITALIC, "below", OFF_CENTRE),
     ("ÌÍÎÏĨĪĬǏȈȊỈḮ", ALL, "above", ON_STEM),
     ("ỊḬ", ALL, "below", ON_STEM),

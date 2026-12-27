@@ -733,7 +733,7 @@ I T: the stem-axis rule (stage 7b). L below: under the middle of the whole botto
 
 ## Diagonal capitals: A K M N V W X Y Z
 
-Y below: on its stem (stem-axis rule, stage 7b, approved 2026-12-26; `ANCHOR-MODEL-HISTORY.md`, "U, Y and semibold D below"). The rest is not yet written.
+Y below: on its stem (stem-axis rule, stage 7b, approved 2026-12-26; `ANCHOR-MODEL-HISTORY.md`, "U, Y and semibold D below"). N below in the italics: at the middle between its two stems, with the accents of Ṇ Ṉ, and italic Ṋ, moved to it (stage 9-); semibold X below: at the middle, the metric candidate (both 2026-12-27, `tex/feet_below_test_sheet.pdf`; `ANCHOR-MODEL-HISTORY.md`, "R and other letters on two feet, below"). The rest is not yet written.
 
 <!-- BEGIN GENERATED: diagonal capitals -->
 
@@ -797,13 +797,14 @@ Y below: on its stem (stem-axis rule, stage 7b, approved 2026-12-26; `ANCHOR-MOD
   - semibold (354, 850)
 - above, semibold italic: metric candidate (stage 6). The designer's was deleted: off the marks of its own precomposed letters
   - semibold italic (394, 850)
-- below, regular, semibold italic: designer. Not reviewed
+- below, regular: designer. Not reviewed
   - regular (348, -110)
-  - semibold italic (348, -110)
-- below, italic: designer, Y snapped to the reference (stage 5). Not reviewed
-  - italic (328, -110)
+- below, italic: metric candidate (stage 6). The designer's was deleted: off the letter's centre
+  - italic (310, -110)
 - below, semibold: metric candidate (stage 6). No designer anchor
   - semibold (354, -110)
+- below, semibold italic: curated (stage 7). Below at the middle between the axes of the two stems, halfway up, across the slant, as italic N and nearly as regular and semibold N (5 and 6 left); the upper left serif, longer than in the other styles, puts the candidate 14 left (tex/feet_below_test_sheet.pdf, 2026-12-27)
+  - semibold italic (375, -110)
 
 **V**
 
@@ -848,9 +849,10 @@ Y below: on its stem (stem-axis rule, stage 7b, approved 2026-12-26; `ANCHOR-MOD
 - below, regular, semibold italic: designer. Not reviewed
   - regular (307, -110)
   - semibold italic (307, -110)
-- below, italic, semibold: designer, Y snapped to the reference (stage 5). Not reviewed
+- below, italic: designer, Y snapped to the reference (stage 5). Not reviewed
   - italic (287, -110)
-  - semibold (318, -110)
+- below, semibold: metric candidate (stage 6). The designer's was deleted: off the letter's centre
+  - semibold (354, -110)
 
 **Y**
 

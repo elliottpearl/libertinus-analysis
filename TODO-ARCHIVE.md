@@ -18,7 +18,8 @@ Approved on `tex/feet_below_test_sheet.pdf`; evidence in `ANCHOR-MODEL-HISTORY.m
 - The italic styles keep their below anchors for R K A h k n, along the slant; the marks are not put straight below the feet.
 - Ṟ in italic (46 left) and Ṛ Ṝ Ṟ in semibold italic (44, 44, 49 left): the designer's accent below moved to the patched anchor, drawing and height kept (`SHIFT` in `data/precomposed_redraw.py`). Regular Ṛ Ṝ (17 left) and Ṟ (40 left) followed the same day, to R's new anchor.
 - Regular R below: curated, X 301 to 276.
-- Still open in `TODO.md`: N below in semibold italic.
+- N below in the italics, at the middle between its two stems: italic X 328 to 310 (the designer's deleted, the metric candidate), semibold italic 348 to 375 (curated; the candidate is 361). The accents of Ṇ Ṉ moved to it (`SHIFT`): italic 21 and 24 left, semibold italic Ṇ 17 right, Ṉ 1 or 2. Italic Ṋ followed the same day, 27 left; semibold italic's is redrawn there (stage 11b).
+- X below in semibold: 318 to 354, the middle (the designer's deleted, the metric candidate).
 
 ## Below anchors of U, Y and semibold D (opened and closed 2026-12-26)
 

@@ -17,7 +17,6 @@ Waiting for Elliott (a review or a decision):
 - **Missing glyphs:** the slant of ˹–˿ in the italics; the drafts of ᵜ ᵝ ᵞ ᵟ; the drafted revisions of regular ɋ Ɋ, semibold Ɉ and italic ẝ, to take or drop; the fat serifs of semibold ɑ ɒ ʊ ʠ (deferred) ("Missing glyphs, phase 2").
 
 Ready to work on:
-- **N below in semibold italic:** too far left ("Marks below R and other letters on two feet").
 - **A second above mark on ĥ ḱ ǩ ȟ ḧ ĺ ḹ:** they need an anchor for it ("Add an anchor for a second above mark").
 - **Side bearings of semibold italic's accented letters:** about 90 stand 12 too far right ("Normalize the side bearings").
 - **Curated anchors, A–Z and a–z:** start with the capitals that disagree between styles (P F below in italic, V W below in semibold italic; then P A above in semibold italic); then m above in the italics, semibold italic's designer anchors far from the candidate, and the small leftovers ("Check the curated anchors").
@@ -35,14 +34,9 @@ Long term: mark-to-mark for two marks below, and tight second marks on lowercase
   - To look at separately: the dot letters ḃ ḋ ḣ ḟ ṫ ẛ and ẗ, and the apostrophe carons ď ľ ť (Ľ).
   - None occurs with a second mark in the 330 LangSci books.
 
-## Marks below R and other letters on two feet
-
-The rest is approved and in the patch (2026-12-27; archive).
-- [ ] **N below in semibold italic:** at +2 from the middle of the feet, across the slant; italic N +57, the comparison fonts +29 to +66, the designer's Ṇ Ṉ +11 and +28 (`tex/feet_below_test_sheet.pdf`). No proposal yet.
-
 ## Decide whether to redraw other precomposed letters
 
-Twelve are approved and in the patch (stage 11b, 2026-12-26; archive): ḱ ǩ ȟ ḧ ĥ in all four styles, and Ḓ Ḙ Ḽ Ṋ Ṱ Ṷ Ḍ in semibold italic. Another group had the designer's accent moved sideways on 2026-12-27 (I, i above, the R letters, Ḓ ḓ and seven in semibold italic; stage 9-, archive). This is about the others.
+Twelve are approved and in the patch (stage 11b, 2026-12-26; archive): ḱ ǩ ȟ ḧ ĥ in all four styles, and Ḓ Ḙ Ḽ Ṋ Ṱ Ṷ Ḍ in semibold italic. Another group had the designer's accent moved sideways on 2026-12-27 (I, i above, the R letters, Ṇ Ṉ in the italics, italic Ṋ, Ḓ ḓ and seven in semibold italic; stage 9-, archive). This is about the others.
 - [ ] **The rest:** decide from sections 2 to 4 of `tex/precomposed_redraw_sheet.pdf`. Of the 367 with one accent per side, 249 are 20 or more units off the patched anchors in some style (counts by direction from before the moves of 2026-12-27, when it was 260). Horizontally (229 letters) they differ one by one: no group of letters with the same accent has a dx range under 20. Vertically (103 letters, 31 of them only vertically) most groups differ by a rule, so those are a few decisions. The apostrophe carons and the horn letters are fine as they are and are not counted (`data/precomposed_fine.py`; archive).
 
 ## Semibold caron and circumflex below (opened 2026-12-26)

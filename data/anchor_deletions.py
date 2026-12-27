@@ -145,6 +145,7 @@ DELETE = {
         "uni0265": {2: ((219, -129), "beside the stem's descender")},  # ɥ
     },
     "italic": {
+        "N": {2: ((328, -109), OFF_CENTRE)},  # N
         "l": {2: ((115, -107), STEM_AXIS)},  # l
         "d": {0: ((218, 645), ASCENDER)},  # d
         "h": {0: ((409, 645), ASCENDER)},  # h
@@ -200,6 +201,7 @@ DELETE = {
         "L": {2: ((252, -110), OFF_CENTRE)},  # L
     },
     "semibold": {
+        "X": {2: ((318, -107), OFF_CENTRE)},  # X
         "S": {0: ((252, 802), BELOW_CAPITAL)},  # S
         "J": {2: ((109, -319), FULL_DESCENDER)},  # J
         "i": {0: ((137, 795), DOT_CLEARANCE), 2: ((136, -107), STEM_AXIS)},  # i

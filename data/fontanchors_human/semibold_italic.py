@@ -21,6 +21,11 @@ anchors = {
         0x004C: { # L: above on the stem's axis, less K = 150 (2026-11-07), where the designer centred the acute of Ĺ (8 left)
             0: (209, 850),
         },
+        0x004E: { # N: below at the middle between the axes of the two stems, halfway up, across the slant, as italic N and
+                  # nearly as regular and semibold N (5 and 6 left); the upper left serif, longer than in the other styles,
+                  # puts the candidate 14 left (tex/feet_below_test_sheet.pdf, 2026-12-27)
+            2: (375, -110),
+        },
         0x0055: { # U: above on the letter's axis, as italic V (2026-11-07): marks shaped with dot, macron, circumflex land on it (the midline between the stems); the designer's (346, 850), regular's, put them 30 left
             0: (376, 850),
         },

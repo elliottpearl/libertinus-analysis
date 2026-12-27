@@ -113,7 +113,7 @@
 "Wcircumflex": {"0": "stacking", "2": "precomposed"},
 "Wdieresis": {"0": "stacking", "2": "precomposed"},
 "Wgrave": {"0": "stacking", "2": "precomposed"},
-"X": {"0": "normalized", "1": "above_right", "2": "normalized", "4": "designer"},
+"X": {"0": "normalized", "1": "above_right", "2": "heuristic", "4": "designer"},
 "Y": {"0": "normalized", "1": "above_right", "2": "stem", "4": "designer"},
 "Yacute": {"0": "stacking", "2": "precomposed"},
 "Ycircumflex": {"0": "stacking", "2": "precomposed"},

@@ -167,7 +167,7 @@ Not yet written.
 
 ## Arches: h n m r u
 
-m: the stem-axis rule (stage 7b) on its middle stem; in the italics m above is left out of the rule (`CURL_ABOVE`), to be curated. h above: the metric candidate at the ascender reference, confirmed 2026-12-19 against the comparison fonts; the precomposed ȟ ḧ, and regular ĥ, are lower and are to be redrawn to it (decided 2026-12-19; not in the patch until `tex/precomposed_redraw_sheet.pdf` is reviewed: `TODO.md`, "Redraw the precomposed letters on h and k"). Above marks take their capital forms after it, as after every letter with an ascender (2026-12-19, `CAPITAL-ALTERNATES.md`). The rest not yet written.
+m: the stem-axis rule (stage 7b) on its middle stem; in the italics m above is left out of the rule (`CURL_ABOVE`), to be curated. h above: the metric candidate at the ascender reference, confirmed 2026-12-19 against the comparison fonts; the designer's ȟ ḧ, and regular ĥ, were lower; the patch redraws them, and ĥ in the other styles, to it (stage 11b, 2026-12-26; `tex/precomposed_redraw_sheet.pdf`). Above marks take their capital forms after it, as after every letter with an ascender (2026-12-19, `CAPITAL-ALTERNATES.md`). The rest not yet written.
 
 <!-- BEGIN GENERATED: arches -->
 
@@ -338,7 +338,7 @@ m: the stem-axis rule (stage 7b) on its middle stem; in the italics m above is l
 
 ## Diagonals: k v w x y z
 
-k above: the metric candidate at the ascender reference, confirmed 2026-12-19 against the comparison fonts. The precomposed ḱ ǩ are lower and are to be redrawn to it (decided 2026-12-19; not in the patch until `tex/precomposed_redraw_sheet.pdf` is reviewed: `TODO.md`, "Redraw the precomposed letters on h and k"). Above marks take their capital forms after it, as after every letter with an ascender (2026-12-19, `CAPITAL-ALTERNATES.md`). The rest not yet written.
+k above: the metric candidate at the ascender reference, confirmed 2026-12-19 against the comparison fonts. The designer's ḱ ǩ were lower; the patch redraws them to it (stage 11b, 2026-12-26; `tex/precomposed_redraw_sheet.pdf`). Above marks take their capital forms after it, as after every letter with an ascender (2026-12-19, `CAPITAL-ALTERNATES.md`). The rest not yet written.
 
 <!-- BEGIN GENERATED: diagonals -->
 

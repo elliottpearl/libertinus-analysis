@@ -1,47 +1,50 @@
 # To do
 
-Open items only. What is closed or decided is in `TODO-ARCHIVE.md`; when an item closes, move it there with its date. The report's "To do" section (`tex/libertinus-analysis.tex`) is the short list; this file holds the details. Keep the headings here in step with the items there.
+Open items only. What is closed or decided is in `TODO-ARCHIVE.md`; when an item closes, move it there with its date.
+
+**Three places list what is open, and every revision of this file updates all three in the same change:** the sections below (the details), "At a glance" (every open item once, by who acts next), and the "To do" section at the top of the report (`tex/libertinus-analysis.tex`: one item per section, in the same order; rebuild the PDF).
 
 ## At a glance
 
 Waiting for Elliott (a review or a decision):
-- **ḱ ǩ ȟ ḧ ĥ redrawn:** review `tex/precomposed_redraw_sheet.pdf`, section 1; the patch stage waits for it ("Redraw the precomposed letters on h and k").
+- **Other precomposed letters:** redraw any besides ḱ ǩ ȟ ḧ ĥ, which are done? 268 of 387 are 20 or more units off (`tex/precomposed_redraw_sheet.pdf`) ("Decide whether to redraw other precomposed letters").
 - **U+031A:** review `tex/corner_test_sheet.pdf`; decide whether the corner rule covers more than the stops ("Left angle above").
-- **Hooks above the x-height:** the proposal for ɚ ƈ (`tex/hooked_letters_test_sheet.pdf`) and the lower anchors for ʠ ɠ ʛ … (`tex/hook_clearance_test_sheet.pdf`) ("Revise the heuristic anchors of letters with a hook").
+- **Letters with a hook, tail or stroke:** rule A, rule B or no change for the letters stage 8 moves; the proposal for ɚ ƈ (`tex/hooked_letters_test_sheet.pdf`) and the lower anchors for ʠ ɠ ʛ … (`tex/hook_clearance_test_sheet.pdf`) ("Revise the heuristic anchors of letters with a hook").
 - **Semibold j:** move the dot onto the stem, or put the above anchor over the dot ("Check the curated anchors"; "Dots, in letters and marks").
 - **Tone letters ˥–˩:** separate bars only, or joined contours too ("Add/reconcile Langscitinus changes").
-- **Missing glyphs:** the slant of ˹–˿ in the italics; the drafts of ᵜ ᵝ ᵞ ᵟ; the fat serifs of semibold ɑ ɒ ʊ ʠ (deferred) ("Missing glyphs, phase 2").
+- **The SFD references as evidence for stages 4 and 9** ("Decide whether to read the designer's accent offsets from the SFD references").
 - **° and ∘ in the semibold styles:** as heavy as the redrawn rings, or left ("Rings").
-- **The SFD references as evidence for stages 4 and 9:** in `ANCHOR-MODEL-HISTORY.md`, "Open decisions".
+- **Missing glyphs:** the slant of ˹–˿ in the italics; the drafts of ᵜ ᵝ ᵞ ᵟ; the drafted revisions of regular ɋ Ɋ, semibold Ɉ and italic ẝ, to take or drop; the fat serifs of semibold ɑ ɒ ʊ ʠ (deferred) ("Missing glyphs, phase 2").
 
 Ready to work on:
-- **Curated anchors, A–Z and a–z:** start with the seven capitals that disagree between styles (P F below in italic, V W below in semibold italic).
-- **Above anchors of the vowels:** measure again, then audit against the precomposed glyphs.
-- **Langscitinus:** contour tone marks, a few letters, and its anchor and kerning changes to check.
-- **Shear of the italic marks:** the semibold italic capital forms lean about 3° too little; the asymmetric marks are not measured.
+- **A second above mark on ĥ ḱ ǩ ȟ ḧ ĺ ḹ:** they need an anchor for it ("Add an anchor for a second above mark").
+- **Side bearings of semibold italic's accented letters:** about 90 stand 12 too far right ("Normalize the side bearings").
+- **Curated anchors, A–Z and a–z:** start with the seven capitals that disagree between styles (P F below in italic, V W below in semibold italic); then i ı l below and m above in the italics, semibold italic's designer anchors far from the candidate, and the small leftovers ("Check the curated anchors").
+- **Above anchors of the vowels:** measure again, then audit against the precomposed glyphs ("Audit the above anchors of the vowels").
+- **Langscitinus:** contour tone marks, a few letters, and its anchor and kerning changes to check ("Add/reconcile Langscitinus changes").
+- **Shear of the italic marks:** the semibold italic capital forms lean about 3° too little; the asymmetric marks are not measured ("Check the consistency of the shear").
 
-Long term: mark-to-mark for two marks below; component references in the SFD sources; errors in the SFD sources; missing glyphs, phase 2.
+Long term: mark-to-mark for two marks below, and tight second marks on lowercase; component references in the SFD sources; errors in the SFD sources; missing glyphs, phase 2.
 
-## Redraw the precomposed letters on h and k (decided 2026-12-19; sheet to be reviewed before it enters the patch)
+## Add an anchor for a second above mark to the precomposed letters with an ascender
 
-Decided: redraw ḱ ǩ ȟ ḧ in all four styles, and regular ĥ, with the accent where the patched above anchors of h and k put it, above the ascender, in its capital form (which composed text now takes there too, see below). The decision is for these letters only; there is no wholesale redraw of precomposed letters. The list is `data/precomposed_redraw.py`.
+- [ ] To be fixed (Elliott 2026-12-24). ĥ + acute, ĺ + tilde, ḱ + macron have no anchor for the second mark, which collides (shown on `tex/capital_stacks_test_sheet.pdf`, page 4). Stage 9a left out ď ĥ ĺ ľ ť ǩ ȟ ḃ ḋ ḟ ḣ ḧ ḱ ḹ ṫ ẗ (and ẛ was not in its list) because many of the accents stood beside the ascender. ḱ ǩ ȟ ḧ ĥ are now redrawn above it (stage 11b, 2026-12-26): give them, ĺ and ḹ the anchor by stage 9a's rule (190 above the top, on the accent's axis; the second mark flat, so add them to `ccmp`'s rule for `@accented_capitals`).
+  - Stage 9a runs before the redraw and would measure the old accent, so for these five the anchor has to come after stage 11b or be computed from the new accent. Stage 11b raises if one of them already has an above anchor.
+  - To look at separately: the dot letters ḃ ḋ ḣ ḟ ṫ ẛ and ẗ, and the apostrophe carons ď ľ ť (Ľ).
+  - None occurs with a second mark in the 330 LangSci books.
 
-Built, not in the patch: `src/libertinus_analysis/precomposed_redraw.py`, which `run_precomposed_redraw_report.py` uses to write the test fonts `fonts/*-patch-redrawn.otf`.
+## Decide whether to redraw other precomposed letters
 
-- [ ] **Elliott: review `tex/precomposed_redraw_sheet.pdf`, section 1.** It asks:
-  1. Accept the redraw into the patch?
-  2. Add italic ĥ? Its circumflex is above the ascender already, but 37 left of h's anchor and 14 lower, so it will not line up with the redrawn ȟ.
-  3. Semibold italic ḧ ḱ ǩ are narrower than h and k (542 against 600, 552 against 570), with the letter 12 further right. Give them the width and position of h and k?
-- [ ] After that, add it as a patch stage: after stage 10 (it shapes with the final anchors and ccmp) and before stage 12 (the redrawn glyphs need hints). None of these letters has an above anchor of its own, so no anchor moves.
-- [ ] **In the same stage: a second above mark on the precomposed letters with an ascender** (to be fixed, Elliott 2026-12-24). ĥ + acute, ĺ + tilde, ḱ + macron have no anchor for the second mark, which collides (shown on `tex/capital_stacks_test_sheet.pdf`, page 4). Stage 9a left out ď ĥ ĺ ľ ť ǩ ȟ ḃ ḋ ḟ ḣ ḧ ḱ ḹ ṫ ẗ (and ẛ was not in its list) because many of the accents stand beside the ascender. Once ḱ ǩ ȟ ḧ ĥ are redrawn above it, give them, ĺ and ḹ the anchor by stage 9a's rule (190 above the top, on the accent's axis; the second mark flat, so add them to `ccmp`'s rule for `@accented_capitals`). To look at separately: the dot letters ḃ ḋ ḣ ḟ ṫ ẛ and ẗ, and the apostrophe carons ď ľ ť (Ľ). None occurs in the 330 LangSci books, so it can wait for the redraw.
-- [ ] The other precomposed letters (sections 2 to 4 of the sheet): 271 of the 387 with one accent per side are 20 or more units off the patched anchors in some style. Undecided. Most differ by a rule (the patterns table).
+The redraw of ḱ ǩ ȟ ḧ ĥ is approved and in the patch (stage 11b, 2026-12-26; archive). This is about the others.
+- [ ] Elliott: decide from sections 2 to 4 of `tex/precomposed_redraw_sheet.pdf`. Of the 387 with one accent per side, 268 are 20 or more units off the patched anchors in some style. Most differ by a rule (the patterns table), so they are a few decisions, not 268.
 
-Why:
-- The designer put these accents in the space right of the ascender, at uneven heights. Bottom of the accent in regular (ascender top 698; the same for italic except ĥ): ḱ 511, ĥ 499, ḧ 527, ǩ and ȟ 644. Exceptions: ĥ is above the ascender (717) in italic, semibold and semibold italic, and semibold italic ḧ is just at it (699).
-- The regular and italic of Brill, Gentium Plus, Noto Serif, STIX Two, Junicode and TeX Gyre Pagella put the accent above the ascender on every one of these letters they have, mostly near the middle of the letter (Gentium's ĥ is over the stem).
-- No orthography was found that requires the low placement. For Esperanto ĥ designers disagree between the stem and the full width; for Skolt Sami ǩ a caron nested on the k is an accepted variant.
-- Not included: ď ľ ť (the apostrophe form of the caron is the Czech and Slovak norm), and ḣ, which the dot lookup keeps low with ḃ ḋ on purpose.
-- Capital form: the designer uses it on ĺ (all four styles) and ĥ (all but regular), and in the comparison fonts that have flatter capital accents (all but Noto) ĥ ȟ ḱ ǩ ĺ take them, or in roman Junicode's carons a flat form of their own. In composed text the patch does the same since 2026-12-19 (`CAPITAL-ALTERNATES.md`, "After letters with an ascender").
+## Normalize the side bearings of the accented letters of semibold italic (opened 2026-12-26)
+
+- [ ] In semibold italic the designer placed the letter 12 units further right in many precomposed glyphs than in the plain letter, so they have 12 more space at the left (h, ĥ: 83; ȟ ḧ: 95). Take the 12 off the left bearing and the advance width. The accent moves with the letter, so the glyph itself looks the same.
+  - **Which:** 39 lowercase letters (ǩ ǽ ș ț ȟ ḟ ḣ ḥ ḧ ḱ ḳ ḵ ḷ ḻ ḽ ṕ ṗ ṡ ṣ ṥ ṧ ṫ ṭ ṯ ṽ ṿ ẁ ẃ ẅ ẇ ẉ ẋ ẍ ẓ ẕ ẖ ẗ ẘ ẛ) and 52 capitals (Ĥ Ĺ Ľ Ǒ Ǧ Ǩ Ǯ Ǵ Ǹ …) at +12. Also ṩ and Ǖ Ǘ Ǚ Ǜ Ḹ Ṝ Ṩ at +24, ḹ at +28, and a few at other offsets (Ỳ Ỵ Ỷ Ỹ ị +5, Ữ Ự +10, Ȫ +14, Ǡ Ḝ Ậ −12 …), to be looked at one by one. Of 408 letters whose plain letter is an exact copy, 289 are at 0.
+  - **Only this style:** in regular, italic and semibold no letter is at +12.
+  - Stage 2b (`font_patching_widths.py`) already gives these letters the plain letter's space at the right (2026-12-24); this is the left side, and belongs there, before the anchor stages. The designer's anchors on a moved glyph move with it, as stage 2b does for ṟ.
+  - Fix all of them together: moving only some would make ȟ match h but not ḥ. The effect is small (0.12 pt at 10 pt).
 
 ## Left angle above U+031A (class 3): review the corner rule
 
@@ -58,7 +61,10 @@ Alternatives measured on 2026-11-11 with every IPA mark:
 - (A) The tightest mark on the derived letter gets the base letter's tightest gap. This removes over-clearance on 83 of 148 anchors but adds clearance on 43.
 - (B) The same, but only toward the glyph, with a floor of about 20, so that only over-clearance and near-collisions change.
 
-Test sheet opened 2026-12-17 (`tex/hook_clearance_test_sheet.pdf`) for the above anchors of hooks that rise above the x-height, with o's clearance as the target: ʠ and ɠ can come down from the ascender reference to about 805–833; ƥ ƭ stay there (the hook stands over the axis); ʛ collides now (needs 693–725); ƈ ƴ ɚ ɝ are mostly over-cleared; ẚ's ring is in the zone in regular and semibold. For ɚ and ƈ a proposal with Y at the reference (a few units' tighter gap tolerated): `tex/hooked_letters_test_sheet.pdf` (ɚ the metric candidate without its hook; ƈ c's halfway rule on its hookless outline, since italic ƈ is slanted roman ƈ, not italic c).
+To decide:
+- [ ] For the letters that stage 8 moves: A, B, or as it is.
+- [ ] The above anchors of hooks that rise above the x-height, with o's clearance as the target (test sheet of 2026-12-17, `tex/hook_clearance_test_sheet.pdf`): ʠ and ɠ can come down from the ascender reference to about 805–833; ƥ ƭ stay there (the hook stands over the axis); ʛ collides now (needs 693–725); ƈ ƴ ɚ ɝ are mostly over-cleared; ẚ's ring is in the zone in regular and semibold.
+- [ ] ɚ and ƈ: accept the proposal with Y at the reference, a few units' tighter gap tolerated (`tex/hooked_letters_test_sheet.pdf`: ɚ the metric candidate without its hook; ƈ c's halfway rule on its hookless outline, since italic ƈ is slanted roman ƈ, not italic c).
 
 ## Check the curated anchors in all styles, especially A–Z and a–z
 
@@ -147,11 +153,15 @@ The marks of the italic styles are not all sheared alike. The shear that makes a
 - Still to measure: the asymmetric marks (grave, acute, double acute, hook, commas), which need another method than mirror symmetry (e.g. the shear that maps the combining form onto the `.cap` form, or the stroke axis); the below marks; the spacing accents (U+02C6 …) and the modifier letters.
 - Method (not in the repo): sample the outline, and for each shear s find the mirror asymmetry of x − s·y about the box's middle (mean nearest-point distance); the best s, as an angle. A round dot has no shear to measure.
 
+## Decide whether to read the designer's accent offsets from the SFD references (opened 2026-11-21)
+
+- [ ] The SFDs build most precomposed glyphs from references, which record the designer's exact placement of base and accent. Decide whether to read them as the evidence for stages 4 and 9 (keeping `fit_base` for glyphs drawn as outlines and for derived letters), or only to check `fit_base`'s shifts. Counts and cautions: `ANCHOR-MODEL-HISTORY.md`, "Open decisions".
+
 ## Long term: add mark-to-mark positioning (started 2026-11-18)
 
 Two above marks are done (stages 9a and 9d, 2026-12-24; archive). Left:
 - [ ] Two marks below a letter (d̪̥).
-- [ ] A second above mark on precomposed letters with an ascender (ď ĥ ḱ …, Ľ): see "Redraw the precomposed letters on h and k". Letters with two above marks already are also left out of stage 9a.
+- [ ] A second above mark on precomposed letters with an ascender (ď ĥ ḱ …, Ľ): see "Add an anchor for a second above mark". Letters with two above marks already are also left out of stage 9a.
 - [ ] On lowercase a double acute, breve, hook or double grave as the second mark is tight (medians 6–21; the double acute touches in semibold á, ẃ …).
 
 ## Long term: audit the SFD sources for consistent component references

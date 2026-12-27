@@ -33,6 +33,7 @@ Stages, in order (each is its own module):
         accented small capitals (9g)  font_patching_smallcapaccents
     10. GSUB ccmp                     font_patching_gsub
     11. sort mark-to-base coverage   font_patching_sortcoverage
+        redraw accents on h k (11b)  precomposed_redraw
     12. hint the glyphs without hints  font_hinting
     13. save
 
@@ -44,6 +45,7 @@ they inherit their base letter's final anchor, but never over a curated
 anchor of their own. Precomposed glyphs inherit last of the anchor stages, so
 that they inherit the final anchors of their bases. GSUB is rebuilt at the end, when every glyph it names exists. The
 mark-to-base coverage is sorted last, because every anchor stage appends to it.
+Stage 11b shapes with the finished font, so it follows both.
 
 Stage 6 gives each Latin and IPA base that still lacks an above or below
 anchor the anchor model's candidate (get_anchor_candidate, see
@@ -89,6 +91,7 @@ from .font_patching_normalizeanchors import normalize_anchor_y
 from .font_patching_precomposed_anchors import patch_precomposed_anchors
 from .font_patching_stacking import patch_stacking_anchors
 from .font_patching_sortcoverage import sort_mark_to_base_coverage
+from .precomposed_redraw import patch_precomposed_redraw
 from .font_hinting import fix_serif_hints, hint_new_glyphs
 from .font_naming import save_renamed
 from .font_source import get_source, open_original
@@ -455,6 +458,14 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset(), mar
     #     (the anchor stages append glyphs out of order)
     # ------------------------------------------------------------
     for line in sort_mark_to_base_coverage(ttfont, lookup_index):
+        print(f"[{font_key}] {line}")
+
+    # ------------------------------------------------------------
+    # 11b. Redraw the accents of ḱ ǩ ȟ ḧ ĥ (data/precomposed_redraw.py)
+    #     where the finished font puts them on h and k: above the
+    #     ascender, in the capital form. The letter and its width stay.
+    # ------------------------------------------------------------
+    for line in patch_precomposed_redraw(ttfont, font_key):
         print(f"[{font_key}] {line}")
 
     # ------------------------------------------------------------

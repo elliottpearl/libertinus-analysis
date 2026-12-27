@@ -142,17 +142,20 @@
 
 Details are in \verb|TODO.md| in the repository.
 \begin{itemize}
-	\item Redraw the precomposed letters {\LibertinusSerifPatch ḱ ǩ ȟ ḧ}, and regular {\LibertinusSerifPatch ĥ}, with the accent above the ascender; to be reviewed first, see \verb|precomposed_redraw_sheet.pdf|.
+	\item Add an anchor for a second above mark to the precomposed letters with an ascender ({\LibertinusSerifPatch ĥ ḱ ĺ} \ldots).
+	\item Decide whether to redraw any precomposed letters besides {\LibertinusSerifPatch ḱ ǩ ȟ ḧ ĥ}, which are done; see \verb|precomposed_redraw_sheet.pdf|.
+	\item Normalize the side bearings of the accented letters of semibold italic, about 90 of which stand 12 units too far right.
 	\item Left angle above (U+031A): review \verb|corner_test_sheet.pdf|, and decide whether the corner rule covers more than the lowercase stops.
 	\item Revise the heuristic anchors of letters with a hook, tail or stroke so that they clear the mark zone, not the extreme point;\newline see \verb|hook_clearance_test_sheet.pdf| and \verb|hooked_letters_test_sheet.pdf|.
 	\item Check the curated anchors in all styles, especially A--Z and a--z; see \verb|curated_latin_test_sheet.pdf| and \verb|anchor_grid_test_sheet.pdf|.
 	\item Audit the above anchors of the vowels against their precomposed glyphs.
 	\item Take over or reject the changes made in Langscitinus: tone letters, contour tone marks, a few other characters, anchors and kerning.
 	\item Check the consistency of the shear of the italic marks.
+	\item Decide whether to read the designer's accent offsets from the glyph references in the SFD sources, as evidence for the accents of the capitals and the anchors of the precomposed letters.
 \end{itemize}
 Long term:
 \begin{itemize}
-	\item Mark-to-mark positioning for two marks below a letter (two above marks: done, \verb|tilde_stacks_test_sheet.pdf|).
+	\item Mark-to-mark positioning: two marks below a letter; some second marks above lowercase letters are tight (two above marks are otherwise done, \verb|tilde_stacks_test_sheet.pdf|).
 	\item Audit the SFD sources for consistent component references:
 	\begin{itemize}
 		\item copies that could be references;
@@ -2098,8 +2101,7 @@ the base with the alternate only for the grave, acute, circumflex and breve, and
 \subsection*{Letters with an ascender}
 The same twelve marks on every letter after which the patched fonts substitute the alternates.
 Black cells are composed, with the alternate in the patched fonts except for the hook above, and the dot above where it is set beside the ascender.
-Blue cells are precomposed glyphs, drawn by the designer and not affected by the substitution. 
-In ḱ ǩ ȟ ḧ, and in regular ĥ, the accent is still beside the ascender; redrawing them is decided but not yet done 
+Blue cells are precomposed glyphs, not affected by the substitution; they are the designer's drawings, except that in ḱ ǩ ȟ ḧ ĥ the patch redraws the accent to match the composed letters 
 (\verb|precomposed_redraw_sheet.pdf|).
 
 \input{input/cap_alt_ascenders.tex}

@@ -64,8 +64,8 @@ def write_sheet():
         table(against(VIETNAMESE, composed), 28, "0.45em"),
         r"\newpage",
         r"\section*{The designer's accents on ascenders}",
-        r"One accent. ḱ ǩ ȟ have the ordinary drawing (ĥ in regular its own), and they and ḧ stand beside the ascender or low over it; ĺ, and ĥ but in regular, are flat and above it. "
-        r"The redraw of ḱ ǩ ȟ ḧ and regular ĥ is already decided and waits for your review (precomposed\_redraw\_sheet.pdf).\par\medskip",
+        r"One accent. The designer's ḱ ǩ ȟ have the ordinary drawing (ĥ in regular its own), and they and ḧ stand beside the ascender or low over it; ĺ, and ĥ but in regular, are flat and above it. "
+        r"The patch redraws ḱ ǩ ȟ ḧ ĥ to match the letters built from marks (stage 11b, 2026-12-26; precomposed\_redraw\_sheet.pdf).\par\medskip",
         table(against(ASCENDER, from_marks), 28, "0.6em"),
         r"\section*{Not solved: a second mark on these letters}",
         r"ĥ + acute, ĺ + tilde, ḱ + macron, in the patch: the precomposed letters with an ascender have no anchor for it.\par\medskip",

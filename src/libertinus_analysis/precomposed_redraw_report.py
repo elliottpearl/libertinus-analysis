@@ -31,9 +31,8 @@ stack the precomposed glyph's gap between the two accents and the second
 accent's horizontal offset are given; a negative gap (the second accent beside
 the first) marks a stack like the designer's.
 
-The sheet opens with the letters decided for redrawing
-(data/precomposed_redraw.py), drawn from the test fonts that
-precomposed_redraw.py builds.
+The sheet opens with the letters that stage 11b of the patch redraws
+(data/precomposed_redraw.py, precomposed_redraw.py), released against patched.
 
 Written to tex/precomposed_redraw_sheet.tex, with the method and every list. Read
 from the patched fonts: run run_patch_font.py first.
@@ -455,7 +454,7 @@ def _tex_rows(entries, letters, stacks=False):
                            for i, c in enumerate(text))
         label = _letter_label(cp, text)
         if cp in REDRAW:
-            label += r"\\{\scriptsize\color{dim}redraw decided}"
+            label += r"\\{\scriptsize\color{dim}redrawn}"
         if stacks:
             tag = "D" if cp in DESIGNER_STACKS else ("beside" if _beside(r) else "")
             if tag:
@@ -523,62 +522,55 @@ def _patterns(results, letters):
             "\\midrule\\endhead\n" + "\n".join(rows) + "\n\\bottomrule\\end{longtable}")
 
 
-# Words with the redrawn letters, beside ĺ and ĥ, whose accents the designer
-# already set above the ascender.
+# Words with the redrawn letters, and each beside ĺ, whose accent the designer
+# already set above the ascender, or beside ĥ, redrawn with them.
 WORDS = (
     ("Skolt Sami", "sääʹmǩiõll"),
     ("Lakota", "wičháȟpi, ȟé, maȟpíya"),
     ("Macedonian, romanized", "kuḱa, noḱ, sreḱa"),
     ("Kurdish", "ḧeft, ḧeywan"),
     ("Esperanto", "eĥoŝanĝo, ĥoro"),
-    ("beside the designer's ĺ ĥ", "ĺḱĺ ĥȟĥ ĥḧĥ ĺǩĺ"),
+    ("beside ĺ and ĥ", "ĺḱĺ ĥȟĥ ĥḧĥ ĺǩĺ"),
 )
 
 
 def _redraw_section(changes):
-    """The decided redraw: now against redrawn, large, then in words, then in numbers."""
+    """The redrawn letters: released against patched, large, then in words, then in numbers."""
     by = {(c["cp"], s): c for s, cs in changes.items() for c in cs}
     letters = sorted(REDRAW, key=lambda cp: (decompose(cp)[0], cp))
     out = ["""\\section{The redraw of the letters on h and k}
-\\textbf{Recommendation.} Accept the redraw of ḱ ǩ ȟ ḧ in all four styles and of regular ĥ, as decided 2026-12-19. The designer set these accents in the space right of the ascender, at uneven heights; redrawn, they sit above it, where the patched anchors of h and k put them, as in Brill, Gentium Plus, Noto Serif, STIX Two, Junicode and TeX Gyre Pagella. They take the flatter capital forms that every letter with an ascender now takes in composed text (caron, dieresis, acute, circumflex), and that the designer used on ĺ in every style and on ĥ in all but regular.
+The accents of ḱ ǩ ȟ ḧ ĥ are redrawn in the patch in all four styles (stage 11b; decided 2026-12-19, ĥ outside regular 2026-12-26). The designer set them in the space right of the ascender, at uneven heights, except on ĥ outside regular, where the accent is above the ascender but up to 40 units from where the others go. Now they sit above the ascender, where the patched anchors of h and k put them, as in Brill, Gentium Plus, Noto Serif, STIX Two, Junicode and TeX Gyre Pagella. They take the flatter capital forms that every letter with an ascender takes in composed text (caron, dieresis, acute, circumflex), and that the designer used on ĺ in every style and on ĥ in all but regular.
 
-The letter and its advance width are unchanged; only the accent is replaced. \\textbf{This is not in the patch yet}: the redrawn letters are in the test fonts \\texttt{fonts/*-patch-redrawn.otf} only.
-
-\\textbf{To decide.}
-\\begin{enumerate}\\itemsep0pt
-\\item Accept the redraw into the patch?
-\\item Add italic ĥ? Its circumflex is already above the ascender, but 37 units left of h's anchor and 14 lower, so it will not line up with the redrawn italic ȟ. The other two, semibold and semibold italic, are within 14 units and can stay.
-\\item Semibold italic ḧ, ḱ and ǩ are set narrower than h and k (ḧ 542 against 600, ḱ ǩ 552 against 570), and the letter itself is 12 units further right. Give them the width and position of h and k? The redraw leaves both as they are.
-\\end{enumerate}
+Only the accent is replaced: the redraw does not change the letter or its width. Semibold italic ḧ ḱ ǩ are wider than in the released font because stage 2b corrected their widths.
 
 \\begin{center}\\renewcommand{\\arraystretch}{1}
 \\begin{tabular}{l*{4}{@{\\hspace{9mm}}c@{\\hspace{4mm}}c}}\\toprule
 """.replace("\\\\", "\\")]
     out.append("& " + " & ".join(r"\multicolumn{2}{c}{" + STYLE_LABEL[s] + "}" for s in STYLES) + r"\\" + "\n")
-    out.append(("& now & redrawn " * 4) + r"\\\midrule" + "\n")
+    out.append(("& released & patch " * 4) + r"\\\midrule" + "\n")
     for cp in letters:
         cells = [f"U+{cp:04X}"]
         for s in STYLES:
             glyph = f"{STYLE_TEX[s]}\\char\"{cp:04X}\\relax"
-            cells.append("{\\fontsize{44}{44}\\selectfont" + glyph + "}")
-            cells.append("{\\Redrawn\\fontsize{44}{44}\\selectfont" + glyph + "}" if (cp, s) in by
+            cells.append("{\\Released\\fontsize{44}{44}\\selectfont" + glyph + "}")
+            cells.append("{\\fontsize{44}{44}\\selectfont" + glyph + "}" if (cp, s) in by
                          else r"\textcolor{dim}{\small unchanged}")
         out.append(" & ".join(cells) + r"\\[10pt]" + "\n")
     out.append("\\bottomrule\\end{tabular}\\end{center}\n\n")
 
-    out.append("\\newpage\\subsection*{In words}\nUpper line: now. Lower line: redrawn.\n\n"
+    out.append("\\newpage\\subsection*{In words}\nUpper line: released fonts. Lower line: the patch.\n\n"
                "{\\setlength{\\tabcolsep}{5pt}\\begin{longtable}{l" + "l" * 4 + "}\\toprule & "
                + " & ".join(STYLE_LABEL[s] for s in STYLES) + r"\\\midrule\endhead" + "\n")
     for label, words in WORDS:
-        for family, name in (("", label), ("\\Redrawn", "")):
+        for family, name in (("\\Released", label), ("", "")):
             out.append(f"{{\\small {name}}} & " + " & ".join(
                 f"{{{family}\\Large{STYLE_TEX[s]} {words}}}" for s in STYLES)
-                + (r"\\[3pt]" if not family else r"\\[12pt]") + "\n")
+                + (r"\\[3pt]" if family else r"\\[12pt]") + "\n")
     out.append("\\bottomrule\\end{longtable}}\n\n")
 
     out.append("\\subsection*{In numbers}\nBottom and top of the accent, and how far its middle moves "
                "(dx, across the slant in the italics). The ascender of h and k ends at 698.\n\n"
-               "{\\small\\begin{longtable}{lllrrrl}\\toprule letter & style & new accent & now & redrawn & dx & "
+               "{\\small\\begin{longtable}{lllrrrl}\\toprule letter & style & new accent & released & patch & dx & "
                "advance (letter's)" + r"\\\midrule\endhead" + "\n")
     for cp in letters:
         for s in STYLES:
@@ -613,15 +605,15 @@ def write_sheet(results, attached, letters, changes):
 \geometry{a4paper,landscape,left=1.2cm,right=1.2cm,top=1cm,bottom=1.2cm}
 \setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\setlength{\LTleft}{0pt}\setlength{\LTright}{\fill}
 \setmainfont{LibertinusSerif-Regular-patch.otf}[Path=../fonts/, BoldFont=LibertinusSerif-Semibold-patch.otf, ItalicFont=LibertinusSerif-Italic-patch.otf, BoldItalicFont=LibertinusSerif-SemiboldItalic-patch.otf]
-\newfontfamily\Redrawn{LibertinusSerif-Regular-patch-redrawn.otf}[Path=../fonts/, BoldFont=LibertinusSerif-Semibold-patch-redrawn.otf, ItalicFont=LibertinusSerif-Italic-patch-redrawn.otf, BoldItalicFont=LibertinusSerif-SemiboldItalic-patch-redrawn.otf]
+\newfontfamily\Released{LibertinusSerif-Regular.otf}[Path=../fonts/, BoldFont=LibertinusSerif-Semibold.otf, ItalicFont=LibertinusSerif-Italic.otf, BoldItalicFont=LibertinusSerif-SemiboldItalic.otf]
 \newcommand{\cgj}{\char"034F\relax}
 \definecolor{dim}{RGB}{120,120,120}\definecolor{big}{RGB}{180,30,30}
 \begin{document}
-\section*{Precomposed letters: the redraw on h and k, and every letter against the patched anchors (2026-12-19)}
+\section*{Precomposed letters: the redraw on h and k, and every letter against the patched anchors (2026-12-26)}
 \tableofcontents
 """
     intro = f"""\\newpage\\section{{Every letter against the patched anchors}}
-HarfBuzz substitutes the precomposed glyph wherever there is one, so where its accent is away from the place the patched anchors give, letters with and without a precomposed form disagree. The tables below show every letter; in each, the composed form on the right is what a redraw would give. \\textbf{{Only the letters on h and k are decided.}} Of the {len(flat)} letters with one accent per side, {over} are {THRESHOLD} or more units off (red) in some style. Many of them differ alike, by a rule the patch applies to every letter (the patterns table), so they would be a few decisions and not {over}. A letter is added to the redraw by listing it in \\texttt{{data/precomposed\\_redraw.py}}. Stacks (two accents on one side) are listed apart: the designer's own cannot be reconstructed by anchoring.
+HarfBuzz substitutes the precomposed glyph wherever there is one, so where its accent is away from the place the patched anchors give, letters with and without a precomposed form disagree. The tables below show every letter; in each, the composed form on the right is what a redraw would give. \\textbf{{Only the letters on h and k are redrawn.}} Of the {len(flat)} letters with one accent per side, {over} are {THRESHOLD} or more units off (red) in some style. Many of them differ alike, by a rule the patch applies to every letter (the patterns table), so they would be a few decisions and not {over}. A letter is added to the redraw by listing it in \\texttt{{data/precomposed\\_redraw.py}}. Stacks (two accents on one side) are listed apart: the designer's own cannot be reconstructed by anchoring.
 
 \\textbf{{Method.}} Each precomposed Latin letter (U+00C0--U+024F, U+1E00--U+1EFF, U+2C60--U+2C7F, U+A720--U+A7FF) is decomposed canonically, one level at a time, but an attached accent (horn, cedilla, ogonek) is never split off: Ữ is Ư + tilde, Ḉ is Ç + acute, as HarfBuzz composes them. The decomposition is shaped with HarfBuzz in the patched font, with a CGJ after the letter so that it is not recomposed: ccmp still gives the dotless i and j and the \\texttt{{.cap}} accents, and both mark lookups (the main one and the dot lookup) apply. Each shaped glyph's outline is then found in the precomposed glyph (contours matched by translation, within 1 unit; the other form of an accent, \\texttt{{.cap}} or not, where the precomposed glyph uses it). Where the letter is not an exact copy it is located by stage 9's ink fit (\\texttt{{fit\\_base}}); where the accent is not, it is taken as the contours wholly beyond the letter on its side. Both are marked $\\approx$: less exact, and an accent drawn differently from the combining one (scaled, redrawn) shows its drawing difference too.
 
@@ -667,8 +659,8 @@ HarfBuzz substitutes the precomposed glyph wherever there is one, so where its a
 def write_report():
     letters = _letters()
     results, attached = collect()
-    from .precomposed_redraw import build_test_fonts   # it imports this module
-    flat, stacked, over = write_sheet(results, attached, letters, build_test_fonts())
+    from .precomposed_redraw import changes_from_released   # it imports this module
+    flat, stacked, over = write_sheet(results, attached, letters, changes_from_released())
     print(f"{len(results)} letters compared: {len(flat)} with one accent per side "
           f"({over} reach {THRESHOLD}), {len(stacked)} stacks")
     print(f"wrote {TEX_PATH.relative_to(ROOT)}; PDF: cd tex && xelatex precomposed_redraw_sheet.tex (three runs)")

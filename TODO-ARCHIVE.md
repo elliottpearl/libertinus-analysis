@@ -4,6 +4,21 @@ Closed sections and decided items moved out of `TODO.md` (first on 2026-12-26), 
 
 # Closed sections
 
+## Redraw the precomposed letters on h and k (decided 2026-12-19, closed 2026-12-26)
+
+Done: ḱ ǩ ȟ ḧ ĥ have their accent where the patched above anchors of h and k put it, above the ascender, in its capital form, in all four styles (stage 11b, `src/libertinus_analysis/precomposed_redraw.py`; list in `data/precomposed_redraw.py`; `tex/precomposed_redraw_sheet.pdf`). ĥ outside regular was added on 2026-12-26, to be consistent with the others. Only the accent is replaced; the letter and its width stay. The test fonts from before the stage (`-patch-redrawn`) were deleted on 2026-12-26; the sheet compares the released fonts with the patch. The decision is for these letters only; there is no wholesale redraw of precomposed letters.
+
+- The kerning (9e) and the space after overhangs (9c) are computed before the redraw; run again on the redrawn fonts they gave the same values, and no pair got tighter (2026-12-26).
+- Left as it is: in semibold italic the letter in ȟ ḧ ḱ ǩ stands 12 further right than in h, k and ĥ. It is one case of about 90 (`TODO.md`, "Normalize the side bearings").
+- In the LangSci corpus (2026-12-26): ḱ in 15 books (Proto-Indo-European, Macedonian, single uses), ȟ mainly in 446, 94 and 495/496 (Lakota, Dakota, Nakoda), ǩ in 173 (Skolt Sami), ḧ in 235 (Kurdish).
+
+Why:
+- The designer put these accents in the space right of the ascender, at uneven heights. Bottom of the accent in regular (ascender top 698; the same for italic except ĥ): ḱ 511, ĥ 499, ḧ 527, ǩ and ȟ 644. Exceptions: ĥ is above the ascender (717) in italic, semibold and semibold italic, and semibold italic ḧ is just at it (699).
+- The regular and italic of Brill, Gentium Plus, Noto Serif, STIX Two, Junicode and TeX Gyre Pagella put the accent above the ascender on every one of these letters they have, mostly near the middle of the letter (Gentium's ĥ is over the stem).
+- No orthography was found that requires the low placement. In Laz the caron of ǩ is sometimes a stroke, as on ď, which is another form, not the low caron; none was found in the LangSci corpus. For Esperanto ĥ designers disagree between the stem and the full width; for Skolt Sami ǩ a caron nested on the k is an accepted variant.
+- Not included: ď ľ ť (the apostrophe form of the caron is the Czech and Slovak norm), and ḣ, which the dot lookup keeps low with ḃ ḋ on purpose.
+- Capital form: the designer uses it on ĺ (all four styles) and ĥ (all but regular), and in the comparison fonts that have flatter capital accents (all but Noto) ĥ ȟ ḱ ǩ ĺ take them, or in roman Junicode's carons a flat form of their own. In composed text the patch does the same since 2026-12-19 (`CAPITAL-ALTERNATES.md`, "After letters with an ascender").
+
 ## Decide the remaining letters of the dot lookup (stage 9b, started 2026-11-20, closed 2026-12-26)
 
 `data/dot_letters.py` lists the letters whose dot above / below is placed at the x-height / baseline reference (`ANCHOR-HEURISTICS.md` §3, "Dots"). Decided 2026-11-21 (`ANCHOR-MODEL-HISTORY.md`, "The dot lookup"): ȡ ɖ above and ʠ ƥ ỿ below added, a derived letter's inherited dot under MIN_GAP now pushed sideways like a model dot; excluded f ð ʄ ẜ ƀ ƙ ɓ ƥ ɮ above and ɉ ẜ ẝ below. Decided 2026-12-22: the open group below added (ø ȡ ȴ ȵ ȶ ȼ ɇ ɕ ɖ ɞ ɺ ɻ ʐ ʑ ʖ ⱥ ⱦ ⱨ ⱪ ⱬ), ʇ below and đ ħ ꝥ above excluded; the sheet's open group is empty (`tex/dot_lookup_test_sheet.pdf`, `run_dot_lookup_sheet.py`). Nothing is open.

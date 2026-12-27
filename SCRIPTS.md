@@ -8,8 +8,9 @@ Every top-level `run_*` script: what it reads, what it writes, and how to build 
 .venv/bin/python run_anchor_copy_report.py            # clusters of identical anchors -> tex/input/copied_anchors.tex
 .venv/bin/python run_anchor_audit.py                  # bad/suspect designer anchors -> data/fontanchors_audit/{style}.py
 .venv/bin/python run_print_combo_matrix.py            # base x mark grids, original vs patched fonts
-.venv/bin/python run_patch_font.py                    # fonts/*.sfd -> fonts/*-patch.otf (about 80 s; needs .venv-psautohint), then writes the mark zone figures
+.venv/bin/python run_patch_font.py                    # fonts/*.sfd -> fonts/*-patch.otf (the styles in parallel, about 45 s; needs .venv-psautohint), then writes the mark zone figures
 .venv/bin/python run_check_sfd_build.py               # fonts built from the SFDs vs the released OTFs, table by table; writes nothing
+.venv/bin/python run_patch_font.py italic semibold_italic   # only these styles; --check only checks the data files (deletions, curated anchors, accents to move), which every run does first
 LIBERTINUS_SOURCE=otf .venv/bin/python run_patch_font.py   # the patch, reading the released OTFs instead of fonts built from the SFDs (the default)
 .venv/bin/python run_print_mark_zones.py              # patched fonts -> tex/input/mark_zones_{style}.tex, figures of all marks on o, and mark_zones_cap_{style}.tex, the capital alternates on O (run_patch_font.py does this too)
 .venv/bin/python run_mark_snap_sheet.py               # patched fonts -> fonts/*-marksnap.otf (mark anchor X moved to C + Y tan θ + d − K) and tex/input/mark_snap.tex, a test sheet (not \input by the report since 2026-11-06; the snap was rejected as a stage, see the report)

@@ -112,7 +112,12 @@ class Gaps:
 
     def kern(self, text):
         if text not in self.kerns:
-            on, off = (sum(p.x_advance for p in self.shape(text, k).glyph_positions) for k in (True, False))
+            buffer = self.shape(text)
+            on = sum(p.x_advance for p in buffer.glyph_positions)
+            if any(map(ud.combining, text)):  # other lookups move advances too (stage 9c): compare with kerning off
+                off = sum(p.x_advance for p in self.shape(text, False).glyph_positions)
+            else:
+                off = sum(self.hb.get_glyph_h_advance(i.codepoint) for i in buffer.glyph_infos)
             self.kerns[text] = round((on - off) * self.scale)
         return self.kerns[text]
 

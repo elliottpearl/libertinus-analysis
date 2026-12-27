@@ -64,8 +64,11 @@ SEMIBOLD_MARKS = {COMMA: (26, -62), DOT: (0, 0)}
 def leftmost_shift(letter, mark, dist):
     """The leftmost shift of the mark, scanning in from the right, that keeps its points dist from the letter's."""
     best = -math.inf
+    letter = sorted(letter, reverse=True)   # from the right, so that the rest can be skipped once none can exceed best
     for mx, my in mark:
         for bx, by in letter:
+            if bx - mx + dist <= best:
+                break
             dy = by - my
             if -dist < dy < dist:
                 best = max(best, bx - mx + math.sqrt(dist * dist - dy * dy))

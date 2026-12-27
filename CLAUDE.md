@@ -18,7 +18,8 @@ Comparison fonts in `fonts/` besides Libertinus: Gentium Plus, Noto Serif, Junic
 There is no test suite and no linter. Work is driven by top-level `run_*` wrapper scripts, which are edited in place to choose inputs and then executed. **Always run them from the repo root**: several modules use paths relative to the working directory (`data/fea/...`, `data/fontmetrics/...`, `data/fontanchors_implied/...`), and `data/` is imported as a top-level package from the root.
 
 ```bash
-.venv/bin/python run_patch_font.py                    # fonts/*.sfd -> fonts/*-patch.otf (about 80 s; needs .venv-psautohint), then the mark zone figures
+.venv/bin/python run_patch_font.py                    # fonts/*.sfd -> fonts/*-patch.otf (the styles in parallel, about 45 s; needs .venv-psautohint), then the mark zone figures
+.venv/bin/python run_patch_font.py italic semibold_italic   # only these styles; --check only checks the data files (deletions, curated anchors, accents to move), which every run does first
 LIBERTINUS_SOURCE=otf .venv/bin/python run_patch_font.py   # the same, from the released OTFs instead of the SFDs
 .venv/bin/python run_check_sfd_build.py               # fonts built from the SFDs vs the released OTFs; writes nothing
 .venv/bin/python run_anchor_audit.py                  # bad/suspect designer anchors -> data/fontanchors_audit/{style}.py
@@ -74,7 +75,7 @@ Standing rules:
 
 **Read the stage's entry in `PATCH-PIPELINE.md` before changing it**; the summary below omits the reasons, exceptions and per-style cases. Record changes there, and here only if the summary is no longer true.
 
-The originals are read through `open_original(style)` (`font_source.py`): by default built in memory from the SFDs with upstream's unmodified `build.py`. Glyph edits are made on the compiled font, not in the SFDs. Reports, sheets and the audit still read the OTFs by path. Do not swap psautohint for otfautohint: it gives other hints for over half the glyphs.
+The originals are read through `open_original(style)` (`font_source.py`): by default built from the SFDs with upstream's unmodified `build.py`, and kept in `.cache/source_fonts/` under a hash of all that the build reads (`LIBERTINUS_CACHE=off` builds anew). Glyph edits are made on the compiled font, not in the SFDs. Reports, sheets and the audit still read the OTFs by path. Do not swap psautohint for otfautohint: it gives other hints for over half the glyphs.
 
 Stages, in order (modules are `font_patching_*.py` unless named in full). Each overrules the earlier ones except where noted.
 

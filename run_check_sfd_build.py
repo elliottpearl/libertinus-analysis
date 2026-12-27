@@ -10,12 +10,14 @@ which also changes its hint mask.
 """
 
 import io
+import os
 from itertools import accumulate
 
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 
 from libertinus_analysis.font_source import STYLES, open_original, set_source
 
+os.environ["LIBERTINUS_CACHE"] = "off"  # this checks the build itself
 IGNORED = {"GlyphOrder", "CFF ", "GPOS"}
 
 

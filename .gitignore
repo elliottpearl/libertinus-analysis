@@ -42,3 +42,6 @@ proofreading-*.pdf
 raw_texfiles/
 /langsci/
 /glossa/
+
+# Built source fonts (src/libertinus_analysis/font_source.py)
+.cache/

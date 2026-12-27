@@ -32,9 +32,9 @@ accent's horizontal offset are given; a negative gap (the second accent beside
 the first) marks a stack like the designer's.
 
 Letters that are fine as drawn (data/precomposed_fine.py: the apostrophe carons, the
-Vietnamese horn letters) are neither compared nor ranked, only shown. The sheet ends
-with the letters that stage 11b of the patch redraws (data/precomposed_redraw.py,
-precomposed_redraw.py), released against patched.
+ring of Å, the Vietnamese horn letters) are neither compared nor ranked, only shown. The sheet ends
+with the letters that stage 9- of the patch redraws (PLACE in data/precomposed_redraw.py,
+font_patching_accents.py), released against patched.
 
 Written to tex/precomposed_redraw_sheet.tex, with the method and every list. Read
 from the patched fonts: run run_patch_font.py first.
@@ -49,8 +49,8 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.ttLib import TTFont
 
 from data.precomposed_designer_stacks import DESIGNER_STACKS
-from data.precomposed_fine import CARON, FINE, HORN
-from data.precomposed_redraw import ALL, REDRAW
+from data.precomposed_fine import CARON, FINE, HORN, RING
+from data.precomposed_redraw import ALL, PLACE
 from .config import ROOT, TEX_DIR
 from .font_context import FONTS, extract_mark_attachment_data
 from .font_patching_capmarks import _contours
@@ -456,8 +456,8 @@ def _tex_rows(entries, letters, stacks=False):
         composed = "".join(f'\\char"{ord(c):04X}\\relax' + (r"\cgj" if i == 0 else "")
                            for i, c in enumerate(text))
         label = _letter_label(cp, text)
-        if cp in REDRAW:
-            only = "" if REDRAW[cp][0] == ALL else " in " + ", ".join(STYLE_LABEL[s].lower() for s in REDRAW[cp][0])
+        if cp in PLACE:
+            only = "" if PLACE[cp][0] == ALL else " in " + ", ".join(STYLE_LABEL[s].lower() for s in PLACE[cp][0])
             label += r"\\{\scriptsize\color{dim}redrawn" + only + "}"
         if stacks:
             tag = "D" if cp in DESIGNER_STACKS else ("beside" if _beside(r) else "")
@@ -554,7 +554,7 @@ def _redraw_below_section(changes):
     """The capitals redrawn in semibold italic only: released, patched, then in words and in numbers."""
     s = "semibold_italic"
     by = {c["cp"]: c for c in changes[s]}
-    letters = sorted((cp for cp in REDRAW if REDRAW[cp][0] == (s,)), key=lambda cp: (len(decompose(cp)), decompose(cp)[1], cp))
+    letters = sorted((cp for cp in PLACE if PLACE[cp][0] == (s,)), key=lambda cp: (len(decompose(cp)), decompose(cp)[1], cp))
     out = ["\n\\newpage\\subsection*{Accents below, semibold italic only}\n"
            "The accents of Ḓ Ḙ Ḽ Ṋ Ṱ Ṷ Ḍ are redrawn in semibold italic (decided 2026-12-26). The designer set them right of the letter's middle, by a different amount under each (24 to 144 units, across the slant), in this style only. Now they are where the patched below anchors put them, as in the designer's own italic and in Brill. The dot of Ḍ takes its horizontal place from the anchor, but the height of the designer's Ḅ Ḥ Ḳ Ḷ Ṃ Ṇ Ṛ Ṣ Ṭ Ẓ, which are not redrawn. The letters and their widths do not change.\n\n"
            "\\begin{center}\\begin{tabular}{l" + "c" * len(letters) + "}\\toprule\n"
@@ -581,10 +581,10 @@ def _redraw_below_section(changes):
 def _redraw_section(changes):
     """The redrawn letters: released against patched, large, then in words, then in numbers."""
     by = {(c["cp"], s): c for s, cs in changes.items() for c in cs}
-    letters = sorted((cp for cp in REDRAW if REDRAW[cp][0] == ALL), key=lambda cp: (decompose(cp)[0], cp))
+    letters = sorted((cp for cp in PLACE if PLACE[cp][0] == ALL), key=lambda cp: (decompose(cp)[0], cp))
     out = ["""\\section{The redrawn letters}
 \\subsection*{Accents above, on h and k, in all four styles}
-The accents of ḱ ǩ ȟ ḧ ĥ are redrawn in the patch in all four styles (stage 11b; decided 2026-12-19, ĥ outside regular 2026-12-26). The designer set them in the space right of the ascender, at uneven heights, except on ĥ outside regular, where the accent is above the ascender but up to 40 units from where the others go. Now they sit above the ascender, where the patched anchors of h and k put them, as in Brill, Gentium Plus, Noto Serif, STIX Two, Junicode and TeX Gyre Pagella. They take the flatter capital forms that every letter with an ascender takes in composed text (caron, dieresis, acute, circumflex), and that the designer used on ĺ in every style and on ĥ in all but regular.
+The accents of ḱ ǩ ȟ ḧ ĥ are redrawn in the patch in all four styles (stage 9-; decided 2026-12-19, ĥ outside regular 2026-12-26). The designer set them in the space right of the ascender, at uneven heights, except on ĥ outside regular, where the accent is above the ascender but up to 40 units from where the others go. Now they sit above the ascender, where the patched anchors of h and k put them, as in Brill, Gentium Plus, Noto Serif, STIX Two, Junicode and TeX Gyre Pagella. They take the flatter capital forms that every letter with an ascender takes in composed text (caron, dieresis, acute, circumflex), and that the designer used on ĺ in every style and on ĥ in all but regular.
 
 Only the accent is replaced: the redraw does not change the letter or its width. Semibold italic ḧ ḱ ǩ are wider than in the released font because stage 2b corrected their widths.
 
@@ -638,10 +638,11 @@ def _fine_section():
     out = ["\n\\subsection*{Fine as they are}\n"
            f"These {len(FINE)} letters are not built from a letter and the ordinary accent, so they are not measured, and they are not to be redrawn (\\texttt{{data/precomposed\\_fine.py}}).\n\n"
            "\\textbf{Caron as an apostrophe} (ď Ľ ľ ť): the Czech and Slovak form, a drawing of its own. It could be built with a comma above right, which is not worth a redraw.\n\n"
+           "\\textbf{Ring merged with the apex} (Å): on purpose; the letter is one of its own in the Scandinavian languages. The combining ring keeps its clearance.\n\n"
            "\\textbf{Horn and accent above}: the designer's own compositions for Vietnamese. Ơ ơ ư have no above anchor on purpose: Vietnamese has every combination it needs as a precomposed letter, and other marks would run into the horn. (Ư has U's anchor, because on it no mark touched the horn. The accents of Ứ Ừ Ử Ữ are left alone with the rest.)\n\n"
-           "{\\Large\\begin{longtable}{lll}\\toprule & {\\normalsize caron} & {\\normalsize horn}\\\\\\midrule\\endhead\n"]
+           "{\\Large\\begin{longtable}{llll}\\toprule & {\\normalsize caron} & {\\normalsize ring} & {\\normalsize horn}\\\\\\midrule\\endhead\n"]
     for s in STYLES:
-        cells = [" ".join(chr(cp) for cp in FINE if FINE[cp] == reason) for reason in (CARON, HORN)]
+        cells = [" ".join(chr(cp) for cp in FINE if FINE[cp] == reason) for reason in (CARON, RING, HORN)]
         out.append(f"{{\\normalsize {STYLE_LABEL[s]}}} & " + " & ".join(f"{{{STYLE_TEX[s]} {c}}}" for c in cells) + "\\\\[3pt]\n")
     out.append("\\bottomrule\\end{longtable}}\n")
     return "".join(out)
@@ -672,7 +673,7 @@ def write_sheet(results, attached, letters, changes):
 \tableofcontents
 """
     intro = f"""\\newpage\\section{{Introduction: how to read the tables}}
-HarfBuzz substitutes the precomposed glyph wherever there is one, so where its accent is away from the place the patched anchors give, letters with and without a precomposed form disagree. Sections 3 and 4 show every letter: those with one accent per side, by how far they are off, and the stacks (two accents on one side), which are apart because the designer's own cannot be reconstructed by anchoring. In each table, the composed form on the right is what a redraw would give. \\textbf{{Only the {len(REDRAW)} letters of the last section are redrawn.}} Of the {len(flat)} letters with one accent per side, {over} are {THRESHOLD} or more units off (red) in some style. The vertical differences are mostly rules, alike for a whole group of letters (the patterns table); the horizontal ones differ from letter to letter. A letter is added to the redraw by listing it in \\texttt{{data/precomposed\\_redraw.py}}.
+HarfBuzz substitutes the precomposed glyph wherever there is one, so where its accent is away from the place the patched anchors give, letters with and without a precomposed form disagree. Sections 3 and 4 show every letter: those with one accent per side, by how far they are off, and the stacks (two accents on one side), which are apart because the designer's own cannot be reconstructed by anchoring. In each table, the composed form on the right is what a redraw would give. \\textbf{{Only the {len(PLACE)} letters of the last section are redrawn.}} Of the {len(flat)} letters with one accent per side, {over} are {THRESHOLD} or more units off (red) in some style. The vertical differences are mostly rules, alike for a whole group of letters (the patterns table); the horizontal ones differ from letter to letter. A letter is added to the redraw by listing it in \\texttt{{data/precomposed\\_redraw.py}}.
 
 \\textbf{{Method.}} Each precomposed Latin letter (U+00C0--U+024F, U+1E00--U+1EFF, U+2C60--U+2C7F, U+A720--U+A7FF) is decomposed canonically, one level at a time, but an attached accent (horn, cedilla, ogonek) is never split off: Ữ is Ư + tilde, Ḉ is Ç + acute, as HarfBuzz composes them. The decomposition is shaped with HarfBuzz in the patched font, with a CGJ after the letter so that it is not recomposed: ccmp still gives the dotless i and j and the \\texttt{{.cap}} accents, and both mark lookups (the main one and the dot lookup) apply. Each shaped glyph's outline is then found in the precomposed glyph (contours matched by translation, within 1 unit; the other form of an accent, \\texttt{{.cap}} or not, where the precomposed glyph uses it). Where the letter is not an exact copy it is located by stage 9's ink fit (\\texttt{{fit\\_base}}); where the accent is not, it is taken as the contours wholly beyond the letter on its side. Both are marked $\\approx$: less exact, and an accent drawn differently from the combining one (scaled, redrawn) shows its drawing difference too.
 
@@ -722,7 +723,7 @@ HarfBuzz substitutes the precomposed glyph wherever there is one, so where its a
 def write_report():
     letters = _letters()
     results, attached = collect()
-    from .precomposed_redraw import changes_from_released   # it imports this module
+    from .font_patching_accents import changes_from_released   # it imports this module
     flat, stacked, over = write_sheet(results, attached, letters, changes_from_released())
     print(f"{len(results)} letters compared: {len(flat)} with one accent per side "
           f"({over} reach {THRESHOLD}), {len(stacked)} stacks")

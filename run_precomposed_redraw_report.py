@@ -6,7 +6,7 @@
 # patched anchors put the same accent on the same letter, by largest delta, with
 # the method, patterns, stacks, the letters that are fine as they are
 # (data/precomposed_fine.py) and those not compared; last, the letters whose
-# accents stage 11b of the patch redraws (data/precomposed_redraw.py), released
+# accents stage 9- of the patch redraws (data/precomposed_redraw.py), released
 # against patched -> tex/precomposed_redraw_sheet.tex (PDF: cd tex && xelatex
 # precomposed_redraw_sheet.tex, three runs).
 

@@ -24,7 +24,7 @@ Stages, in order (each is its own module):
         rounded letter rule (7c)      font_patching_roundedletters
      8. derived-letter inheritance    font_patching_derivedanchors
      9. precomposed inheritance       font_patching_precomposed_anchors
-        shift accents (9-)            font_patching_accentshift
+        accents of precomposed (9-)   font_patching_accents
         stacking anchors (9a)         font_patching_stacking
         dot lookup (9b)               font_patching_dotanchors
         space after overhangs (9c)    font_patching_overhang
@@ -34,7 +34,7 @@ Stages, in order (each is its own module):
         accented small capitals (9g)  font_patching_smallcapaccents
     10. GSUB ccmp                     font_patching_gsub
     11. sort mark-to-base coverage   font_patching_sortcoverage
-        redraw accents (11b)          precomposed_redraw
+        check the accents of 9-       font_patching_accents
     12. hint the glyphs without hints  font_hinting
     13. save
 
@@ -46,7 +46,7 @@ they inherit their base letter's final anchor, but never over a curated
 anchor of their own. Precomposed glyphs inherit last of the anchor stages, so
 that they inherit the final anchors of their bases. GSUB is rebuilt at the end, when every glyph it names exists. The
 mark-to-base coverage is sorted last, because every anchor stage appends to it.
-Stage 11b shapes with the finished font, so it follows both.
+The check of the accents shapes with the finished font, so it follows both.
 
 Stage 6 gives each Latin and IPA base that still lacks an above or below
 anchor the anchor model's candidate (get_anchor_candidate, see
@@ -92,8 +92,7 @@ from .font_patching_normalizeanchors import normalize_anchor_y
 from .font_patching_precomposed_anchors import patch_precomposed_anchors
 from .font_patching_stacking import patch_stacking_anchors
 from .font_patching_sortcoverage import sort_mark_to_base_coverage
-from .precomposed_redraw import patch_precomposed_redraw
-from .font_patching_accentshift import patch_accent_shift
+from .font_patching_accents import check_accents, patch_accents
 from .font_hinting import fix_hints, hint_new_glyphs
 from .font_naming import save_renamed
 from .font_source import get_source, open_original
@@ -376,10 +375,11 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset(), mar
 
     snapshots.append(("precomposed", _base_anchors(ttfont, lookup_index)))
 
-    # 9-. Accents of precomposed letters moved sideways to the patched
-    #     anchors (font_patching_accentshift.py; SHIFT in
-    #     data/precomposed_redraw.py), before the stages that measure them
-    for line in patch_accent_shift(ttfont, font_key, lookup_index):
+    # 9-. Accents of precomposed letters (font_patching_accents.py; PLACE,
+    #     SHIFT and LEVEL in data/precomposed_redraw.py): set where the
+    #     patched anchors put them, moved sideways only, or level with
+    #     another letter's; before the stages that measure them
+    for line in patch_accents(ttfont, font_key, lookup_index):
         print(f"[{font_key}] {line}")
 
     # 9a. Above anchors for a second above mark on the precomposed letters
@@ -468,14 +468,10 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset(), mar
     for line in sort_mark_to_base_coverage(ttfont, lookup_index):
         print(f"[{font_key}] {line}")
 
+    #     Then check that no later stage has moved the places of the
+    #     accents set in stage 9- (the dot anchors could); before hinting
     # ------------------------------------------------------------
-    # 11b. Redraw the accents of ḱ ǩ ȟ ḧ ĥ, and in semibold italic of
-    #     Ḓ Ḙ Ḽ Ṋ Ṱ Ṷ Ḍ (data/precomposed_redraw.py), where the finished
-    #     font puts them: above the ascender in the capital form; under
-    #     the capital's middle. The letter and its width stay.
-    # ------------------------------------------------------------
-    for line in patch_precomposed_redraw(ttfont, font_key):
-        print(f"[{font_key}] {line}")
+    print(f"[{font_key}] {check_accents(ttfont, font_key)}")
 
     # ------------------------------------------------------------
     # 12. Hint the glyphs that have no hints: those the patch added

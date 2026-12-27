@@ -4,9 +4,19 @@ Closed sections and decided items moved out of `TODO.md` (first on 2026-12-26), 
 
 # Closed sections
 
+## One stage for the accents of precomposed letters (closed 2026-12-27)
+
+`font_patching_accents.py` (stage 9-) replaces three modules: the redraw of stage 11b, the accent shifts of 9- and the capital accents after them. The redraw ran after the stages that measure the accents (9c, 9e), so each new letter had to be checked by hand; now it runs before them. The lists are `PLACE` (before: `REDRAW`), `SHIFT` and `LEVEL` in `data/precomposed_redraw.py`. The patched fonts came out identical. Two checks are new: `run_patch_font.py --check` finds a letter in two lists, and the patch stops if a later stage would have an accent elsewhere.
+
+## The ring of Ů, the diaeresis of Ÿ Ẅ (proposed and closed 2026-12-27)
+
+Approved on `tex/capital_ring_test_sheet.pdf` (`font_patching_accents.py`, stage 9-). The ring of Ů dipped 6 to 9 below the top of the U, between its serifs; it is raised 50 to 56, its foot level with the circumflex of Û (43 to 49 above U; 35 to 84 in the comparison fonts). Not to where the anchors put the combining ring, which is 16 to 20 higher, and with no `ring.cap`. Ÿ Ẅ had the lowercase diaeresis in all four styles; they have `dieresis.cap` now, level with Ü's.
+- Å keeps the ring merged with its apex (`data/precomposed_fine.py`).
+- No kerning or width changed. Left: where the accents of Y and W stand sideways in semibold italic (`TODO.md`, "Decide whether to redraw other precomposed letters").
+
 ## Accents moved sideways (proposed 2026-12-26, closed 2026-12-27)
 
-Approved on `tex/accent_shift_test_sheet.pdf`, sections 1 to 4: Ḛ Ỵ Ṭ Ẓ Ụ Ự and ĺ in semibold italic; I above and below, i above and ḓ in every style; Ḓ in the roman styles (`font_patching_accentshift.py`, stage 9-). Only sideways: the designer's drawing and height stay (Ī level with Ā Ē Ō Ū). The comparison fonts centre I's accents on the stem; the designer's accents on i in the roman styles were 12 to 23 left of it.
+Approved on `tex/accent_shift_test_sheet.pdf`, sections 1 to 4: Ḛ Ỵ Ṭ Ẓ Ụ Ự and ĺ in semibold italic; I above and below, i above and ḓ in every style; Ḓ in the roman styles (`font_patching_accents.py`, stage 9-). Only sideways: the designer's drawing and height stay (Ī level with Ā Ē Ō Ū). The comparison fonts centre I's accents on the stem; the designer's accents on i in the roman styles were 12 to 23 left of it.
 - The anchors for a second above mark (stage 9a) follow the moved accents.
 - Kerns for the pairs that came too close (stage 9e, `MOVED_ACCENTS`), to a nearest distance of 30: in semibold i with an accent before ] ʔ ʕ ? b (10 to 35); in semibold italic f ʃ ʄ ʔ before ï ḯ ǐ ỉ (20 to 85; f ʃ ʄ already ran into ï in the release).
 - Italic Ḭ before j and ʃ touches, as in the release; left.
@@ -42,7 +52,7 @@ A fault of the release in all four styles, in P R and the letters built on them 
 
 ## Redraw Ḓ Ḙ Ḽ Ṋ Ṱ Ṷ and Ḍ in semibold italic (closed 2026-12-26)
 
-Done in stage 11b, in this style only: the accent below moves to where the patched below anchors put it (`data/precomposed_redraw.py`; `tex/precomposed_redraw_sheet.pdf`, "Accents below"). The letters and their widths stay, and the kerning (9e) and the space after overhangs (9c) are the same with the new accents.
+Done in stage 11b (since 2026-12-27 stage 9-), in this style only: the accent below moves to where the patched below anchors put it (`data/precomposed_redraw.py`; `tex/precomposed_redraw_sheet.pdf`, "Accents below"). The letters and their widths stay, and the kerning (9e) and the space after overhangs (9c) are the same with the new accents.
 
 - **Why:** the designer set the accent too far right of the letter's middle, by a different amount under each (across the slant): circumflex +115, +79, +41, +50, +48, +24 (Ḓ Ḙ Ḽ Ṋ Ṱ Ṷ), dot of Ḍ +144, though the macron of Ḏ is at −23. Now −35, +29, −4, +1, +11, −4, and −36 for Ḍ. The designer's italic has the circumflexes at −37 to +31, Brill bold italic at −30 to +26.
 - The mark was not the cause (within 27 on the lowercase), nor the below anchors, which are the designer's own on D E N U. The SFD of this style builds these letters from the spacing circumflex, placed letter by letter; the other three styles use U+0302 at a nearly constant height.
@@ -59,7 +69,7 @@ Done: the designer's below anchor of L is deleted in italic (252, −110) and se
 
 ## Redraw the precomposed letters on h and k (decided 2026-12-19, closed 2026-12-26)
 
-Done: ḱ ǩ ȟ ḧ ĥ have their accent where the patched above anchors of h and k put it, above the ascender, in its capital form, in all four styles (stage 11b, `src/libertinus_analysis/precomposed_redraw.py`; list in `data/precomposed_redraw.py`; `tex/precomposed_redraw_sheet.pdf`). ĥ outside regular was added on 2026-12-26, to be consistent with the others. Only the accent is replaced; the letter and its width stay. The test fonts from before the stage (`-patch-redrawn`) were deleted on 2026-12-26; the sheet compares the released fonts with the patch. The decision is for these letters only; there is no wholesale redraw of precomposed letters.
+Done: ḱ ǩ ȟ ḧ ĥ have their accent where the patched above anchors of h and k put it, above the ascender, in its capital form, in all four styles (stage 11b, since 2026-12-27 stage 9-, `src/libertinus_analysis/font_patching_accents.py`; list in `data/precomposed_redraw.py`; `tex/precomposed_redraw_sheet.pdf`). ĥ outside regular was added on 2026-12-26, to be consistent with the others. Only the accent is replaced; the letter and its width stay. The test fonts from before the stage (`-patch-redrawn`) were deleted on 2026-12-26; the sheet compares the released fonts with the patch. The decision is for these letters only; there is no wholesale redraw of precomposed letters.
 
 - The kerning (9e) and the space after overhangs (9c) are computed before the redraw; run again on the redrawn fonts they gave the same values, and no pair got tighter (2026-12-26).
 - Left as it is: in semibold italic the letter in ȟ ḧ ḱ ǩ stands 12 further right than in h, k and ĥ. It is one case of about 90 (`TODO.md`, "Normalize the side bearings").

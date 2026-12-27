@@ -72,7 +72,7 @@ G_J = {"regular": 10, "italic": 55, "semibold": 50, "semibold_italic": 75}
 _STYLES = ("regular", "italic", "semibold", "semibold_italic")
 APART = {"gf": (0, 40, 0, 75), "ąj": (65, 95, 85, 105), "ęj": (0, 35, 25, 30), "įj": (50, 100, 60, 45), "ǫj": (0, 5, 0, 15),
          "ųj": (30, 90, 30, 100), "Įj": (35, 110, 60, 65), "¿j": (10, 50, 35, 50), "¡j": (0, 30, 30, 30)}
-# Accents of i and l that font_patching_accentshift.py moved nearer the next letter (approved with the move, 2026-12-27):
+# Accents of i and l that font_patching_accents.py moved nearer the next letter (approved with the move, 2026-12-27):
 # (first letters, second letters): kern, which makes the nearest distance at least MIN_GAP.
 MOVED_ACCENTS = {
     "semibold": {("íĩĭǐ", "]"): 35, ("ïḯ", "]ʔʕ"): 25, ("ī", "ʔʕ"): 25, ("î", "ʔʕ"): 15, ("ȋ", "ʔʕ"): 10, ("ïḯī", "?"): 15,

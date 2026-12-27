@@ -94,7 +94,7 @@ Stages, in order (modules are `font_patching_*.py` unless named in full). Each o
 | 7d, 7e | `corneranchors`, `aboveright` | U+031A on the stops; U+0315 on consonants and U+0358 on O o |
 | 8 | `derivedanchors` | Letters in `data/derived_letters.py` inherit their base letter's final anchor; never over a curated one |
 | 9 | `precomposed_anchors` | Letters in `data/precomposed_letters.py` inherit from their base; fills gaps only |
-| 9- | `accentshift` | Moves the accents that `SHIFT` in `data/precomposed_redraw.py` lists sideways to the patched anchors; before 9a, 9c and 9e, which measure them |
+| 9- | `accents` | The accents of precomposed letters (`data/precomposed_redraw.py`): `PLACE` sets the mark at the patched anchors (ḱ ĥ …), `SHIFT` moves the designer's accent sideways only, `LEVEL` sets its height by another letter's (Ů Ÿ Ẅ); before 9a, 9c and 9e, which measure them. Checked again on the finished font before stage 12 |
 | 9a | `stacking` | Above anchor for a second mark on precomposed letters (č̓) |
 | 9b | `dotanchors` | Second mark-to-base lookup for dots (`data/dot_letters.py`), overriding the main one |
 | 9c | `overhang` | Widens a letter whose U+0315 or U+031A would run into the next glyph |
@@ -103,7 +103,6 @@ Stages, in order (modules are `font_patching_*.py` unless named in full). Each o
 | 9g | `smallcapaccents` | Anchors and glyphs for accented small capitals |
 | 10 | `libertinus_features.py` | Rebuilds the whole GSUB from `data/fea/libertinus/` (unmodified) with `data/fea/{style}/ccmp.fea` |
 | 11 | `sortcoverage` | Sorts BaseCoverage and MarkCoverage |
-| 11b | `precomposed_redraw.py` | Redraws the accents of the letters in `REDRAW` (`data/precomposed_redraw.py`); after 10 and 11, before hinting |
 | 12 | `font_hinting.py` | Hints added or redrawn glyphs; repairs some of the release's hints |
 
 Rules when changing the patch:
@@ -112,7 +111,6 @@ Rules when changing the patch:
 - `DELETE_BAD_ANCHORS` in `font_patching.py` stays off: the audit's own list is unreviewed. `data/fontanchors_audit/` is regenerated; human decisions go in `DELETE` / `KEEP`.
 - Never compile `ccmp.fea` alone into a font that is to be used: feaLib replaces the whole GSUB. It also destroys GPOS and GDEF, which stage 10 saves and restores.
 - Keep these lists in step: a new capital goes in `@capitals` (`ccmp.fea`) and `BASE_CAP` (`ipa_unicode.py`); a new letter with an ascender in `@ascenders` and `BASE_ASCENDER`; a letter added to `DOT_ABOVE` leaves `@ascenders_dot`.
-- After adding a letter to stage 11b, check again that stages 9c and 9e, which measure the old accents, give the same result.
 - A test font made from the patch needs `fix_bowl_hints` if it hints an accented P or R anew.
 
 ### Mark anchors

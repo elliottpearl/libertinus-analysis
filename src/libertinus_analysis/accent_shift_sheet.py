@@ -1,6 +1,6 @@
 # accent_shift_sheet.py
 """
-Approved 2026-12-27 and in the patch (font_patching_accentshift.py); the sheet is a record. Run again, it would
+Approved 2026-12-27 and in the patch (font_patching_accents.py); the sheet is a record. Run again, it would
 compare the patch with itself.
 
 Test sheet (2026-12-26, proposal): precomposed letters whose accent moves sideways to where the patched anchors put
@@ -9,7 +9,7 @@ letters that are not moved (Ī with Ā Ē Ō Ū, Ṭ with Ḥ Ṣ); only its mid
 precomposed redraw sheet).
 
 Groups: six capitals with an accent below in semibold italic (after Ḓ Ḙ Ḽ Ṋ Ṱ Ṷ Ḍ;
-Ṛ Ṝ Ṟ are in the patch since 2026-12-27, stage 11b); every I, above and below; every i,
+Ṛ Ṝ Ṟ are in the patch since 2026-12-27, stage 9-); every I, above and below; every i,
 above; ĺ in semibold italic; Ḓ ḓ in the styles where they are off. Not proposed: i and l below, whose anchors in the
 italics are open (TODO.md, "Letters the stem-axis rule leaves to a human").
 
@@ -29,7 +29,7 @@ from .font_naming import save_renamed
 from .font_patching_dotoutlines import _replay
 from .font_patching_inherit import glyph_segments, intervals
 from .kerning_sheet import patched
-from .font_patching_accentshift import accent_dx, shift_accent
+from .font_patching_accents import accent_dx, shift_accent
 from .precomposed_redraw_report import SLOPE, STYLES, STYLE_LABEL, STYLE_TEX, Style, decompose
 
 SI = ("semibold_italic",)

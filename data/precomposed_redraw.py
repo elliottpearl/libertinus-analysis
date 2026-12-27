@@ -1,10 +1,12 @@
 # data/precomposed_redraw.py
 """
-Precomposed letters to redraw: the accent moves to where the patched anchors
-put the same accent on the same letter. Read by
-src/libertinus_analysis/precomposed_redraw.py.
+Precomposed letters whose accents the patch moves or redraws, all in stage 9-
+(src/libertinus_analysis/font_patching_accents.py, which explains the three rules). Only
+the accent changes; the letter and its width stay. A letter is in one list only, except
+that SHIFT may have it once above and once below; run_patch_font.py --check tests it.
 
-REDRAW: {codepoint: (styles, reason)}. Decided 2026-12-19: the accents that the
+PLACE: {codepoint: (styles, reason)}. The accent is replaced by the mark that the patched
+font sets on the letter, at the patched anchors. Decided 2026-12-19: the accents that the
 designer set low, in the space right of the ascender of h and k, go above the
 ascender, as in the comparison fonts and as in the designer's own ĥ outside
 regular. ĥ in the other three styles was added 2026-12-26: its accent is already
@@ -15,8 +17,7 @@ listed is never redrawn.
 
 SHIFT: [(letters, styles, side, reason)]. The designer's own accent on that side
 moves sideways, across the slant, to where the patched anchors put it; its drawing
-and height stay. Read by font_patching_accentshift.py (between stages 9 and 9a, before the stages
-that measure the accents). Approved 2026-12-27 (tex/feet_below_test_sheet.pdf, the R
+and height stay. Approved 2026-12-27 (tex/feet_below_test_sheet.pdf, the R
 letters; tex/accent_shift_test_sheet.pdf, the rest). A letter's dotless form
 (ị ḭ, stage 2) moves with it.
 
@@ -25,10 +26,13 @@ amount. The patched grave would stand right of where the comparison fonts have i
 
 EDGE: {codepoint: (y, reason)}: a height for the edge of the accent that faces the
 letter, where the patched anchors' height is not wanted; the accent then moves along
-the slant.
+the slant. For PLACE only.
 
-In the patch since 2026-12-26 (stage 11b). Only the accent is replaced; the
-letter and its width stay as they are. Sheet: tex/precomposed_redraw_sheet.pdf.
+LEVEL: {letter: (glyph or None, reference letter, reason)}. The accent, or the glyph
+in its place, stands with its foot level with that of the reference letter's accent; its middle,
+across the slant, stays the designer's. Approved 2026-12-27 (tex/capital_ring_test_sheet.pdf).
+
+Sheet for PLACE: tex/precomposed_redraw_sheet.pdf.
 """
 
 ALL = ("regular", "italic", "semibold", "semibold_italic")
@@ -38,7 +42,7 @@ BESIDE_ASCENDER = "accent beside the ascender, not above it"
 CONSISTENT = "accent placed like the other redrawn letters"
 OFF_CENTRE = "accent below too far right of the letter's middle"
 
-REDRAW = {
+PLACE = {
     0x0125: (ALL, CONSISTENT),                 # ĥ; in regular also beside the ascender
     0x021F: (ALL, BESIDE_ASCENDER),            # ȟ
     0x1E27: (ALL, BESIDE_ASCENDER),            # ḧ; semibold italic: level with its top
@@ -61,14 +65,14 @@ SHIFT = [
     ("ṚṜ", ("regular", "semibold_italic"), "below", OFF_CENTRE),
     ("Ṟ", ("regular", "italic", "semibold_italic"), "below", OFF_CENTRE),
     ("ṆṈ", ITALICS, "below", OFF_ANCHOR),
-    ("Ṋ", ("italic",), "below", OFF_ANCHOR),   # semibold italic: REDRAW
+    ("Ṋ", ("italic",), "below", OFF_ANCHOR),   # semibold italic: PLACE
     ("ḚỴṬẒỤỰ", SEMIBOLD_ITALIC, "below", OFF_CENTRE),
     ("ÌÍÎÏĨĪĬǏȈȊỈḮ", ALL, "above", ON_STEM),
     ("ỊḬ", ALL, "below", ON_STEM),
     ("ìíîïĩīĭǐȉȋỉḯ", ALL, "above", ON_STEM),   # in the italics on the axis of i's dot
     ("ịḭḷḹḻḽ", ITALICS, "below", "accent off the middle of the foot"),
     ("ĺ", SEMIBOLD_ITALIC, "above", OFF_ANCHOR),
-    ("Ḓ", ROMANS, "below", OFF_ANCHOR),        # semibold italic: REDRAW
+    ("Ḓ", ROMANS, "below", OFF_ANCHOR),        # semibold italic: PLACE
     ("ḓ", ALL, "below", OFF_ANCHOR),
 ]
 
@@ -76,4 +80,10 @@ SHIFT_AS = {"ì": "î", "ȉ": "î"}
 
 EDGE = {
     0x1E0C: (-60, "the dot's top in the designer's Ḅ Ḥ Ḳ Ḷ Ṣ Ṭ Ẓ …, which are not redrawn (Ḍ's was at -48)"),
+}
+
+LEVEL = {
+    "Ů": (None, "Û", "ring below the top of the U, between its serifs"),
+    "Ÿ": ("dieresis.cap", "Ü", "lowercase diaeresis on a capital"),
+    "Ẅ": ("dieresis.cap", "Ü", "lowercase diaeresis on a capital"),
 }

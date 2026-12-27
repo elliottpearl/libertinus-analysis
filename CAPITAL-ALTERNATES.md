@@ -30,7 +30,7 @@ Ten of the twelve alternates, and on some letters the dot above, are also substi
 - **Not the hook above.** Its capital form would come within 3–8 of the ascender.
 - **Not ʔ ʕ ʖ ʡ ʢ**, whose above anchor is at the capital reference: undecided, as for `@capitals`. Not i j t ŧ (lower anchors).
 - A mark below between the letter and the accent (l̩̂) does not block the substitution.
-- The precomposed letters are not affected; with them, ĺ differs from composed l + `acute.cap` by at most 13 units. The designer's ḱ ǩ ȟ ḧ and regular ĥ had their accents beside the ascender; since 2026-12-26 the patch redraws them, and ĥ in the other styles for consistency, to match the composed letters (stage 11b, `precomposed_redraw.py`).
+- The precomposed letters are not affected; with them, ĺ differs from composed l + `acute.cap` by at most 13 units. The designer's ḱ ǩ ȟ ḧ and regular ĥ had their accents beside the ascender; since 2026-12-26 the patch redraws them, and ĥ in the other styles for consistency, to match the composed letters (stage 9-, `font_patching_accents.py`).
 
 ## Mark anchors of the capital alternates (stage 4)
 

@@ -1,0 +1,309 @@
+# font_patching_accents.py
+"""
+Stage 9-: the accents of precomposed letters (one stage since 2026-12-27; before, three modules
+at 9- and 11b). Every accent that the patch puts elsewhere than the designer did is moved here, by
+one of three rules, each with its list in data/precomposed_redraw.py:
+
+    PLACE   the accent is replaced by the mark that the patched font sets on the same letter
+            (the capital form after an ascender), where the patched anchors put it. EDGE gives it
+            another height (the dot of Ḍ, to stay level with Ḥ Ṭ …).
+    SHIFT   the designer's own accent moves sideways, across the slant, to where the patched
+            anchors put it; its drawing and height stay, so that it stays level with the letters
+            that are not moved (Ī with Ā Ē Ō Ū, Ṭ with Ḥ Ṣ).
+    LEVEL   the designer's accent, or another drawing of it, gets its foot level with the foot of
+            the accent of a reference letter: the ring of Ů with Û's circumflex, the diaeresis of
+            Ÿ Ẅ, drawn as dieresis.cap, with Ü's. Its middle, across the slant, stays the designer's.
+
+The letter and its width always stay. A letter is in one list only (patch_data_check.py).
+Drawings that are faulty in themselves are repaired earlier, in stages 2 and 2b.
+
+Why here: PLACE and SHIFT need the letters' final anchors (stages 1 to 9), and the stacking anchors
+(9a), the space after overhangs (9c) and the kerning (9e) measure the accents. The places are found
+by shaping with the final features (dotless i, capital forms), which stage 10 compiles only later,
+so they are measured on a copy of the font in memory that has them.
+
+The dot anchors (9b) come later still. So check_accents, before hinting, measures PLACE and SHIFT again
+on the finished font, and raises if a later stage would have put an accent elsewhere.
+
+It raises where a placed letter is not a copy of its base glyph (exact, or with one redundant
+point less, as T in Ṱ) or has more than one accent, and where a glyph has an anchor on the accent's
+side that stage 9a will not set again, since that anchor would have to move with the accent.
+"""
+
+import unicodedata
+from io import BytesIO
+
+from fontTools.pens.boundsPen import BoundsPen
+from fontTools.pens.recordingPen import RecordingPen
+from fontTools.pens.transformPen import TransformPen
+from fontTools.ttLib import TTFont
+
+from data.precomposed_redraw import EDGE, LEVEL, PLACE, ROMANS, SHIFT, SHIFT_AS
+from .font_context import FONTS
+from .font_patching_capmarks import _contours as _points
+from .font_patching_dotless import DOTLESS
+from .font_patching_dotoutlines import _contours, _replay, _write
+from .font_patching_gsub import patch_gsub_ccmp
+from .font_patching_sortcoverage import sort_mark_to_base_coverage
+from .font_patching_stacking import capital_letters, lowercase_letters
+from .precomposed_redraw_report import CGJ, SLOPE, STYLES, Style, _find_all, decompose
+
+TOLERANCE = 1   # units, from rounding
+
+
+def _bounds(draw):
+    pen = BoundsPen(None)
+    draw(pen)
+    return pen.bounds
+
+
+def _contour_bounds(contours):
+    return _bounds(lambda pen: [_replay(c)(pen) for c in contours])
+
+
+# ------------------------------------------------------------
+# PLACE
+# ------------------------------------------------------------
+def _one_point_less(base, points):
+    """
+    Where the letter's one contour is in points with one redundant point left out: [((tx, ty), index)].
+    The boxes agree, and every point is a point of the base's contour.
+    """
+    if len(base) != 1:
+        return []
+    xs, ys = zip(*base[0])
+    found = []
+    for index, other in enumerate(points):
+        ox, oy = zip(*other)
+        tx, ty = min(ox) - min(xs), min(oy) - min(ys)
+        if (len(other) == len(base[0]) - 1
+                and abs(max(ox) - max(xs) - tx) <= 1.01 and abs(max(oy) - max(ys) - ty) <= 1.01
+                and all(any(abs(x - tx - a) <= 1.01 and abs(y - ty - b) <= 1.01 for a, b in base[0])
+                        for x, y in other)):
+            found.append(((tx, ty), index))
+    return found
+
+
+def _split(glyphset, name, base_name):
+    """(letter contours, other contours, (tx, ty)) of a precomposed glyph, as recorded pen operations."""
+    whole = list(_contours(glyphset, name))
+    points = _points(glyphset, name)
+    base = _points(glyphset, base_name)
+    found = _find_all(base, points)
+    near = [] if found else _one_point_less(base, points)
+    if len(near) == 1 and len(points) == len(whole):
+        (shift, letter), = near
+        return [whole[letter]], [c for i, c in enumerate(whole) if i != letter], shift
+    if len(found) != 1 or len(points) != len(whole):
+        raise ValueError(f"{name}: {base_name} found {len(found)} times as a copy")
+    tx, ty = found[0]
+    letter = set()
+    for contour in base:
+        for index, other in enumerate(points):
+            if index not in letter and len(other) == len(contour) and all(
+                    abs(b[0] - a[0] - tx) <= 1.01 and abs(b[1] - a[1] - ty) <= 1.01
+                    for a, b in zip(contour, other)):
+                letter.add(index)
+                break
+    return ([c for i, c in enumerate(whole) if i in letter],
+            [c for i, c in enumerate(whole) if i not in letter], (tx, ty))
+
+
+def place_accent(style, cp):
+    """
+    Where the patched anchors put the letter's accent, and which mark it is. Only reads style.
+    Returns a dict; "draw" draws the letter with the accent there.
+    """
+    text = decompose(cp)
+    name = style.cmap[cp]
+    if len(text) != 2:
+        raise ValueError(f"{style.key} {name}: more than one accent")
+    below = unicodedata.combining(text[1]) == 220
+    (base_name, bx, by), (mark_name, mx, my) = [
+        g for g in style.shape(text[0] + chr(CGJ) + text[1]) if _points(style.glyphset, g[0])]
+    letter, accent, (tx, ty) = _split(style.glyphset, name, base_name)
+    if not accent:
+        raise ValueError(f"{style.key} {name}: no accent contours")
+    x, y = mx - bx + tx, my - by + ty
+    if cp in EDGE:
+        mark = _bounds(style.glyphset[mark_name].draw)
+        rise = EDGE[cp][0] - (mark[3 if below else 1] + y)
+        x, y = x + rise * SLOPE[style.key], y + rise
+    record = RecordingPen()
+    style.glyphset[mark_name].draw(TransformPen(record, (1, 0, 0, 1, round(x), round(y))))
+
+    def draw(pen):
+        for contour in letter:
+            _replay(contour)(pen)
+        record.replay(pen)
+
+    return {"cp": cp, "style": style.key, "glyph": name, "mark": mark_name, "side": "below" if below else "above",
+            "old": _contour_bounds(accent), "new": _bounds(record.replay), "draw": draw,
+            "advance": style.ttfont["hmtx"][name][0], "base_advance": style.ttfont["hmtx"][base_name][0]}
+
+
+def _placed(font_key):
+    return [cp for cp, (styles, _) in PLACE.items() if font_key in styles]
+
+
+def changes_from_released():
+    """{style: [place_accent of each letter in PLACE]}, with the accents of the released fonts as the old ones."""
+    changes = {}
+    for style_key in STYLES:
+        released = TTFont(FONTS[style_key]["path"])
+        cmap, glyphset = released.getBestCmap(), released.getGlyphSet()
+        style = Style(style_key)
+        changes[style_key] = [place_accent(style, cp) for cp in _placed(style_key)]
+        for c in changes[style_key]:
+            if _apart(c):
+                raise ValueError(f"{style_key} {c['glyph']}: not redrawn in the patched font; run run_patch_font.py")
+            letter = cmap[ord(decompose(c["cp"])[0])]
+            c["old"] = _contour_bounds(_split(glyphset, cmap[c["cp"]], letter)[1])
+    return changes
+
+
+def _apart(change):
+    """Is the accent drawn on the letter away from its place?"""
+    return any(abs(a - b) > TOLERANCE for a, b in zip(change["old"], change["new"]))
+
+
+# ------------------------------------------------------------
+# SHIFT
+# ------------------------------------------------------------
+def accent_dx(style, char, side):
+    """How far right the patched anchors put the letter's accent on that side, across the slant."""
+    if style.key in ROMANS:
+        char = SHIFT_AS.get(char, char)
+    (dx,) = [row[2] for row in style.compare(ord(char), decompose(ord(char))).rows if row[1] == side]
+    return dx
+
+
+def shift_accent(style, char, side, dx, ttfont=None, name=None):
+    """
+    Move the accents on one side of the letter by dx, in ttfont (else style.ttfont). The rest of the glyph stays.
+    name: another glyph of the same letter to move instead (its dotless form).
+    """
+    name, text = name or style.cmap[ord(char)], decompose(ord(char))
+    base = style.shape(text[0] + chr(CGJ) + ("\u0302" if side == "above" else "\u0331"))[0][0]
+    _, low, _, high = _contour_bounds(list(_contours(style.glyphset, base)))
+    contours = [(c, _contour_bounds([c])) for c in _contours(style.glyphset, name)]
+    move = [b[1] >= high - 8 if side == "above" else b[3] <= low + 8 for _, b in contours]
+    if not any(move):
+        raise ValueError(f"{style.key} {char}: no accent {side}")
+
+    def draw(pen):
+        for (contour, _), moves in zip(contours, move):
+            _replay([(op, tuple((x + dx, y) for x, y in args)) for op, args in contour] if moves else contour)(pen)
+    _write(ttfont or style.ttfont, name, draw)
+
+
+# ------------------------------------------------------------
+# LEVEL
+# ------------------------------------------------------------
+def letter_top(cmap, glyphset, char):
+    """The top of the letter without its accent."""
+    return _contour_bounds(list(_contours(glyphset, cmap[ord(unicodedata.normalize("NFD", char)[0])])))[3]
+
+
+def split_accent(cmap, glyphset, char):
+    """(letter contours, accent contours): the accent's stand wholly above the letter's top - 12."""
+    top = letter_top(cmap, glyphset, char)
+    letter, accent = [], []
+    for contour in _contours(glyphset, cmap[ord(char)]):
+        (accent if _contour_bounds([contour])[1] > top - 12 else letter).append(contour)
+    if not letter or not accent:
+        raise ValueError(f"{char}: accent and letter not separate")
+    return letter, accent
+
+
+def _middle(contours, slope):
+    pen = RecordingPen()
+    for contour in contours:
+        _replay(contour)(TransformPen(pen, (1, 0, -slope, 1, 0, 0)))
+    left, _, right, _ = _contour_bounds([pen.value])
+    return (left + right) / 2
+
+
+def level_accents(ttfont, font_key):
+    """Redraw the accents that LEVEL lists. Returns report lines."""
+    cmap, glyphset, slope = ttfont.getBestCmap(), ttfont.getGlyphSet(), SLOPE[font_key]
+    report, drawn = [], {}
+    for char, (drawing, reference, _) in LEVEL.items():
+        letter, old = split_accent(cmap, glyphset, char)
+        new = list(_contours(glyphset, drawing)) if drawing else old
+        level = _contour_bounds(split_accent(cmap, glyphset, reference)[1])[1]
+        dy = round(level - _contour_bounds(new)[1])
+        dx = round(_middle(old, slope) - _middle(new, slope) + dy * slope)
+        moved = [[(op, tuple((x + dx, y + dy) for x, y in args)) for op, args in c] for c in new]
+        drawn[cmap[ord(char)]] = letter + moved
+        report.append(f"accent level: {char} {cmap[ord(char)]} {drawing or 'own drawing'}, foot "
+                      f"{_contour_bounds(old)[1]:.0f} -> {_contour_bounds(moved)[1]:.0f} (level with {reference})")
+    for name, contours in drawn.items():
+        _write(ttfont, name, lambda pen, contours=contours: [_replay(c)(pen) for c in contours])
+    return report
+
+
+# ------------------------------------------------------------
+# The stage, and its check
+# ------------------------------------------------------------
+def _finished_copy(ttfont, font_key, lookup_index):
+    """A copy of the font with the final GSUB, for shaping."""
+    data = BytesIO()
+    ttfont.save(data)
+    copy = TTFont(BytesIO(data.getvalue()))
+    patch_gsub_ccmp(copy, font_key)
+    sort_mark_to_base_coverage(copy, lookup_index)
+    return copy
+
+
+def patch_accents(ttfont, font_key, lookup_index):
+    """Stage 9-. Returns report lines."""
+    style = Style(font_key, _finished_copy(ttfont, font_key, lookup_index))
+    restacked = {letter for letter, _ in lowercase_letters(style.cmap) + capital_letters(style.cmap)}
+
+    def check_anchor(char, side):
+        if (2 if side == "below" else 0) in style.anchors.get(style.cmap[ord(char)], {}) and not (side == "above" and char in restacked):
+            raise ValueError(f"{font_key} {char}: has an anchor {side}, which would have to move with the accent")
+
+    report = []
+    for cp in _placed(font_key):
+        c = place_accent(style, cp)
+        check_anchor(chr(cp), c["side"])
+        _write(ttfont, c["glyph"], c["draw"])
+        report.append(f"accent place: {chr(cp)} {c['glyph']} {c['mark']}, left {c['old'][0]:.0f} -> {c['new'][0]:.0f}, "
+                      f"bottom {c['old'][1]:.0f} -> {c['new'][1]:.0f}")
+    for letters, styles, side, _ in SHIFT:
+        for char in letters if font_key in styles else "":
+            name = style.cmap[ord(char)]
+            check_anchor(char, side)
+            dx = accent_dx(style, char, side)
+            if dx:
+                shift_accent(style, char, side, dx, ttfont)
+                if side == "below" and name in DOTLESS:
+                    shift_accent(style, char, side, dx, ttfont, DOTLESS[name])
+            report.append(f"accent shift: {char} {name} {side} {dx:+d}")
+    return report + level_accents(ttfont, font_key)
+
+
+def check_accents(ttfont, font_key):
+    """
+    After stage 11: raise if the finished font would put an accent of PLACE or SHIFT elsewhere than
+    stage 9- did. Not SHIFT_AS, whose letters are away from their anchors on purpose. Returns a report line.
+    """
+    style, problems, count = Style(font_key, ttfont), [], 0
+    for cp in _placed(font_key):
+        c = place_accent(style, cp)
+        count += 1
+        if _apart(c):
+            problems.append(f"{chr(cp)}: drawn at {tuple(map(round, c['old']))}, the finished font has it at {tuple(map(round, c['new']))}")
+    for letters, styles, side, _ in SHIFT:
+        for char in letters if font_key in styles else "":
+            if font_key in ROMANS and char in SHIFT_AS:
+                continue
+            count += 1
+            dx = accent_dx(style, char, side)
+            if abs(dx) > TOLERANCE:
+                problems.append(f"{char} {side}: {dx:+d} from where the finished font has it")
+    if problems:
+        raise ValueError(f"{font_key}: accents set in stage 9- and moved by a later stage: " + "; ".join(problems))
+    return f"accents: {count} placed or shifted are where the finished font puts them"

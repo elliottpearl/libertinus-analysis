@@ -7,7 +7,8 @@ It reads the released OTF, whose anchors are the SFD build's (run_check_sfd_buil
     - data/anchor_deletions.py: an entry of DELETE or KEEP that is not the designer's anchor at the recorded
       place, or that is in both (stage 1's own test, on a copy in memory);
     - data/fontanchors_human/{style}.py: a base anchor that is not {class: (x, y)} with whole numbers;
-    - data/precomposed_redraw.py: a letter the font lacks, or one accent in both REDRAW and SHIFT.
+    - data/precomposed_redraw.py: a letter or drawing the font lacks, a letter in more than one of PLACE, SHIFT and
+      LEVEL in the style, or an EDGE or SHIFT_AS entry for a letter that is not in PLACE or SHIFT.
 The stages still make their own tests.
 """
 
@@ -17,7 +18,7 @@ import unicodedata
 
 from fontTools.ttLib import TTFont
 
-from data.precomposed_redraw import EDGE, REDRAW, SHIFT, SHIFT_AS
+from data.precomposed_redraw import EDGE, LEVEL, PLACE, SHIFT, SHIFT_AS
 
 from .font_context import FONTS
 from .font_patching_anchors import load_human_anchors
@@ -57,16 +58,25 @@ def _curated(style):
 def _accents(font, style):
     problems, cmap = [], font.getBestCmap()
     where = f"[{style}] data/precomposed_redraw.py"
-    redrawn = {chr(cp) for cp, (styles, _) in REDRAW.items() if style in styles}
+    placed = {chr(cp) for cp, (styles, _) in PLACE.items() if style in styles}
     seen = set()
     for letters, styles, side, _ in SHIFT:
         for char in letters if style in styles else "":
             if (char, side) in seen:
                 problems.append(f"{where}: {char} {side} is twice in SHIFT")
             seen.add((char, side))
-            if char in redrawn:
-                problems.append(f"{where}: {char} is in both REDRAW and SHIFT")
-    for char in {c for c, _ in seen} | redrawn | set(SHIFT_AS) | set(SHIFT_AS.values()) | set(map(chr, EDGE)):
+    shifted, level = {char for char, _ in seen}, set(LEVEL)
+    for a, b, names in ((placed, shifted, "PLACE and SHIFT"), (placed, level, "PLACE and LEVEL"), (shifted, level, "SHIFT and LEVEL")):
+        problems += [f"{where}: {char} is in both {names}" for char in sorted(a & b)]
+    problems += [f"{where}: {chr(cp)} is in EDGE but not in PLACE" for cp in EDGE if cp not in PLACE]
+    ever_shifted = {char for letters, *_ in SHIFT for char in letters}
+    problems += [f"{where}: {char} is in SHIFT_AS but not in SHIFT" for char in SHIFT_AS if char not in ever_shifted]
+    references = {reference for _, reference, _ in LEVEL.values()}
+    problems += [f"{where}: {char} takes its height from {reference}, whose accent the patch moves"
+                 for char, (_, reference, _) in LEVEL.items() if reference in placed | level]
+    problems += [f"{where}: LEVEL, {char}: no glyph {drawing}"
+                 for char, (drawing, *_) in LEVEL.items() if drawing and drawing not in font.getGlyphOrder()]
+    for char in shifted | placed | level | references | set(SHIFT_AS) | set(SHIFT_AS.values()) | set(map(chr, EDGE)):
         if ord(char) not in cmap:
             problems.append(f"{where}: {char} (U+{ord(char):04X}) is not in the font")
         elif not unicodedata.decomposition(char):

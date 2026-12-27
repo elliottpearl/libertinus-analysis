@@ -15,7 +15,7 @@ The kern lookup of the source font, with:
 5. a pair subtable before the class table, for the pairs that need another value: an accent
    that would come nearer the other letter than MIN_GAP (the kern is reduced), and COLLIDE,
    brackets, f and tailed letters moved apart to MIN_GAP; G_J and APART, g before j and f,
-   ogoneks and ¿ ¡ before j.
+   ogoneks and ¿ ¡ before j; MOVED_ACCENTS, the accents of i that the patch moved.
 
 The designer's own spreading of H I N (and T U V W Y) before T U V W Y is kept, and made
 symmetrical (T H like H T).
@@ -72,6 +72,14 @@ G_J = {"regular": 10, "italic": 55, "semibold": 50, "semibold_italic": 75}
 _STYLES = ("regular", "italic", "semibold", "semibold_italic")
 APART = {"gf": (0, 40, 0, 75), "ąj": (65, 95, 85, 105), "ęj": (0, 35, 25, 30), "įj": (50, 100, 60, 45), "ǫj": (0, 5, 0, 15),
          "ųj": (30, 90, 30, 100), "Įj": (35, 110, 60, 65), "¿j": (10, 50, 35, 50), "¡j": (0, 30, 30, 30)}
+# Accents of i and l that font_patching_accentshift.py moved nearer the next letter (approved with the move, 2026-12-27):
+# (first letters, second letters): kern, which makes the nearest distance at least MIN_GAP.
+MOVED_ACCENTS = {
+    "semibold": {("íĩĭǐ", "]"): 35, ("ïḯ", "]ʔʕ"): 25, ("ī", "ʔʕ"): 25, ("î", "ʔʕ"): 15, ("ȋ", "ʔʕ"): 10, ("ïḯī", "?"): 15,
+                 ("íĩĭǐ", "b"): 20},
+    "semibold_italic": {("f", "ïḯ"): 60, ("ʃʄ", "ïḯ"): 85, ("f", "ǐ"): 30, ("ʃʄ", "ǐ"): 60, ("ʃʄ", "ỉ"): 20, ("ʔ", "ïḯ"): 20},
+    "italic": {("ịḷḹ", "j"): 15, ("ḭ", "g"): 20, ("ḭ", "f"): 55},
+}
 STOPS = "\u030B\u030F\u0315\u031A\u0358"
 
 
@@ -363,6 +371,7 @@ def patch_kerning(ttfont, style, extra=None):
     for (a, b), kerns in APART.items():
         if kern := kerns[_STYLES.index(style)]:
             values.update({x + y: kern for x in (gs if a == "g" else [a]) for y in (js if b == "j" else [b])})
+    values.update({a + b: kern for (firsts, seconds), kern in MOVED_ACCENTS.get(style, {}).items() for a in firsts for b in seconds})
     pairs = {(cmap[ord(a)], cmap[ord(b)]): (buildValue({"XAdvance": v}), None) for (a, b), v in values.items()}
     lookup.SubTable[:0] = buildPairPosGlyphs(pairs, ttfont.getReverseGlyphMap())
     lookup.SubTableCount = len(lookup.SubTable)

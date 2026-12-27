@@ -137,7 +137,7 @@ Letters with a central stem and no curl (i, ı, j, ȷ, l, m by its middle stem, 
 
 The anchor is carried at the declared θ, not at the stem's own angle (lowercase italic stems are steeper, 12.1–13.5°; I and T shallower, 10–11°): the stem's own angle was tested and rejected, because the designer's dots and precomposed accents sit left of the θ line, not right of it.
 
-In italic and semibold italic, curls move the optical centre, and the rule adapts: dotted i and j put the above anchor over the centre of the dot (11–13 left of the stem's axis); dotless ı and ȷ put it on the axis of that dot, so that an accent takes the dot's place (their curved entry stroke pulls the centre left, and the precomposed ì í î … ĵ ǰ agree); the below anchors of i, ı, l (curled foot) and the above anchor of m (arches) are left out, to be curated. See the report and `tex/stem_axis_test_sheet.pdf`, `tex/stem_angle_test_sheet.pdf`.
+In italic and semibold italic, curls move the optical centre, and the rule adapts: dotted i and j put the above anchor over the centre of the dot (11–13 left of the stem's axis); dotless ı and ȷ put it on the axis of that dot, so that an accent takes the dot's place (their curved entry stroke pulls the centre left, and the precomposed ì í î … ĵ ǰ agree); the below anchors of i, ı, l (curled foot) go under the middle of the foot, which is 30 to 36 right of the stem (2026-12-27: the outermost ink at y 6–30, across the slant; letters on them, ɨ ł ɫ ɬ ƚ ⱡ ɩ, take the middle of their own foot; ɭ ȴ, whose foot is a tail, keep a curated anchor under the stem); the above anchor of m (arches) is left out, to be curated. See the report and `tex/stem_axis_test_sheet.pdf`, `tex/stem_angle_test_sheet.pdf`.
 
 ### Dots: the dot lookup
 

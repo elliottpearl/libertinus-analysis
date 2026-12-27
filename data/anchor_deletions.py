@@ -145,6 +145,7 @@ DELETE = {
         "uni0265": {2: ((219, -129), "beside the stem's descender")},  # ɥ
     },
     "italic": {
+        "l": {2: ((115, -107), STEM_AXIS)},  # l
         "d": {0: ((218, 645), ASCENDER)},  # d
         "h": {0: ((409, 645), ASCENDER)},  # h
         "k": {0: ((405, 646), ASCENDER)},  # k
@@ -214,6 +215,7 @@ DELETE = {
         "uni1EE5": {0: ((272, 646), INHERITED)},  # ụ
     },
     "semibold_italic": {
+        "l": {2: ((135, -110), REGULAR_COPY)},  # l
         "ae": {2: ((327, -109), REGULAR_COPY)},  # æ
         "d": {0: ((218, 645), ASCENDER)},  # d
         "h": {0: ((469, 645), ASCENDER)},  # h
@@ -307,6 +309,12 @@ KEEP = {
         "uni029B": {0: ((209, 645), "only the rare double overline touches the hook")},  # ʛ
     },
     "italic": {
+        "R": {2: ((248, -111), "left of the middle of the feet, along the slant, as in the comparison fonts")},  # R
+        "K": {2: ((292, -110), "at the middle of the feet, along the slant, as in the comparison fonts")},  # K
+        "A": {2: ((308, -108), "at the middle of the feet, along the slant, as in the comparison fonts")},  # A
+        "h": {2: ((229, -111), "left of the middle of the feet, along the slant, as in the comparison fonts")},  # h
+        "k": {2: ((223, -107), "left of the middle of the feet, along the slant, as in the comparison fonts")},  # k
+        "n": {2: ((235, -111), "left of the middle of the feet, along the slant, as in the comparison fonts")},  # n
         "B": {0: ((447, 850), "the audit's flag rests only on Ḃ, whose dot is placed by hand")},  # B
         "g": {2: ((197, -319), "a little right of the lower loop's centre, as in every style")},  # g
         "p": {0: ((411, 646), "on the x-height reference, over the bowl")},  # p
@@ -320,6 +328,8 @@ KEEP = {
         "uni0237": {0: ((163, 645), "centred on the stroke")},  # ȷ
     },
     "semibold_italic": {
+        "K": {2: ((342, -110), "left of the middle of the feet, along the slant, as in the comparison fonts")},  # K
+        "h": {2: ((272, -110), "left of the middle of the feet, along the slant, as in the comparison fonts")},  # h
         "B": {0: ((267, 850), "over the upper bowl")},  # B
         "R": {0: ((269, 850), "reviewed by eye; marks look right")},  # R
         "g": {2: ((199, -319), "a little right of the lower loop's centre, as in every style")},  # g

@@ -41,6 +41,10 @@ anchors = {
                             # semibold has no designer anchor, and the candidate 350 sits well
             2: (339, -110), # centre between the serif feet, 115.5 and 562.5; Ạ has 338; the designer's 308 is left of it
         },
+        0x0052: {  # R
+            2: (276, -110),  # 25 left of the middle of the feet, as the comparison fonts' roman R (20 to 48 left, but Noto Serif 2) and our
+                             # semibold's (28 left); the candidate is at the middle (tex/feet_below_test_sheet.pdf, 2026-12-27)
+        },
         0x0066: {  # f
             0: (255, 885),  # above: the counter apex, the highest point of the underside of the upper arch, right of the stem, carried to the anchor's height at the style's slant; equals ḟ's dot (254); was (273, 885), the apex of the arch (tex/f_anchor_test_sheet.pdf, 2026-12-03)
             2: (136, -110),  # below: on the stem's midline, as in the comparison fonts' roman f (tex/f_anchor_test_sheet.pdf, 2026-12-03)

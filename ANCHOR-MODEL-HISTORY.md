@@ -12,6 +12,24 @@ In the patch on 2026-12-17 as stage 7c (`font_patching_roundedletters.py`), X on
 
 The round capitals O C G Q were tested separately on 2026-12-17 (`tex/round_capitals_test_sheet.pdf`): the rule does not carry over. First proposal: the precomposed letters' median. Approved the same day instead: the **peak rule**, halfway between O's middle and the letter's highest (above) or lowest (below) outline point, across the slant; Q takes O's. It reproduces the placements the designer made independently (regular O C G, italic O; the SFDs show semibold and partly italic reuse regular's accent offsets) within 1–2, italic O 8, and carries the humanist stress through the outline's peak. Halfway to O's counter peaks, more slanted, fits worse (above 17 off in total vs 12; below Ọ +9, +11 vs −1, +2). The designer's anchors on O C G Q are inconsistent (regular's disagree with regular's precomposed letters by 12 and 16; italic O vs Q 17). In the patch the same day, in stage 7c (`CAPITALS` in `font_patching_roundedletters.py`), with the peak taken as the mean x of the on-curve points at the extreme (within 1–4 units of the sheet's outline measure after halving); italic O's curated anchor (493, 850, the precomposed median) was removed, the rule giving 494. Largest moves: semibold and semibold italic C above +35, +30; italic C and G below −21, −28 (`LATIN-ANCHORS.md`, "Round capitals").
 
+### i ı l below in the italic styles (approved 2026-12-27)
+
+Left out of the stem-axis rule on 2026-11-12, because the curled foot pulls the optical centre right of the stem. Now under the middle of the foot, from the stem's left edge to the tip of the curl (outermost ink at y 6 to 30, across the slant), as decided for L below on 2026-12-26.
+
+- The middle of the foot is right of the stem (carried down at the declared slant) by 30 (i) and 36 (l) in italic, 31 and 31 in semibold italic. The anchors were 1 to 8 right. Brill, STIX Two and Noto Serif (except ị) have the dot 32 to 80 right; the designer's own ị in semibold italic was already within 1 of the middle of the foot.
+- X: i ı 115 to 143 and l 99 to 132 in italic; i 153 to 177, ı 153 to 179, l 138 to 162 in semibold italic. ɨ ł ŀ ɫ ɬ ƚ ⱡ ɩ go under their own foot; stage 8's stem midline shift had put semibold italic ɫ ɬ ƚ 32 right of it. ɭ and ȴ, with a tail for a foot, keep their earlier anchors, now curated.
+- The accents of ị ḭ ḷ ḹ ḻ ḽ moved to it (italic +15 +38 +39 +39 +24 +23, semibold italic −1 +10 +17 +17 +11 +9), with kerns in italic for ị ḷ ḹ before j and ḭ before f g.
+
+Declared or attested slant: at the stems' own angles the marks of I i l would be 3 to 4 off in italic and 7 to 9 in semibold italic; the declared slant is kept (decided 2026-12-25).
+
+### R and other letters on two feet, below (approved 2026-12-27)
+
+Question: should the mark below an italic R stand along the slant or straight below the feet, as the designer's italic Ṟ seems to (`tex/feet_below_test_sheet.pdf`)? Distances are from the middle of the feet (left serif to the tip of the leg), across the slant, + is right.
+
+- **R**, regular / italic / semibold / semibold italic: 0 / −18 / −28 / −15. The comparison italics have it at −16 to −37 (Brill, STIX Two, Gentium Plus, Pagella), Junicode at −3, Noto Serif at +41. Straight below the feet is +21 to +24; the designer's italic Ṟ (+27) and semibold italic Ṛ Ṟ (+30, +36) are near it, his italic Ṛ (−22) is not.
+- **K A h k n** in the italics are within the comparison fonts' range or near it. Straight below would be a rule for all of them, against most of the fonts. Not chosen.
+- **Regular R** had the metric candidate (301), at the middle; the comparison romans are 20 to 48 left, except Noto Serif (2 left). Curated at 276, 25 left.
+
 ### U, Y and semibold D below (approved 2026-12-26)
 
 Found while comparing the precomposed Ụ Ự Ỵ Ḓ with other fonts (`tex/accent_shift_test_sheet.pdf`). Distances are where a symmetric mark lands, across the slant, + is right; order regular / italic / semibold / semibold italic.

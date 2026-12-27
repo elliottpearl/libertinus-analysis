@@ -13,6 +13,16 @@ above the ascender, but not where the others are redrawn to. Also 2026-12-26: �
 the letter's middle, by a different amount under each. A letter that is not
 listed is never redrawn.
 
+SHIFT: [(letters, styles, side, reason)]. The designer's own accent on that side
+moves sideways, across the slant, to where the patched anchors put it; its drawing
+and height stay. Read by font_patching_accentshift.py (between stages 9 and 9a, before the stages
+that measure the accents). Approved 2026-12-27 (tex/feet_below_test_sheet.pdf, the R
+letters; tex/accent_shift_test_sheet.pdf, the rest). A letter's dotless form
+(ị ḭ, stage 2) moves with it.
+
+SHIFT_AS: {letter: other letter}: in the roman styles the letter moves by the other's
+amount. The patched grave would stand right of where the comparison fonts have it.
+
 EDGE: {codepoint: (y, reason)}: a height for the edge of the accent that faces the
 letter, where the patched anchors' height is not wanted; the accent then moves along
 the slant.
@@ -42,6 +52,25 @@ REDRAW = {
     0x1E70: (SEMIBOLD_ITALIC, OFF_CENTRE),     # Ṱ
     0x1E76: (SEMIBOLD_ITALIC, OFF_CENTRE),     # Ṷ
 }
+
+ON_STEM = "accent off the stem, where the comparison fonts have it"
+OFF_ANCHOR = "accent off the letter's anchor"
+ROMANS, ITALICS = ("regular", "semibold"), ("italic", "semibold_italic")
+
+SHIFT = [
+    ("ṚṜ", ("regular", "semibold_italic"), "below", OFF_CENTRE),
+    ("Ṟ", ("regular", "italic", "semibold_italic"), "below", OFF_CENTRE),
+    ("ḚỴṬẒỤỰ", SEMIBOLD_ITALIC, "below", OFF_CENTRE),
+    ("ÌÍÎÏĨĪĬǏȈȊỈḮ", ALL, "above", ON_STEM),
+    ("ỊḬ", ALL, "below", ON_STEM),
+    ("ìíîïĩīĭǐȉȋỉḯ", ALL, "above", ON_STEM),   # in the italics on the axis of i's dot
+    ("ịḭḷḹḻḽ", ITALICS, "below", "accent off the middle of the foot"),
+    ("ĺ", SEMIBOLD_ITALIC, "above", OFF_ANCHOR),
+    ("Ḓ", ROMANS, "below", OFF_ANCHOR),        # semibold italic: REDRAW
+    ("ḓ", ALL, "below", OFF_ANCHOR),
+]
+
+SHIFT_AS = {"ì": "î", "ȉ": "î"}
 
 EDGE = {
     0x1E0C: (-60, "the dot's top in the designer's Ḅ Ḥ Ḳ Ḷ Ṣ Ṭ Ẓ …, which are not redrawn (Ḍ's was at -48)"),

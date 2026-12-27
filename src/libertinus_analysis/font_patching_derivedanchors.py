@@ -34,7 +34,8 @@ translation only (outline_shift, still used for derived_y).
 Letters in stem_match (bottom tails, ɗ) are matched on their stems
 (stem_shift); letters in stem_axis (an l or i with a bar, belt or tilde
 across the stem) take the shift between the two stems' midlines, whatever
-the match.
+the match; below, in the italic styles, a letter on i ı l takes the shift between
+the middles of the two feet, since the base's anchor is there (stage 7b).
 
 Behavior:
     - Overwrites designer and heuristic anchors of the listed classes.
@@ -48,6 +49,7 @@ from .font_patching_anchors import load_human_anchors
 from .fontmetrics_extractor import get_glyph_bbox
 from .fontmetrics_helpers import SHIFT_K, SLOPE, get_anchor_candidate
 from .fontmetrics_loader import load_fontmetrics
+from .font_patching_stemaxis import CURL_FOOT, ITALIC_STYLES, foot_centre_x
 from .font_patching_inherit import (
     GRID_STEP,
     MIN_FIT,
@@ -429,7 +431,11 @@ def patch_derived_anchors(ttfont, font_key, lookup_index, touched=None):
                 report.append(f"{label} {derived_glyph}: base {base_glyph} has no {name} anchor; SKIPPED")
                 continue
 
-            if stem_dx is not None:
+            if stem_dx is not None and cls == 2 and cmap_reverse.get(base_glyph) in CURL_FOOT and font_key in ITALIC_STYLES:
+                dx = round(foot_centre_x(ttfont, font_key, derived_glyph, base_xy[1])
+                           - foot_centre_x(ttfont, font_key, base_glyph, base_xy[1]))
+                how = f"shift of the foot's middle {dx:+d}"
+            elif stem_dx is not None:
                 dx, how = stem_dx, f"stem midline shift {stem_dx:+d}"
             else:
                 dx, match, scale = fit_base(ttfont, font_key, derived_glyph, base_glyph, cls, base_xy)

@@ -27,8 +27,9 @@ anchor would move 5-8 units right in italic and 11-17 in semibold italic
 
 In the italic styles curls move the optical centre off the stem: dotted i and
 j take the centre of the dot (DOT_CENTRED), ı and ȷ the axis of that dot
-(DOT_AXIS_OF), and the below anchors of i ı l (CURL_FOOT, the curled foot) and
-the above anchor of m (CURL_ABOVE, the arches) are left out, to be curated.
+(DOT_AXIS_OF), the below anchors of i ı l (CURL_FOOT) go under the middle of the
+foot, from the stem's left edge to the tip of the curl (foot_centre_x), and the above
+anchor of m (CURL_ABOVE, the arches) is left out, to be curated.
 
 There is no threshold, and the rule overrules every earlier anchor, the
 designer's and the curated ones (stage 7) alike, in X; each curated X it
@@ -46,6 +47,8 @@ from .font_patching_inherit import (
     find_mark_to_base_subtables,
     get_anchor_from_baserec,
     get_base_record_for_glyph,
+    glyph_segments,
+    intervals,
     set_anchor_in_baserec,
     stem_line,
 )
@@ -81,7 +84,7 @@ DOT_CENTRED = (0x0069, 0x006A)
 # the precomposed ì í î … ĵ ǰ put their accents left of it too (2026-11-12).
 DOT_AXIS_OF = {0x0131: 0x0069, 0x0237: 0x006A}
 # In the italic styles the foot of i, ı and l curls right, and the optical centre under it is
-# right of the stem's axis: their below anchors are left out of the rule, for curation (2026-11-12).
+# right of the stem's axis, by 30-36: their below anchors go under the middle of the foot (2026-12-27), as L's.
 CURL_FOOT = (0x0069, 0x0131, 0x006C)
 # How the stem's midline is carried from the end of its straight part to the anchor:
 # "declared" at the style's slant, "stem" at the stem's own angle (the midline extended).
@@ -130,6 +133,14 @@ def dot_centre_x(ttfont, font_key, glyph_name, y):
     return centre + y * slope - SHIFT_K.get(font_key, {}).get("0", 0)
 
 
+def foot_centre_x(ttfont, font_key, glyph_name, y):
+    """The below anchor X under the middle of the foot (its outermost ink, y 6-30, across the slant), at height y, less K."""
+    segs, slope = glyph_segments(ttfont.getGlyphSet(), glyph_name), SLOPE[font_key]
+    spans = [s for height in (6, 12, 20, 30) for s in intervals(segs, slope, height)]
+    middle = (min(a for a, _ in spans) + max(b for _, b in spans)) / 2
+    return middle + y * slope - SHIFT_K.get(font_key, {}).get("2", 0)
+
+
 def patch_stem_axis(ttfont, font_key, lookup_index):
     """Move the X of each central-stem letter's above/below anchor onto its stem's axis."""
     report = []
@@ -155,13 +166,12 @@ def patch_stem_axis(ttfont, font_key, lookup_index):
                 report.append(f"{name}: no anchor; SKIPPED")
                 continue
             italic = font_key in ITALIC_STYLES
-            if italic and anchor_class == 2 and cp in CURL_FOOT:
-                report.append(f"{name}: curl foot, left out of the rule; anchor {xy} kept, for curation")
-                continue
             if italic and anchor_class == 0 and cp in CURL_ABOVE:
                 report.append(f"{name}: curls over the stem, left out of the rule; anchor {xy} kept, for curation")
                 continue
-            if italic and anchor_class == 0 and cp in DOT_CENTRED:
+            if italic and anchor_class == 2 and cp in CURL_FOOT:
+                x, where = foot_centre_x(ttfont, font_key, glyph_name, xy[1]), "middle of the foot"
+            elif italic and anchor_class == 0 and cp in DOT_CENTRED:
                 x, where = dot_centre_x(ttfont, font_key, glyph_name, xy[1]), "dot"
             elif italic and anchor_class == 0 and cp in DOT_AXIS_OF:
                 dotted = cmap[DOT_AXIS_OF[cp]]

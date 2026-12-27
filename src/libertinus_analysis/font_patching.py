@@ -24,6 +24,7 @@ Stages, in order (each is its own module):
         rounded letter rule (7c)      font_patching_roundedletters
      8. derived-letter inheritance    font_patching_derivedanchors
      9. precomposed inheritance       font_patching_precomposed_anchors
+        shift accents (9-)            font_patching_accentshift
         stacking anchors (9a)         font_patching_stacking
         dot lookup (9b)               font_patching_dotanchors
         space after overhangs (9c)    font_patching_overhang
@@ -92,6 +93,7 @@ from .font_patching_precomposed_anchors import patch_precomposed_anchors
 from .font_patching_stacking import patch_stacking_anchors
 from .font_patching_sortcoverage import sort_mark_to_base_coverage
 from .precomposed_redraw import patch_precomposed_redraw
+from .font_patching_accentshift import patch_accent_shift
 from .font_hinting import fix_hints, hint_new_glyphs
 from .font_naming import save_renamed
 from .font_source import get_source, open_original
@@ -373,6 +375,12 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset(), mar
         print(f"[{font_key}] {line}")
 
     snapshots.append(("precomposed", _base_anchors(ttfont, lookup_index)))
+
+    # 9-. Accents of precomposed letters moved sideways to the patched
+    #     anchors (font_patching_accentshift.py; SHIFT in
+    #     data/precomposed_redraw.py), before the stages that measure them
+    for line in patch_accent_shift(ttfont, font_key, lookup_index):
+        print(f"[{font_key}] {line}")
 
     # 9a. Above anchors for a second above mark on the precomposed letters
     #     that have one (č + U+0313), over the designer's

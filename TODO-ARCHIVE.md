@@ -4,6 +4,22 @@ Closed sections and decided items moved out of `TODO.md` (first on 2026-12-26), 
 
 # Closed sections
 
+## Accents moved sideways (proposed 2026-12-26, closed 2026-12-27)
+
+Approved on `tex/accent_shift_test_sheet.pdf`, sections 1 to 4: Ḛ Ỵ Ṭ Ẓ Ụ Ự and ĺ in semibold italic; I above and below, i above and ḓ in every style; Ḓ in the roman styles (`font_patching_accentshift.py`, stage 9-). Only sideways: the designer's drawing and height stay (Ī level with Ā Ē Ō Ū). The comparison fonts centre I's accents on the stem; the designer's accents on i in the roman styles were 12 to 23 left of it.
+- The anchors for a second above mark (stage 9a) follow the moved accents.
+- Kerns for the pairs that came too close (stage 9e, `MOVED_ACCENTS`), to a nearest distance of 30: in semibold i with an accent before ] ʔ ʕ ? b (10 to 35); in semibold italic f ʃ ʄ ʔ before ï ḯ ǐ ỉ (20 to 85; f ʃ ʄ already ran into ï in the release).
+- Italic Ḭ before j and ʃ touches, as in the release; left.
+- i and l with an accent below followed the same day in the italics, with the below anchors of i ı l under the middle of the foot (`ANCHOR-MODEL-HISTORY.md`, "i ı l below in the italic styles").
+
+## Marks below R and other letters on two feet (opened and closed 2026-12-27)
+
+Approved on `tex/feet_below_test_sheet.pdf`; evidence in `ANCHOR-MODEL-HISTORY.md`, "R and other letters on two feet, below".
+- The italic styles keep their below anchors for R K A h k n, along the slant; the marks are not put straight below the feet.
+- Ṟ in italic (46 left) and Ṛ Ṝ Ṟ in semibold italic (44, 44, 49 left): the designer's accent below moved to the patched anchor, drawing and height kept (`SHIFT` in `data/precomposed_redraw.py`). Regular Ṛ Ṝ (17 left) and Ṟ (40 left) followed the same day, to R's new anchor.
+- Regular R below: curated, X 301 to 276.
+- Still open in `TODO.md`: N below in semibold italic.
+
 ## Below anchors of U, Y and semibold D (opened and closed 2026-12-26)
 
 In the patch: U by the peak rule of O C G Q (X 328 → 326, 308 → 284, 339 → 336, 328 → 336), Y on its stem (295 → 294, 270 → 258, 316 → 315, 277 → 290), semibold D 27 left of the middle (352 → 325). The letters that inherit from them moved too, the small capitals included, and with U the circumflex of Ṷ, which the patch redraws in semibold italic (8 right). T was already on its stem in all four styles. Evidence: `ANCHOR-MODEL-HISTORY.md`, "U, Y and semibold D below".

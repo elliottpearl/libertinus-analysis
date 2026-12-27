@@ -61,10 +61,6 @@ anchors = {
         0x006a: { # j
             2: (-11, -319),  # below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, as f; was (0, -319) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
         },
-        0x006C: { # l: above and below on the stem's midline, as regular (2026-11-07); the designer's (292, 890) was 20 left, (115, -110) 16 right.
-                  # ɫ ɬ ɭ ɮ inherit from it
-            2: (99, -110),  # NOT RELIABLE, to curate (2026-11-12): the curl foot pulls the optical centre right of the stem's axis; stage 7b leaves this anchor out of the rule. Pre-2026-11-12 value
-        },
         0x0071: { # q: below at the descender reference, under the stem (2026-11-07), as regular's curated q (386, -319).
                   # Fonts with the anchor at descender depth centre it on the stem (Noto Serif, DejaVu Serif,
                   # Libertinus regular patch and semibold italic designer); those that centre under the bowl
@@ -172,8 +168,12 @@ anchors = {
         0x025C: { # ɜ reversed open e
             2: (143, -110),  # below under the lowest point of the bowl, as ə (2026-11-07)
         },
+        0x0234: { # ȴ l with curl
+            2: (91, -214),  # below: under the stem side of the tail, where l's stem would put it: l's own below anchor is under its curled foot (2026-12-27), which this letter does not have
+        },
         0x026D: { # ɭ l with retroflex hook
             0: (312, 890),  # above over the stem midline, as l should be (l itself is 20 left of its stem) (2026-11-07)
+            2: (61, -287),  # below: under the stem side of the tail, where l's stem would put it: l's own below anchor is under its curled foot (2026-12-27), which this letter does not have
         },
         0x026E: { # ɮ: below ʒ's below anchor (130) + the shift of the ezh (+77 at its bowl; redrawn, 77-106), as regular (2026-11-07)
             2: (207, -319),

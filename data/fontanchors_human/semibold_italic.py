@@ -49,10 +49,6 @@ anchors = {
         0x006a: { # j
             2: (24, -319),  # below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, plus 12 (K below), as f; was (67, -319) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
         },
-        0x006C: { # l: above and below on the stem's midline (less K = 150 above, plus 12 below), as regular (2026-11-07); the designer's (174, 890) was 6 left; (135, -110) was regular's.
-                  # ɫ ɬ ɭ ɮ inherit from it
-            2: (138, -110),  # NOT RELIABLE, to curate (2026-11-12): the curl foot pulls the optical centre right of the stem's axis; stage 7b leaves this anchor out of the rule. Pre-2026-11-12 value
-        },
         0x00A0: { # no-break space, base for a floating mark, width = 274
             0: (118, 645), # x-height aspect; x = W/2 + Y tan 11.5 - K
             2: (127, -110),
@@ -161,8 +157,12 @@ anchors = {
         0x025C: { # ɜ reversed open e
             2: (193, -110),  # below under the lowest point of the bowl, as ə (2026-11-07), plus 12 (K below)
         },
+        0x0234: { # ȴ l with curl
+            2: (121, -223),  # below: under the stem side of the tail, where l's stem would put it: l's own below anchor is under its curled foot (2026-12-27), which this letter does not have
+        },
         0x026D: { # ɭ l with retroflex hook
             0: (205, 890),  # above over the stem midline, less K = 150 (2026-11-07)
+            2: (120, -319),  # below: under the stem side of the tail, where l's stem would put it: l's own below anchor is under its curled foot (2026-12-27), which this letter does not have
         },
         0x026E: { # ɮ: below ʒ's below anchor (141) + the shift of the ezh (+90), as regular, plus 12 (K below) (2026-11-07)
             2: (231, -319),

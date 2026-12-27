@@ -2,7 +2,7 @@
 """
 Stage 9-: the accents of precomposed letters (one stage since 2026-12-27; before, three modules
 at 9- and 11b). Every accent that the patch puts elsewhere than the designer did is moved here, by
-one of three rules, each with its list in data/precomposed_redraw.py:
+one of four rules, each with its list in data/precomposed_redraw.py:
 
     PLACE   the accent is replaced by the mark that the patched font sets on the same letter
             (the capital form after an ascender), where the patched anchors put it. EDGE gives it
@@ -10,11 +10,13 @@ one of three rules, each with its list in data/precomposed_redraw.py:
     SHIFT   the designer's own accent moves sideways, across the slant, to where the patched
             anchors put it; its drawing and height stay, so that it stays level with the letters
             that are not moved (Ī with Ā Ē Ō Ū, Ṭ with Ḥ Ṣ).
+    FOOT    the foot of the designer's accent goes to a given height, along the slant; its drawing stays
+            (the hook of Ỏ, and of semibold italic's other capitals).
     LEVEL   the designer's accent, or another drawing of it, gets its foot level with the foot of
             the accent of a reference letter: the ring of Ů with Û's circumflex, the diaeresis of
             Ÿ Ẅ, drawn as dieresis.cap, with Ü's. Its middle, across the slant, stays the designer's.
 
-The letter and its width always stay. A letter is in one list only (patch_data_check.py).
+The letter and its width always stay. A letter is in one list only, but FOOT may follow SHIFT (patch_data_check.py).
 Drawings that are faulty in themselves are repaired earlier, in stages 2 and 2b.
 
 Why here: PLACE and SHIFT need the letters' final anchors (stages 1 to 9), and the stacking anchors
@@ -38,7 +40,7 @@ from fontTools.pens.recordingPen import RecordingPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
-from data.precomposed_redraw import EDGE, LEVEL, PLACE, ROMANS, SHIFT, SHIFT_AS
+from data.precomposed_redraw import EDGE, FOOT, LEVEL, PLACE, ROMANS, SHIFT, SHIFT_AS
 from .font_context import FONTS
 from .font_patching_capmarks import _contours as _points
 from .font_patching_dotless import DOTLESS
@@ -244,6 +246,21 @@ def level_accents(ttfont, font_key):
 
 
 # ------------------------------------------------------------
+# FOOT
+# ------------------------------------------------------------
+def foot_accent(ttfont, font_key, char, y):
+    """Move the letter's accent above along the slant until its foot is at y. Returns the rise."""
+    cmap, glyphset = ttfont.getBestCmap(), ttfont.getGlyphSet()
+    letter, accent = split_accent(cmap, glyphset, char)
+    dy = round(y - _contour_bounds(accent)[1])
+    dx = round(dy * SLOPE[font_key])
+    if dy:
+        moved = [[(op, tuple((px + dx, py + dy) for px, py in args)) for op, args in c] for c in accent]
+        _write(ttfont, cmap[ord(char)], lambda pen: [_replay(c)(pen) for c in letter + moved])
+    return dy
+
+
+# ------------------------------------------------------------
 # The stage, and its check
 # ------------------------------------------------------------
 def _finished_copy(ttfont, font_key, lookup_index):
@@ -282,6 +299,10 @@ def patch_accents(ttfont, font_key, lookup_index):
                 if side == "below" and name in DOTLESS:
                     shift_accent(style, char, side, dx, ttfont, DOTLESS[name])
             report.append(f"accent shift: {char} {name} {side} {dx:+d}")
+    for letters, styles, y, _ in FOOT:
+        for char in letters if font_key in styles else "":
+            check_anchor(char, "above")
+            report.append(f"accent foot: {char} {style.cmap[ord(char)]} at {y} ({foot_accent(ttfont, font_key, char, y):+d})")
     return report + level_accents(ttfont, font_key)
 
 

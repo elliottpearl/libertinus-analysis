@@ -7,7 +7,7 @@ Every revision of this file updates both the section it concerns (the details) a
 ## At a glance
 
 Waiting for Elliott (a review or a decision):
-- **The rest of the precomposed letters:** redraw any? 248 of 366 are 20 or more units off (`tex/precomposed_redraw_sheet.pdf`) ("Decide whether to redraw other precomposed letters").
+- **The rest of the precomposed letters:** redraw any? 246 of 366 are 20 or more units off (`tex/precomposed_redraw_sheet.pdf`) ("Decide whether to redraw other precomposed letters").
 - **U+031A:** review `tex/corner_test_sheet.pdf`; decide whether the corner rule covers more than the stops ("Left angle above").
 - **Letters with a hook, tail or stroke:** rule A, rule B or no change for the letters stage 8 moves; the proposal for ɚ ƈ (`tex/hooked_letters_test_sheet.pdf`) and the lower anchors for ʠ ɠ ʛ … (`tex/hook_clearance_test_sheet.pdf`) ("Revise the heuristic anchors of letters with a hook").
 - **Semibold j:** move the dot onto the stem, or put the above anchor over the dot ("Check the curated anchors"; "Dots, in letters and marks").
@@ -36,8 +36,8 @@ Long term: mark-to-mark for two marks below, and tight second marks on lowercase
 
 ## Decide whether to redraw other precomposed letters
 
-Twelve are approved and in the patch (stage 9-, 2026-12-26; archive): ḱ ǩ ȟ ḧ ĥ in all four styles, and Ḓ Ḙ Ḽ Ṋ Ṱ Ṷ Ḍ in semibold italic. Another group had the designer's accent moved sideways on 2026-12-27 (I, i above, the R letters, Ṇ Ṉ in the italics, italic Ṋ, Ḓ ḓ and seven in semibold italic; stage 9-, archive), and Ů Ÿ Ẅ have their accents redrawn since the same day (archive). This is about the others.
-- [ ] **The rest:** decide from sections 2 to 4 of `tex/precomposed_redraw_sheet.pdf`. Of the 366 with one accent per side, 248 are 20 or more units off the patched anchors in some style (counts by direction from before the moves of 2026-12-27, when it was 260). Horizontally (229 letters) they differ one by one: no group of letters with the same accent has a dx range under 20. Vertically (103 letters, 31 of them only vertically) most groups differ by a rule, so those are a few decisions. The apostrophe carons, Å and the horn letters are fine as they are and are not counted (`data/precomposed_fine.py`; archive).
+Twelve are approved and in the patch (stage 9-, 2026-12-26; archive): ḱ ǩ ȟ ḧ ĥ in all four styles, and Ḓ Ḙ Ḽ Ṋ Ṱ Ṷ Ḍ in semibold italic. Another group had the designer's accent moved sideways on 2026-12-27 (I, i above, the R letters, Ṇ Ṉ in the italics, italic Ṋ, Ḓ ḓ and seven in semibold italic; stage 9-, archive), and Ů Ÿ Ẅ have their accents redrawn since the same day (archive), when the hook above of semibold italic's capitals, and of Ỏ in every style, was lowered as well (archive). This is about the others.
+- [ ] **The rest:** decide from sections 2 to 4 of `tex/precomposed_redraw_sheet.pdf`. Of the 366 with one accent per side, 246 are 20 or more units off the patched anchors in some style (counts by direction from before the moves of 2026-12-27, when it was 260). Horizontally (229 letters) they differ one by one: no group of letters with the same accent has a dx range under 20. Vertically (103 letters, 31 of them only vertically) most groups differ by a rule, so those are a few decisions. The apostrophe carons, Å and the horn letters are fine as they are and are not counted (`data/precomposed_fine.py`; archive).
 
 ## Semibold caron and circumflex below (opened 2026-12-26)
 

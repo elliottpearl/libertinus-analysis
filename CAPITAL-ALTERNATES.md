@@ -49,7 +49,7 @@ The precomposed placement is reproduced exactly where a capital's above anchor i
 
 ### Composed against precomposed
 
-Each composed capital (base, capital alternate, anchors) compared with the designer's precomposed glyph, over the capitals that have one. Vertically every capital alternate matches: the median difference is 0 in every style, and no single capital differs by more than 12, except Ỏ U+1ECE, whose precomposed hook above is 24 units higher than the composed one in all styles but semibold italic.
+Each composed capital (base, capital alternate, anchors) compared with the designer's precomposed glyph, over the capitals that have one. Vertically every capital alternate matches: the median difference is 0 in every style, and no single capital differs by more than 12. (Ỏ U+1ECE did: the designer's hook was 24 units higher than the composed one in all styles but semibold italic. Since 2026-12-27 the patch has the hook of Ỏ, and of semibold italic's other capitals, at the height of the composed one; stage 9-, `tex/hook_above_test_sheet.pdf`.)
 
 The numbers are the median horizontal distance; n is the number of precomposed capitals, and * marks a curated anchor.
 

@@ -376,7 +376,7 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset(), mar
     snapshots.append(("precomposed", _base_anchors(ttfont, lookup_index)))
 
     # 9-. Accents of precomposed letters (font_patching_accents.py; PLACE,
-    #     SHIFT and LEVEL in data/precomposed_redraw.py): set where the
+    #     SHIFT, FOOT and LEVEL in data/precomposed_redraw.py): set where the
     #     patched anchors put them, moved sideways only, or level with
     #     another letter's; before the stages that measure them
     for line in patch_accents(ttfont, font_key, lookup_index):

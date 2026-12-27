@@ -4,6 +4,13 @@ Closed sections and decided items moved out of `TODO.md` (first on 2026-12-26), 
 
 # Closed sections
 
+## The hook above on capitals (proposed and closed 2026-12-27)
+
+Approved on `tex/hook_above_test_sheet.pdf` (`font_patching_accents.py`, stage 9-, `FOOT`). The combining capital hook of semibold italic had been lowered 32 on 2026-12-17, but not the precomposed letters, which are what text shows. Semibold italic's Ả Ẻ Ỉ Ủ Ỷ Ở Ử are lowered 32, to the height of the other styles, and Ỏ is level with Ở in every style (24 lower; semibold italic 32).
+
+- Ẩ Ể Ổ Ẳ and the lowercase stay the designer's: they agree between the styles, and the hook packed beside the circumflex is what Brill, STIX Two and Junicode have too.
+- No kerning or width changed.
+
 ## One stage for the accents of precomposed letters (closed 2026-12-27)
 
 `font_patching_accents.py` (stage 9-) replaces three modules: the redraw of stage 11b, the accent shifts of 9- and the capital accents after them. The redraw ran after the stages that measure the accents (9c, 9e), so each new letter had to be checked by hand; now it runs before them. The lists are `PLACE` (before: `REDRAW`), `SHIFT` and `LEVEL` in `data/precomposed_redraw.py`. The patched fonts came out identical. Two checks are new: `run_patch_font.py --check` finds a letter in two lists, and the patch stops if a later stage would have an accent elsewhere.

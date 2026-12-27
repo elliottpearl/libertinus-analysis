@@ -1,9 +1,9 @@
 # data/precomposed_redraw.py
 """
 Precomposed letters whose accents the patch moves or redraws, all in stage 9-
-(src/libertinus_analysis/font_patching_accents.py, which explains the three rules). Only
+(src/libertinus_analysis/font_patching_accents.py, which explains the four rules). Only
 the accent changes; the letter and its width stay. A letter is in one list only, except
-that SHIFT may have it once above and once below; run_patch_font.py --check tests it.
+that SHIFT may have it once above and once below, and FOOT may have it too; run_patch_font.py --check tests it.
 
 PLACE: {codepoint: (styles, reason)}. The accent is replaced by the mark that the patched
 font sets on the letter, at the patched anchors. Decided 2026-12-19: the accents that the
@@ -31,6 +31,10 @@ the slant. For PLACE only.
 LEVEL: {letter: (glyph or None, reference letter, reason)}. The accent, or the glyph
 in its place, stands with its foot level with that of the reference letter's accent; its middle,
 across the slant, stays the designer's. Approved 2026-12-27 (tex/capital_ring_test_sheet.pdf).
+
+FOOT: [(letters, styles, y, reason)]. The foot of the designer's accent above goes to y,
+along the slant; its drawing stays. After SHIFT, so a letter may be in both (Ỉ). Approved
+2026-12-27 (tex/hook_above_test_sheet.pdf).
 
 Sheet for PLACE: tex/precomposed_redraw_sheet.pdf.
 """
@@ -87,3 +91,9 @@ LEVEL = {
     "Ÿ": ("dieresis.cap", "Ü", "lowercase diaeresis on a capital"),
     "Ẅ": ("dieresis.cap", "Ü", "lowercase diaeresis on a capital"),
 }
+
+# 666: the foot of the designer's hook on Ả Ẻ Ỉ Ủ Ỷ Ở Ử in regular, italic and semibold
+FOOT = [
+    ("ẢẺỈỦỶỞỬ", SEMIBOLD_ITALIC, 666, "hook 32 higher than in the other styles"),
+    ("Ỏ", ALL, 666, "hook higher than on Ở (24; semibold italic: as its other capitals)"),
+]

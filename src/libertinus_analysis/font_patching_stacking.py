@@ -25,9 +25,12 @@ letter. The rule replaces the designer's anchors too.
        off the base's anchor (Ẽ 34-45, semibold italic É 87), and the second
        mark then looked displaced (Ẽ + grave).
 
-Lowercase letters with an ascender are left out (their accents sit beside or
-apart from the base's axis: ď ľ ť ĥ ḱ), and so are Ľ and the letters with two
-above marks. Test sheet: tex/stacking_anchors_sheet.pdf.
+Lowercase letters with an ascender (2026-12-27; ascender_letters) follow the rule
+of the capitals: ĥ ĺ ǩ ȟ ḧ ḱ ḹ ḟ ẛ, whose accent stands above the ascender. The dot
+of ḃ ḋ ḣ stands beside it, so there X is the plain letter's (DOT_BESIDE). ṫ ẗ are
+in the lowercase list: t has no full ascender.
+Left out: the apostrophe carons ď ľ ť Ľ, which take no second above mark in Czech
+or Slovak, and the letters with two above marks. Test sheet: tex/stacking_anchors_sheet.pdf.
 Where Unicode has the letter with both marks (ǖ ȭ ṓ), the shaper uses that
 glyph, and ccmp splits most of them again (ccmp_split_capitals, ccmp_split_lowercase),
 so that they stack by this rule; in the others (ǘ ǜ ǚ ḯ ǻ ṥ ṧ, Vietnamese) the
@@ -56,7 +59,9 @@ CAP_FORMS = {
     0x0307: "dotaccent.cap", 0x0308: "dieresis.cap", 0x0309: "hookabovecomb.cap", 0x030B: "hungarumlaut.cap",
     0x030C: "caron.cap", 0x030F: "uni030F.cap", 0x0311: "breveinvertedcmb.cap",
 }
-ASCENDERS = set("bdfhkltþßſ")
+ASCENDERS = set("bdfhklþßſ")  # not t, which has no full ascender
+APOSTROPHE_CARONS = set("ďľťĽ")
+DOT_BESIDE = set("ḃḋḣ")  # the dot stands beside the ascender, at the height of ȧ's
 DOTLESS = {"i": "ı", "j": "ȷ"}
 SLOPE = {"regular": 0.0, "semibold": 0.0, "italic": math.tan(math.radians(12)), "semibold_italic": math.tan(math.radians(11.5))}
 
@@ -73,12 +78,17 @@ def precomposed_with_one_above(cmap):
 
 
 def lowercase_letters(cmap):
-    return [(l, b) for l, b in precomposed_with_one_above(cmap) if l.islower() and b not in ASCENDERS]
+    return [(l, b) for l, b in precomposed_with_one_above(cmap) if l.islower() and b not in ASCENDERS and l not in APOSTROPHE_CARONS]
+
+
+def ascender_letters(cmap):
+    """Lowercase letters with an ascender. The ccmp class @accented_ascenders lists the same letters."""
+    return [(l, b) for l, b in precomposed_with_one_above(cmap) if l.islower() and b in ASCENDERS and l not in APOSTROPHE_CARONS]
 
 
 def capital_letters(cmap):
     """Not Ľ, whose caron is an apostrophe beside the letter. The ccmp class @accented_capitals lists the same letters."""
-    return [(l, b) for l, b in precomposed_with_one_above(cmap) if l.isupper() and l != "Ľ"]
+    return [(l, b) for l, b in precomposed_with_one_above(cmap) if l.isupper() and l not in APOSTROPHE_CARONS]
 
 
 def _contour_bounds(glyphs, name):
@@ -133,7 +143,7 @@ def set_stacking_anchors(ttfont, font_key, lookup_index, letters, clearance, tou
     report = []
     for letter, base in letters:
         glyph, base_glyph = cmap[ord(letter)], cmap[ord(base)]
-        found = drawn_accent_anchor(cmap, glyphs, mark_anchors, letter) if use_accent else None
+        found = drawn_accent_anchor(cmap, glyphs, mark_anchors, letter) if use_accent and letter not in DOT_BESIDE else None
         if found:
             mark, xy = found
             note = f"on the axis of its {mark}"
@@ -165,5 +175,5 @@ def patch_stacking_anchors(ttfont, font_key, lookup_index, touched=None):
     """Stage 9a. Returns report lines."""
     cmap = ttfont.getBestCmap()
     report = set_stacking_anchors(ttfont, font_key, lookup_index, lowercase_letters(cmap), CLEARANCE, touched)
-    report += set_stacking_anchors(ttfont, font_key, lookup_index, capital_letters(cmap), CAPITAL_CLEARANCE, touched)
+    report += set_stacking_anchors(ttfont, font_key, lookup_index, ascender_letters(cmap) + capital_letters(cmap), CAPITAL_CLEARANCE, touched)
     return [f"stacking: {letter} {glyph} {old or 'none'} -> {new} {note}" for letter, glyph, old, new, note in report]

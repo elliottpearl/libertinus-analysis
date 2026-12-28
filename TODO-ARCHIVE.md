@@ -4,6 +4,14 @@ Closed sections and decided items moved out of `TODO.md` (first on 2026-12-26), 
 
 # Closed sections
 
+## An anchor for a second above mark on the precomposed letters with an ascender (opened 2026-12-24, closed 2026-12-27)
+
+Done in stage 9a and `ccmp` (`@accented_ascenders`), in every style; shown on the last page of `tex/capital_stacks_test_sheet.pdf`. Closed by Claude at Elliott's request to use judgement; the sheet has not been reviewed by Elliott.
+
+- ĥ ĺ ǩ ȟ ḧ ḱ ḹ ḟ ẛ: the rule of the capitals (190 above the top, on the accent's axis, the second mark flat). ḃ ḋ ḣ: the same height, at the plain letter's X, since the dot stands beside the ascender. ṫ ẗ: the lowercase rule (170, ordinary mark).
+- **Left out for good: ď ľ ť Ľ.** Reasons: `ANCHOR-MODEL-HISTORY.md`, "Second marks on letters with an ascender".
+- Letters with two above marks already are left out of stage 9a, as before.
+
 ## The height of the dot below and the macron below (proposed and closed 2026-12-27)
 
 Approved on `tex/dot_macron_below_test_sheet.pdf`: the dot at −70 (not −87, which the sheet recommended), the macron at −87, in every style, precomposed (stage 9-, `TOP`) and combining (curated); Ṳ ṳ follow the dot. With it the baseline band of −20 in every style. Evidence: `ANCHOR-MODEL-HISTORY.md`, "The height of the dot below and the macron below". The dot beside tails and curls (ȵ ƴ ȶ ɕ …) was settled the same day: pushed clear at its new height in the semibold styles, left in regular and italic.

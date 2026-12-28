@@ -199,6 +199,11 @@ feature ccmp {
     uni1E8E uni1E90 uni1EA2 uni1EAC uni1EB6 uni1EBA uni1EBC uni1EC6 uni1EC8
     uni1ECE uni1ED8 uni1EE6 Ygrave uni1EF6 uni1EF8
   ];
+  # Precomposed letters with an ascender and one above mark (2026-12-27), likewise. The same letters as
+  # ascender_letters() in font_patching_stacking.py: ĥĺǩȟḃḋḟḣḧḱḹẛ
+  @accented_ascenders = [
+    hcircumflex lacute uni01E9 uni021F uni1E03 uni1E0B uni1E1F uni1E23 uni1E27 uni1E31 uni1E39 uni1E9B
+  ];
   # A second or third above mark takes its capital form wherever the first may (2026-12-24), also after a mark
   # that has none (macron, ring, comma above: Ɔ̄́ like Ā́), except the hook above, on any letter (Ɔ̃̉ like Ã̉).
   # The filtering set has the capital forms too, so that the first mark is seen after its substitution; marks
@@ -216,6 +221,8 @@ feature ccmp {
     sub @capitals @above_marks @above_marks @upper_accents' lookup ccmp_cap_accents;
     sub @accented_capitals @upper_accents' lookup ccmp_cap_accents;
     sub @accented_capitals @above_marks @upper_accents' lookup ccmp_cap_accents;
+    sub @accented_ascenders @upper_accents' lookup ccmp_cap_accents;
+    sub @accented_ascenders @above_marks @upper_accents' lookup ccmp_cap_accents;
     sub @ascenders @ascender_accents' lookup ccmp_cap_accents;
     sub @ascenders @above_marks @ascender_accents' lookup ccmp_cap_accents;
     sub @ascenders @above_marks @above_marks @ascender_accents' lookup ccmp_cap_accents;

@@ -17,7 +17,6 @@ Waiting for Elliott (a review or a decision):
 - **Missing glyphs:** the slant of ˹–˿ in the italics; the drafts of ᵜ ᵝ ᵞ ᵟ; the drafted revisions of regular ɋ Ɋ, semibold Ɉ and italic ẝ, to take or drop; the fat serifs of semibold ɑ ɒ ʊ ʠ (deferred) ("Missing glyphs, phase 2").
 
 Ready to work on:
-- **A second above mark on ĥ ḱ ǩ ȟ ḧ ĺ ḹ:** they need an anchor for it ("Add an anchor for a second above mark").
 - **Side bearings of semibold italic's accented letters:** about 90 stand 12 too far right ("Normalize the side bearings").
 - **Curated anchors, A–Z and a–z:** start with the capitals that disagree between styles (P F below in italic, V W below in semibold italic; then P A above in semibold italic); then m above in the italics, semibold italic's designer anchors far from the candidate, and the small leftovers ("Check the curated anchors").
 - **Above anchors of the vowels:** measure again, then audit against the precomposed glyphs ("Audit the above anchors of the vowels").
@@ -26,13 +25,6 @@ Ready to work on:
 - **Shear of the italic marks:** the semibold italic capital forms lean about 3° too little; the asymmetric marks are not measured ("Check the consistency of the shear").
 
 Long term: mark-to-mark for two marks below, and tight second marks on lowercase; component references in the SFD sources; errors in the SFD sources; missing glyphs, phase 2.
-
-## Add an anchor for a second above mark to the precomposed letters with an ascender
-
-- [ ] To be fixed (Elliott 2026-12-24). ĥ + acute, ĺ + tilde, ḱ + macron have no anchor for the second mark, which collides (shown on `tex/capital_stacks_test_sheet.pdf`, page 4). Stage 9a left out ď ĥ ĺ ľ ť ǩ ȟ ḃ ḋ ḟ ḣ ḧ ḱ ḹ ṫ ẗ (and ẛ was not in its list) because many of the accents stood beside the ascender. ḱ ǩ ȟ ḧ ĥ are now redrawn above it (stage 9-, 2026-12-26): give them, ĺ and ḹ the anchor by stage 9a's rule (190 above the top, on the accent's axis; the second mark flat, so add them to `ccmp`'s rule for `@accented_capitals`).
-  - Nothing in the order of the stages stands in the way any more: since 2026-12-27 the redraw is in stage 9-, before 9a, so 9a measures the new accents. Add the letters to 9a's own list (`lowercase_letters` in `font_patching_stacking.py`); stage 9- then accepts an above anchor on them.
-  - To look at separately: the dot letters ḃ ḋ ḣ ḟ ṫ ẛ and ẗ, and the apostrophe carons ď ľ ť (Ľ).
-  - None occurs with a second mark in the 330 LangSci books.
 
 ## Decide whether to redraw other precomposed letters
 
@@ -162,9 +154,8 @@ The marks of the italic styles are not all sheared alike. The shear that makes a
 
 ## Long term: add mark-to-mark positioning (started 2026-11-18)
 
-Two above marks are done (stages 9a and 9d, 2026-12-24; archive). Left:
+Two above marks are done (stages 9a and 9d, 2026-12-24; letters with an ascender 2026-12-27; archive). Left:
 - [ ] Two marks below a letter (d̪̥).
-- [ ] A second above mark on precomposed letters with an ascender (ď ĥ ḱ …, Ľ): see "Add an anchor for a second above mark". Letters with two above marks already are also left out of stage 9a.
 - [ ] On lowercase a double acute, breve, hook or double grave as the second mark is tight (medians 6–21; the double acute touches in semibold á, ẃ …).
 
 ## Long term: audit the SFD sources for consistent component references

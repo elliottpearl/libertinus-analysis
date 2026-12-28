@@ -18,7 +18,7 @@ The other above marks have no capital form and attach with their own anchors. Th
 
 ## After capitals that already have an above mark (2026-12-24)
 
-A second above mark on a precomposed capital (Č̓, Ä́) takes its capital form too, except the hook above (`@accented_capitals` in `ccmp.fea`; since later on 2026-12-24 the same holds for a second or third mark on any letter that gives the first one its capital form, also after a mark without one: Ɔ̄́ had kept the ordinary acute, and Ɔ̃̉ had taken the flat hook), at the anchors of stage 9a (`ANCHOR-HEURISTICS.md`, "A second above mark"; `tex/stacking_anchors_sheet.pdf`).
+A second above mark on a precomposed capital (Č̓, Ä́) takes its capital form too, except the hook above (`@accented_capitals` in `ccmp.fea`; since 2026-12-27 also on a precomposed lowercase letter with an ascender, ĥ́ ḱ̃, `@accented_ascenders`; since later on 2026-12-24 the same holds for a second or third mark on any letter that gives the first one its capital form, also after a mark without one: Ɔ̄́ had kept the ordinary acute, and Ɔ̃̉ had taken the flat hook), at the anchors of stage 9a (`ANCHOR-HEURISTICS.md`, "A second above mark"; `tex/stacking_anchors_sheet.pdf`).
 
 ## After letters with an ascender (2026-12-19)
 

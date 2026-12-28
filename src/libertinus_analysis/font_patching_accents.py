@@ -53,7 +53,7 @@ from .font_patching_dotless import DOTLESS
 from .font_patching_dotoutlines import _contours, _replay, _write
 from .font_patching_gsub import patch_gsub_ccmp
 from .font_patching_sortcoverage import sort_mark_to_base_coverage
-from .font_patching_stacking import capital_letters, lowercase_letters
+from .font_patching_stacking import ascender_letters, capital_letters, lowercase_letters
 from .precomposed_redraw_report import CGJ, SLOPE, STYLES, Style, _find_all, decompose
 
 TOLERANCE = 1   # units, from rounding
@@ -369,7 +369,7 @@ def _finished_copy(ttfont, font_key, lookup_index):
 def patch_accents(ttfont, font_key, lookup_index):
     """Stage 9-. Returns report lines."""
     style = Style(font_key, _finished_copy(ttfont, font_key, lookup_index))
-    restacked = {letter for letter, _ in lowercase_letters(style.cmap) + capital_letters(style.cmap)}
+    restacked = {letter for letter, _ in lowercase_letters(style.cmap) + ascender_letters(style.cmap) + capital_letters(style.cmap)}
 
     def check_anchor(char, side):
         if (2 if side == "below" else 0) in style.anchors.get(style.cmap[ord(char)], {}) and not (side == "above" and char in restacked):

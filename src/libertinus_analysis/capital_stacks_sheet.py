@@ -19,7 +19,7 @@ ASCENDERS = ["b̃́", "d̄́", "h̃́", "k̄̀", "l̃́", "l̄́", "ɓ̃́", "ɖ
 OWN = "Ḗ Ḕ Ṓ Ṑ Ṍ Ṏ Ṹ Ṻ Ǖ Ǘ Ǚ Ǜ Ḯ Ǟ Ȫ Ȭ Ǡ Ȱ Ǻ Ṥ Ṧ".split()
 VIETNAMESE = "Ấ Ầ Ẩ Ẫ Ắ Ằ Ẳ Ẵ Ế Ề Ể Ễ Ố Ồ Ổ Ỗ".split()
 ASCENDER = "ḱ ǩ ȟ ḧ ĥ ĺ".split()
-BROKEN = ["ĥ́", "ĺ̃", "ḱ̄"]
+SECOND = ["ĥ́", "ĺ̃", "ḱ̄", "ǩ́", "ȟ̃", "ḧ́", "ḹ́", "ḟ́", "ẛ́", "ḃ́", "ḋ̃", "ḣ̄", "ṫ́", "ẗ́"]
 
 
 def from_marks(letter):
@@ -67,7 +67,8 @@ def write_sheet():
         r"One accent. The designer's ḱ ǩ ȟ have the ordinary drawing (ĥ in regular its own), and they and ḧ stand beside the ascender or low over it; ĺ, and ĥ but in regular, are flat and above it. "
         r"The patch redraws ḱ ǩ ȟ ḧ ĥ to match the letters built from marks (stage 9-, 2026-12-26; precomposed\_redraw\_sheet.pdf).\par\medskip",
         table(against(ASCENDER, from_marks), 28, "0.6em"),
-        r"\section*{Not solved: a second mark on these letters}",
-        r"ĥ + acute, ĺ + tilde, ḱ + macron, in the patch: the precomposed letters with an ascender have no anchor for it.\par\medskip",
-        r"{\fontsize{28}{34}\selectfont " + r"\hspace{1.2em}".join(rf"{{{SWITCH[s]} {' '.join(tex(ud.normalize('NFC', t)) for t in BROKEN)}}}" for s in FILES) + "}",
+        r"\newpage",
+        r"\section*{A second mark on precomposed letters with an ascender}",
+        r"Stage 9a, since 2026-12-27: flat, above the first accent; on ḃ ḋ ḣ over the plain letter's anchor; on ṫ ẗ the ordinary mark. Not the apostrophe carons ď ľ ť.\par\medskip",
+        table([("", "", SECOND, same)], 24, "0.6em"),
         r"\end{document}", ""]), encoding="utf-8")

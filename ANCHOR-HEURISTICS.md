@@ -170,10 +170,10 @@ Class 1 (`komb_OR`), one base anchor for the horn U+031B, U+0315 and U+0358 (`fo
 
 ### A second above mark on a precomposed letter (stage 9a, 2026-12-24)
 
-The shaper composes a letter and its first mark (c + caron → č), so the second mark attaches to the precomposed glyph, which needs its own above anchor (`font_patching_stacking.py`). Letters with exactly one above mark, except lowercase letters with an ascender, Ľ and the horn letters:
+The shaper composes a letter and its first mark (c + caron → č), so the second mark attaches to the precomposed glyph, which needs its own above anchor (`font_patching_stacking.py`). Letters with exactly one above mark, except the apostrophe carons ď ľ ť Ľ and the horn letters:
 
-- **Y** = the glyph's top + 170 for lowercase (the designer's median; 166–173 in every style), + 190 for capitals, after which the second mark takes its flatter `.cap` form (not the hook above).
-- **X** = the axis of the accent drawn on the letter: the style's own mark (ordinary or `.cap`) is laid on it, and its mark anchor there, + (Y − Y_there) tan θ, is the X. K is already in the mark anchors. Where the drawn accent is not the style's mark (ĩ ī ĭ ȋ Å, italic Ḉ), X = the base letter's above anchor (ı ȷ for i j), moved with the base inside the glyph (`fit_base`) and carried up the same way.
+- **Y** = the glyph's top + 170 for lowercase (the designer's median; 166–173 in every style), + 190 for capitals and, since 2026-12-27, for lowercase letters with an ascender (ĥ ĺ ǩ ȟ ḧ ḱ ḹ ḟ ẛ ḃ ḋ ḣ; not ṫ ẗ), after which the second mark takes its flatter `.cap` form (not the hook above).
+- **X** = the axis of the accent drawn on the letter: the style's own mark (ordinary or `.cap`) is laid on it, and its mark anchor there, + (Y − Y_there) tan θ, is the X. K is already in the mark anchors. Where the drawn accent is not the style's mark (ĩ ī ĭ ȋ Å, italic Ḉ), X = the base letter's above anchor (ı ȷ for i j), moved with the base inside the glyph (`fit_base`) and carried up the same way. So too on ḃ ḋ ḣ, whose dot stands beside the ascender.
 - It replaces the designer's anchors. Where Unicode has the letter with both marks, `ccmp` splits it into the letter with its first accent and a mark, so that it is stacked by this rule too (19 capitals; since 2026-12-27 also ḗ ḕ ṓ ṑ ṍ ṏ ṹ ṻ ǟ ȫ ǖ ȭ ǡ ȱ). The designer's glyph stands for ǘ ǜ ǚ ḯ ǻ, Ṥ Ṧ ṥ ṧ and the Vietnamese letters.
 - The base letter's axis was the first version of X for every letter; it was dropped because the designer's accents are often off it (`ANCHOR-MODEL-HISTORY.md`).
 

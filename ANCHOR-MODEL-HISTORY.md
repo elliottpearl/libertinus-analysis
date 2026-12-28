@@ -124,6 +124,14 @@ Capitals (approved 2026-12-24): 121–138 of 140 had no usable anchor. "Flat" wa
 
 X changed the same day from the base letter's axis to the drawn accent's (seen on Ẽ + grave, whose grave sat 59, 76 and 85 left of the tilde's centre in regular, semibold and semibold italic; Gentium 39–59). The designer's first accents are 20 or more off the base's anchor on 24, 79, 52 and 86 of about 260 letters (regular, italic, semibold, semibold italic), at most 87 (semibold italic É). With the drawn accent's axis the grave of Ẽ is 25, 18, 32 and 40 left. It also reproduces the two anchors of italic Ĵ that had been set by hand. Semibold italic's acute still leaned left on capitals: that was `acute.cap`'s own mark anchor (stage 4), curated later the same day (`CAPITAL-ALTERNATES.md`, "Notes by style").
 
+### Second marks on letters with an ascender (2026-12-27)
+
+Stage 9a had left these letters out because many of the accents stood beside the ascender. Since stage 9- redraws ĥ ḱ ǩ ȟ ḧ above it, the rule of the capitals fits them and ĺ ḹ ḟ ẛ. The gap between the letter and a second mark is then 25–83 in every style, whichever the letter. No other letter's shaping changed. On ṫ ẗ a double acute is as tight as on other lowercase letters (2; semibold −6).
+
+None of these letters has a second above mark in the 330 LangSci books, so this is for completeness, not a repair of known text.
+
+ď ľ ť Ľ stay without the anchor. In Czech and Slovak they take no further above mark: ď ť Ľ ľ stand for palatal consonants, length and stress are not written on them, and the long syllabic l of Slovak is ĺ, from plain l. A web search found no use of ľ with a second mark in Slovak dialectology either (not a thorough search). The drawing would not suit one anyway: a stacked notation needs a real caron over the letter, not an apostrophe beside it. l + CGJ + U+030C + the second mark gives that.
+
 ### Mark-to-mark (2026-12-24)
 
 Tilde + tone on ɔ ɛ ɪ ʊ ɨ was the commonest collision left in the patched fonts in LangSci's TeX sources (`COMBO-COUNTS.md`; ɔ̃́ in 14 books). Approved for all above marks: stage 9a's rule applied mark-to-mark, so that ɔ̃́ and ã́ agree (gap and offset within 1 unit in every style and for five second marks; `tex/tilde_stacks_test_sheet.pdf`). This settles the open question of the clearance (one for all marks, on the first mark's axis; the "U" and "P" drafts of `stack_drafts.py` were not chosen). The designer's own mark-to-mark anchors between ordinary marks agree: grave in regular 7-8 (caron −26), acute and circumflex in italic within 16, breve in regular 24 (caron −10); they are overridden. Kept: the anchors of the `.sups` forms, which differ by 127-170.

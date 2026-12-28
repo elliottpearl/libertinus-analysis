@@ -47,7 +47,7 @@ from collections import Counter
 
 from .font_patching_anchors import load_human_anchors
 from .fontmetrics_extractor import get_glyph_bbox
-from .fontmetrics_helpers import SHIFT_K, SLOPE, get_anchor_candidate
+from .fontmetrics_helpers import ANCHOR_Y_REF_OPT, SHIFT_K, SLOPE, VERTICAL_THRESHOLDS_OPT, get_anchor_candidate
 from .fontmetrics_loader import load_fontmetrics
 from .font_patching_stemaxis import CURL_FOOT, ITALIC_STYLES, foot_centre_x
 from .font_patching_inherit import (
@@ -329,6 +329,11 @@ def inherited_anchor(ttfont, font_key, derived_glyph, base_glyph, base_xy, cls, 
         diff = rd - rb
         if (cls == 0 and diff >= MIN_DY) or (cls == 2 and diff <= -MIN_DY):
             dy = round(diff)
+        # An overshoot inside the baseline band does not count, as in the metric candidate (2026-12-27: ɩ, whose
+        # curved foot is 9 or 10 lower than ı's in the roman styles).
+        band = VERTICAL_THRESHOLDS_OPT[font_key]["base"]
+        if cls == 2 and y == ANCHOR_Y_REF_OPT[font_key]["base"] and rd >= band["lo"]:
+            dy = 0
     # x follows the slant when y moves: the mark stays on the same axis
     return round(x + dy * slope), y + dy, dy
 

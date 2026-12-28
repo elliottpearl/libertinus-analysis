@@ -1,9 +1,10 @@
 # data/precomposed_redraw.py
 """
 Precomposed letters whose accents the patch moves or redraws, all in stage 9-
-(src/libertinus_analysis/font_patching_accents.py, which explains the four rules). Only
+(src/libertinus_analysis/font_patching_accents.py, which explains the rules). Only
 the accent changes; the letter and its width stay. A letter is in one list only, except
-that SHIFT may have it once above and once below, and FOOT may have it too; run_patch_font.py --check tests it.
+that SHIFT may have it once above and once below, and FOOT, TOP and NESTED_DOT, which set heights and
+sizes, may each have it too (not FOOT with NESTED_DOT, nor TOP with PLACE); run_patch_font.py --check tests it.
 
 PLACE: {codepoint: (styles, reason)}. The accent is replaced by the mark that the patched
 font sets on the letter, at the patched anchors. Decided 2026-12-19: the accents that the
@@ -24,10 +25,6 @@ letters; tex/accent_shift_test_sheet.pdf, the rest). A letter's dotless form
 SHIFT_AS: {letter: other letter}: in the roman styles the letter moves by the other's
 amount. The patched grave would stand right of where the comparison fonts have it.
 
-EDGE: {codepoint: (y, reason)}: a height for the edge of the accent that faces the
-letter, where the patched anchors' height is not wanted; the accent then moves along
-the slant. For PLACE only.
-
 LEVEL: {letter: (glyph or None, reference letter, reason)}. The accent, or the glyph
 in its place, stands with its foot level with that of the reference letter's accent; its middle,
 across the slant, stays the designer's. Approved 2026-12-27 (tex/capital_ring_test_sheet.pdf).
@@ -35,6 +32,9 @@ across the slant, stays the designer's. Approved 2026-12-27 (tex/capital_ring_te
 FOOT: [(letters, styles, y, reason)]. The foot of the designer's accent above goes to y,
 along the slant; its drawing stays. After SHIFT, so a letter may be in both (Ỉ). Approved
 2026-12-27 (tex/hook_above_test_sheet.pdf; the dot above, tex/dot_above_test_sheet.pdf).
+
+TOP: [(letters, styles, y, reason)]. The same for an accent below: its top goes to y, along the slant. Approved
+2026-12-27 (tex/dot_macron_below_test_sheet.pdf).
 
 NESTED_DOT: [(letters, styles, size, on_axis, reason)]. The dot beside or inside another accent: size is its diameter as a
 part of the style's single dot (None: the designer's stays), about its own centre; on_axis puts it on the
@@ -88,10 +88,6 @@ SHIFT = [
 
 SHIFT_AS = {"ì": "î", "ȉ": "î"}
 
-EDGE = {
-    0x1E0C: (-60, "the dot's top in the designer's Ḅ Ḥ Ḳ Ḷ Ṣ Ṭ Ẓ …, which are not redrawn (Ḍ's was at -48)"),
-}
-
 LEVEL = {
     "Ů": (None, "Û", "ring below the top of the U, between its serifs"),
     "Ÿ": ("dieresis.cap", "Ü", "lowercase diaeresis on a capital"),
@@ -113,6 +109,14 @@ FOOT = [
     ("ṫ", ("semibold",), 664, DOT_TIGHT),
     ("ḟ", ITALICS, 752, DOT_TIGHT),
     ("ẛ", SEMIBOLD_ITALIC, 765, DOT_TIGHT),
+]
+
+# Where the combining marks have it on a baseline letter. Not semibold italic's Ḍ, which PLACE sets there.
+TOP = [
+    ("ẠẬẶḄẸỆḤỊḲḶḸṂṆỢỌỘṚṜṢṨṬỰỤṾẈỴẒạậặḅḍẹệḥịḳḷḹṃṇợọộṛṝṣṩṭựụṿẉỵẓ", ALL, -70, "dot at another height in each style (-52 to -109)"),
+    ("Ḍ", ("regular", "italic", "semibold"), -70, "the same"),
+    ("Ṳṳ", ALL, -70, "as the dot (it was at -59 to -67)"),
+    ("ḆḎḴḺṈṞṮẔḇḏẖḵḻṉṟṯẕ", ("semibold", "semibold_italic"), -87, "macron at uneven heights (-41 to -70); -87 in regular and italic"),
 ]
 
 DOT_SIZE = "dot too heavy beside the accent, or of another size than in the other letters"

@@ -60,6 +60,10 @@ REF = {0: "xh", 2: "base"}
 STEP = 4          # units between X positions tried when pushing the dot clear
 MAX_PUSH = 200    # farthest the dot is pushed from the model's X
 WINDOW = 150      # gaps beyond this are not measured (reported as >WINDOW)
+# The light styles push the dot below clear as if its top were at this height, where it stood when these letters were
+# approved (2026-12-22). Since 2026-12-27 it is at -70, about 60 from a round letter: nearer than their MIN_GAP (61, 63),
+# which would push it off the middle of italic ø ɞ ʖ (by up to 92). The semibold styles measure at its own height.
+PUSH_TOP = {"regular": -87, "italic": -87}
 DOT_HEIGHT_TOL = 15   # a precomposed dot within this of ȧ's (ạ's) dot height follows the convention
 GAP_LETTERS = (0x1E03, 0x1E0B, 0x1E23)   # ḃ ḋ ḣ: the designer's closest dots set MIN_GAP
 
@@ -322,6 +326,16 @@ def _ref_dot_edge(ttfont, side):
     return dot.bounds[1] if side == 0 else dot.bounds[3]
 
 
+def push_mark_xy(ttfont, mark_glyph, mark_xy, y, side, style):
+    """The mark anchor to measure the sideways push with: below, the one that puts the dot's top at
+    PUSH_TOP in the styles that have it."""
+    if side == 0 or style not in PUSH_TOP:
+        return mark_xy
+    top = max(p[1] for p in glyph_points(ttfont.getGlyphSet(), mark_glyph))
+    drop = y + top - mark_xy[1] - PUSH_TOP[style]
+    return mark_xy[0] + drop * SLOPE[style], mark_xy[1] + drop
+
+
 def _excluded(table, cp, style):
     if cp in table:
         styles, reason = table[cp]
@@ -355,6 +369,7 @@ def dot_anchors(ttfont, font_key, lookup_index, letters=None):
         mark_glyph = cmap[DOT_MARK[side]]
         mark_xy = main_mark_anchor(ttfont, lookup_index, mark_glyph)
         y = ANCHOR_Y_REF_OPT[style][REF[side]]
+        push_xy = push_mark_xy(ttfont, mark_glyph, mark_xy, y, side, style)
         ref_edge = _ref_dot_edge(ttfont, side)
         cps = list(lists[side])
         # derived letters after their base letters
@@ -388,11 +403,11 @@ def dot_anchors(ttfont, font_key, lookup_index, letters=None):
                     note = f"from {chr(derived[cp][0])}, shift {dx:+d} (fit {match:.0%})"
                     # a copied dot closer than MIN_GAP is pushed sideways, as a model dot is (2026-11-21):
                     # the derived letter is drawn a little differently where the dot lands
-                    if mark_gap(ttfont, base, mark_glyph, mark_xy, (x, y)) < need:
+                    if mark_gap(ttfont, base, mark_glyph, push_xy, (x, y)) < need:
                         extent = body_extent(ttfont, glyph, style)
                         offset = dot_centre_offset(ttfont, mark_glyph, mark_xy)
                         inside = lambda xx: over_body(xx, y, offset, extent, SLOPE[style])
-                        px, _ = push_clear(ttfont, base, mark_glyph, mark_xy, x, y, need, inside)
+                        px, _ = push_clear(ttfont, base, mark_glyph, push_xy, x, y, need, inside)
                         if px is not None and px != x:
                             note += f", pushed {px - x:+d} to MIN_GAP"
                             x = px
@@ -406,7 +421,7 @@ def dot_anchors(ttfont, font_key, lookup_index, letters=None):
                 extent = body_extent(ttfont, glyph, style)
                 offset = dot_centre_offset(ttfont, mark_glyph, mark_xy)
                 inside = lambda x: over_body(x, y, offset, extent, SLOPE[style])
-                x, g = push_clear(ttfont, base, mark_glyph, mark_xy, x0, y, need, inside)
+                x, g = push_clear(ttfont, base, mark_glyph, push_xy, x0, y, need, inside)
                 if x is None:
                     info[(glyph, side)] = dict(cp=cp, source="none", gap=g, x0=round(x0),
                                                note=f"no clear position over the x-height body (best gap {max(g, 0)})")

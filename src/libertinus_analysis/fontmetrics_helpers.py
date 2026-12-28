@@ -18,21 +18,21 @@ VERTICAL_THRESHOLDS_OPT = {
         "asc": {"val": 698, "lo": 688, "hi": 698},
         "cap": {"val": 645, "lo": 645, "hi": 658},
         "xh":  {"val": 429, "lo": 429, "hi": 442},
-        "base":{"val":   0, "lo": -12, "hi":   0},
+        "base":{"val":   0, "lo": -20, "hi":   0},  # lo -12 -> -20 (2026-12-27), as semibold italic
         "desc":{"val": -232, "lo": -238, "hi": -227},
     },
     "italic": {
         "asc": {"val": 698, "lo": 688, "hi": 698},
         "cap": {"val": 645, "lo": 645, "hi": 658},
         "xh":  {"val": 429, "lo": 429, "hi": 450},  # hi 442 -> 450 (2026-11-07): tops of 443-448 snap
-        "base":{"val":   0, "lo": -12, "hi":   1},
+        "base":{"val":   0, "lo": -20, "hi":   1},  # lo -12 -> -20 (2026-12-27), as semibold italic
         "desc":{"val": -232, "lo": -238, "hi": -227},
     },
     "semibold": {
         "asc": {"val": 698, "lo": 690, "hi": 698},
         "cap": {"val": 645, "lo": 645, "hi": 662},
         "xh":  {"val": 434, "lo": 433, "hi": 457},  # hi 447 -> 457 (2026-11-07)
-        "base":{"val":   0, "lo": -12, "hi":   1},
+        "base":{"val":   0, "lo": -20, "hi":   1},  # lo -12 -> -20 (2026-12-27), as semibold italic
         "desc":{"val": -232, "lo": -238, "hi": -212},
     },
     "semibold_italic": {

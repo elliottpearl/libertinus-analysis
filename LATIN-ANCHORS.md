@@ -75,7 +75,7 @@ Rejected: the designer's o anchors (left of the middle; regular also tilted with
 - below, all styles: rounded letter rule, or the peak rule for O C G Q and U below (stage 7c). X by the rounded letter rule
   - regular (246, -110)
   - italic (211, -110)
-  - semibold (251, -121)
+  - semibold (251, -110)
   - semibold italic (246, -110): the designer's was deleted: regular's anchor, copied
 
 **d**

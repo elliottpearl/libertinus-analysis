@@ -2,24 +2,26 @@
 """
 Stage 9-: the accents of precomposed letters (one stage since 2026-12-27; before, three modules
 at 9- and 11b). Every accent that the patch puts elsewhere than the designer did is moved here, by
-one of five rules, each with its list in data/precomposed_redraw.py:
+one of six rules, each with its list in data/precomposed_redraw.py:
 
     PLACE   the accent is replaced by the mark that the patched font sets on the same letter
-            (the capital form after an ascender), where the patched anchors put it. EDGE gives it
-            another height (the dot of Ḍ, to stay level with Ḥ Ṭ …).
+            (the capital form after an ascender), where the patched anchors put it.
     SHIFT   the designer's own accent moves sideways, across the slant, to where the patched
             anchors put it; its drawing and height stay, so that it stays level with the letters
             that are not moved (Ī with Ā Ē Ō Ū, Ṭ with Ḥ Ṣ).
     FOOT    the foot of the designer's accent goes to a given height, along the slant; its drawing stays
             (the hook of Ỏ, and of semibold italic's other capitals; the dot above). The accent is the
             contour with the highest foot, so that the dot of ḃ ḋ ḣ is found beside the ascender.
+    TOP     the same for an accent below: its top goes to a given height (dot, diaeresis and macron below, level
+            with the combining marks on a baseline letter).
     LEVEL   the designer's accent, or another drawing of it, gets its foot level with the foot of
             the accent of a reference letter: the ring of Ů with Û's circumflex, the diaeresis of
             Ÿ Ẅ, drawn as dieresis.cap, with Ü's. Its middle, across the slant, stays the designer's.
     NESTED_DOT  the dot beside or inside another accent (Ṥ Ṧ ṥ ṧ) gets a size, a part of the single
             dot's, and in Ṧ ṧ the caron's axis.
 
-The letter and its width always stay. A letter is in one list only, but FOOT may follow SHIFT (patch_data_check.py).
+The letter and its width always stay. A letter is in one list only, but FOOT and TOP may follow SHIFT, and TOP may go with
+any rule for an accent above (patch_data_check.py).
 Drawings that are faulty in themselves are repaired earlier, in stages 2 and 2b.
 
 Why here: PLACE and SHIFT need the letters' final anchors (stages 1 to 9), and the stacking anchors
@@ -44,7 +46,7 @@ from fontTools.pens.recordingPen import RecordingPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
-from data.precomposed_redraw import EDGE, FOOT, LEVEL, NESTED_DOT, NESTED_GAP, PLACE, ROMANS, SHIFT, SHIFT_AS
+from data.precomposed_redraw import FOOT, LEVEL, NESTED_DOT, NESTED_GAP, PLACE, ROMANS, SHIFT, SHIFT_AS, TOP
 from .font_context import FONTS
 from .font_patching_capmarks import _contours as _points
 from .font_patching_dotless import DOTLESS
@@ -131,10 +133,6 @@ def place_accent(style, cp):
     if not accent:
         raise ValueError(f"{style.key} {name}: no accent contours")
     x, y = mx - bx + tx, my - by + ty
-    if cp in EDGE:
-        mark = _bounds(style.glyphset[mark_name].draw)
-        rise = EDGE[cp][0] - (mark[3 if below else 1] + y)
-        x, y = x + rise * SLOPE[style.key], y + rise
     record = RecordingPen()
     style.glyphset[mark_name].draw(TransformPen(record, (1, 0, 0, 1, round(x), round(y))))
 
@@ -266,6 +264,27 @@ def foot_accent(ttfont, font_key, char, y):
 
 
 # ------------------------------------------------------------
+# TOP
+# ------------------------------------------------------------
+def top_accent(ttfont, font_key, name, y):
+    """
+    Move the glyph's accent below along the slant until its top is at y. Returns the rise.
+    The accent is every contour wholly under the baseline and no higher than a dot (not the tail of y).
+    """
+    contours = list(_contours(ttfont.getGlyphSet(), name))
+    boxes = [_contour_bounds([c]) for c in contours]
+    found = [i for i, b in enumerate(boxes) if b[3] < -30 and b[3] - b[1] < 135]
+    if not found:
+        raise ValueError(f"{font_key} {name}: no accent below")
+    dy = round(y - max(boxes[i][3] for i in found))
+    if dy:
+        for i in found:
+            contours[i] = _shifted(contours[i], round(dy * SLOPE[font_key]), dy)
+        _write(ttfont, name, lambda pen: [_replay(c)(pen) for c in contours])
+    return dy
+
+
+# ------------------------------------------------------------
 # NESTED_DOT
 # ------------------------------------------------------------
 def _shifted(contour, dx, dy):
@@ -377,6 +396,14 @@ def patch_accents(ttfont, font_key, lookup_index):
         for char in letters if font_key in styles else "":
             check_anchor(char, "above")
             report.append(f"accent foot: {char} {style.cmap[ord(char)]} at {y} ({foot_accent(ttfont, font_key, char, y):+d})")
+    for letters, styles, y, _ in TOP:
+        for char in letters if font_key in styles else "":
+            check_anchor(char, "below")
+            name = style.cmap[ord(char)]
+            rise = top_accent(ttfont, font_key, name, y)
+            if name in DOTLESS:
+                top_accent(ttfont, font_key, DOTLESS[name], y)
+            report.append(f"accent top: {char} {name} at {y} ({rise:+d})")
     for letters, styles, size, on_axis, _ in NESTED_DOT:
         for char in letters if font_key in styles else "":
             check_anchor(char, "above")

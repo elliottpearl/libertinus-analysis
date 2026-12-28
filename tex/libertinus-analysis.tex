@@ -547,7 +547,7 @@ and $\epsilon$ is the correction for the vertical aspect range, usually for an o
 $yra$	& ascender	& $698,	[688,698]$		& $698, [688,698]$		& $698, [690,698]$	& $698, [696,705]$ \\
 $yrc$	& capital	& $645,	[645,658]$		& $645, [645,658]$		& $645, [645,662]$	& $645, [645,662]$ \\
 $yrx$	& x-height	& $429,	[429,442]$		& $429, [429,450]^*$		& $434, [433,457]^*$	& $434, [434,458]^*$ \\
-$yr0$	& baseline	& $0,  [-12,0]$			& $0, [-12,1]$			& $0, [-12,1]$, 	& $0, [-20,0]$ \\
+$yr0$	& baseline	& $0,  [-20,0]^*$			& $0, [-20,1]^*$			& $0, [-20,1]^*$ 	& $0, [-20,0]$ \\
 $yrd$	& descender	& $-232, [-238,-227]$	& $-232, [-238,-227]$	& $-232, [-238,-212]$& $-232, [-239,-219]$ \\
 \hline
 $ayra$	& ascender	& $885$	& $890$	& $885$	& $890$	\\
@@ -570,6 +570,7 @@ The x-height bands marked $^*$ are widened above the designer's BlueValues (442,
 several x-height letters of those styles rise 1--11 units above the band (ɐ ɞ ɡ ɵ ɽ ʂ ʐ ʑ in italic, ɢ ʑ in semibold, ʐ ʑ in semibold italic),
 which gave their candidates a $Y$ of 657--666, above the base letters s, r, z, o at 645.
 Snapped to 645, no above-mark of the IPA set overlaps them (the nearest is 19 away); semibold italic ʜ (462) and p (470) stay outside.
+The baseline bands marked $^*$ are widened from $-12$ to the $-20$ of semibold italic (2026-12-27), so that the marks below letters with a deeper overshoot (semibold b, ɯ ɹ ʊ \ldots) are level with the others.
 
 The designer set semibold's capitals near 805 (clearance 160) and compensated only in the capital alternates of the marks,
 so a mark without a capital alternate crashed into the capital: in 225 of the 780 combinations of A--Z with 30 above marks, the bottom of the mark was below the top of the letter.
@@ -1304,11 +1305,12 @@ So a dot below placed by anchor (c̣ f̣ p̣ x̣, or any IPA letter) was larger 
 The diaeresis below U+0324 was likewise two U+0323 dots 198 apart, where the diaeresis of ä and ṳ has smaller dots, closer together.
 The precomposed letters also follow a convention of their own for where the dot goes: at the height of ȧ ṅ over ascender letters (ḃ ḋ ḣ), and at the depth of ạ ọ under descender letters (ỵ, beside the descender), where the anchors put marks above the ascender and below the descender.
 
-The patch makes the dots consistent in two steps.
+The patch makes the dots consistent in three steps.
 \begin{itemize}
 	\item Stage 2 gives U+0323 and the dot of ṃ the outline of the precomposed letters' dot, and U+0324 the diaeresis of U+0308, keeping each mark's top edge and axis.
 	A composed dot below now matches the precomposed ones in size, in every style.
 	\item Stage 9b, the dot lookup, puts the dot above (with the vertical line above) and the dot below at the x-height and baseline of the letters listed in \verb|data/dot_letters.py|, as the designer's ḃ ḋ ḣ and ỵ have them, pushed sideways where needed to keep the designer's closest gap: above b d h k þ and letters derived from them; below p q y þ, letters whose hook, tail or curl descends (ɲ ɳ ɱ ɖ ʐ ɕ ʑ \ldots) and letters with a stroke below the baseline (ø ȼ ɇ \ldots). The other marks keep the main anchors.
+	\item The dot below (and the diaeresis below) has one height in every style, precomposed and combining: its top is 70 below the baseline. The macron below is at 87. The designer's precomposed dots were at 52 to 109, depending on the style.
 \end{itemize}
 
 \origpatch{ạ ḅ ḍ ẹ ḥ ị ḳ ḷ ṃ ṇ ọ ṛ ṣ ṭ ụ ṿ ẉ ỵ ẓ\quad c\char"0323\ f\char"0323\ g\char"0323\ j\char"0323\ p\char"0323\ q\char"0323\ x\char"0323}

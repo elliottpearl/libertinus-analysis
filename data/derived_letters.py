@@ -216,7 +216,7 @@ derived_y = {
     # ɓ b with hook < b: above and below at b's Y, X b's plus the outline shift, whatever the match (2026-11-07):
     # the whole-outline match is 42-90% because of the hook, but the counters of b and ɓ agree within 6 in every style
     0x0253: (0x0062, {0: {"regular": 885, "italic": 890, "semibold": 885, "semibold_italic": 890},
-                      2: {"regular": -110, "italic": -110, "semibold": -121, "semibold_italic": -110}}),
+                      2: {"regular": -110, "italic": -110, "semibold": -110, "semibold_italic": -110}}),  # semibold -121 -> -110 with b (2026-12-27, the baseline band)
     # ʝ j with crossed tail < j: above, X as j (on the stem), Y j's own (dot top + clearance), as on j: for the above
     # marks that ccmp's dot removal leaves out (not in @accents), which clear the dot (2026-11-07); outline match 52-64%.
     # ʝ is Soft_Dotted, so since 2026-11-27 the marks in @accents take its dotless form uni029D.dotless (derived_by_name

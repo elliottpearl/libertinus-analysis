@@ -4,6 +4,10 @@ Closed sections and decided items moved out of `TODO.md` (first on 2026-12-26), 
 
 # Closed sections
 
+## The height of the dot below and the macron below (proposed and closed 2026-12-27)
+
+Approved on `tex/dot_macron_below_test_sheet.pdf`: the dot at −70 (not −87, which the sheet recommended), the macron at −87, in every style, precomposed (stage 9-, `TOP`) and combining (curated); Ṳ ṳ follow the dot. With it the baseline band of −20 in every style. Evidence: `ANCHOR-MODEL-HISTORY.md`, "The height of the dot below and the macron below". The dot beside tails and curls (ȵ ƴ ȶ ɕ …) was settled the same day: pushed clear at its new height in the semibold styles, left in regular and italic.
+
 ## Dots with a second accent, and other pairs of accents (opened and closed 2026-12-27)
 
 Approved on `tex/stacked_dot_test_sheet.pdf`: the dot of Ṥ Ṧ ṥ ṧ at 90% in the semibold styles and on the caron's axis in the italics (stage 9-, `NESTED_DOT`); ḗ ḕ ṓ ṑ ṍ ṏ ṹ ṻ ǟ ȫ ǖ ȭ ǡ ȱ split in `ccmp` and stacked, in every style. Evidence and what was left: `ANCHOR-MODEL-HISTORY.md`, "The designer's double-accented lowercase, and nested dots".

@@ -321,6 +321,9 @@ anchors = {
         },
     },
     "marks_by_name": {
+        "dotaccent.cap": { # 2026-12-27: the dot's foot at 712 on capitals, as on the precomposed ones (tex/dot_above_test_sheet.pdf): 22 above stage 4's, along the slant
+            0: (-148, 828),
+        },
         # Removed 2026-11-08 (acute.cap curated again 2026-12-24, below): acute.cap (-236, 723), grave.cap (-194, 724),
         # hungarumlaut.cap (-282, 762), uni030F.cap (-214, 767), curated on
         # 2026-11-06 at the mark-axis position (C + Y tan θ + d − K, d from regular).

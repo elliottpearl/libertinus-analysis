@@ -286,6 +286,9 @@ anchors = {
         },
     },
     "marks_by_name": {
+        "dotaccent.cap": { # 2026-12-27: the dot's foot at 712 on capitals, as on the precomposed ones (tex/dot_above_test_sheet.pdf): 24 above stage 4's, along the slant
+            0: (147, 836),
+        },
         "dieresis.cap": { # 2026-11-12: mark-zone consistency: up 9 with the lowercase diaeresis (stage 4 gave (-238, 849))
             0: (-238, 840),
         },

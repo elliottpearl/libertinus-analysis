@@ -103,7 +103,7 @@ def _variant_fonts(style, letters):
     o = D._Base(f, "o")
     line_ref = {side: D.mark_gap(f, o, cmap[D.LINE_MARK[side]], marks[D.LINE_MARK[side]],
                                  (rec[side].XCoordinate, rec[side].YCoordinate)) for side in (0, 2)}
-    return info, anchors, D.min_gap(f), gaps, cmap, line_ref
+    return info, anchors, D.min_gap(style), gaps, cmap, line_ref
 
 
 def _tex_char(cp):

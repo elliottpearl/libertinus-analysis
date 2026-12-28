@@ -8,7 +8,7 @@ It reads the released OTF, whose anchors are the SFD build's (run_check_sfd_buil
       place, or that is in both (stage 1's own test, on a copy in memory);
     - data/fontanchors_human/{style}.py: a base anchor that is not {class: (x, y)} with whole numbers;
     - data/precomposed_redraw.py: a letter or drawing the font lacks, a letter in more than one of PLACE, SHIFT and
-      LEVEL in the style (FOOT may go with SHIFT, not with the others), or an EDGE or SHIFT_AS entry for a letter that is not in PLACE or SHIFT.
+      LEVEL in the style (FOOT may go with SHIFT, not with the others; NESTED_DOT with none), or an EDGE or SHIFT_AS entry for a letter that is not in PLACE or SHIFT.
 The stages still make their own tests.
 """
 
@@ -18,7 +18,7 @@ import unicodedata
 
 from fontTools.ttLib import TTFont
 
-from data.precomposed_redraw import EDGE, FOOT, LEVEL, PLACE, SHIFT, SHIFT_AS
+from data.precomposed_redraw import EDGE, FOOT, LEVEL, NESTED_DOT, PLACE, SHIFT, SHIFT_AS
 
 from .font_context import FONTS
 from .font_patching_anchors import load_human_anchors
@@ -69,8 +69,11 @@ def _accents(font, style):
     feet = [char for letters, styles, *_ in FOOT if style in styles for char in letters]
     problems += [f"{where}: {char} is twice in FOOT" for char in sorted(set(feet)) if feet.count(char) > 1]
     feet = set(feet)
+    nested = [char for letters, styles, *_ in NESTED_DOT if style in styles for char in letters]
+    problems += [f"{where}: {char} is twice in NESTED_DOT" for char in sorted(set(nested)) if nested.count(char) > 1]
+    nested = set(nested)
     for a, b, names in ((placed, shifted, "PLACE and SHIFT"), (placed, level, "PLACE and LEVEL"), (shifted, level, "SHIFT and LEVEL"),
-                        (placed, feet, "PLACE and FOOT"), (level, feet, "LEVEL and FOOT")):
+                        (placed, feet, "PLACE and FOOT"), (level, feet, "LEVEL and FOOT"), (nested, placed | shifted | level | feet, "NESTED_DOT and another list")):
         problems += [f"{where}: {char} is in both {names}" for char in sorted(a & b)]
     problems += [f"{where}: {chr(cp)} is in EDGE but not in PLACE" for cp in EDGE if cp not in PLACE]
     ever_shifted = {char for letters, *_ in SHIFT for char in letters}
@@ -80,7 +83,7 @@ def _accents(font, style):
                  for char, (_, reference, _) in LEVEL.items() if reference in placed | level | feet]
     problems += [f"{where}: LEVEL, {char}: no glyph {drawing}"
                  for char, (drawing, *_) in LEVEL.items() if drawing and drawing not in font.getGlyphOrder()]
-    for char in shifted | placed | level | feet | references | set(SHIFT_AS) | set(SHIFT_AS.values()) | set(map(chr, EDGE)):
+    for char in shifted | placed | level | feet | nested | references | set(SHIFT_AS) | set(SHIFT_AS.values()) | set(map(chr, EDGE)):
         if ord(char) not in cmap:
             problems.append(f"{where}: {char} (U+{ord(char):04X}) is not in the font")
         elif not unicodedata.decomposition(char):

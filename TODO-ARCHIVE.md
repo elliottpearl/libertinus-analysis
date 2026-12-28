@@ -4,6 +4,14 @@ Closed sections and decided items moved out of `TODO.md` (first on 2026-12-26), 
 
 # Closed sections
 
+## Dots with a second accent, and other pairs of accents (opened and closed 2026-12-27)
+
+Approved on `tex/stacked_dot_test_sheet.pdf`: the dot of Ṥ Ṧ ṥ ṧ at 90% in the semibold styles and on the caron's axis in the italics (stage 9-, `NESTED_DOT`); ḗ ḕ ṓ ṑ ṍ ṏ ṹ ṻ ǟ ȫ ǖ ȭ ǡ ȱ split in `ccmp` and stacked, in every style. Evidence and what was left: `ANCHOR-MODEL-HISTORY.md`, "The designer's double-accented lowercase, and nested dots".
+
+## The clearance under the dot above (proposed and closed 2026-12-27)
+
+Approved on `tex/dot_above_test_sheet.pdf`, with 712 for the capitals, and italic ḟ added (`font_patching_accents.py`, stage 9-, `FOOT`; `dotaccent.cap` curated). What moved and why: `ANCHOR-MODEL-HISTORY.md`, "Decided: left as they are", the dot above. Letters with a second accent beside the dot were not moved; their dots were settled the same day (above).
+
 ## The hook above on capitals (proposed and closed 2026-12-27)
 
 Approved on `tex/hook_above_test_sheet.pdf` (`font_patching_accents.py`, stage 9-, `FOOT`). The combining capital hook of semibold italic had been lowered 32 on 2026-12-17, but not the precomposed letters, which are what text shows. Semibold italic's Ả Ẻ Ỉ Ủ Ỷ Ở Ử are lowered 32, to the height of the other styles, and Ỏ is level with Ở in every style (24 lower; semibold italic 32).

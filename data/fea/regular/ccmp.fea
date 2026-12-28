@@ -119,6 +119,26 @@ feature ccmp {
     sub Aringacute by Aring acutecomb;   # Ǻ
   } ccmp_split_capitals;
 
+  # The lowercase letters with a tilde, macron or diaeresis + macron pair, and the dot + macron (2026-12-27): split into
+  # the letter with its first accent and a mark, so that ṍ is stacked like ã́ and ɔ̃́. Not ǘ ǜ ǚ ḯ, whose accent is nested
+  # in or set close to the dots, nor ǻ, ṥ ṧ (the dot beside or inside the other accent) and the Vietnamese letters.
+  lookup ccmp_split_lowercase {
+    sub uni1E17 by emacron acutecomb;   # ḗ
+    sub uni1E15 by emacron gravecomb;   # ḕ
+    sub uni1E53 by omacron acutecomb;   # ṓ
+    sub uni1E51 by omacron gravecomb;   # ṑ
+    sub uni1E4D by otilde acutecomb;   # ṍ
+    sub uni1E4F by otilde uni0308;   # ṏ
+    sub uni1E79 by utilde acutecomb;   # ṹ
+    sub uni1E7B by umacron uni0308;   # ṻ
+    sub uni01DF by adieresis uni0304;   # ǟ
+    sub uni022B by odieresis uni0304;   # ȫ
+    sub uni01D6 by udieresis uni0304;   # ǖ
+    sub uni022D by otilde uni0304;   # ȭ
+    sub uni01E1 by uni0227 uni0304;   # ǡ
+    sub uni0231 by uni022F uni0304;   # ȱ
+  } ccmp_split_lowercase;
+
   # Dot removal skips every mark not in @accents (2026-11-27), so a mark below between the
   # letter and the above mark does not block it: i + U+0325 + U+030B (ni̥̋, volume 634) -> ı̥̋
   lookup ccmp_dotless {

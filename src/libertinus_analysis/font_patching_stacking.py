@@ -29,7 +29,9 @@ Lowercase letters with an ascender are left out (their accents sit beside or
 apart from the base's axis: ď ľ ť ĥ ḱ), and so are Ľ and the letters with two
 above marks. Test sheet: tex/stacking_anchors_sheet.pdf.
 Where Unicode has the letter with both marks (ǖ ȭ ṓ), the shaper uses that
-glyph, and the designer's spacing stands.
+glyph, and ccmp splits most of them again (ccmp_split_capitals, ccmp_split_lowercase),
+so that they stack by this rule; in the others (ǘ ǜ ǚ ḯ ǻ ṥ ṧ, Vietnamese) the
+designer's spacing stands.
 """
 
 import math

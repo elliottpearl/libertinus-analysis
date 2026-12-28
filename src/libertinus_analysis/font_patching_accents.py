@@ -2,7 +2,7 @@
 """
 Stage 9-: the accents of precomposed letters (one stage since 2026-12-27; before, three modules
 at 9- and 11b). Every accent that the patch puts elsewhere than the designer did is moved here, by
-one of four rules, each with its list in data/precomposed_redraw.py:
+one of five rules, each with its list in data/precomposed_redraw.py:
 
     PLACE   the accent is replaced by the mark that the patched font sets on the same letter
             (the capital form after an ascender), where the patched anchors put it. EDGE gives it
@@ -11,10 +11,13 @@ one of four rules, each with its list in data/precomposed_redraw.py:
             anchors put it; its drawing and height stay, so that it stays level with the letters
             that are not moved (Ī with Ā Ē Ō Ū, Ṭ with Ḥ Ṣ).
     FOOT    the foot of the designer's accent goes to a given height, along the slant; its drawing stays
-            (the hook of Ỏ, and of semibold italic's other capitals).
+            (the hook of Ỏ, and of semibold italic's other capitals; the dot above). The accent is the
+            contour with the highest foot, so that the dot of ḃ ḋ ḣ is found beside the ascender.
     LEVEL   the designer's accent, or another drawing of it, gets its foot level with the foot of
             the accent of a reference letter: the ring of Ů with Û's circumflex, the diaeresis of
             Ÿ Ẅ, drawn as dieresis.cap, with Ü's. Its middle, across the slant, stays the designer's.
+    NESTED_DOT  the dot beside or inside another accent (Ṥ Ṧ ṥ ṧ) gets a size, a part of the single
+            dot's, and in Ṧ ṧ the caron's axis.
 
 The letter and its width always stay. A letter is in one list only, but FOOT may follow SHIFT (patch_data_check.py).
 Drawings that are faulty in themselves are repaired earlier, in stages 2 and 2b.
@@ -32,6 +35,7 @@ point less, as T in Ṱ) or has more than one accent, and where a glyph has an a
 side that stage 9a will not set again, since that anchor would have to move with the accent.
 """
 
+import math
 import unicodedata
 from io import BytesIO
 
@@ -40,7 +44,7 @@ from fontTools.pens.recordingPen import RecordingPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
-from data.precomposed_redraw import EDGE, FOOT, LEVEL, PLACE, ROMANS, SHIFT, SHIFT_AS
+from data.precomposed_redraw import EDGE, FOOT, LEVEL, NESTED_DOT, NESTED_GAP, PLACE, ROMANS, SHIFT, SHIFT_AS
 from .font_context import FONTS
 from .font_patching_capmarks import _contours as _points
 from .font_patching_dotless import DOTLESS
@@ -251,13 +255,83 @@ def level_accents(ttfont, font_key):
 def foot_accent(ttfont, font_key, char, y):
     """Move the letter's accent above along the slant until its foot is at y. Returns the rise."""
     cmap, glyphset = ttfont.getBestCmap(), ttfont.getGlyphSet()
-    letter, accent = split_accent(cmap, glyphset, char)
+    letter = list(_contours(glyphset, cmap[ord(char)]))
+    accent = [letter.pop(max(range(len(letter)), key=lambda i: _contour_bounds([letter[i]])[1]))]
     dy = round(y - _contour_bounds(accent)[1])
     dx = round(dy * SLOPE[font_key])
     if dy:
         moved = [[(op, tuple((px + dx, py + dy) for px, py in args)) for op, args in c] for c in accent]
         _write(ttfont, cmap[ord(char)], lambda pen: [_replay(c)(pen) for c in letter + moved])
     return dy
+
+
+# ------------------------------------------------------------
+# NESTED_DOT
+# ------------------------------------------------------------
+def _shifted(contour, dx, dy):
+    return [(op, tuple((x + dx, y + dy) for x, y in args)) for op, args in contour]
+
+
+def split_dot(cmap, glyphset, char):
+    """(other contours, dot) of a letter with a dot above: the dot is the contour above y 400 under 130 wide and high."""
+    contours = list(_contours(glyphset, cmap[ord(char)]))
+    boxes = [_contour_bounds([c]) for c in contours]
+    found = [i for i, b in enumerate(boxes) if b[1] > 400 and b[2] - b[0] < 130 and b[3] - b[1] < 130]
+    if len(found) != 1:
+        raise ValueError(f"{char}: {len(found)} dots above")
+    dot = contours.pop(found[0])
+    return contours, dot
+
+
+def _outline_points(contour):
+    out, last = [], None
+    for op, args in contour:
+        if op == "curveTo":
+            for t in (i / 12 for i in range(1, 13)):
+                out.append(tuple((1 - t) ** 3 * last[k] + 3 * (1 - t) ** 2 * t * args[0][k] + 3 * (1 - t) * t * t * args[1][k]
+                                 + t ** 3 * args[2][k] for k in (0, 1)))
+        elif op == "lineTo":
+            out += [tuple(last[k] + (args[0][k] - last[k]) * i / 12 for k in (0, 1)) for i in range(1, 13)]
+        elif op == "moveTo":
+            out.append(args[0])
+        elif op != "closePath":
+            raise ValueError(f"unexpected {op}")
+        if args:
+            last = args[-1]
+    return out
+
+
+def dot_distance(others, dot):
+    """The nearest distance from the dot to the other contours."""
+    points = _outline_points(dot)
+    return round(min(math.dist(a, b) for c in others for b in _outline_points(c) for a in points))
+
+
+def nest_dot(ttfont, font_key, char, size, on_axis):
+    """Resize the dot of char, and centre it on the accent below it. Returns a report line."""
+    cmap, glyphset, slope = ttfont.getBestCmap(), ttfont.getGlyphSet(), SLOPE[font_key]
+    others, dot = split_dot(cmap, glyphset, char)
+    old = _contour_bounds([dot])
+    x, y = (old[0] + old[2]) / 2, (old[1] + old[3]) / 2
+    if on_axis:
+        # the middle of its box, not _middle: the italic carons are drawn nearly upright
+        caron = max(map(_contour_bounds, ([c] for c in others)), key=lambda b: b[1])
+        x = (caron[0] + caron[2]) / 2 + slope * (y - (caron[1] + caron[3]) / 2)
+    if size:
+        _, dot = split_dot(cmap, glyphset, "Ṡ" if char.isupper() else "ṡ")
+        pen = RecordingPen()
+        _replay(dot)(TransformPen(pen, (size, 0, 0, size, 0, 0)))
+        dot = pen.value
+    now = _contour_bounds([dot])
+    start = _shifted(dot, round(x - (now[0] + now[2]) / 2), round(y - (now[1] + now[3]) / 2))
+    new, rise = start, 0
+    while on_axis and dot_distance(others, new) < NESTED_GAP:
+        rise += 1
+        new = _shifted(start, round(rise * slope), rise)
+    _write(ttfont, cmap[ord(char)], lambda pen: [_replay(c)(pen) for c in others + [new]])
+    box = _contour_bounds([new])
+    return (f"nested dot: {char} {cmap[ord(char)]} {old[2] - old[0]:.0f}x{old[3] - old[1]:.0f} at {old[0]:.0f},{old[1]:.0f} -> "
+            f"{box[2] - box[0]:.0f}x{box[3] - box[1]:.0f} at {box[0]:.0f},{box[1]:.0f}")
 
 
 # ------------------------------------------------------------
@@ -303,6 +377,10 @@ def patch_accents(ttfont, font_key, lookup_index):
         for char in letters if font_key in styles else "":
             check_anchor(char, "above")
             report.append(f"accent foot: {char} {style.cmap[ord(char)]} at {y} ({foot_accent(ttfont, font_key, char, y):+d})")
+    for letters, styles, size, on_axis, _ in NESTED_DOT:
+        for char in letters if font_key in styles else "":
+            check_anchor(char, "above")
+            report.append(nest_dot(ttfont, font_key, char, size, on_axis))
     return report + level_accents(ttfont, font_key)
 
 

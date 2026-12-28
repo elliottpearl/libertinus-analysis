@@ -349,6 +349,9 @@ anchors = {
     },
 
     "marks_by_name": {
+        "dotaccent.cap": { # 2026-12-27: the dot's foot at 712 on capitals, as on the precomposed ones (tex/dot_above_test_sheet.pdf): 10 above stage 4's, along the slant
+            0: (146, 726),
+        },
     },
     "bases_by_name": {
         "uni027F.desc": {  # ɿ with descender, U+E27F, added in stage 2 (2026-11-09): below under the stem's centre

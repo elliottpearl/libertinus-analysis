@@ -31,8 +31,10 @@ import math
 import unicodedata
 
 import pathops
+from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables import otTables
 
+from .font_context import FONTS
 from .fontmetrics_helpers import ANCHOR_Y_REF_OPT, SHIFT_K, SLOPE, VERTICAL_THRESHOLDS_OPT
 from .font_patching_inherit import (
     MIN_FIT,
@@ -175,8 +177,12 @@ def designer_gap(ttfont, glyph_name, side):
     return _gap(pen.pts, segs)
 
 
-def min_gap(ttfont):
-    """MIN_GAP of the style: the designer's closest dot among ḃ ḋ ḣ."""
+def min_gap(font_key):
+    """
+    MIN_GAP of the style: the designer's closest dot among ḃ ḋ ḣ. Read from the released font, because
+    stage 9- raises these dots in semibold (2026-12-27), which must not move the dots of other letters.
+    """
+    ttfont = TTFont(str(FONTS[_style(font_key)]["path"]))
     cmap = ttfont.getBestCmap()
     gaps = [designer_gap(ttfont, cmap[cp], 0) for cp in GAP_LETTERS if cp in cmap]
     return min(g for g in gaps if g is not None)
@@ -339,7 +345,7 @@ def dot_anchors(ttfont, font_key, lookup_index, letters=None):
     data = load_dot_letters()
     derived = load_derived()
     cmap = ttfont.getBestCmap()
-    need = min_gap(ttfont)
+    need = min_gap(font_key)
     report = [f"dot lookup: MIN_GAP {need} (the closest dot of ḃ ḋ ḣ)"]
     anchors, info = {}, {}
     lists = letters or {0: data.DOT_ABOVE, 2: data.DOT_BELOW}

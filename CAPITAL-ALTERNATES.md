@@ -79,7 +79,7 @@ The numbers are the median horizontal distance; n is the number of precomposed c
 
 - The grave, acute and their doubles are placed by eye, letter by letter, in the precomposed glyphs, so the implied X varies by up to 190 units over the bases (most for the acute, because of L), and one anchor is a compromise.
 - Tilde. Unicode has no precomposed G̃, which Guarani writes, so G + U+0303 is composed. With the combining tilde it sat 25 to 47 units higher than the tilde of the precomposed Ñ U+00D1, Ã U+00C3, Õ U+00D5 beside it; `tildecomb.cap` matches their height exactly. Gentium Plus does the same with its `tildecomb.LP`.
-- Dot above. `dotaccent.cap` is new in italic and semibold italic; in regular, stage 4 raises its anchor by 50 units to match the precomposed dotted capitals.
+- Dot above. `dotaccent.cap` is new in italic and semibold italic; in regular, stage 4 raises its anchor by 50 units to match the precomposed dotted capitals. Since 2026-12-27 it is curated in every style, 10 to 24 higher than stage 4 has it, so that the dot's foot is at 712 on capitals; the precomposed capitals have the same height (`tex/dot_above_test_sheet.pdf`).
 - Not used as evidence, because the mark outline differs in the precomposed glyph: Ÿ U+0178 and Ẅ U+1E84 (dieresis), Ľ U+013D (comma-style caron), Ũ U+0168 in semibold italic (tilde), and Ĵ U+0134 in semibold italic.
 
 ## Above and below anchors of A–Z

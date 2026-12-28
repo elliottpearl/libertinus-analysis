@@ -34,7 +34,13 @@ across the slant, stays the designer's. Approved 2026-12-27 (tex/capital_ring_te
 
 FOOT: [(letters, styles, y, reason)]. The foot of the designer's accent above goes to y,
 along the slant; its drawing stays. After SHIFT, so a letter may be in both (Ỉ). Approved
-2026-12-27 (tex/hook_above_test_sheet.pdf).
+2026-12-27 (tex/hook_above_test_sheet.pdf; the dot above, tex/dot_above_test_sheet.pdf).
+
+NESTED_DOT: [(letters, styles, size, on_axis, reason)]. The dot beside or inside another accent: size is its diameter as a
+part of the style's single dot (None: the designer's stays), about its own centre; on_axis puts it on the
+axis of the accent below it (the caron). It rises where it would be nearer that accent than NESTED_GAP.
+Approved 2026-12-27 (tex/stacked_dot_test_sheet.pdf). Dots that stand alone over the letter
+(Ǡ ǡ Ȱ ȱ, split in ccmp) keep their full size, as in mark-to-mark stacks.
 
 Sheet for PLACE: tex/precomposed_redraw_sheet.pdf.
 """
@@ -92,8 +98,28 @@ LEVEL = {
     "Ẅ": ("dieresis.cap", "Ü", "lowercase diaeresis on a capital"),
 }
 
+DOT_TIGHT = "dot too close to the letter"
+
 # 666: the foot of the designer's hook on Ả Ẻ Ỉ Ủ Ỷ Ở Ử in regular, italic and semibold
 FOOT = [
     ("ẢẺỈỦỶỞỬ", SEMIBOLD_ITALIC, 666, "hook 32 higher than in the other styles"),
     ("Ỏ", ALL, 666, "hook higher than on Ở (24; semibold italic: as its other capitals)"),
+    # The dot above. Capitals at 712; dotaccent.cap, curated in fontanchors_human, has the same height.
+    ("ȦḂĊḊĖḞĠḢİṀṄȮṖṘṠṨṪẆẊẎŻ", ALL, 712, DOT_TIGHT),
+    ("ȧḃċḋėġḣṁṅȯṗṙṡṩẇẋẏż", ("semibold",), 530, "dot 20 lower than i's; level only in the other styles"),
+    ("ȯ", SEMIBOLD_ITALIC, 511, "dot 9 higher than that of ȧ ė"),
+    # where the combining dot stands on the same letter
+    ("ḟẛ", ("semibold",), 747, DOT_TIGHT),
+    ("ṫ", ("semibold",), 664, DOT_TIGHT),
+    ("ḟ", ITALICS, 752, DOT_TIGHT),
+    ("ẛ", SEMIBOLD_ITALIC, 765, DOT_TIGHT),
 ]
+
+DOT_SIZE = "dot too heavy beside the accent, or of another size than in the other letters"
+DOT_AXIS = "dot left of the caron's axis"
+NESTED_DOT = [
+    ("Ṥṥ", ("semibold", "semibold_italic"), 0.9, False, DOT_SIZE),
+    ("Ṧṧ", ("semibold", "semibold_italic"), 0.9, True, DOT_SIZE),
+    ("Ṧṧ", ("italic",), None, True, DOT_AXIS),
+]
+NESTED_GAP = 16   # semibold Ṧ's, as the designer drew it

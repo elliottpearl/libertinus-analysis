@@ -295,6 +295,9 @@ anchors = {
         },
     },
     "marks_by_name": {
+        "dotaccent.cap": { # 2026-12-27: the dot's foot at 712 on capitals, as on the precomposed ones (tex/dot_above_test_sheet.pdf): 12 above stage 4's, along the slant
+            0: (-5, 840),
+        },
         # Italic .cap anchors fitted to the precomposed capitals (2026-11-07): each X is moved so that the
         # accent's centre lands, as a median over the capitals, where the designer drew it in the
         # precomposed glyph (as in regular, where every .cap mark is within a few units of them).

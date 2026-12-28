@@ -4,6 +4,17 @@ Closed sections and decided items moved out of `TODO.md` (first on 2026-12-26), 
 
 # Closed sections
 
+## Weight of the semibold marks (opened 2026-12-26, approved and in the patch 2026-12-28)
+
+Approved on `tex/mark_weight_test_sheet.pdf`; stage 3b (`PATCH-PIPELINE.md`; reasons in `ANCHOR-MODEL-HISTORY.md`, "Weight of the marks in the semibold styles"). Four small drawings are still open in `TODO.md`.
+
+- [x] Tie bar and the other double marks; U+032C U+032D in semibold; half rings, x, arrowheads, left angle, grave and acute below; U+0334, U+033A; U+030E in semibold italic; the tildes of semibold italic.
+- [x] The commas of Ș ș Ț ț Ģ ģ Ķ ķ Ļ ļ Ņ ņ Ŗ ŗ Ḑ ḑ and of the small capitals; Ũ in semibold italic.
+- [x] **Capital accents** (approved on `tex/capital_accents_test_sheet.pdf`, stage 3c): as heavy, against the light style, as the same lowercase accents, and in semibold italic at 11.5°.
+- [x] **Touching accents in Vietnamese letters:** regular Ẳ Ẵ, italic Ẩ Ố, semibold italic ố; the upper accent raised 3 to 18 to a gap of 14, as in the semibold capitals (stage 3c).
+- **Horns:** the horn is at regular weight in semibold (U+031B and Ơ ơ Ư ư). Fine as it is (Elliott, 2026-12-28).
+- Not a fault: Ȫ Ǟ Ǖ of semibold italic have the macron drawn on the dots, but `ccmp` splits them, so the drawing is never shown.
+
 ## Left angle above U+031A, "no audible release" (opened 2026-12-23, closed 2026-12-27)
 
 Approved on `tex/corner_test_sheet.pdf`: the mark goes after the letter, like the release marks ʰ ⁿ ˡ, with a width of its own (stages 7d and 9c). Evidence and what was rejected: `ANCHOR-MODEL-HISTORY.md`, "U+031A after the letter, like the release marks".

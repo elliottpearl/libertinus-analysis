@@ -15,6 +15,7 @@ Stages, in order (each is its own module):
         fix outlines                  font_patching_redraw, _drafts,
                                       _dotoutlines, _rings
      3. add missing marks             font_patching_addmarks
+        heavier capital accents (3c)  font_patching_capaccents
      4. capital-mark anchors          font_patching_capmarks
         mark-axis rule                font_patching_markaxis
      5. normalize designer anchor y   font_patching_normalizeanchors
@@ -66,6 +67,7 @@ from .font_patching_addmarks import add_cap_dot, add_cap_tilde, add_missing_mark
 from .font_patching_redraw import redraw_glyphs, comma_below_d, move_u_horn, round_counter_corners, round_d_serifs, trim_eogonek
 from .font_patching_rings import patch_rings
 from .font_patching_anchors import load_human_anchors, patch_anchors_human
+from .font_patching_capaccents import patch_capital_accents, raise_touching_accents
 from .font_patching_capmarks import patch_cap_mark_anchors
 from .font_patching_markaxis import patch_mark_axis
 from .font_patching_checkdeletions import check_deletions
@@ -86,7 +88,7 @@ from .font_patching_smallcaps import patch_small_caps
 from .font_patching_smallcapaccents import patch_small_cap_accents
 from .font_patching_widths import patch_widths
 from .slant import normalize_slant
-from .font_patching_semibold_marks import patch_semibold_marks
+from .font_patching_semibold_marks import patch_semibold_marks, patch_tildes, patch_twin_weights
 from .font_patching_mergeclasses import merge_anchor_classes
 from .font_patching_normalizeanchors import normalize_anchor_y
 from .font_patching_precomposed_anchors import patch_precomposed_anchors
@@ -167,14 +169,16 @@ def _owners(snapshots, set_by):
         result.setdefault(glyph, {})[str(cls)] = name
     return result
 
-def patch_font(font_key: str, output_path=None, extra_deletions=frozenset(), mark_weight=None) -> None:
+def patch_font(font_key: str, output_path=None, extra_deletions=frozenset(), mark_weight=None, twin_weights=True, capital_accents=True) -> None:
     """
     Patch a Libertinus font in multiple stages.
 
     output_path replaces the default *-patch.otf. extra_deletions is a set of
     (glyph name, class) anchors for stage 1 to delete as well; the anchor
     review uses both to build the candidate fonts. mark_weight replaces
-    the weights of stage 3b (for run_semibold_marks_sheet.py).
+    the weights of stage 3b (for run_semibold_marks_sheet.py). twin_weights=False leaves out what stage 3b
+    does since 2026-12-28 (for run_mark_weight_sheet.py), capital_accents=False stage 3c
+    (for run_capital_accents_sheet.py).
     """
 
     meta = FONTS[font_key]
@@ -254,15 +258,29 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset(), mar
     #    dotaccent.cap in the italic styles; tildecomb.cap; the combining marks
     #    that semibold and semibold italic lack.
     # ------------------------------------------------------------
+    # Semibold italic's combining tildes first: stage 3 copies them (stage 3b's module).
+    for line in patch_tildes(ttfont, font_key) if twin_weights else []:
+        print(f"[{font_key}] {line}")
     for line in (add_cap_dot(ttfont, font_key) + add_cap_tilde(ttfont, font_key)
                  + add_missing_marks(ttfont, font_key)):
         print(f"[{font_key}] {line}")
 
     # ------------------------------------------------------------
     # 3b. Semibold styles: heavier combining commas, and U+031A redrawn
-    #     from the light style (font_patching_semibold_marks.py)
+    #     from the light style; then the marks as heavy as their twins
+    #     (tie bar, U+032C ...), and the commas of ș ț ... (font_patching_semibold_marks.py)
     # ------------------------------------------------------------
-    for line in patch_semibold_marks(ttfont, font_key, mark_weight):
+    for line in patch_semibold_marks(ttfont, font_key, mark_weight) + (
+            patch_twin_weights(ttfont, font_key) if twin_weights else []):
+        print(f"[{font_key}] {line}")
+
+    # ------------------------------------------------------------
+    # 3c. Semibold styles: heavier capital accents, in semibold italic
+    #     at the design slant (font_patching_capaccents.py). Before
+    #     stage 4, which places the .cap marks by the capitals. Every
+    #     style: the upper accent of Ẳ Ẵ Ẩ Ố ố where the two touched.
+    # ------------------------------------------------------------
+    for line in (patch_capital_accents(ttfont, font_key) if capital_accents else []) + raise_touching_accents(ttfont, font_key):
         print(f"[{font_key}] {line}")
 
     # Refresh cmap after glyph additions

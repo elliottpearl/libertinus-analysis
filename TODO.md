@@ -7,7 +7,7 @@ Every revision of this file updates both the section it concerns (the details) a
 ## At a glance
 
 Waiting for Elliott (a review or a decision):
-- **The rest of the precomposed letters:** redraw any? 224 of 366 are 20 or more units off (`tex/precomposed_redraw_sheet.pdf`) ("Decide whether to redraw other precomposed letters").
+- **The rest of the precomposed letters:** redraw any? 225 of 366 are 20 or more units off (`tex/precomposed_redraw_sheet.pdf`) ("Decide whether to redraw other precomposed letters").
 - **Letters with a hook, tail or stroke:** rule A, rule B or no change for the letters stage 8 moves; the proposal for ɚ ƈ (`tex/hooked_letters_test_sheet.pdf`) and the lower anchors for ʠ ɠ ʛ … (`tex/hook_clearance_test_sheet.pdf`) ("Revise the heuristic anchors of letters with a hook").
 - **Semibold j:** move the dot onto the stem, or put the above anchor over the dot ("Check the curated anchors"; "Dots, in letters and marks").
 - **Tone letters ˥–˩:** separate bars only, or joined contours too ("Add/reconcile Langscitinus changes").
@@ -20,19 +20,25 @@ Ready to work on:
 - **Curated anchors, A–Z and a–z:** start with the capitals that disagree between styles (P F below in italic, V W below in semibold italic; then P A above in semibold italic); then m above in the italics, semibold italic's designer anchors far from the candidate, and the small leftovers ("Check the curated anchors").
 - **Above anchors of the vowels:** measure again, then audit against the precomposed glyphs ("Audit the above anchors of the vowels").
 - **Langscitinus:** contour tone marks, a few letters, and its anchor and kerning changes to check ("Add/reconcile Langscitinus changes").
-- **Semibold U+032C and U+032D:** as light as regular's; make them as heavy as the other semibold below marks ("Semibold caron and circumflex below").
-- **Shear of the italic marks:** the semibold italic capital forms lean about 3° too little; the asymmetric marks are not measured ("Check the consistency of the shear").
+- **Four small mark drawings in the semibold styles:** the hooks U+0321 U+0322, the long solidus U+0338, ˬ, and the dot below of the italics ("Weight of the semibold marks").
+- **Shear of the italic marks:** the asymmetric marks and `dotaccent.cap` ("Check the consistency of the shear").
 
 Long term: mark-to-mark for two marks below, and tight second marks on lowercase; component references in the SFD sources; errors in the SFD sources; missing glyphs, phase 2.
 
 ## Decide whether to redraw other precomposed letters
 
 Twelve are approved and in the patch (stage 9-, 2026-12-26; archive): ḱ ǩ ȟ ḧ ĥ in all four styles, and Ḓ Ḙ Ḽ Ṋ Ṱ Ṷ Ḍ in semibold italic. Another group had the designer's accent moved sideways on 2026-12-27 (I, i above, the R letters, Ṇ Ṉ in the italics, italic Ṋ, Ḓ ḓ and seven in semibold italic; stage 9-, archive), and Ů Ÿ Ẅ have their accents redrawn since the same day (archive), when the hook above of semibold italic's capitals, and of Ỏ in every style, was lowered as well (archive). The dot, diaeresis and macron below, and the dot above, have one height since then too (archive). This is about the others.
-- [ ] **The rest:** decide from sections 2 to 4 of `tex/precomposed_redraw_sheet.pdf`. Of the 366 with one accent per side, 224 are 20 or more units off the patched anchors in some style (counted 2026-12-27, after the marks below were set). Horizontally (213 letters) they differ one by one: no group of letters with the same accent has a dx range under 20. Vertically (26 letters, 11 of them only vertically) most groups differ by a rule, so those are a few decisions. The apostrophe carons, Å and the horn letters are fine as they are and are not counted (`data/precomposed_fine.py`; archive).
+- [ ] **The rest:** decide from sections 2 to 4 of `tex/precomposed_redraw_sheet.pdf`. Of the 366 with one accent per side, 225 are 20 or more units off the patched anchors in some style (counted 2026-12-28, after the capital accents). Horizontally (213 letters) they differ one by one: no group of letters with the same accent has a dx range under 20. Vertically (26 letters, 11 of them only vertically) most groups differ by a rule, so those are a few decisions. The apostrophe carons, Å and the horn letters are fine as they are and are not counted (`data/precomposed_fine.py`; archive).
 
-## Semibold caron and circumflex below (opened 2026-12-26)
+## Weight of the semibold marks (opened 2026-12-26)
 
-- [ ] In semibold, U+032C and U+032D have the same ink as in regular (areas 12969 and 13205), while the style's other below marks are bolder. U+032C is the IPA voicing mark. Make them bolder, as stages 3 and 3b do for other marks. The precomposed letters with a circumflex below have the heavier one already (16781).
+The marks, the commas of ș ț ģ ķ … and Ũ (stage 3b) and the capital accents (stage 3c) are done (2026-12-28; archive). Figures are ink against the light style.
+
+- [ ] **Small, not drafted:**
+  - Hooks U+0321 U+0322: 1.00 in both styles. Model: the hook of ɖ (32 thick at its lowest point in regular, 41 in semibold).
+  - U+0338 in both semibold styles is the size of the short solidus (407 × 482 in semibold, regular 555 × 671).
+  - The modifier ˬ U+02EC (1.01) should follow U+032C.
+  - Dot below U+0323 of the italics is slightly slanted; the dot above is round.
 
 ## Normalize the side bearings of the accented letters of semibold italic (opened 2026-12-26)
 
@@ -134,7 +140,7 @@ The marks of the italic styles are not all sheared alike. The shear that makes a
 | italic, combining / `.cap` | 11.6 / 12.5 | 11.9 / 12.7 | 11.9 / 10.8 | 11.9 / 11.1 | round / 11.8 | round / oval dots, 10–12 |
 | semibold italic, combining / `.cap` | 11.7 / 8.5 | 11.3 / 9.0 | 12.2 / 8.5 | 11.9 / 8.5 | round / 5.0 | round / round |
 
-- The semibold italic capital forms of circumflex, caron, breve and inverted breve lean 8.5–9°, about 3° less than its combining marks and italic's capital forms. The precomposed capitals use the same outlines (Ĉ Ǎ Ă …), so a fix redraws them too.
+- Done 2026-12-28 (stage 3c): the semibold italic capital forms of circumflex, caron, breve and inverted breve, and the other capital accents, lean 11.5° now; the 8.5–9.0 in the table are the release's.
 - `dotaccent.cap` is the dot of the precomposed İ in both italic styles (stage 3): 11.8° in italic, 5.0° in semibold italic.
 - Italic `dieresis.cap` has oval, sheared dots (19 points); its combining diaeresis, and every diaeresis of semibold italic, has round dots.
 - Still to measure: the asymmetric marks (grave, acute, double acute, hook, commas), which need another method than mirror symmetry (e.g. the shear that maps the combining form onto the `.cap` form, or the stroke axis); the below marks; the spacing accents (U+02C6 …) and the modifier letters.
@@ -178,7 +184,6 @@ Every ring of semibold and semibold italic is redrawn in stage 2 (`font_patching
 ### Commas and horns, in letters and marks (2026-11-11)
 
 The combining commas U+0312–U+0315 and U+0326 are done (stage 3b, 2026-12-24; archive). Left:
-- The horn U+031B is regular weight in semibold (1.00).
 - The koronis U+0343 is a reference to `uni0313` in regular and italic, a reference to the horn in semibold (which had no mark anchor), and a horn-sized outline of its own in semibold italic. The patch curates both anchors (report, "Greek koronis U+0343" under "Comma-style marks").
 - The spacing Greek and modifier signs are bolded only in part:
   - U+02BC, U+02BB, psili U+1FBF and koronis U+1FBD are about 1.11 in semibold;
@@ -186,7 +191,7 @@ The combining commas U+0312–U+0315 and U+0326 are done (stage 3b, 2026-12-24; 
   - reversed comma U+02BD, dasia U+1FFE and varia U+1FEF are 1.00 (varia is regular's outline).
 - The precomposed Greek letters reference neither combining mark: ἀ ἐ Ἀ ῤ reference U+02BC (U+1FBD in semibold italic ἀ), and italic draws its own.
 - After a base letter, HarfBuzz shapes U+0343 as U+0313, its canonical equivalent, so a koronis on a letter shows the style's comma above. That comma's weight matters more than the koronis glyph.
-- Options: embolden the horn and the spacing signs, or derive them from the style's own comma; make U+0343 the style's U+0313.
+- Options: embolden the spacing signs, or derive them from the style's own comma; make U+0343 the style's U+0313.
 
 ## Long term: fix errors in the Libertinus SFD sources
 

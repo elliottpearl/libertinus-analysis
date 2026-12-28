@@ -1,0 +1,88 @@
+\documentclass[10pt]{article}
+\usepackage{fontspec}\usepackage{geometry}\usepackage{array}\usepackage{booktabs}
+\geometry{a4paper,landscape,left=1cm,right=1cm,top=1cm,bottom=1.2cm}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setmainfont{LibertinusSerif-Regular-patch.otf}[Path=../fonts/, BoldFont=LibertinusSerif-Semibold-patch.otf, ItalicFont=LibertinusSerif-Italic-patch.otf, BoldItalicFont=LibertinusSerif-SemiboldItalic-patch.otf]
+\newfontfamily\Light[Path=../fonts/, UprightFont=LibertinusSerif-Semibold-lightcaps.otf, ItalicFont=LibertinusSerif-SemiboldItalic-lightcaps.otf]{Light}
+\begin{document}
+\section*{Heavier capital accents in the semibold styles}
+In the patch since 2026-12-28 (stage 3c). Grave, acute, circumflex, caron, the breves, double acute, double grave and hook of the capitals get as much more ink than the light style's as the same lowercase accents have: 1.07 (hook) to 1.30 (acute) in semibold, 1.07 to 1.20 in semibold italic; before, 0.95--1.00 and 1.00--1.07. In semibold italic they also get the design slant of 11.5 degrees (before, 8--9). Foot and middle stay. Tilde, macron, diaeresis and dot are bolder already and do not change.\par\medskip
+\begin{minipage}{\textwidth}
+\subsection*{1. Capitals with one accent, each before its lowercase}
+\begin{tabular}{@{}>{\footnotesize}p{3.2cm} l@{}}
+semibold, patch & {\bfseries\fontsize{25}{31}\selectfont Áá\hspace{0.6em} Àà\hspace{0.6em} Ââ\hspace{0.6em} Čč\hspace{0.6em} Ăă\hspace{0.6em} Ȃȃ\hspace{0.6em} Őő\hspace{0.6em} Ȁȁ\hspace{0.6em} Ảả\hspace{0.6em} Ññ\hspace{0.6em} Öö\hspace{0.6em} Żż} \\[8pt]
+semibold, before & {\Light\fontsize{25}{31}\selectfont Áá\hspace{0.6em} Àà\hspace{0.6em} Ââ\hspace{0.6em} Čč\hspace{0.6em} Ăă\hspace{0.6em} Ȃȃ\hspace{0.6em} Őő\hspace{0.6em} Ȁȁ\hspace{0.6em} Ảả\hspace{0.6em} Ññ\hspace{0.6em} Öö\hspace{0.6em} Żż} \\[8pt]
+regular & {\fontsize{25}{31}\selectfont Áá\hspace{0.6em} Àà\hspace{0.6em} Ââ\hspace{0.6em} Čč\hspace{0.6em} Ăă\hspace{0.6em} Ȃȃ\hspace{0.6em} Őő\hspace{0.6em} Ȁȁ\hspace{0.6em} Ảả\hspace{0.6em} Ññ\hspace{0.6em} Öö\hspace{0.6em} Żż} \\[8pt]
+\addlinespace[4pt]
+semibold italic, patch & {\bfseries\fontsize{25}{31}\selectfont\itshape Áá\hspace{0.6em} Àà\hspace{0.6em} Ââ\hspace{0.6em} Čč\hspace{0.6em} Ăă\hspace{0.6em} Ȃȃ\hspace{0.6em} Őő\hspace{0.6em} Ȁȁ\hspace{0.6em} Ảả\hspace{0.6em} Ññ\hspace{0.6em} Öö\hspace{0.6em} Żż} \\[8pt]
+semibold italic, before & {\Light\fontsize{25}{31}\selectfont\itshape Áá\hspace{0.6em} Àà\hspace{0.6em} Ââ\hspace{0.6em} Čč\hspace{0.6em} Ăă\hspace{0.6em} Ȃȃ\hspace{0.6em} Őő\hspace{0.6em} Ȁȁ\hspace{0.6em} Ảả\hspace{0.6em} Ññ\hspace{0.6em} Öö\hspace{0.6em} Żż} \\[8pt]
+italic & {\fontsize{25}{31}\selectfont\itshape Áá\hspace{0.6em} Àà\hspace{0.6em} Ââ\hspace{0.6em} Čč\hspace{0.6em} Ăă\hspace{0.6em} Ȃȃ\hspace{0.6em} Őő\hspace{0.6em} Ȁȁ\hspace{0.6em} Ảả\hspace{0.6em} Ññ\hspace{0.6em} Öö\hspace{0.6em} Żż} \\[8pt]
+\addlinespace[4pt]
+\end{tabular}
+\end{minipage}\par\bigskip
+\begin{minipage}{\textwidth}
+\subsection*{2. More letters; ascenders, which have the capital form}
+\begin{tabular}{@{}>{\footnotesize}p{3.2cm} l@{}}
+semibold, patch & {\bfseries\fontsize{25}{31}\selectfont É\hspace{0.6em} Í\hspace{0.6em} Ń\hspace{0.6em} Ś\hspace{0.6em} Ź\hspace{0.6em} Ê\hspace{0.6em} Ŵ\hspace{0.6em} Ŝ\hspace{0.6em} Ě\hspace{0.6em} Ř\hspace{0.6em} Š\hspace{0.6em} Ž\hspace{0.6em} Ğ\hspace{0.6em} Ŭ\hspace{0.6em} ĺ\hspace{0.6em} ḱ\hspace{0.6em} ĥ\hspace{0.6em} ǩ} \\[8pt]
+semibold, before & {\Light\fontsize{25}{31}\selectfont É\hspace{0.6em} Í\hspace{0.6em} Ń\hspace{0.6em} Ś\hspace{0.6em} Ź\hspace{0.6em} Ê\hspace{0.6em} Ŵ\hspace{0.6em} Ŝ\hspace{0.6em} Ě\hspace{0.6em} Ř\hspace{0.6em} Š\hspace{0.6em} Ž\hspace{0.6em} Ğ\hspace{0.6em} Ŭ\hspace{0.6em} ĺ\hspace{0.6em} ḱ\hspace{0.6em} ĥ\hspace{0.6em} ǩ} \\[8pt]
+regular & {\fontsize{25}{31}\selectfont É\hspace{0.6em} Í\hspace{0.6em} Ń\hspace{0.6em} Ś\hspace{0.6em} Ź\hspace{0.6em} Ê\hspace{0.6em} Ŵ\hspace{0.6em} Ŝ\hspace{0.6em} Ě\hspace{0.6em} Ř\hspace{0.6em} Š\hspace{0.6em} Ž\hspace{0.6em} Ğ\hspace{0.6em} Ŭ\hspace{0.6em} ĺ\hspace{0.6em} ḱ\hspace{0.6em} ĥ\hspace{0.6em} ǩ} \\[8pt]
+\addlinespace[4pt]
+semibold italic, patch & {\bfseries\fontsize{25}{31}\selectfont\itshape É\hspace{0.6em} Í\hspace{0.6em} Ń\hspace{0.6em} Ś\hspace{0.6em} Ź\hspace{0.6em} Ê\hspace{0.6em} Ŵ\hspace{0.6em} Ŝ\hspace{0.6em} Ě\hspace{0.6em} Ř\hspace{0.6em} Š\hspace{0.6em} Ž\hspace{0.6em} Ğ\hspace{0.6em} Ŭ\hspace{0.6em} ĺ\hspace{0.6em} ḱ\hspace{0.6em} ĥ\hspace{0.6em} ǩ} \\[8pt]
+semibold italic, before & {\Light\fontsize{25}{31}\selectfont\itshape É\hspace{0.6em} Í\hspace{0.6em} Ń\hspace{0.6em} Ś\hspace{0.6em} Ź\hspace{0.6em} Ê\hspace{0.6em} Ŵ\hspace{0.6em} Ŝ\hspace{0.6em} Ě\hspace{0.6em} Ř\hspace{0.6em} Š\hspace{0.6em} Ž\hspace{0.6em} Ğ\hspace{0.6em} Ŭ\hspace{0.6em} ĺ\hspace{0.6em} ḱ\hspace{0.6em} ĥ\hspace{0.6em} ǩ} \\[8pt]
+italic & {\fontsize{25}{31}\selectfont\itshape É\hspace{0.6em} Í\hspace{0.6em} Ń\hspace{0.6em} Ś\hspace{0.6em} Ź\hspace{0.6em} Ê\hspace{0.6em} Ŵ\hspace{0.6em} Ŝ\hspace{0.6em} Ě\hspace{0.6em} Ř\hspace{0.6em} Š\hspace{0.6em} Ž\hspace{0.6em} Ğ\hspace{0.6em} Ŭ\hspace{0.6em} ĺ\hspace{0.6em} ḱ\hspace{0.6em} ĥ\hspace{0.6em} ǩ} \\[8pt]
+\addlinespace[4pt]
+\end{tabular}
+\end{minipage}\par\bigskip
+\begin{minipage}{\textwidth}
+\subsection*{3. Two accents: the upper one rises until its gap is as before (at least 14, at most 30; semibold Ẳ and semibold italic Ố Ẳ touched)}
+\begin{tabular}{@{}>{\footnotesize}p{3.2cm} l@{}}
+semibold, patch & {\bfseries\fontsize{25}{31}\selectfont Ấ\hspace{0.6em} Ầ\hspace{0.6em} Ẩ\hspace{0.6em} Ẫ\hspace{0.6em} Ắ\hspace{0.6em} Ằ\hspace{0.6em} Ẳ\hspace{0.6em} Ẵ\hspace{0.6em} Ế\hspace{0.6em} Ề\hspace{0.6em} Ể\hspace{0.6em} Ễ\hspace{0.6em} Ố\hspace{0.6em} Ồ\hspace{0.6em} Ổ\hspace{0.6em} Ỗ\hspace{0.6em} Ṥ\hspace{0.6em} Ṧ} \\[8pt]
+semibold, before & {\Light\fontsize{25}{31}\selectfont Ấ\hspace{0.6em} Ầ\hspace{0.6em} Ẩ\hspace{0.6em} Ẫ\hspace{0.6em} Ắ\hspace{0.6em} Ằ\hspace{0.6em} Ẳ\hspace{0.6em} Ẵ\hspace{0.6em} Ế\hspace{0.6em} Ề\hspace{0.6em} Ể\hspace{0.6em} Ễ\hspace{0.6em} Ố\hspace{0.6em} Ồ\hspace{0.6em} Ổ\hspace{0.6em} Ỗ\hspace{0.6em} Ṥ\hspace{0.6em} Ṧ} \\[8pt]
+regular & {\fontsize{25}{31}\selectfont Ấ\hspace{0.6em} Ầ\hspace{0.6em} Ẩ\hspace{0.6em} Ẫ\hspace{0.6em} Ắ\hspace{0.6em} Ằ\hspace{0.6em} Ẳ\hspace{0.6em} Ẵ\hspace{0.6em} Ế\hspace{0.6em} Ề\hspace{0.6em} Ể\hspace{0.6em} Ễ\hspace{0.6em} Ố\hspace{0.6em} Ồ\hspace{0.6em} Ổ\hspace{0.6em} Ỗ\hspace{0.6em} Ṥ\hspace{0.6em} Ṧ} \\[8pt]
+\addlinespace[4pt]
+semibold italic, patch & {\bfseries\fontsize{25}{31}\selectfont\itshape Ấ\hspace{0.6em} Ầ\hspace{0.6em} Ẩ\hspace{0.6em} Ẫ\hspace{0.6em} Ắ\hspace{0.6em} Ằ\hspace{0.6em} Ẳ\hspace{0.6em} Ẵ\hspace{0.6em} Ế\hspace{0.6em} Ề\hspace{0.6em} Ể\hspace{0.6em} Ễ\hspace{0.6em} Ố\hspace{0.6em} Ồ\hspace{0.6em} Ổ\hspace{0.6em} Ỗ\hspace{0.6em} Ṥ\hspace{0.6em} Ṧ} \\[8pt]
+semibold italic, before & {\Light\fontsize{25}{31}\selectfont\itshape Ấ\hspace{0.6em} Ầ\hspace{0.6em} Ẩ\hspace{0.6em} Ẫ\hspace{0.6em} Ắ\hspace{0.6em} Ằ\hspace{0.6em} Ẳ\hspace{0.6em} Ẵ\hspace{0.6em} Ế\hspace{0.6em} Ề\hspace{0.6em} Ể\hspace{0.6em} Ễ\hspace{0.6em} Ố\hspace{0.6em} Ồ\hspace{0.6em} Ổ\hspace{0.6em} Ỗ\hspace{0.6em} Ṥ\hspace{0.6em} Ṧ} \\[8pt]
+italic & {\fontsize{25}{31}\selectfont\itshape Ấ\hspace{0.6em} Ầ\hspace{0.6em} Ẩ\hspace{0.6em} Ẫ\hspace{0.6em} Ắ\hspace{0.6em} Ằ\hspace{0.6em} Ẳ\hspace{0.6em} Ẵ\hspace{0.6em} Ế\hspace{0.6em} Ề\hspace{0.6em} Ể\hspace{0.6em} Ễ\hspace{0.6em} Ố\hspace{0.6em} Ồ\hspace{0.6em} Ổ\hspace{0.6em} Ỗ\hspace{0.6em} Ṥ\hspace{0.6em} Ṧ} \\[8pt]
+\addlinespace[4pt]
+\end{tabular}
+\end{minipage}\par\bigskip
+\begin{minipage}{\textwidth}
+\subsection*{3b. Vietnamese letters with a horn (the horn is not changed)}
+\begin{tabular}{@{}>{\footnotesize}p{3.2cm} l@{}}
+semibold, patch & {\bfseries\fontsize{25}{31}\selectfont Ơ\hspace{0.6em} Ớ\hspace{0.6em} Ờ\hspace{0.6em} Ở\hspace{0.6em} Ỡ\hspace{0.6em} Ợ\hspace{0.6em} Ư\hspace{0.6em} Ứ\hspace{0.6em} Ừ\hspace{0.6em} Ử\hspace{0.6em} Ữ\hspace{0.6em} Ự\hspace{0.6em} ớ\hspace{0.6em} ờ\hspace{0.6em} ở\hspace{0.6em} ỡ\hspace{0.6em} ứ\hspace{0.6em} ử} \\[8pt]
+semibold, before & {\Light\fontsize{25}{31}\selectfont Ơ\hspace{0.6em} Ớ\hspace{0.6em} Ờ\hspace{0.6em} Ở\hspace{0.6em} Ỡ\hspace{0.6em} Ợ\hspace{0.6em} Ư\hspace{0.6em} Ứ\hspace{0.6em} Ừ\hspace{0.6em} Ử\hspace{0.6em} Ữ\hspace{0.6em} Ự\hspace{0.6em} ớ\hspace{0.6em} ờ\hspace{0.6em} ở\hspace{0.6em} ỡ\hspace{0.6em} ứ\hspace{0.6em} ử} \\[8pt]
+regular & {\fontsize{25}{31}\selectfont Ơ\hspace{0.6em} Ớ\hspace{0.6em} Ờ\hspace{0.6em} Ở\hspace{0.6em} Ỡ\hspace{0.6em} Ợ\hspace{0.6em} Ư\hspace{0.6em} Ứ\hspace{0.6em} Ừ\hspace{0.6em} Ử\hspace{0.6em} Ữ\hspace{0.6em} Ự\hspace{0.6em} ớ\hspace{0.6em} ờ\hspace{0.6em} ở\hspace{0.6em} ỡ\hspace{0.6em} ứ\hspace{0.6em} ử} \\[8pt]
+\addlinespace[4pt]
+semibold italic, patch & {\bfseries\fontsize{25}{31}\selectfont\itshape Ơ\hspace{0.6em} Ớ\hspace{0.6em} Ờ\hspace{0.6em} Ở\hspace{0.6em} Ỡ\hspace{0.6em} Ợ\hspace{0.6em} Ư\hspace{0.6em} Ứ\hspace{0.6em} Ừ\hspace{0.6em} Ử\hspace{0.6em} Ữ\hspace{0.6em} Ự\hspace{0.6em} ớ\hspace{0.6em} ờ\hspace{0.6em} ở\hspace{0.6em} ỡ\hspace{0.6em} ứ\hspace{0.6em} ử} \\[8pt]
+semibold italic, before & {\Light\fontsize{25}{31}\selectfont\itshape Ơ\hspace{0.6em} Ớ\hspace{0.6em} Ờ\hspace{0.6em} Ở\hspace{0.6em} Ỡ\hspace{0.6em} Ợ\hspace{0.6em} Ư\hspace{0.6em} Ứ\hspace{0.6em} Ừ\hspace{0.6em} Ử\hspace{0.6em} Ữ\hspace{0.6em} Ự\hspace{0.6em} ớ\hspace{0.6em} ờ\hspace{0.6em} ở\hspace{0.6em} ỡ\hspace{0.6em} ứ\hspace{0.6em} ử} \\[8pt]
+italic & {\fontsize{25}{31}\selectfont\itshape Ơ\hspace{0.6em} Ớ\hspace{0.6em} Ờ\hspace{0.6em} Ở\hspace{0.6em} Ỡ\hspace{0.6em} Ợ\hspace{0.6em} Ư\hspace{0.6em} Ứ\hspace{0.6em} Ừ\hspace{0.6em} Ử\hspace{0.6em} Ữ\hspace{0.6em} Ự\hspace{0.6em} ớ\hspace{0.6em} ờ\hspace{0.6em} ở\hspace{0.6em} ỡ\hspace{0.6em} ứ\hspace{0.6em} ử} \\[8pt]
+\addlinespace[4pt]
+\end{tabular}
+\end{minipage}\par\bigskip
+\begin{minipage}{\textwidth}
+\subsection*{4. Combining marks on capitals, and letters split by the features}
+\begin{tabular}{@{}>{\footnotesize}p{3.2cm} l@{}}
+semibold, patch & {\bfseries\fontsize{25}{31}\selectfont Ɛ\char"0301 \hspace{0.6em} Ɔ\char"0300 \hspace{0.6em} Ɔ\char"0302 \hspace{0.6em} Ŋ\char"030C \hspace{0.6em} Ɓ\char"0301 \hspace{0.6em} M\char"0300 \hspace{0.6em} Ḗ\hspace{0.6em} Ṍ\hspace{0.6em} Ǘ\hspace{0.6em} Ǚ\hspace{0.6em} Ṑ\hspace{0.6em} Ḯ} \\[8pt]
+semibold, before & {\Light\fontsize{25}{31}\selectfont Ɛ\char"0301 \hspace{0.6em} Ɔ\char"0300 \hspace{0.6em} Ɔ\char"0302 \hspace{0.6em} Ŋ\char"030C \hspace{0.6em} Ɓ\char"0301 \hspace{0.6em} M\char"0300 \hspace{0.6em} Ḗ\hspace{0.6em} Ṍ\hspace{0.6em} Ǘ\hspace{0.6em} Ǚ\hspace{0.6em} Ṑ\hspace{0.6em} Ḯ} \\[8pt]
+regular & {\fontsize{25}{31}\selectfont Ɛ\char"0301 \hspace{0.6em} Ɔ\char"0300 \hspace{0.6em} Ɔ\char"0302 \hspace{0.6em} Ŋ\char"030C \hspace{0.6em} Ɓ\char"0301 \hspace{0.6em} M\char"0300 \hspace{0.6em} Ḗ\hspace{0.6em} Ṍ\hspace{0.6em} Ǘ\hspace{0.6em} Ǚ\hspace{0.6em} Ṑ\hspace{0.6em} Ḯ} \\[8pt]
+\addlinespace[4pt]
+semibold italic, patch & {\bfseries\fontsize{25}{31}\selectfont\itshape Ɛ\char"0301 \hspace{0.6em} Ɔ\char"0300 \hspace{0.6em} Ɔ\char"0302 \hspace{0.6em} Ŋ\char"030C \hspace{0.6em} Ɓ\char"0301 \hspace{0.6em} M\char"0300 \hspace{0.6em} Ḗ\hspace{0.6em} Ṍ\hspace{0.6em} Ǘ\hspace{0.6em} Ǚ\hspace{0.6em} Ṑ\hspace{0.6em} Ḯ} \\[8pt]
+semibold italic, before & {\Light\fontsize{25}{31}\selectfont\itshape Ɛ\char"0301 \hspace{0.6em} Ɔ\char"0300 \hspace{0.6em} Ɔ\char"0302 \hspace{0.6em} Ŋ\char"030C \hspace{0.6em} Ɓ\char"0301 \hspace{0.6em} M\char"0300 \hspace{0.6em} Ḗ\hspace{0.6em} Ṍ\hspace{0.6em} Ǘ\hspace{0.6em} Ǚ\hspace{0.6em} Ṑ\hspace{0.6em} Ḯ} \\[8pt]
+italic & {\fontsize{25}{31}\selectfont\itshape Ɛ\char"0301 \hspace{0.6em} Ɔ\char"0300 \hspace{0.6em} Ɔ\char"0302 \hspace{0.6em} Ŋ\char"030C \hspace{0.6em} Ɓ\char"0301 \hspace{0.6em} M\char"0300 \hspace{0.6em} Ḗ\hspace{0.6em} Ṍ\hspace{0.6em} Ǘ\hspace{0.6em} Ǚ\hspace{0.6em} Ṑ\hspace{0.6em} Ḯ} \\[8pt]
+\addlinespace[4pt]
+\end{tabular}
+\end{minipage}\par\bigskip
+\begin{minipage}{\textwidth}
+\subsection*{5. Text}
+\begin{tabular}{@{}>{\footnotesize}p{3.2cm} l@{}}
+semibold, patch & {\bfseries\fontsize{14}{20}\selectfont École Ápres ÉTÉ ÀÇÃO Čeština ŠKODA Ősz ŐRSÉG Điện ĐIỆN BIÊN PHỦ ẤN ĐỘ} \\[4pt]
+semibold, before & {\Light\fontsize{14}{20}\selectfont École Ápres ÉTÉ ÀÇÃO Čeština ŠKODA Ősz ŐRSÉG Điện ĐIỆN BIÊN PHỦ ẤN ĐỘ} \\[4pt]
+regular & {\fontsize{14}{20}\selectfont École Ápres ÉTÉ ÀÇÃO Čeština ŠKODA Ősz ŐRSÉG Điện ĐIỆN BIÊN PHỦ ẤN ĐỘ} \\[4pt]
+\addlinespace[4pt]
+semibold italic, patch & {\bfseries\fontsize{14}{20}\selectfont\itshape École Ápres ÉTÉ ÀÇÃO Čeština ŠKODA Ősz ŐRSÉG Điện ĐIỆN BIÊN PHỦ ẤN ĐỘ} \\[4pt]
+semibold italic, before & {\Light\fontsize{14}{20}\selectfont\itshape École Ápres ÉTÉ ÀÇÃO Čeština ŠKODA Ősz ŐRSÉG Điện ĐIỆN BIÊN PHỦ ẤN ĐỘ} \\[4pt]
+italic & {\fontsize{14}{20}\selectfont\itshape École Ápres ÉTÉ ÀÇÃO Čeština ŠKODA Ősz ŐRSÉG Điện ĐIỆN BIÊN PHỦ ẤN ĐỘ} \\[4pt]
+\addlinespace[4pt]
+\end{tabular}
+\end{minipage}\par\bigskip
+\end{document}

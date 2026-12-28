@@ -14,9 +14,27 @@ tex/semibold_marks_test_sheet.pdf).
             outline, its strokes CORNER_WEIGHT times as thick (as the designer's other
             semibold above marks), placed at the old
             outline's left edge and foot, which its mark anchor is set from.
+
+Since 2026-12-28 also (tex/mark_weight_test_sheet.pdf) every mark that is an accent too, or has a
+twin on the other side of the letter, is as much bolder than the light style's as that one:
+
+    tilde   semibold italic, patch_tildes(), before stage 3: U+0303, U+0330 and U+0342 take the taller tilde of
+            the precomposed letters (ẽ), and so does Ũ, the one letter with the lower tilde.
+    own     U+032C and U+032D (semibold) are the style's own caron and circumflex; U+0334 its tilde;
+            U+033A its bridge U+032A turned by half; U+030E (semibold italic) semibold's, slanted.
+    twins   TWINS: pushed outward to the light style's ink times the twin's ratio. The tie bar and
+            the other double marks, half rings, x, arrowheads and left angle below, grave and acute below.
+    commas  the comma of ș ț ķ ... (COMMA_LETTERS) and the turned comma of ģ, at COMMA_WEIGHT as U+0326: a
+            shaper composes s + U+0326, so the mark's weight does not reach them.
+
+Each new outline has the old one's middle, so the mark anchors stay. Left as light as in the light style:
+tacks, plus, minus, bridge, square, seagull, vertical line below, low lines, stroke overlays, U+0363-036F.
 """
 
-from .font_patching_addmarks import _bounds, _flat, _area, _recording, _segments, _set_outline, embolden
+import math
+
+from .font_patching_addmarks import _bounds, _contours, _flat, _area, _recording, _segments, _set_outline, embolden
+from .font_patching_dotoutlines import _write
 from .font_source import open_original
 
 LIGHT = {"semibold": "regular", "semibold_italic": "italic"}
@@ -60,3 +78,107 @@ def patch_semibold_marks(ttfont, font_key, weight=None):
     lines.append(f"semibold marks: {name} from {LIGHT[font_key]}, stroke x{corner_weight}; "
                  f"width {old[2] - old[0]:.0f} -> {bounds[2] - bounds[0]:.0f}")
     return lines
+
+
+# ------------------------------------------------------------
+# Marks as heavy as their twins (2026-12-28)
+# ------------------------------------------------------------
+# mark: the mark whose heavy / light ink ratio it takes
+TWINS = {
+    0x0361: 0x0311, 0x035C: 0x0306, 0x035D: 0x0306, 0x0360: 0x0303,
+    0x0316: 0x0300, 0x0317: 0x0301, 0x031C: 0x0351, 0x0339: 0x0357, 0x0349: 0x031A,
+    0x0353: 0x033D, 0x0354: 0x0350, 0x0355: 0x0350, 0x0356: 0x0350,
+}
+SEMIBOLD_ITALIC_SLANT = math.tan(math.radians(11.5))
+COMMA_LETTERS = "ȘșȚțĢĶķĻļŅņŖŗḐḑ"
+COMMA_SMALL_CAPS = ("uni0219.sc", "uni021B.sc")
+
+
+def _outline(font, codepoint):
+    return _recording(font.getGlyphSet(), font.getBestCmap()[codepoint])
+
+
+def transformed(recording, a, b, d):
+    """x' = a x + b y, y' = d y."""
+    return [(op, tuple((a * x + b * y, d * y) for x, y in points)) for op, points in recording]
+
+
+def to_ink(recording, want):
+    """Push the outline outward until it has the ink wanted."""
+    low, high = 0.0, 20.0
+    for _ in range(30):
+        mid = (low + high) / 2
+        low, high = (mid, high) if ink(embolden(recording, mid)) < want else (low, mid)
+    return embolden(recording, low)
+
+
+def place(ttfont, codepoint, new, top=None, foot=None):
+    """Give the mark a new outline on the old one's middle; at a given top or foot, else at its middle height."""
+    outline = _outline(ttfont, codepoint)
+    old, box = _bounds(outline), _bounds(new)
+    dy = (old[1] + old[3] - box[1] - box[3]) / 2
+    if top is not None:
+        dy = top - box[3]
+    if foot is not None:
+        dy = foot - box[1]
+    _set_outline(ttfont, ttfont.getBestCmap()[codepoint], new, (old[0] + old[2] - box[0] - box[2]) / 2, dy)
+    return f"semibold marks: U+{codepoint:04X} ink {ink(outline):.0f} -> {ink(new):.0f}"
+
+
+def _highest(recording):
+    return max(_contours(recording), key=lambda contour: _bounds(contour)[1])
+
+
+def _replace_contour(ttfont, name, old, new):
+    contours = [new if c == old else c for c in _contours(_recording(ttfont.getGlyphSet(), name))]
+
+    def draw(pen):
+        for contour in contours:
+            for op, points in contour:
+                getattr(pen, op)(*points)
+    _write(ttfont, name, draw)
+
+
+def patch_tildes(ttfont, font_key):
+    """Semibold italic: one tilde, that of the precomposed letters. Before stage 3, which copies U+0303."""
+    if font_key != "semibold_italic":
+        return []
+    tilde = _highest(_outline(ttfont, ord("ẽ")))
+    lines = [place(ttfont, 0x0303, tilde, foot=_bounds(_outline(ttfont, 0x0303))[1]),
+             place(ttfont, 0x0330, tilde, top=_bounds(_outline(ttfont, 0x0330))[3]),
+             place(ttfont, 0x0342, tilde, foot=_bounds(_outline(ttfont, 0x0342))[1])]   # as the designer's ᾶ ῆ ῶ (115)
+    old, new = _highest(_outline(ttfont, ord("Ũ"))), _highest(_outline(ttfont, ord("Ñ")))
+    a, b = _bounds(old), _bounds(new)
+    dx = round((a[0] + a[2] - b[0] - b[2]) / 2)
+    _replace_contour(ttfont, ttfont.getBestCmap()[ord("Ũ")], old, [(op, tuple((x + dx, y) for x, y in p)) for op, p in new])
+    return lines + [f"semibold marks: Ũ, tilde {a[3] - a[1]:.0f} high -> {b[3] - b[1]:.0f}, as Ñ"]
+
+
+def patch_twin_weights(ttfont, font_key):
+    """The second half of stage 3b. Returns a report."""
+    if font_key not in LIGHT:
+        return []
+    light = open_original(LIGHT[font_key])
+    ratio = {cp: ink(_outline(ttfont, twin)) / ink(_outline(light, twin)) for cp, twin in TWINS.items()}
+    lines = []
+    if font_key == "semibold":
+        lines.append(place(ttfont, 0x032C, _outline(ttfont, 0x030C), foot=-220))   # as semibold italic's
+        lines.append(place(ttfont, 0x032D, _outline(ttfont, 0x0302), top=-82))     # the top it had
+    else:
+        double_line = _outline(open_original("semibold"), 0x030E)
+        lines.append(place(ttfont, 0x030E, transformed(double_line, 1, SEMIBOLD_ITALIC_SLANT, 1)))
+    lines.append(place(ttfont, 0x0334, _outline(ttfont, 0x0303)))
+    lines.append(place(ttfont, 0x033A, transformed(_outline(ttfont, 0x032A), -1, 0, -1)))   # a half turn keeps the slant
+    for cp in TWINS:
+        lines.append(place(ttfont, cp, to_ink(_outline(ttfont, cp), ratio[cp] * ink(_outline(light, cp)))))
+
+    # The comma's weight is measured against U+0326 of the light style, whose drawing the letters have.
+    cmap, want = ttfont.getBestCmap(), COMMA_WEIGHT * ink(_outline(light, 0x0326))
+    for name in [cmap[ord(c)] for c in COMMA_LETTERS] + list(COMMA_SMALL_CAPS):
+        commas = [c for c in _contours(_recording(ttfont.getGlyphSet(), name)) if _bounds(c)[3] < 0]
+        if len(commas) != 1:
+            raise ValueError(f"{name}: {len(commas)} commas below")
+        _replace_contour(ttfont, name, commas[0], to_ink(commas[0], want))
+    turned = _highest(_outline(ttfont, ord("ģ")))
+    _replace_contour(ttfont, cmap[ord("ģ")], turned, to_ink(turned, COMMA_WEIGHT * ink(_highest(_outline(light, ord("ģ"))))))
+    return lines + [f"semibold marks: comma of {COMMA_LETTERS} {' '.join(COMMA_SMALL_CAPS)} ink -> {want:.0f}; turned comma of ģ"]

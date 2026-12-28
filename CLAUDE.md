@@ -84,7 +84,7 @@ Stages, in order (modules are `font_patching_*.py` unless named in full). Each o
 | 1 | `mergeclasses`, `glyphclasses`, `deleteanchors` | Merges semibold's `top_punkt` into class 0, fixes GDEF classes, deletes the bad anchors listed in `data/anchor_deletions.py` |
 | 2 | `drafts`, `redraw`, `dotoutlines`, `rings`, `dotless` | Adds approved drafts of missing letters (`data/draft_glyphs/`), dotless forms and U+034F; fixes outlines |
 | 2b | `widths` | Advance widths; before the anchor stages, since italic candidates use the width |
-| 3, 3b | `addmarks`, `semibold_marks` | Adds missing combining marks; redraws semibold commas and U+031A |
+| 3, 3b, 3c | `addmarks`, `semibold_marks`, `capaccents` | Adds missing combining marks; redraws semibold commas and U+031A, and makes semibold marks (tie bar, U+032C …) as heavy as their twins; heavier capital accents in the semibold styles |
 | 4 | `capmarks`, `markaxis` | `.cap` mark anchors from the precomposed capitals; the mark-axis rule |
 | 5 | `normalizeanchors` | Snaps designer anchor Y to the reference lines (capitals to 850) |
 | 6 | `heuristicanchors` | Metric candidate for each Latin/IPA base without an anchor; fills gaps only |

@@ -98,13 +98,32 @@ Since HarfBuzz composes y + U+0323 into ỵ (and ý + U+0323 into ỵ + acute), 
 
 Decision of 2026-12-26: U+0329 stays out of the dot lookup (`LINE_BELOW` off), so it keeps the main lookup's position. The gaps given above for 2026-11-20 are out of date: at the dot's position the line is now clear on the italic y family and on semibold p q þ ꝥ (40 or more, against 38–40 on o). It would be tight on ȴ (24–26) and ȶ (28–36) in all four styles, semibold ƴ (34) ȵ (34) ɕ (22), italic ɇ (34) ɞ (24) ʖ (25), and semibold italic ɇ (18) ȵ (29) ɕ (33), so it would need a separate class without those letters. The gain would be small: of the listed letters only ɻ ʐ (2 books each) and ɲ (1) occur with U+0329 in the LangSci books, and the line is clear on all three where it is, only lower.
 
-### The corner rule for U+031A (2026-12-23)
+### The corner rule for U+031A (2026-12-23; replaced 2026-12-27, next section)
 
 The designer's corner anchors (class 3, `right`) for the left angle above U+031A: regular 48 bases, italic f and w only, semibold italic 39 (26 of them regular's verbatim, on slanted letters), semibold none (U+031A was in `top_punkt`, merged into above in stage 1). Measured on the ink of regular's letters of A–Z a–z that have one (HarfBuzz, 2026-12-23): on lowercase letters the mark's foot is on the x-height (7 below it), the ascender letters b d h included; on capitals 72 below the top. The nearest ink distance between mark and letter: lowercase median 106, capitals 90, single letters 42 (d) to 216 (q). So the designer's lowercase convention is a fixed height and a distance, not a fixed offset from the bounding box: the horizontal offset from the letter's right edge ranges from −67 to +343.
 
 Decided (2026-12-23): regular's placement, by rule, for the lowercase stops only, in all four styles (`ANCHOR-HEURISTICS.md`, "Top-right corner"). Gentium Plus, the comparison asked for, has no anchor for U+031A: it is a spacing glyph (advance 701) drawn after the letter with its foot 25–64 above the x-height, so it stands 100–266 from most letters and collides with the hooks at the top (ɗ ɠ ʛ ƈ ʠ: 0–2). Test sheet: `tex/corner_test_sheet.pdf` (`run_corner_sheet.py`).
 
 With it: semibold gets a corner class (class 5, appended so the other indices do not move) with U+031A in it, its mark anchor set 24 right of its outline's left edge and 156 above its bottom, regular's relation; on other letters it is now unpositioned (it was at the above anchor after stage 1). Semibold italic's mark anchor, regular's (18, 580) on an outline drawn 223 left and 112 higher, so that the mark landed over the middle of the letter (median 328 left of the right edge), is curated to (−279, 692): the median shift that puts the designer's corner anchors where regular's put the mark, over the 32 letters of A–Z a–z with one in both styles (297 right, 112 down; single letters 180–382 right).
+
+### U+031A after the letter, like the release marks (2026-12-27)
+
+Decided by Elliott on `tex/corner_test_sheet.pdf`, in place of the corner rule. The mark is IPA "no audible release"; the chart lists it with dʰ dⁿ dˡ, which say how the stop ends and are written after the letter. So it goes in their place, not on the letter as the tacks do, which say how the sound is articulated.
+
+Evidence:
+- **TIPA:** `\textcorner` is a character of its own typed after the letter (`t\textcorner`), where the tacks are accents with an argument (`\textraising{e}`). In tipa10 its foot is 18 above the x-height and its top 21 below the ascender, on every letter. **Gentium Plus and Noto Serif** set U+031A after the letter with a width; **Brill, STIX Two and Junicode** centre it above, higher on ascenders.
+- **LangSci's books:** U+031A follows t 185, k 152, p 111, ɓ 7, b 3, c 1, g 1, and ː once; never a capital, a small capital or a nasal (the spacing ˺ is on m once, volume 415). Other marks on the letter are rare and nearly all below (ɓ̥̚ 6, t̪̚ 1; ring above with ˺ once). About 40% stand before `]`. Before ˈ: volume 563 [ˈtã.naɓ̚ˈnaχ], and across a space volume 228 [hit̪̚ ˈmɔːnlɛa].
+- **Space before `]` in the sources** is no convention: after U+031A 32 of 177, after ʰ 9 of 420, after ʷ 0 of 262, after other IPA letters about 0.4%. Presumably it is typed where the mark ran into the bracket.
+
+Tried and rejected:
+- **Centred above:** reads as a modification of the letter, and rises over the ascender of k and ɓ.
+- **On the upper right corner of the letter's ink:** good on d ɓ ɗ, but on k and b the highest ink is the ascender at the left, and on t the mark stands on the stem.
+- **ʰ's ink distance on the left:** the corner's ink is high, so its bar came back over the letter (75 units on t in regular). ʰ's side space is used instead.
+- **ʰ's right side space:** the mark was 46 from ˈ and 141 from t, so it seemed to belong to ˈ. **One width for all, set by ˈ:** too wide before `]` (143 in regular; ˡ 88, Gentium 81). Hence ˡ's distance to `]`, and more only before ˈ.
+
+The corner rule had put the mark 100 from ɓ and 30 from ˈ in regular; now 133 and 120 (Gentium Plus 128 and 122). Checked with HarfBuzz: at least 25 to every following glyph of stage 9c's list, with a mark above or below between also; U+031A is the only glyph changed, and no other base + mark combination of the Latin and IPA groups moved (16,510 per style). Semibold italic's curated mark anchor (−279, 692) is gone, since the stage sets the mark's anchor.
+
+Open thought, not evidence: the mark resembles the negation sign ¬ ("no" release), and is longer in Junicode (width to height 1.66) and Gentium Plus (1.38) than in Libertinus (1.02). No source for that origin was found.
 
 ### Above-right marks reconsidered (2026-12-24)
 

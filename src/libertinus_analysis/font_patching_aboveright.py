@@ -1,7 +1,7 @@
 # font_patching_aboveright.py
 """
 Above-right anchors (class 1), stage 7e of the patching pipeline (after the
-corner rule). Decided 2026-12-24.
+left angle above U+031A). Decided 2026-12-24.
 
 The class holds three marks that hardly share a base: the horn U+031B (O U,
 always precomposed in practice), the dot above right U+0358 (Taiwanese o͘) and

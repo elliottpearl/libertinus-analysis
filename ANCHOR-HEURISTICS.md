@@ -151,14 +151,15 @@ The dot above (U+0307), the vertical line above (U+030D) and the dot below (U+03
 - **Precomposed letters** of `data/precomposed_letters.py` (those without a mark on that side) whose base letter is listed inherit its dot anchor by `fit_base` (ḅ ḍ ḥ ķ above, ý ÿ ṕ … below).
 - The precomposed dots imply a Y 10–32 off the reference (regular above 659, below −128; the curated mark-zone moves of 2026-11-12, `ANCHOR-MODEL-HISTORY.md`), so a composed ḃ matches a composed ȧ in height, not the precomposed ḃ.
 
-### Top-right corner: the left angle above U+031A (stage 7d, 2026-12-23)
+### No audible release: the left angle above U+031A (stage 7d, 2026-12-27)
 
-U+031A (IPA unreleased stop) is the only mark of the top-right corner class (the designer's `right`; class 3, in semibold class 5, added by the patch). The lowercase stops (`STOPS` in `font_patching_corneranchors.py`: b c d g k p q t ɡ ɖ ɟ ɢ ʈ ʔ ʡ ɓ ɗ ɠ ʛ ʄ ƙ ƥ ƭ ƫ ƈ ʠ ȶ ȡ) get their corner anchor from the **corner rule**, in every style:
+U+031A (IPA "no audible release", p̚) is the only mark of the top-right corner class (the designer's `right`; class 3, in semibold class 5, added by the patch). It is placed like the release marks ʰ ⁿ ˡ: after the letter, never over it, with a width of its own. `BASES` in `font_patching_corneranchors.py`: the stops (`STOPS`: b c d g k p q t ɡ ɖ ɟ ɢ ʈ ʔ ʡ ɓ ɗ ɠ ʛ ʄ ƙ ƥ ƭ ƫ ƈ ʠ ȶ ȡ) and m n ŋ. In every style:
 
 - **Y:** the foot of the mark's ink on the x-height (the top of x's ink).
-- **X:** the mark as far left as it can go with its ink at least `MIN_DISTANCE` = 100 from the letter's ink, measured as the nearest distance between the two outlines. Where it would then come within 25 of a following `]`, the distance is reduced in steps of 5, to no less than `FLOOR_DISTANCE` = 45 (2026-12-24).
+- **X:** ʰ's left side space from the letter's advance, in the italics measured along the slant; farther right, in steps of 5, only where the letter's ink (a hook past the advance) would come within `MIN_INK` = 45.
+- **Width** (`mark_widths`, added to the letter by stage 9c): ˡ's ink distance to a following `]`. Before ˈ, ʰ's distance to it, but at least `MIN_AFTER` = 120. Before a glyph that would still come within 25 (T, V, y … in regular), as much more as it needs, in steps of 20.
 
-The base anchor is computed from the style's own mark anchor and outline, so it needs no slant term or K. The other letters keep the designer's corner anchors (italic has them on f and w only; semibold has none, so there U+031A is unpositioned on them).
+The mark's outline is moved to that place, so its anchor is (0, x-height) and a letter's is (advance + push, x-height); no slant term or K. On a letter without the anchor the mark stands at the same place, without the width. The designer's corner anchors on other letters are deleted.
 
 ### Above right: the comma U+0315 and the dot U+0358 (stage 7e, 2026-12-24)
 
@@ -183,7 +184,7 @@ Where no precomposed letter exists (ɔ̃́), or a CGJ keeps it apart, the first 
 
 ### Space before the next glyph (stage 9c, 2026-12-24)
 
-U+0315 and U+031A add no width. A chaining lookup in `mark` adds to the letter's advance what the pair needs to keep `MIN_CLEAR` = 25 between the mark and the next glyph (`font_patching_overhang.py`), nothing where it is clear.
+U+0315 and U+031A add no width of their own. A chaining lookup in `mark` (`font_patching_overhang.py`) adds to the letter's advance: for U+0315, what the pair needs to keep `MIN_CLEAR` = 25 between the mark and the next glyph, nothing where it is clear; for U+031A, always the mark's width ("No audible release", above).
 
 ## 4. Where candidates fail
 

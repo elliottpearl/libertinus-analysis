@@ -4,6 +4,14 @@ Closed sections and decided items moved out of `TODO.md` (first on 2026-12-26), 
 
 # Closed sections
 
+## Left angle above U+031A, "no audible release" (opened 2026-12-23, closed 2026-12-27)
+
+Approved on `tex/corner_test_sheet.pdf`: the mark goes after the letter, like the release marks ʰ ⁿ ˡ, with a width of its own (stages 7d and 9c). Evidence and what was rejected: `ANCHOR-MODEL-HISTORY.md`, "U+031A after the letter, like the release marks".
+
+- [x] **Which letters:** the stops and m n ŋ only. No use on a capital, small capital or vowel is known; there the mark stands at the same place without a width.
+- [x] **The designer's anchors on the other letters** are deleted, with their outliers (ʞ and Ⅎ near the origin, Ь Ė R.alt).
+- Not taken up: a longer bar, as in Junicode and Gentium Plus.
+
 ## An anchor for a second above mark on the precomposed letters with an ascender (opened 2026-12-24, closed 2026-12-27)
 
 Done in stage 9a and `ccmp` (`@accented_ascenders`), in every style; shown on the last page of `tex/capital_stacks_test_sheet.pdf`. Closed by Claude at Elliott's request to use judgement; the sheet has not been reviewed by Elliott.
@@ -172,7 +180,7 @@ Semibold italic designer anchors far from the candidate:
 - Regular f below 136: on the stem's midline, decided 2026-12-03.
 - Regular d below (235, −110), against the designer's 221; semibold e above (249, 645), against the candidate's 232. Both settled by the rounded letter rule (stage 7c, 2026-12-17).
 
-## Left angle above U+031A (class 3): the corner rule
+## Left angle above U+031A (class 3): the corner rule (replaced 2026-12-27)
 
 Done 2026-12-23: the corner rule (stage 7d, `font_patching_corneranchors.py`; `ANCHOR-HEURISTICS.md`, "Top-right corner") gives the lowercase stops a corner anchor in all four styles, with regular's placement (foot on the x-height, ink 100 from the letter's); semibold has a corner class (5); semibold italic's mark anchor is curated (−279, 692).
 - [x] `tex/above_right_test_sheet.pdf` (`run_above_right_sheet.py`): approved 2026-12-24 (U+0315 on the consonants, U+031A on the stops, the space before the next character, U+0358 on O o).

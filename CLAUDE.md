@@ -91,13 +91,13 @@ Stages, in order (modules are `font_patching_*.py` unless named in full). Each o
 | 7 | (`data/fontanchors_human/{style}.py`) | Human-curated anchors; overwrite or create |
 | 7b | `stemaxis` | X on the stem's axis (i ı j l m I T Y …) |
 | 7c | `roundedletters` | X of rounded letters (o b d p q c e …) and round capitals (peak rule: O C G Q, U below) |
-| 7d, 7e | `corneranchors`, `aboveright` | U+031A on the stops; U+0315 on consonants and U+0358 on O o |
+| 7d, 7e | `corneranchors`, `aboveright` | U+031A (no audible release) after the stops and m n ŋ, like ʰ; U+0315 on consonants and U+0358 on O o |
 | 8 | `derivedanchors` | Letters in `data/derived_letters.py` inherit their base letter's final anchor; never over a curated one |
 | 9 | `precomposed_anchors` | Letters in `data/precomposed_letters.py` inherit from their base; fills gaps only |
 | 9- | `accents` | The accents of precomposed letters (`data/precomposed_redraw.py`): `PLACE` sets the mark at the patched anchors (ḱ ĥ …), `SHIFT` moves the designer's accent sideways only, `LEVEL` sets its height by another letter's (Ů Ÿ Ẅ), `FOOT` at a given height (the hook of Ỏ, and of semibold italic's capitals; the dot above), `TOP` the same below (dot and diaeresis −70, macron −87), `NESTED_DOT` size and axis of the dot of Ṥ Ṧ ṥ ṧ; before 9a, 9c and 9e, which measure them. Checked again on the finished font before stage 12 |
 | 9a | `stacking` | Above anchor for a second mark on precomposed letters (č̓) |
 | 9b | `dotanchors` | Second mark-to-base lookup for dots (`data/dot_letters.py`), overriding the main one |
-| 9c | `overhang` | Widens a letter whose U+0315 or U+031A would run into the next glyph |
+| 9c | `overhang` | Widens a letter whose U+0315 would run into the next glyph, and every letter with U+031A by the mark's width |
 | 9d | `marktomark` | Mark-to-mark for uncomposed stacks (ɔ̃́); must stay the last attachment lookup in GPOS |
 | 9e, 9f | `kerning`, `smallcaps` | Latin kerning, then small-cap kerning (needs the font's GSUB) |
 | 9g | `smallcapaccents` | Anchors and glyphs for accented small capitals |

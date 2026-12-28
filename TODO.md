@@ -8,7 +8,6 @@ Every revision of this file updates both the section it concerns (the details) a
 
 Waiting for Elliott (a review or a decision):
 - **The rest of the precomposed letters:** redraw any? 224 of 366 are 20 or more units off (`tex/precomposed_redraw_sheet.pdf`) ("Decide whether to redraw other precomposed letters").
-- **U+031A:** review `tex/corner_test_sheet.pdf`; decide whether the corner rule covers more than the stops ("Left angle above").
 - **Letters with a hook, tail or stroke:** rule A, rule B or no change for the letters stage 8 moves; the proposal for ɚ ƈ (`tex/hooked_letters_test_sheet.pdf`) and the lower anchors for ʠ ɠ ʛ … (`tex/hook_clearance_test_sheet.pdf`) ("Revise the heuristic anchors of letters with a hook").
 - **Semibold j:** move the dot onto the stem, or put the above anchor over the dot ("Check the curated anchors"; "Dots, in letters and marks").
 - **Tone letters ˥–˩:** separate bars only, or joined contours too ("Add/reconcile Langscitinus changes").
@@ -42,13 +41,6 @@ Twelve are approved and in the patch (stage 9-, 2026-12-26; archive): ḱ ǩ ȟ 
   - **Only this style:** in regular, italic and semibold no letter is at +12.
   - Stage 2b (`font_patching_widths.py`) already gives these letters the plain letter's space at the right (2026-12-24); this is the left side, and belongs there, before the anchor stages. The designer's anchors on a moved glyph move with it, as stage 2b does for ṟ.
   - Fix all of them together: moving only some would make ȟ match h but not ḥ. The effect is small (0.12 pt at 10 pt).
-
-## Left angle above U+031A (class 3): review the corner rule
-
-The corner rule (stage 7d, 2026-12-23; `ANCHOR-HEURISTICS.md`, "Top-right corner") gives the lowercase stops a corner anchor in all four styles. What is approved is in the archive.
-- [ ] Review `tex/corner_test_sheet.pdf` (`run_corner_sheet.py`): the stops against the original fonts and Gentium Plus, and the other letters in regular, semibold and semibold italic.
-- [ ] The other letters: italic has corner anchors only on f and w, semibold none (U+031A is unpositioned there, as it is after any letter without an anchor). Decide whether the rule should cover more than the stops (capitals? every letter?), or whether unreleased stops are the only use worth supporting.
-- [ ] Regular's designer anchors on the other letters are kept, with their outliers: ʞ (−7, 0) and Ⅎ (−22, −85) near the origin; Ь (509, 418) at x-height on a capital-height letter; Ė (519, 732), E's, puts the mark through the dot; R.alt is 200 inside the letter.
 
 ## Revise the heuristic anchors of letters with a hook, tail or stroke (clear the mark zone, not the extreme point)
 

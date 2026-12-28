@@ -329,10 +329,11 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset(), mar
     snapshots.append(("rounded", _base_anchors(ttfont, lookup_index)))
 
     # ------------------------------------------------------------
-    # 7d. Corner rule: the lowercase stops get the corner anchor of
-    #     U+031A (left angle above) that puts the mark's foot on the
-    #     x-height, 100 units from the letter's ink; semibold gets a
-    #     corner class (font_patching_corneranchors.py)
+    # 7d. No audible release U+031A (left angle above): placed after
+    #     the letter like the release marks, on the stops and m n ŋ
+    #     only; its outline is moved, the designer's other anchors of
+    #     its class are deleted, and semibold gets the class
+    #     (font_patching_corneranchors.py)
     # ------------------------------------------------------------
     corner_set = set()
     for line in patch_corner_anchors(ttfont, font_key, lookup_index, touched=corner_set):
@@ -420,8 +421,8 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset(), mar
         "{\n" + ",\n".join(lines) + "\n}\n", encoding="utf-8")
 
     # ------------------------------------------------------------
-    # 9c. Space after a letter whose U+0315 or U+031A would run into
-    #     the next glyph (font_patching_overhang.py)
+    # 9c. Space after a letter whose U+0315 would run into the next
+    #     glyph, and U+031A's width (font_patching_overhang.py)
     # ------------------------------------------------------------
     for line in patch_overhang(ttfont, font_key, lookup_index):
         print(f"[{font_key}] {line}")

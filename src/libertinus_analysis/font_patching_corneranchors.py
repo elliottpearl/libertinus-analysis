@@ -1,49 +1,35 @@
 # font_patching_corneranchors.py
 """
-Corner rule for the left angle above U+031A (IPA unreleased stop, p̚), stage
-7d of the patching pipeline (after the rounded letter rule, before the derived
-letters). Decided 2026-12-23.
+The left angle above U+031A (IPA "no audible release", p̚), stage 7d of the
+patching pipeline (after the rounded letter rule, before the derived letters).
+Decided 2026-12-27; it replaces the corner rule of 2026-12-23, which fitted
+the mark to the letter's outline (ANCHOR-MODEL-HISTORY.md).
 
-U+031A is the only mark of the top-right corner class (the designer's
-"right"; class 3 in regular, italic and semibold italic). The designer gave it
-base anchors in regular (48 bases) and semibold italic (39, most of them
-regular's verbatim) but only f and w in italic, and semibold has no such class
-(the designer put U+031A in top_punkt, which stage 1 merges into above).
+The mark says how a stop ends, as the release marks ʰ ⁿ ˡ do, so it is placed
+as they are, and as Gentium Plus and TIPA place it: after the letter, never
+over it, with a width of its own.
 
-The rule gives each lowercase stop of STOPS a corner anchor that places the
-mark as regular's designer anchors do on the lowercase letters (A-z with a
-corner anchor, measured on their ink, 2026-12-23):
+    Height  the foot of the mark's ink on the x-height (the top of x's ink),
+            on every letter.
+    Left    ʰ's left side space from the letter's advance (in the italics
+            measured along the slant); farther only where a hook that passes
+            the advance would come within MIN_INK of the mark.
+    Right   the width of the mark: stage 9c (font_patching_overhang.py) adds
+            it to the letter's advance, from mark_widths() below.
 
-    Y  the foot of the mark's ink on the x-height (the top of x's ink): the
-       designer's lowercase anchors all put it there (7 below it), the
-       ascender letters b d h included.
-    X  the mark as far left as it can go while its ink stays MIN_DISTANCE
-       (100) from the letter's ink, as the nearest distance between the two
-       outlines (the designer's lowercase median is 106, capitals 90; the
-       single letters range from 42 on d to 216 on q).
+The outline is moved to that place, so that a mark on a letter without an
+anchor stands there too (in semibold and semibold italic it was printed over
+the letter), only without the width. The mark's anchor is then
+(0, x-height), and a letter's (advance, x-height), plus the push for a hook.
 
-So the mark's horizontal stroke may overhang a short letter (it is well above
-it), and the mark clears an ascender, a hook at the top (ɗ ɠ ƈ) or an arm (k).
-The distance is measured in the style's own coordinates, so the italics need
-no slant term, and the mark's own anchor does not matter: the base anchor is
-computed from it.
+Only BASES get the anchor: the stops, on which the mark is used, and m n ŋ.
+The designer's anchors on other letters (regular 48 bases, italic f w,
+semibold italic 39, at several heights) are deleted.
 
-Semibold has no corner class. This stage adds one, as the last class of the
-lookup (CORNER_CLASS: 5, so the other indices do not move), moves U+031A into
-it from the above class, and gives it the mark anchor of regular's relation
-to its outline (24 right of its left edge, 156 above its bottom). In semibold
-U+031A then attaches only to STOPS; on other letters it is drawn after the
-letter, unpositioned.
-
-Where the mark would run into a following "]" (2026-12-24), the distance is
-reduced in steps of 5, to no less than FLOOR_DISTANCE, until it clears the
-bracket by BRACKET_CLEAR (t d ʔ and the letters with a hook at the top; which
-ones differs by style). What still overhangs gets space from stage 9c
-(font_patching_overhang.py).
-
-The rule overrules the designer's anchors on the stops (regular b d g k p q
-t) and nothing else: the other designer anchors are left. Each anchor it sets
-or moves is reported.
+U+031A is the only mark of its class: the designer's "right", class 3. The
+designer's semibold has no such class (U+031A was in top_punkt, which stage 1
+merges into above), so this stage adds one as the last class of the lookup
+(CORNER_CLASS: 5, so the other indices do not move).
 """
 
 import math
@@ -53,22 +39,20 @@ from fontTools.ttLib.tables import otTables
 from .font_patching_inherit import (
     ensure_base_record_for_glyph,
     find_mark_to_base_subtables,
-    get_anchor_from_baserec,
     glyph_points,
     set_anchor_in_baserec,
 )
+from .font_patching_semibold_marks import _recording, _set_outline
 
 MARK = "uni031A"
-MIN_DISTANCE = 100  # units between the mark's ink and the letter's ink
-FLOOR_DISTANCE = 45  # the least it is reduced to where the mark meets a following "]"
-BRACKET_CLEAR = 25  # units between the mark's ink and that bracket's
+MIN_INK = 45      # units between the letter's ink and the mark's
+MIN_AFTER = 120   # units from the mark to a following ˈ (Gentium Plus: 122)
+
+ASPIRATION, LATERAL, STRESS, BRACKET = 0x02B0, 0x02E1, 0x02C8, 0x5D
 
 # The class of U+031A per style (semibold: added by this stage).
 CORNER_CLASS = {"regular": 3, "italic": 3, "semibold": 5, "semibold_italic": 3}
 NEW_CLASS = {"semibold"}
-# Semibold's mark anchor, from its outline as regular's is from its own:
-# regular's outline (-6, 424)-(170, 596), anchor (18, 580).
-MARK_OFFSET = (24, 156)
 
 # Lowercase stops (plosives) of the IPA and the Latin letters used for them.
 STOPS = [
@@ -102,49 +86,20 @@ STOPS = [
     0x0221,  # ȡ d with curl
 ]
 
-
-def _ink_points(glyphset, glyph_name):
-    return glyph_points(glyphset, glyph_name)
-
-
-def x_height(glyphset, cmap):
-    """The top of x's ink."""
-    return max(y for _, y in _ink_points(glyphset, cmap[0x78]))
+NASALS = [ord(c) for c in "mnŋ"]
+BASES = STOPS + NASALS
 
 
-def corner_offset(letter_pts, mark_pts, foot_shift, distance=MIN_DISTANCE):
-    """
-    The leftmost horizontal shift s of the mark (its points moved by
-    (s, foot_shift)) at which every mark point is at least distance from
-    every letter point, scanning in from the right: the largest
-    bx - mx + sqrt(D^2 - dy^2) over pairs closer than D in height.
-    """
-    d2 = distance * distance
-    best = -math.inf
-    letter = letter_pts[::2]
-    for mx, my in mark_pts[::2]:
-        my += foot_shift
-        for bx, by in letter:
-            dy = by - my
-            if -distance < dy < distance:
-                s = bx - mx + math.sqrt(d2 - dy * dy)
-                if s > best:
-                    best = s
-    return best
+def _moved(points, dx, dy=0):
+    return [(x + dx, y + dy) for x, y in points]
 
 
-def fit_corner(letter_pts, mark_pts, foot_shift, limit):
-    """(shift, distance): the corner rule, the distance reduced while the shift passes limit."""
-    for distance in range(MIN_DISTANCE, FLOOR_DISTANCE - 1, -5):
-        s = corner_offset(letter_pts, mark_pts, foot_shift, distance)
-        if s <= limit:
-            break
-    return s, distance
+def _ink(a, b):
+    return min(math.dist(p, q) for p in a for q in b)
 
 
-def _add_corner_class(ttfont, lookup_index, glyphset):
+def _add_corner_class(ttfont, lookup_index):
     """Semibold: append a class to the lookup and move U+031A into it."""
-    lines = []
     for sub in find_mark_to_base_subtables(ttfont, lookup_index):
         if MARK not in sub.MarkCoverage.glyphs:
             continue
@@ -153,32 +108,61 @@ def _add_corner_class(ttfont, lookup_index, glyphset):
         for rec in sub.BaseArray.BaseRecord:
             rec.BaseAnchor.append(None)
         rec = sub.MarkArray.MarkRecord[sub.MarkCoverage.glyphs.index(MARK)]
-        old = (rec.Class, rec.MarkAnchor.XCoordinate, rec.MarkAnchor.YCoordinate)
-        pts = _ink_points(glyphset, MARK)
-        xmin, ymin = min(x for x, _ in pts), min(y for _, y in pts)
-        anchor = otTables.Anchor()
-        anchor.Format = 1
-        anchor.XCoordinate = round(xmin) + MARK_OFFSET[0]
-        anchor.YCoordinate = round(ymin) + MARK_OFFSET[1]
+        line = f"corner: new class {new}; {MARK} moved into it from class {rec.Class}"
         rec.Class = new
-        rec.MarkAnchor = anchor
-        lines.append(f"corner: new class {new}; {MARK} moved from class {old[0]} ({old[1]}, {old[2]}) "
-                     f"to class {new} ({anchor.XCoordinate}, {anchor.YCoordinate})")
-        return new, lines
+        return new, line
     raise ValueError(f"{MARK} is not in the mark-to-base lookup {lookup_index}")
 
 
+def _place_outline(ttfont):
+    """Move the mark's outline to its place after a letter. Returns (x-height, report line)."""
+    glyphset, cmap = ttfont.getGlyphSet(), ttfont.getBestCmap()
+    slope = math.tan(math.radians(-ttfont["post"].italicAngle))
+    xh = max(y for _, y in glyph_points(glyphset, cmap[0x78]))
+    mark = glyph_points(glyphset, MARK)
+    dy = round(xh - min(y for _, y in mark))
+    side = min(x - slope * y for x, y in glyph_points(glyphset, cmap[ASPIRATION]))
+    dx = round(side - min(x - slope * (y + dy) for x, y in mark))
+    _set_outline(ttfont, MARK, _recording(glyphset, MARK), dx, dy)
+    return round(xh), f"corner: {MARK} outline moved by ({dx}, {dy}): side space {side:.0f}, foot on the x-height"
+
+
+def mark_widths(ttfont):
+    """
+    (width, width before ˈ) of the mark, from the origin of its outline as
+    placed by this stage. Before any glyph: ˡ's ink distance to a following ]
+    (ˡ, like the mark, ends in an upright stem). Before ˈ: ʰ's distance to it,
+    but at least MIN_AFTER, or the mark seems to belong to ˈ.
+    """
+    glyphset, cmap = ttfont.getGlyphSet(), ttfont.getBestCmap()
+
+    def ink_of(cp):
+        return glyph_points(glyphset, cmap[cp])
+
+    def gap(cp, following):
+        return _ink(ink_of(cp), _moved(ink_of(following), ttfont["hmtx"][cmap[cp]][0]))
+
+    mark = glyph_points(glyphset, MARK)
+
+    def fit(following, distance):
+        points = ink_of(following)
+        width = round(max(x for x, _ in mark) + 2 * distance)
+        while _ink(mark, _moved(points, width - 1)) >= distance:
+            width -= 1
+        return width
+
+    width = fit(BRACKET, gap(LATERAL, BRACKET))
+    return width, max(width, fit(STRESS, max(MIN_AFTER, gap(ASPIRATION, STRESS))))
+
+
 def patch_corner_anchors(ttfont, font_key, lookup_index, touched=None):
-    """Set the corner anchors of STOPS by the corner rule. Returns a report."""
-    glyphset = ttfont.getGlyphSet()
-    cmap = ttfont.getBestCmap()
-    cls = CORNER_CLASS[font_key]
-    lines = []
+    """Place the mark's outline, set its anchor and those of BASES, delete the others. Returns a report."""
+    cls, lines = CORNER_CLASS[font_key], []
     if font_key in NEW_CLASS:
-        new, add = _add_corner_class(ttfont, lookup_index, glyphset)
+        new, line = _add_corner_class(ttfont, lookup_index)
         if new != cls:
             raise ValueError(f"{font_key}: the corner class is {new}, CORNER_CLASS says {cls}")
-        lines += add
+        lines.append(line)
 
     subs = [s for s in find_mark_to_base_subtables(ttfont, lookup_index) if MARK in s.MarkCoverage.glyphs]
     if len(subs) != 1:
@@ -187,30 +171,33 @@ def patch_corner_anchors(ttfont, font_key, lookup_index, touched=None):
     rec = sub.MarkArray.MarkRecord[sub.MarkCoverage.glyphs.index(MARK)]
     if rec.Class != cls:
         raise ValueError(f"{font_key}: {MARK} is in class {rec.Class}, not {cls}")
-    ax, ay = rec.MarkAnchor.XCoordinate, rec.MarkAnchor.YCoordinate
 
-    mark_pts = _ink_points(glyphset, MARK)
-    mark_foot = min(y for _, y in mark_pts)
-    xh = x_height(glyphset, cmap)
-    foot_shift = xh - mark_foot
+    xh, line = _place_outline(ttfont)
+    lines.append(line)
+    rec.MarkAnchor = otTables.Anchor()
+    rec.MarkAnchor.Format, rec.MarkAnchor.XCoordinate, rec.MarkAnchor.YCoordinate = 1, 0, xh
 
-    # With the bracket at the origin, the mark must not be right of this shift: the
-    # rule itself, mirrored, with the bracket as the letter.
-    bracket = -corner_offset([(-x, y) for x, y in _ink_points(glyphset, cmap[0x5D])],
-                             [(-x, y) for x, y in mark_pts], foot_shift, BRACKET_CLEAR)
+    glyphset, cmap = ttfont.getGlyphSet(), ttfont.getBestCmap()
+    bases = {cp: cmap[cp] for cp in BASES if cp in cmap}
+    lines += [f"corner: {chr(cp)} U+{cp:04X} not in the font" for cp in BASES if cp not in cmap]
 
-    for cp in STOPS:
-        glyph = cmap.get(cp)
-        if glyph is None:
-            lines.append(f"corner: {chr(cp)} U+{cp:04X} not in the font")
-            continue
-        s, distance = fit_corner(_ink_points(glyphset, glyph), mark_pts, foot_shift,
-                                 ttfont["hmtx"][glyph][0] + bracket)
-        x, y = round(s + ax), round(foot_shift + ay)
+    deleted = []
+    for glyph, record in zip(sub.BaseCoverage.glyphs, sub.BaseArray.BaseRecord):
+        if record.BaseAnchor[cls] is not None and glyph not in bases.values():
+            deleted.append(glyph)
+        record.BaseAnchor[cls] = None
+    lines.append(f"corner: {len(deleted)} designer anchors deleted: {' '.join(deleted) or 'none'}")
+
+    mark, pushed = glyph_points(glyphset, MARK)[::2], []
+    for cp, glyph in bases.items():
+        advance, letter, push = ttfont["hmtx"][glyph][0], glyph_points(glyphset, glyph)[::2], 0
+        while _ink(letter, _moved(mark, advance + push)) < MIN_INK:
+            push += 5
+        if push:
+            pushed.append(f"{chr(cp)} {push}")
         baserec, _ = ensure_base_record_for_glyph(sub, glyph)
-        old = get_anchor_from_baserec(baserec, cls)
-        set_anchor_in_baserec(baserec, cls, x, y)
+        set_anchor_in_baserec(baserec, cls, advance + push, xh)
         if touched is not None:
             touched.add((glyph, cls))
-        lines.append(f"corner: {chr(cp)} {glyph} class {cls} {old or 'none'} -> ({x}, {y}), distance {distance}")
+    lines.append(f"corner: {len(bases)} anchors at (advance, {xh}); farther right for a hook: {', '.join(pushed) or 'none'}")
     return lines

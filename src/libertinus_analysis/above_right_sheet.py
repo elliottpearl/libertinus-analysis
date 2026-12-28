@@ -1,7 +1,7 @@
 """
 Test sheet for stages 7d, 7e and 9c (font_patching_corneranchors.py,
 font_patching_aboveright.py, font_patching_overhang.py): the comma above right
-U+0315 on the consonants, the left angle above U+031A on the stops, the dot
+U+0315 on the consonants, the left angle above U+031A on the stops and m n ŋ, the dot
 above right U+0358 on O o, and the space added before the next character;
 patched against original fonts and Gentium Plus, in the four styles.
 
@@ -11,7 +11,7 @@ Writes tex/above_right_test_sheet.tex (no fonts). Run after run_patch_font.py.
 from pathlib import Path
 
 from .font_patching_aboveright import CAPITALS, CONSONANTS, DOT_LETTERS, MIN_GAP
-from .font_patching_corneranchors import FLOOR_DISTANCE, MIN_DISTANCE, STOPS
+from .font_patching_corneranchors import BASES
 from .font_patching_overhang import MIN_CLEAR
 
 OUT = Path("tex/above_right_test_sheet.tex")
@@ -50,8 +50,8 @@ def write_above_right_sheet():
 \section*{{Comma above right U+0315, left angle above U+031A, dot above right U+0358}}
 
 In the patch (2026-12-24). \textbf{{U+0315}}: where it is drawn, moved right only where its ink would be less than {MIN_GAP} units from the letter's.
-\textbf{{U+031A}}: its foot on the x-height, {MIN_DISTANCE} units from the letter, down to {FLOOR_DISTANCE} where it would run into a following bracket.
-\textbf{{Both}}: space is added after the letter where the mark would be less than {MIN_CLEAR} units from the next character.
+\textbf{{U+031A}}: after the letter, like ʰ, with a width of its own (2026-12-27; see corner\_test\_sheet.pdf).
+\textbf{{Both}}: space is added where the mark would be less than {MIN_CLEAR} units from the next character.
 \textbf{{U+0358}}: at one place on O and o, with every tone mark. Gentium Plus always adds width for these marks.
 
 \subsection*{{U+0315 on the consonants}}
@@ -61,8 +61,8 @@ In the patch (2026-12-24). \textbf{{U+0315}}: where it is drawn, moved right onl
 \subsection*{{U+0315 before another character}}
 {block(follow("tlčTK", 0x0315))}
 \newpage
-\subsection*{{U+031A on the stops}}
-{block(row([chr(c) for c in STOPS], 0x031A))}
+\subsection*{{U+031A on the stops and m n ŋ}}
+{block(row([chr(c) for c in BASES], 0x031A))}
 \subsection*{{U+031A before another character}}
 {block(follow("ptkd", 0x031A))}
 \newpage

@@ -1,21 +1,28 @@
 # font_patching_overhang.py
 """
-Space after a letter whose right-hand mark overhangs the next glyph, stage 9c
-of the patching pipeline (after the dot lookup). Decided 2026-12-24.
+Space after a letter with a right-hand mark, stage 9c of the patching pipeline
+(after the dot lookup). Decided 2026-12-24; U+031A changed 2026-12-27.
 
 The comma above right U+0315 and the left angle above U+031A add no width, so
 they can run into a tall next glyph: t̚] l̕k. (Gentium Plus and Noto Serif
-always add width for them.) A chaining lookup in `mark` widens the letter by
-what the pair needs to keep MIN_CLEAR units between the mark and the next
-glyph, and by nothing before a glyph that clears it anyway (t̚a).
+always add width for them.) A chaining lookup in `mark` widens the letter. The
+advance is added to the letter, because shapers set a mark's own advance to
+zero.
 
-The mark's height is the same on every letter the patch gives an anchor, so
-the space needed splits into a part of the letter (how far the mark overhangs)
-and a part of the next glyph (how far left its ink comes at that height). The
-next glyphs are grouped by that part in steps of STEP, rounded up, one rule
-per group. The advance is added to the letter, because shapers set a mark's
-own advance to zero. A below mark between the letter and the mark (t̪̚) is
-allowed for by a second set of rules.
+U+0315 belongs to its letter: the letter is widened by what the pair needs to
+keep MIN_CLEAR units between the mark and the next glyph, and by nothing
+before a glyph that clears it anyway. The mark's height is the same on every
+letter the patch gives an anchor, so the space needed splits into a part of
+the letter (how far the mark overhangs) and a part of the next glyph (how far
+left its ink comes at that height). The next glyphs are grouped by that part
+in steps of STEP, rounded up, one rule per group.
+
+U+031A stands after its letter like ʰ (stage 7d), so the letter is always
+widened by the mark's width (mark_widths): more before ˈ, and more before a
+glyph that would still come within MIN_CLEAR (T in regular).
+
+A mark above or below between the letter and the mark (t̪̚ ɡ̊̚) is allowed for
+by further rules (U+0315: below only).
 """
 
 import math
@@ -26,7 +33,7 @@ from data.ipa.ipa_unicode import unicode_groups
 
 from .font_patching_aboveright import CLASS as COMMA_CLASS
 from .font_patching_aboveright import CAPITALS, COMMA, CONSONANTS, leftmost_shift
-from .font_patching_corneranchors import CORNER_CLASS, STOPS
+from .font_patching_corneranchors import BASES, CORNER_CLASS, STRESS, mark_widths
 from .font_patching_inherit import (
     find_mark_to_base_subtables,
     get_anchor_from_baserec,
@@ -37,7 +44,7 @@ from .font_patching_inherit import (
 MIN_CLEAR = 25   # units between the mark's ink and the next glyph's
 STEP = 20        # units: width of a group of next glyphs
 CORNER = 0x031A
-BELOW_CLASS = 2
+ABOVE_CLASS, BELOW_CLASS = 0, 2
 
 NEXT = (
     [ord(c) for c in "([{⟨〈‹«)]}/|\\!?'\"’”ʼˈˌːˑ⟩〉›»˥˦˧˨˩ʰʱʲʳʷˠˤˀˡⁿᵏᵖᵗ*+=0123456789"]
@@ -75,7 +82,7 @@ def _overhangs(ttfont, lookup_index, mark, cls, letters):
     return result, rises.pop()
 
 
-def _next_groups(ttfont, mark, rise):
+def _next_groups(ttfont, mark, rise, step=STEP):
     """{limit: [glyphs]}: with the next glyph at the origin, the mark must not be right of limit."""
     glyphset, cmap = ttfont.getGlyphSet(), ttfont.getBestCmap()
     mirrored = [(-x, y + rise) for x, y in glyph_points(glyphset, mark)[::2]]
@@ -87,7 +94,7 @@ def _next_groups(ttfont, mark, rise):
             continue
         shift = leftmost_shift([(-x, y) for x, y in pts], mirrored, MIN_CLEAR)
         if shift > -math.inf:
-            groups.setdefault(math.floor(-shift / STEP) * STEP, []).append(glyph)
+            groups.setdefault(math.floor(-shift / step) * step, []).append(glyph)
     return groups
 
 
@@ -127,25 +134,42 @@ def patch_overhang(ttfont, font_key, lookup_index):
     gpos, cmap = ttfont["GPOS"].table, ttfont.getBestCmap()
     lookups, lines, chains = gpos.LookupList.Lookup, [], []
     main = find_mark_to_base_subtables(ttfont, lookup_index)
-    below = [g for s in main for g, r in zip(s.MarkCoverage.glyphs, s.MarkArray.MarkRecord) if r.Class == BELOW_CLASS]
+    above, below = ([g for s in main for g, r in zip(s.MarkCoverage.glyphs, s.MarkArray.MarkRecord) if r.Class == c]
+                    for c in (ABOVE_CLASS, BELOW_CLASS))
 
-    for cp, cls, letters in ((COMMA, COMMA_CLASS, [ord(c) for c in CONSONANTS + CAPITALS]),
-                             (CORNER, CORNER_CLASS[font_key], STOPS)):
-        mark = cmap[cp]
-        overhang, rise = _overhangs(ttfont, lookup_index, mark, cls, letters)
-        rules, widest = 0, (0, "", "")
-        for limit, following in sorted(_next_groups(ttfont, mark, rise).items()):
-            values = {g: round(o - limit) for g, o in overhang.items() if o > limit}
-            if not values:
-                continue
-            lookups.append(_single_pos(ttfont, values))
-            target = len(lookups) - 1
-            for ahead in ([[mark], following], [below, [mark], following]):
-                chains.append(_chain(ttfont, values, ahead, target))
-            rules += 1
-            top = max(values, key=values.get)
-            widest = max(widest, (values[top], top, following[0]))
-        lines.append(f"overhang: {mark}: {rules} groups of next glyphs; most space {widest[0]} ({widest[1]} before {widest[2]})")
+    def add_rules(values, contexts):
+        lookups.append(_single_pos(ttfont, values))
+        chains.extend(_chain(ttfont, values, ahead, len(lookups) - 1) for ahead in contexts)
+
+    mark = cmap[COMMA]
+    overhang, rise = _overhangs(ttfont, lookup_index, mark, COMMA_CLASS, [ord(c) for c in CONSONANTS + CAPITALS])
+    rules, widest = 0, (0, "", "")
+    for limit, following in sorted(_next_groups(ttfont, mark, rise).items()):
+        values = {g: round(o - limit) for g, o in overhang.items() if o > limit}
+        if not values:
+            continue
+        add_rules(values, ([[mark], following], [below, [mark], following]))
+        rules += 1
+        top = max(values, key=values.get)
+        widest = max(widest, (values[top], top, following[0]))
+    lines.append(f"overhang: {mark}: {rules} groups of next glyphs; most space {widest[0]} ({widest[1]} before {widest[2]})")
+
+    # U+031A: its width after every letter. The first rule that matches wins, so the plain width comes last.
+    mark = cmap[CORNER]
+    push, rise = _overhangs(ttfont, lookup_index, mark, CORNER_CLASS[font_key], BASES)
+    width, before_stress = mark_widths(ttfont)
+    stress = cmap[STRESS]
+    more = {}   # the space, in steps of STEP over the width: the glyphs that need it
+    for limit, following in _next_groups(ttfont, mark, rise, step=1).items():
+        if -limit > width:
+            more.setdefault(width + math.ceil((-limit - width) / STEP) * STEP, []).extend(g for g in following if g != stress)
+    groups = [(before_stress, [stress])] + [(space, more[space]) for space in sorted(more) if more[space]]
+    for space, following in groups + [(width, None)]:
+        after = [following] if following else []
+        add_rules({g: round(space + p) for g, p in push.items()},
+                  [ahead + after for ahead in ([[mark]], [below, [mark]], [above, [mark]])])
+    lines.append(f"overhang: {mark}: width {width}, before the stress mark {before_stress}; more for: "
+                 + (", ".join(f"{' '.join(f)} ({s})" for s, f in groups[1:]) or "none"))
 
     lookups.append(_lookup(8, chains))
     index = len(lookups) - 1

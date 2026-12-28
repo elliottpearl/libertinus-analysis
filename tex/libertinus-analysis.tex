@@ -111,7 +111,8 @@
 % sample rows of the above-right marks section
 \newcommand{\commarights}{p\char"0315\hspace{0.45em} t\char"0315\hspace{0.45em} c\char"0315\hspace{0.45em} č\char"0315\hspace{0.45em} k\char"0315\hspace{0.45em} q\char"0315\hspace{0.45em} ƛ\char"0315\hspace{0.45em} l\char"0315\hspace{0.45em} ł\char"0315\hspace{0.45em} m\char"0315\hspace{0.45em} n\char"0315\hspace{0.45em} s\char"0315\hspace{0.45em} š\char"0315\hspace{0.45em} x\char"0315\hspace{0.45em} y\char"0315\hspace{0.45em} w\char"0315\hspace{0.45em} d\char"0315}
 \newcommand{\dotrights}{o\char"0358\hspace{0.45em} ó\char"0358\hspace{0.45em} ò\char"0358\hspace{0.45em} ô\char"0358\hspace{0.45em} ō\char"0358\hspace{0.45em} o\char"030D\char"0358\hspace{0.45em} O\char"0358\hspace{0.45em} Ó\char"0358\hspace{0.45em} Ō\char"0358}
-\newcommand{\corners}{p\char"031A\hspace{0.45em} t\char"031A\hspace{0.45em} k\char"031A\hspace{0.45em} b\char"031A\hspace{0.45em} d\char"031A\hspace{0.45em} ɡ\char"031A\hspace{0.45em} q\char"031A\hspace{0.45em} c\char"031A\hspace{0.45em} ʔ\char"031A\hspace{0.45em} ʈ\char"031A\hspace{0.45em} ɖ\char"031A\hspace{0.45em} ɢ\char"031A\hspace{0.45em} ɓ\char"031A\hspace{0.45em} ɗ\char"031A\hspace{0.45em} ɠ\char"031A}
+\newcommand{\corners}{p\char"031A\hspace{0.45em} t\char"031A\hspace{0.45em} k\char"031A\hspace{0.45em} b\char"031A\hspace{0.45em} d\char"031A\hspace{0.45em} ɡ\char"031A\hspace{0.45em} q\char"031A\hspace{0.45em} c\char"031A\hspace{0.45em} ʔ\char"031A\hspace{0.45em} ʈ\char"031A\hspace{0.45em} ɖ\char"031A\hspace{0.45em} ɢ\char"031A\hspace{0.45em} ɓ\char"031A\hspace{0.45em} ɗ\char"031A\hspace{0.45em} ɠ\char"031A\hspace{0.45em} m\char"031A\hspace{0.45em} n\char"031A\hspace{0.45em} ŋ\char"031A}
+\newcommand{\aspirates}{pʰ\hspace{0.45em} tʰ\hspace{0.45em} kʰ\hspace{0.45em} bʰ\hspace{0.45em} dʰ\hspace{0.45em} ɡʰ\hspace{0.45em} qʰ\hspace{0.45em} cʰ\hspace{0.45em} ʔʰ\hspace{0.45em} ʈʰ\hspace{0.45em} ɖʰ\hspace{0.45em} ɢʰ\hspace{0.45em} ɓʰ\hspace{0.45em} ɗʰ\hspace{0.45em} ɠʰ\hspace{0.45em} mʰ\hspace{0.45em} nʰ\hspace{0.45em} ŋʰ}
 \newcommand{\overhangs}{[at\char"031A]\quad (ad\char"031A)\quad ak\char"031Aka\quad at\char"031Alas\quad [aʔ\char"031A]\quad at\char"031Aa\quad l\char"0315la\quad (č\char"0315)}
 \newcommand{\cgj}{\char"034F }
 % no-break space, the base for a floating mark: \nbsp\char"030F
@@ -1593,7 +1594,7 @@ See \secref{sec:above-right}.
 
 \input{input/marks_corner.tex}
 
-The IPA unreleased stop (p̚). The patch gives the lowercase stops a corner anchor by rule and adds the class to semibold (\secref{sec:corner}).
+The IPA mark for no audible release (p̚). The patch places it after the stops and m n ŋ, like the release marks ʰ ⁿ ˡ, and adds the class to semibold (\secref{sec:corner}).
 
 \input{input/marks_attached_below.tex}
 
@@ -1805,20 +1806,32 @@ patched & {\LibertinusSerifPatch\Large \dotrights}\quad {\LibertinusSerifPatch\L
  & {\LibertinusSerifPatch\Large\bfseries \dotrights}\quad {\LibertinusSerifPatch\Large\bfseries\itshape \dotrights} \\
 \end{tabular}
 
-\subsection*{Top-right corner: the left angle above}\label{sec:corner}
+\subsection*{No audible release: the left angle above U+031A}\label{sec:corner}
 
-The left angle above U+031A marks an unreleased stop in the IPA: {\LibertinusSerifPatch [kæt\char"031A]}.
+U+031A is the IPA diacritic for \emph{no audible release}: in {\LibertinusSerifPatch [kæt\char"031A]} the closure of the final stop is made, but its release is not heard.
+Unicode names the character by its shape, \emph{combining left angle above}, and TIPA calls it a corner.
 It is the only mark of the top-right corner class (\texttt{right}: class 3, and class 5 in semibold, where the patch adds it).
-In the Language Science Press files it occurs 486 times, and wherever it follows a letter the letter is a stop: nearly always t, k or p.
 
-Fonts place it in two ways. Gentium Plus and Noto Serif put it after the letter, as a character with a width of its own; Brill, STIX Two and Junicode centre it above the letter.
-Libertinus puts it at the top right, but the designer gave it anchors on 48 letters in regular, on f and w only in italic, and on 39 in semibold italic, where it landed over the middle of the letter; semibold had no such class.
+\textbf{In use.} In the Language Science Press files it occurs 486 times, nearly always after t, k or p, and otherwise after ɓ, b, c and g.
+It stands in phonetic transcription, most often at the end of a syllable or word, so what follows is often a closing bracket, sometimes a stress mark: {\LibertinusSerifPatch [ˈtã.naɓ\char"031Aˈnaχ]}.
 
-The patch places it on the lowercase stops (b c d g k p q t ɡ ɖ ɟ ɢ ʈ ʔ ʡ ɓ ɗ ɠ ʛ ʄ ƙ ƥ ƭ ƫ ƈ ʠ ȶ ȡ) as regular's designer anchors do, in all four styles:
-the foot of the mark is on the x-height, and its ink is 100 units from the letter's.
-Where it would then run into a following bracket, it is closer to the letter, down to 45 units.
-On other letters the designer's anchors are kept; in semibold the mark is not positioned there.
-In the semibold styles the designer's mark was wider than in the light styles and no bolder; the patch redraws it from the light style, with bolder strokes.
+\textbf{Placement.} The IPA chart lists it with the other releases, aspirated tʰ, nasal tⁿ and lateral tˡ.
+All of them say how the stop ends, not how it is articulated, and are written after the letter; this one says that there is no release to hear.
+The patch therefore places it like ʰ: beside the letter, never over it, and with a width of its own.
+Unicode encodes it as a combining mark, but Gentium Plus and Noto Serif also set it after the letter, and in TIPA it is a character of its own.
+Brill, STIX Two and Junicode centre it above the letter, where it reads as a modification of the letter itself and rises above the ascender of k.
+
+\begin{itemize}
+\item \textbf{Height:} the foot of the mark is on the x-height, on every letter.
+\item \textbf{Before it:} the side space of ʰ. Only a hook at the top right (ɗ ɠ ʛ) moves the mark farther right.
+\item \textbf{After it:} the distance that ˡ, which also ends in an upright stem, keeps from a closing bracket. Before the stress mark ˈ there is more, 120 units or ʰ's distance if that is greater; otherwise the mark would seem to belong to the next syllable.
+\item \textbf{Letters:} the stops (b c d g k p q t ɡ ɖ ɟ ɢ ʈ ʔ ʡ ɓ ɗ ɠ ʛ ʄ ƙ ƥ ƭ ƫ ƈ ʠ ȶ ȡ) and the nasals m n ŋ, which can also be unreleased.
+No use on a capital, a small capital or a vowel is known. On such a letter the mark stands at the same place, but adds no width.
+\end{itemize}
+
+\textbf{The original fonts.} The designer placed the mark at the top right of 48 letters in regular, at several heights, but only of f and w in italic; in semibold and semibold italic it landed over the letter.
+The patch deletes these anchors.
+In the semibold styles the mark was also wider than in the light styles and no bolder; the patch redraws it from the light style, with bolder strokes.
 
 \smallskip
 \begin{tabular}{@{}>{\footnotesize}l l@{}}
@@ -1827,13 +1840,18 @@ patched & {\LibertinusSerifPatch\Large \corners} \\
  & {\LibertinusSerifPatch\Large\itshape \corners} \\
  & {\LibertinusSerifPatch\Large\bfseries \corners} \\
  & {\LibertinusSerifPatch\Large\bfseries\itshape \corners} \\
+patched, with ʰ & {\LibertinusSerifPatch\Large \aspirates} \\
 Gentium Plus & {\Gentium\large \corners} \\
 \end{tabular}
 
+\smallskip
+Test sheet, with words from the books: \texttt{tex/corner\_test\_sheet.pdf}.
+
 \subsubsection*{Space before the next character}
 
-U+031A and U+0315 add no width, so they can run into a tall character that follows, and an unreleased stop is often the last sound before a bracket.
-The patch adds space after the letter where the mark would be less than 25 units from the next character, and none where it is clear.
+As combining marks, U+031A and U+0315 add no width, so in the original fonts they can run into a character that follows.
+The patch widens the letter instead. With U+031A it always adds the mark's width, as described above.
+U+0315 belongs to its letter, so there it adds space only where the mark would be less than 25 units from the next character.
 
 \smallskip
 \begin{tabular}{@{}>{\footnotesize}l l@{}}

@@ -27,6 +27,8 @@ the anchor stages, because the italic anchor candidates use the advance width.
    regular, italic and semibold have none. The whole glyph moves, with its anchors and its dotless
    form, and the width changes by as much, so the space at the right stays. ǽ Ǣ Ǽ Ǯ Ǿ ẛ also get
    the plain letter's width, as in the other styles. ư, another drawing than u, is left.
+9. Semibold ƌ (2026-12-28): 15 units at the left and -1 at the right, against d's 37 and 17, so it stood too
+   near its neighbours; regular's ƌ and d agree. It gets d's (TOPBAR_D).
 """
 
 import unicodedata as ud
@@ -44,6 +46,7 @@ W_WIDTHS = {
     "semibold_italic": {"W": (957, 938), "W.alt": (1050, 1039)},
 }
 J_WIDTH = (349, 321)  # semibold italic
+TOPBAR_D = (494, 534, 22)  # semibold ƌ: width in the source, new width, shift
 MOVE = {"semibold_italic": ("uni1E5F", "r", -50), "italic": ("uni1E4F", "o", 40)}
 # Italic: {glyph: (base letter, width in the source, shift of the accent contours)}. Caron:
 # centred where the designer's circumflex is on G and I; on K, half of what the letter loses.
@@ -225,6 +228,13 @@ def patch_widths(ttfont, style, lookup_index):
     if style not in W_WIDTHS:
         return lines
     metrics = ttfont["hmtx"].metrics
+    if style == "semibold":
+        old, new, shift = TOPBAR_D
+        if metrics["uni018C"][0] != old:
+            raise ValueError(f"uni018C: width {metrics['uni018C'][0]}, expected {old}")
+        _set(ttfont, "uni018C", new, shift)
+        _shift_anchors(ttfont, "uni018C", shift, lookup_index)
+        lines.append(f"uni018C: d's side bearings, moved {shift}, width {old} -> {new}")
     if style == "semibold_italic":
         width, x, y = J_CIRCUMFLEX
         if metrics["Jcircumflex"][0] != width:

@@ -4,12 +4,12 @@ Closed sections and decided items moved out of `TODO.md` (first on 2026-12-26), 
 
 # Closed sections
 
-## Two marks below, side bearings, errors of the SFDs (in the patch 2026-12-28; review open in `TODO.md`)
+## Two marks below, side bearings, errors of the SFDs (in the patch 2026-12-28; review closed 2026-12-29)
 
-- [x] **Two marks below a letter** (d̪̥ ḏ̣ ç̣ ǫ̱): stages 9a and 9d (`ANCHOR-MODEL-HISTORY.md`, "Two marks below"; `tex/below_stacks_test_sheet.pdf`). Of the 52 combinations in the books, 48 overlapped or lacked an anchor in regular. Left: a doubled ogonek (į̨ ǫ̨ ę̨, typing errors), and the low line under ǫ in regular and italic (ǫ̲, once), which has a fixed height and crosses the ogonek; `COMBO-COUNTS.md` still calls the doubled low lines unanchored, but they stack by mark-to-mark.
-- [x] **Side bearings of semibold italic's accented letters:** stage 2b, 137 letters, including those at other offsets (+5, +7, +10, +14, +20, +24, +28, −6, −12), since every one is at the plain letter's place in the other styles (`tex/source_fixes_test_sheet.pdf`). ǽ Ǣ Ǽ Ǯ Ǿ ẛ also have the plain letter's width now. Left: ư, another drawing than u; offsets of 1 or 2.
-- [x] **Specks** in ℵ, ₨, β, Ⅽ, `f_t`, `uniE3ED` and also `uniE3EB` (regular), removed in stage 2.
-- [x] **ƌ, semibold styles:** the jogs of the counter and the square foot (stage 2).
+- [x] **Two marks below a letter** (d̪̥ ḏ̣ ç̣ ǫ̱): stages 9a and 9d (`ANCHOR-MODEL-HISTORY.md`, "Two marks below"; `tex/below_stacks_test_sheet.pdf`). Of the 52 combinations in the books, 48 overlapped or lacked an anchor in regular. Left: a doubled ogonek (į̨ ǫ̨ ę̨, typing errors), and the low line under ǫ in regular and italic (ǫ̲, once), which has a fixed height and crosses the ogonek; `COMBO-COUNTS.md` still calls the doubled low lines unanchored, but they stack by mark-to-mark. The gap (`BELOW_CLEARANCE` 100: 38 to 77 units, x below 17 to 21) is approved.
+- [x] **Side bearings of semibold italic's accented letters:** stage 2b, 137 letters, including those at other offsets (+5, +7, +10, +14, +20, +24, +28, −6, −12), since every one is at the plain letter's place in the other styles (`tex/source_fixes_test_sheet.pdf`). ǽ Ǣ Ǽ Ǯ Ǿ ẛ also have the plain letter's width now. Left: ư, another drawing than u; offsets of 1 or 2. Approved 2026-12-28.
+- [x] **Specks** in ℵ, ₨, β, Ⅽ, `f_t`, `uniE3ED` and also `uniE3EB` (regular), removed in stage 2. Approved 2026-12-28.
+- [x] **ƌ, semibold styles:** the jogs of the counter and the square foot (stage 2). Decided 2026-12-28 on `tex/source_fixes_test_sheet.pdf`: semibold italic keeps the serif foot, as light italic's ƌ has one, and does not get d's exit stroke (kept as an opportunity in `TODO.md`, "italic letters with roman feet"). Semibold ƌ has d's side bearings, 37 and 17, instead of 15 and −1 (stage 2b).
 - [x] **`dotaccent.cap`,** regular and semibold: advance 291 → 0. Shaping is the same.
 - [x] **∦ (semibold italic) and ṇ (regular) were no errors:** the second slash and the second dot are in FontForge's background layer, which is not built. The released glyphs have one slash and one dot.
 

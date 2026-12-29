@@ -40,8 +40,10 @@ def above_marks(ttfont, lookup_index):
 
 
 # Not marks below a Latin letter that others can hang from: the Hebrew meteg, the iota subscript
-# (it sorts after the marks above) and the double arrow, drawn over two letters.
-NOT_STACKED = {0x05BD, 0x0345, 0x0362}
+# (it sorts after the marks above) and the double arrow, drawn over two letters. The low line U+0332 is an
+# underline: its forms as wide as the letter (uni0332.500, chosen by the font's GSUB) stand at one height, so
+# that they join under a word, and have no anchor. A doubled one stays one line, as in the released fonts.
+NOT_STACKED = {0x05BD, 0x0332, 0x0345, 0x0362}
 
 
 def below_marks(ttfont, lookup_index):
@@ -49,16 +51,8 @@ def below_marks(ttfont, lookup_index):
     cmap = ttfont.getBestCmap()
     left_out = {cmap.get(cp) for cp in NOT_STACKED}
     sub = next(s for s in find_mark_to_base_subtables(ttfont, lookup_index) if cmap[0x0323] in s.MarkCoverage.glyphs)
-    anchors = {g: (r.MarkAnchor.XCoordinate, r.MarkAnchor.YCoordinate)
-               for g, r in zip(sub.MarkCoverage.glyphs, sub.MarkArray.MarkRecord) if r.Class == BELOW and g not in left_out}
-    # The low lines as wide as their letter (uni0332.450, chosen by the font's GSUB) have no anchor: at their middle, as high as U+0332's.
-    glyphs = ttfont.getGlyphSet()
-    for g in ttfont.getGlyphOrder():
-        if g.startswith("uni0332.") and g not in anchors:
-            pen = BoundsPen(glyphs)
-            glyphs[g].draw(pen)
-            anchors[g] = (round((pen.bounds[0] + pen.bounds[2]) / 2), anchors["uni0332"][1])
-    return anchors
+    return {g: (r.MarkAnchor.XCoordinate, r.MarkAnchor.YCoordinate)
+            for g, r in zip(sub.MarkCoverage.glyphs, sub.MarkArray.MarkRecord) if r.Class == BELOW and g not in left_out}
 
 
 def first_mark_anchors_below(ttfont, style, lookup_index, clearance=BELOW_CLEARANCE):

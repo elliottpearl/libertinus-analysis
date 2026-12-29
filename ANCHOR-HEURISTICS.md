@@ -183,13 +183,14 @@ The shaper composes a letter and its first mark (c + caron → č), so the secon
 Every Latin letter with exactly one mark below, a cedilla or an ogonek (not ģ), whatever is above it (ḏ̣ ç̣ ǫ̱), gets a below anchor (`set_stacking_below`), over the designer's:
 
 - **Y** = the glyph's lowest point − 100, so a mark goes under the cedilla or ogonek.
-- **X** = the axis of the mark drawn on the letter, found as for the marks above; under a cedilla or ogonek, or a mark that is another drawing, the plain letter's below anchor (moved by `fit_base`). Carried down along the slant.
+- **X**, under a cedilla or ogonek: the final below anchor of the plain letter is reused, whichever stage set it. It is not a middle computed from the glyph, and the hook's own position is not read. X = X_plain + (Y − Y_plain) tan θ, plus the shift of the plain letter inside the glyph (`fit_base`, nearly always 0). Regular: o (253, −110), ǫ (U+01EB) (253, −300). Italic: o (201, −110), ǫ (164, −285).
+- **X**, under any other mark (dot, macron, ring …): the axis of the mark drawn on the letter, found as for the marks above, carried down along the slant. If the drawn mark is not the style's own mark, the plain letter's anchor as above.
 
 ### A second above mark on a first mark (stage 9d, 2026-12-24)
 
 Where no precomposed letter exists (ɔ̃́), or a CGJ keeps it apart, the first mark stays a glyph and the second attaches to it by mark-to-mark (`font_patching_marktomark.py`), by the rule of stage 9a: **Y** = the first mark's top + 170 (+ 190 if either mark is a `.cap` form); **X** = the first mark's mark-to-base anchor X + (Y − its Y) tan θ. The second mark attaches by its mark-to-base anchor. Every mark of the above class but the `.sups` forms.
 
-Two marks below (d̪̥, 2026-12-28) follow the same rule downward, in a second subtable: **Y** = the first mark's lowest point − 100, **X** on its axis. Not the meteg, the iota subscript or the double arrow U+0362.
+Two marks below (d̪̥, 2026-12-28) follow the same rule downward, in a second subtable: **Y** = the first mark's lowest point − 100, **X** on its axis. Not the meteg, the iota subscript, the double arrow U+0362 or the low line U+0332 (an underline at one height).
 
 ### Space before the next glyph (stage 9c, 2026-12-24)
 

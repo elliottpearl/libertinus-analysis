@@ -7,8 +7,7 @@ Every revision of this file updates both the section it concerns (the details) a
 ## At a glance
 
 Waiting for Elliott (a review or a decision):
-- **Review what went into the patch on 2026-12-28:** two marks below, the left side of semibold italic's accented letters, semibold ƌ and the specks ("Review the patch of 2026-12-28").
-- **SFDs with references for copied outlines:** how to keep revised SFDs beside the release's ("Copies that could be references").
+- **References in the SFDs for copied letters:** which to use: exact copies (recommended: all), near copies, letters drawn differently in some styles, and semibold italic's widths ("Copies that could be references").
 - **The rest of the precomposed letters:** redraw any? 225 of 366 are 20 or more units off (`tex/precomposed_redraw_sheet.pdf`) ("Decide whether to redraw other precomposed letters").
 - **Semibold j:** move the dot onto the stem, or put the above anchor over the dot ("Check the curated anchors"; "Dots, in letters and marks").
 - **Tone letters ˥–˩:** separate bars only, or joined contours too ("Add/reconcile Langscitinus changes").
@@ -23,14 +22,7 @@ Ready to work on:
 - **Shear of the italic marks:** the asymmetric marks and `dotaccent.cap` ("Check the consistency of the shear").
 - **Ogonek, hooks and overlays:** two shared anchor classes, with anchors missing for a dozen or so attested bases each; rare, low priority ("Attach the hooks and solidus overlays").
 
-Long term: tight second marks on lowercase; component references in the SFD sources; what is left of the errors in the SFD sources; missing glyphs, phase 2.
-
-## Review the patch of 2026-12-28 (opened 2026-12-28)
-
-- [ ] **Two marks below** (`tex/below_stacks_test_sheet.pdf`): is the gap right (38 to 75 units)? One number, `BELOW_CLEARANCE` in `font_patching_stacking.py`; 110 would give the gap between letter and mark.
-- [ ] **Left side of semibold italic's accented letters** (`tex/source_fixes_test_sheet.pdf`, page 1): 137 letters.
-- [ ] **ƌ in the semibold styles** (the same sheet, page 2): the new foot; should semibold italic ƌ get d's exit stroke instead? And its spacing, not changed: semibold ƌ has 15 units at the left and −1 at the right, against d's 37 and 17 (regular 44 and 4, d 39 and 4), so it stands too near its neighbours.
-- [ ] **Specks removed** (page 3).
+Long term: tight second marks on lowercase; component references in the SFD sources; what is left of the errors in the SFD sources; missing glyphs, phase 2; italic letters with roman feet (ƌ ʉ ƙ ɲ …), an opportunity to redraw them with cursive strokes.
 
 ## Decide whether to redraw other precomposed letters
 
@@ -163,8 +155,24 @@ Elliott is open to revising the SFDs for this (2026-12-28), above all where the 
   | semibold italic | 298 | 171 | 28 |
 
 - **Where to start:** semibold italic, where about 110 more letters than in the other styles have an accent (or the letter: ñ ń ṅ ṫ …) drawn into the glyph. In all styles the double accents (Vietnamese, ḗ ṓ ǘ …) and ĩ ī ĭ ȋ. Those without any reference are mostly letters joined to a cedilla, ogonek or horn, which must stay outlines.
-- **Not counted yet:** which of the drawn accents are exact copies of a mark (no change in appearance) and which differ a little; the derived letters.
-- [ ] **To decide first:** where revised SFDs live. `fonts/*.sfd` are release 7.051, and `run_check_sfd_build.py` compares them with the released OTFs. Suggested: revised copies in a folder of their own, accepted only if the built font has the same outlines and widths as before, and later offered upstream.
+- **Not counted yet:** which of the drawn accents are exact copies of a mark (no change in appearance) and which differ a little.
+- **Where it would go in the pipeline.** Now the patch builds the font from the unmodified SFD in memory and edits the compiled font, in which references are already resolved to outlines. A reference helps only edits made before the build, so it needs a new step: a reviewed list of references (glyph, base, offset, width), applied to a temporary copy of the SFD before `build.py` reads it. The release's SFDs stay as they are; where a `*-patch.sfd` is saved does not matter much (Elliott, 2026-12-29). What matters is which references to use.
+
+**Letters of two scripts, or two letters of one form** (survey of 2026-12-29: Latin, Greek, Cyrillic and IPA lookalikes, and every pair of glyphs of nearly the same size, by the greatest distance between outlines, in units). Most are references already: in regular, Α А Β В С Η Н Ι І Κ Μ М Ν Ο О Ρ Р Τ Т Χ Х Υ Ү Ζ, а с е і ј о р ѕ х у. The rest:
+
+- [ ] **1. Exact copies, no visible change: use a reference for all (recommended).**
+  - regular: Ε from E, Ѕ from S, Ӕ from Æ, and the w in ŵ ẁ ẃ ẅ ẇ ẉ ẘ
+  - italic: Α from A, Μ from M, п from n, and the letter in Ė Ḑ
+  - semibold: the r in ɍ
+  - semibold italic: Α from A, Ν from N (keep its width for now, see 4), Ɩ from l, ℎ from h, ǁ from ǀ, and the letter in ñ ń ņ ň ŉ ǹ ṅ ṇ ṉ ṋ ǌ, ť ț ṫ ṭ ṯ ṱ ẗ, ḿ ṁ
+- [ ] **2. Nearly the same, probably drift: decide which drawing wins.** ϴ and Ɵ (7 to 8, every style); Ң and Ⱨ (8 regular, 6 italic); ε and ɛ (1 semibold, 3 semibold italic; a reference in regular, 14 apart in italic); ι and ɩ in semibold italic (12; references in the light styles); ə and ǝ in italic (14; references elsewhere).
+- [ ] **3. A reference in some styles, another drawing in others: these would change visibly, so decide by eye on a sheet.**
+  - semibold italic і ј р х (56 to 72 from i j p x) and semibold і ј р (22 to 23); all are references in the light styles
+  - Ү (43 to 56 from Y) in all but regular; Ӏ in italic (70) and semibold italic (46); italic Г (24 from Γ)
+  - Ð Đ Ɖ, the same form: Đ is a reference only in semibold, Ɖ only in regular
+- [ ] **4. Semibold italic: references with another width.** 32 of 47 Greek, Cyrillic and Latin letters that are a single reference have another advance width than the letter they reference: Μ М 905 against M 837, Ρ Р 637 against P 522, Ζ 715 against Z 598, Χ 769 against X 679, Ѕ 504 against S 454, Ν (an outline) 809 against N 742. The light styles have none but Σ ϳ. So a reference does not carry the spacing. Probably old widths, as the accented Latin letters had (stage 2b); the offset of each reference is not checked yet.
+- **Leave as they are:** К к Λ Л Φ Ф ν υ σ Ϲ α ɑ γ ɣ ɸ φ β ß are different drawings in every style; ʜ ʙ in italic are small capitals, where н в are not the same letterform.
+- **Not letters, not reviewed:** superscript and subscript figures, marks with a spacing twin, and in italic the breathings and iota subscripts drawn into about 160 Greek letters (copies within 6 units).
 
 ### Dots, in letters and marks
 
@@ -211,6 +219,20 @@ In the sources only (the build drops them, so the fonts do not show them; worth 
 To check (not known to be errors):
 - [ ] Alignment zones (BlueValues, used for hinting): italic's baseline zone ends at 1 in BlueValues but at 0 in FamilyBlues; semibold italic has a zone one unit tall (580–581), and its baseline zone is the only one that starts at −20 (−12 in the others).
 - [ ] The SFDs' version fields are old (5.3.0, 5.1.6, 5.1.2), though the fonts are released as 7.051.
+
+## Long term: italic letters with roman feet, which could be cursive (opened 2026-12-28)
+
+An opportunity, not an error. In the italics the plain letters d h k l m n u end their stems in a cursive exit stroke or a plain rounded foot, but some letters built on them stand on the serif feet of the upright letter, slanted. They could be redrawn with the plain letter's strokes. Elliott declined this for ƌ on 2026-12-28 (it keeps its serif foot in both italics) and wants it kept in view together with the other examples.
+
+Found by eye on the patched fonts, 2026-12-28; not a full audit, and Elliott has not reviewed the list:
+- **Both italics:** ƌ (d), ʉ (u), ƙ ⱪ (k), ⱨ (h), ɲ (n, right foot), ɱ (m), ɮ (l).
+- **Semibold italic only**, where light italic already has the cursive form: ɗ (d), ɦ ɧ ƕ (h), ƞ ȵ (n, left foot), ƚ ɫ ɬ (l). These are the strongest cases, since the light style shows the design to follow.
+- **Less clear:** ɯ ɰ (m turned, so its feet are m's tops), and ɑ, whose straight foot in light italic helps to tell it from a.
+
+If taken up:
+- [ ] Check the list, and look at the same letters in the comparison fonts' italics and in upstream's `Design-Guidelines.md`.
+- [ ] Decide by group (the same foot on every letter of a stem), and ƌ in both italics or neither.
+- [ ] Afterwards review the anchors: the below anchors of ƚ ɫ ɬ go under the middle of the foot, and the fits of stage 8 change with the outlines.
 
 ## Missing glyphs, phase 2: coverage as broad as Langscitinus, toward Gentium Plus
 

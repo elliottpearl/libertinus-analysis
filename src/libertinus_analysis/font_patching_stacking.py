@@ -35,6 +35,17 @@ Where Unicode has the letter with both marks (ǖ ȭ ṓ), the shaper uses that
 glyph, and ccmp splits most of them again (ccmp_split_capitals, ccmp_split_lowercase),
 so that they stack by this rule; in the others (ǘ ǜ ǚ ḯ ǻ ṥ ṧ, Vietnamese) the
 designer's spacing stands.
+
+Below (2026-12-28; below_letters, set_stacking_below): letters with one mark below,
+or a cedilla or ogonek, get a below anchor for a second mark below (ḏ̣ ǫ̱ ç̣).
+
+    Y  BELOW_CLEARANCE under the glyph's lowest point, so under the ogonek or
+       cedilla too, as in Gentium Plus, Noto Serif and Brill.
+    X  the axis of the mark drawn on the letter, found as above; under a cedilla
+       or ogonek, or a mark that is another drawing, the plain letter's below
+       anchor. Carried down along the slant.
+
+ģ, whose comma stands above, is left to stage 9.
 """
 
 import math
@@ -50,6 +61,7 @@ from .font_patching_inherit import (
 
 CLEARANCE = 170
 CAPITAL_CLEARANCE = 190
+BELOW_CLEARANCE = 100  # 110 would repeat the distance to a letter; two marks stand a little closer, as above
 ABOVE, BELOW = 0, 2
 MIN_FIT = 0.8
 # Largest difference (width + height) between a drawn accent and the style's mark.
@@ -91,6 +103,16 @@ def capital_letters(cmap):
     return [(l, b) for l, b in precomposed_with_one_above(cmap) if l.isupper() and l not in APOSTROPHE_CARONS]
 
 
+def below_letters(cmap):
+    """[(letter, its base letter)]: Latin letters with exactly one mark below, cedilla or ogonek, whatever is above; not ģ."""
+    result = []
+    for cp in [*range(0xC0, 0x250), *range(0x1E00, 0x1F00)]:
+        parts = unicodedata.normalize("NFD", chr(cp))
+        if cp in cmap and chr(cp) != "ģ" and sum(unicodedata.combining(m) in (202, 220) for m in parts[1:]) == 1:
+            result.append((chr(cp), DOTLESS.get(parts[0], parts[0])))
+    return result
+
+
 def _contour_bounds(glyphs, name):
     pen, contours = DecomposingRecordingPen(glyphs), []
     glyphs[name].draw(pen)
@@ -110,16 +132,19 @@ def _union(bounds):
     return min(b[0] for b in bounds), min(b[1] for b in bounds), max(b[2] for b in bounds), max(b[3] for b in bounds)
 
 
-def drawn_accent_anchor(cmap, glyphs, mark_anchors, letter):
+def drawn_accent_anchor(cmap, glyphs, mark_anchors, letter, ccc=230):
     """
     (mark, (x, y)): the style's mark that the accent drawn on the letter is,
     and the base anchor at which that mark would lie on it; None if it is
-    not the same drawing.
+    not the same drawing. ccc=220: the mark drawn below.
     """
-    accent = next(ord(m) for m in unicodedata.normalize("NFD", letter)[1:] if unicodedata.combining(m) == 230)
-    contours = sorted(_contour_bounds(glyphs, cmap[ord(letter)]), key=lambda b: -(b[1] + b[3]))
+    accent = next((ord(m) for m in unicodedata.normalize("NFD", letter)[1:] if unicodedata.combining(m) == ccc), None)
+    if accent is None:      # a cedilla or ogonek
+        return None
+    side = 1 if ccc == 230 else -1
+    contours = sorted(_contour_bounds(glyphs, cmap[ord(letter)]), key=lambda b: -side * (b[1] + b[3]))
     best = None
-    for mark in (cmap[accent], CAP_FORMS.get(accent)):
+    for mark in (cmap.get(accent), CAP_FORMS.get(accent)):
         if mark not in mark_anchors:
             continue
         parts = _contour_bounds(glyphs, mark)
@@ -171,9 +196,46 @@ def set_stacking_anchors(ttfont, font_key, lookup_index, letters, clearance, tou
     return report
 
 
+def set_stacking_below(ttfont, font_key, lookup_index, letters, clearance=BELOW_CLEARANCE, touched=None):
+    """Set the below anchor of each (letter, base). Returns [(letter, glyph, old, new, note)]."""
+    cmap, glyphs = ttfont.getBestCmap(), ttfont.getGlyphSet()
+    sub = next(s for s in find_mark_to_base_subtables(ttfont, lookup_index) if cmap[0x0323] in s.MarkCoverage.glyphs)
+    mark_anchors = {glyph: (record.MarkAnchor.XCoordinate, record.MarkAnchor.YCoordinate)
+                    for glyph, record in zip(sub.MarkCoverage.glyphs, sub.MarkArray.MarkRecord) if record.Class == BELOW}
+    report = []
+    for letter, base in letters:
+        glyph, base_glyph = cmap[ord(letter)], cmap[ord(base)]
+        found = drawn_accent_anchor(cmap, glyphs, mark_anchors, letter, ccc=220)
+        if found:
+            mark, xy = found
+            note = f"on the axis of its {mark}"
+        else:
+            record, _ = get_base_record_for_glyph(sub, base_glyph)
+            xy = get_anchor_from_baserec(record, BELOW) if record is not None else None
+            if xy is None:
+                report.append((letter, glyph, None, None, f"base '{base_glyph}' has no below anchor; SKIPPED"))
+                continue
+            # The mark is on the below side, so the base is fitted on the above side.
+            dx, match, _ = fit_base(ttfont, font_key, glyph, base_glyph, ABOVE, xy)
+            if match < MIN_FIT:
+                dx = 0
+            note = f"from '{base_glyph}' {xy}, shift {dx:+d}, fit {match:.0%}"
+            xy = (xy[0] + dx, xy[1])
+        y = round(_union(_contour_bounds(glyphs, glyph))[1]) - clearance
+        x = round(xy[0] + (y - xy[1]) * SLOPE[font_key])
+        new, _ = ensure_base_record_for_glyph(sub, glyph)
+        old = get_anchor_from_baserec(new, BELOW)
+        set_anchor_in_baserec(new, BELOW, x, y)
+        if touched is not None:
+            touched.add((glyph, BELOW))
+        report.append((letter, glyph, old, (x, y), note))
+    return report
+
+
 def patch_stacking_anchors(ttfont, font_key, lookup_index, touched=None):
     """Stage 9a. Returns report lines."""
     cmap = ttfont.getBestCmap()
     report = set_stacking_anchors(ttfont, font_key, lookup_index, lowercase_letters(cmap), CLEARANCE, touched)
     report += set_stacking_anchors(ttfont, font_key, lookup_index, ascender_letters(cmap) + capital_letters(cmap), CAPITAL_CLEARANCE, touched)
+    report += set_stacking_below(ttfont, font_key, lookup_index, below_letters(cmap), touched=touched)
     return [f"stacking: {letter} {glyph} {old or 'none'} -> {new} {note}" for letter, glyph, old, new, note in report]

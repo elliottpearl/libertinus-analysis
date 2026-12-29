@@ -4,6 +4,21 @@ Closed sections and decided items moved out of `TODO.md` (first on 2026-12-26), 
 
 # Closed sections
 
+## Two marks below, side bearings, errors of the SFDs (in the patch 2026-12-28; review open in `TODO.md`)
+
+- [x] **Two marks below a letter** (d̪̥ ḏ̣ ç̣ ǫ̱): stages 9a and 9d (`ANCHOR-MODEL-HISTORY.md`, "Two marks below"; `tex/below_stacks_test_sheet.pdf`). Of the 52 combinations in the books, 48 overlapped or lacked an anchor in regular. Left: a doubled ogonek (į̨ ǫ̨ ę̨, typing errors), and the low line under ǫ in regular and italic (ǫ̲, once), which has a fixed height and crosses the ogonek; `COMBO-COUNTS.md` still calls the doubled low lines unanchored, but they stack by mark-to-mark.
+- [x] **Side bearings of semibold italic's accented letters:** stage 2b, 137 letters, including those at other offsets (+5, +7, +10, +14, +20, +24, +28, −6, −12), since every one is at the plain letter's place in the other styles (`tex/source_fixes_test_sheet.pdf`). ǽ Ǣ Ǽ Ǯ Ǿ ẛ also have the plain letter's width now. Left: ư, another drawing than u; offsets of 1 or 2.
+- [x] **Specks** in ℵ, ₨, β, Ⅽ, `f_t`, `uniE3ED` and also `uniE3EB` (regular), removed in stage 2.
+- [x] **ƌ, semibold styles:** the jogs of the counter and the square foot (stage 2).
+- [x] **`dotaccent.cap`,** regular and semibold: advance 291 → 0. Shaping is the same.
+- [x] **∦ (semibold italic) and ṇ (regular) were no errors:** the second slash and the second dot are in FontForge's background layer, which is not built. The released glyphs have one slash and one dot.
+
+## The descender of ⱨ ⱪ ⱬ (opened and closed 2026-12-28)
+
+Letters of the Uyghur and Kazakh Latin alphabets used in China (1960s to 1980s). The form is right: a short stroke from the right foot, as in Cyrillic қ ң, which Libertinus draws the same way. But it is short. Depth in % of the x-height, regular / bold: Libertinus 30 / 25, Gentium Plus 41 / 41, Noto Serif 39 / 39, Brill 43 / 44, Tinos 42 / 38. In semibold its foot is also twice as wide as in regular (14% against 6%; the others 9–13% in bold).
+
+- [x] Left as it is, in every style (Elliott, 2026-12-28), so it still agrees with the Cyrillic letters. None of these letters is in LangSci's books.
+
 ## Revise the heuristic anchors of letters with a hook, tail or stroke (closed 2026-12-28)
 
 - [x] Marks below that hung too low under ⱨ ⱪ Ɲ ɲ ɳ ɖ Ƒ ɭ ȵ brought up (24 anchors, `tail_y`); the others left. Reasons, and the rules considered, in `ANCHOR-MODEL-HISTORY.md`, "Tails below"; before and now in `tex/hook_decisions_sheet.pdf`.

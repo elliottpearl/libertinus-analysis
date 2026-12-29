@@ -1,0 +1,46 @@
+\documentclass[10pt]{article}
+\usepackage{fontspec}\usepackage{geometry}\usepackage{array}\usepackage{xcolor}
+\geometry{a4paper,landscape,left=1cm,right=1cm,top=0.8cm,bottom=0.6cm}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\pagestyle{empty}
+\setmainfont[Path=../fonts/, UprightFont=LibertinusSerif-Regular-patch.otf, ItalicFont=LibertinusSerif-Italic-patch.otf, BoldFont=LibertinusSerif-Semibold-patch.otf, BoldItalicFont=LibertinusSerif-SemiboldItalic-patch.otf]{LibertinusSerifPatch}
+\newfontfamily\Orig[Path=../fonts/, UprightFont=LibertinusSerif-Regular.otf, ItalicFont=LibertinusSerif-Italic.otf, BoldFont=LibertinusSerif-Semibold.otf, BoldItalicFont=LibertinusSerif-SemiboldItalic.otf]{Released}
+\begin{document}
+\section*{1. Semibold italic: the space at the left of accented letters}
+In 137 letters the letter stood 12 units further right than the plain one (a few 5 to 28, or 12 left). It now stands where the plain letter does, as in the other styles, and the accent with it. The released fonts also have the uneven space at the right that the patch corrected before.\par\medskip
+\begin{tabular}{@{}>{\footnotesize}p{3.6cm} l@{}}
+semibold italic, released & {\Orig\fontsize{30}{36}\selectfont\bfseries\itshape nhn\char"1E25 n\char"021F n{}\hspace{0.5em}nkn\char"1E33 n\char"1E31 n{}\hspace{0.5em}nsn\char"0219 n\char"1E63 n{}\hspace{0.5em}ntn\char"021B n\char"1E6D n{}} \\[0pt]
+semibold italic, patch & {\fontsize{30}{36}\selectfont\bfseries\itshape nhn\char"1E25 n\char"021F n{}\hspace{0.5em}nkn\char"1E33 n\char"1E31 n{}\hspace{0.5em}nsn\char"0219 n\char"1E63 n{}\hspace{0.5em}ntn\char"021B n\char"1E6D n{}} \\[7pt]
+\end{tabular}\par
+\begin{tabular}{@{}>{\footnotesize}p{3.6cm} l@{}}
+semibold italic, released & {\Orig\fontsize{26}{31}\selectfont\bfseries\itshape HKH\char"1E32 H\char"01E8 H{}\hspace{0.5em}HSH\char"0218 H\char"1E62 H{}\hspace{0.5em}HTH\char"021A H\char"1E6C H{}\hspace{0.5em}HUH\char"01D7 H\char"01DB H{}} \\[0pt]
+semibold italic, patch & {\fontsize{26}{31}\selectfont\bfseries\itshape HKH\char"1E32 H\char"01E8 H{}\hspace{0.5em}HSH\char"0218 H\char"1E62 H{}\hspace{0.5em}HTH\char"021A H\char"1E6C H{}\hspace{0.5em}HUH\char"01D7 H\char"01DB H{}} \\[7pt]
+\end{tabular}\par
+\begin{tabular}{@{}>{\footnotesize}p{3.6cm} l@{}}
+semibold italic, released & {\Orig\fontsize{20}{24}\selectfont\bfseries\itshape HAH\char"01E0 H\char"1EAC H{}\hspace{0.5em}O\char"00D8 O\char"01FE O{}\hspace{0.5em}H\char"01B7 H\char"01EE H{}\hspace{0.5em}\char"00C6 H\char"01E2 H\char"01FC H{}\hspace{0.5em}n\char"00E6 \char"01FD n{}\hspace{0.5em}H\char"1EF2 H\char"1EF4 H{}\hspace{0.5em}\char"01AF H\char"1EEE H\char"1EF0 H{}} \\[0pt]
+semibold italic, patch & {\fontsize{20}{24}\selectfont\bfseries\itshape HAH\char"01E0 H\char"1EAC H{}\hspace{0.5em}O\char"00D8 O\char"01FE O{}\hspace{0.5em}H\char"01B7 H\char"01EE H{}\hspace{0.5em}\char"00C6 H\char"01E2 H\char"01FC H{}\hspace{0.5em}n\char"00E6 \char"01FD n{}\hspace{0.5em}H\char"1EF2 H\char"1EF4 H{}\hspace{0.5em}\char"01AF H\char"1EEE H\char"1EF0 H{}} \\[7pt]
+\end{tabular}\par
+\newpage
+\section*{2. ƌ in the semibold styles}
+The counter had a notch where the stem meets the bowl, and the foot was square. The counter now closes as in d, and the foot is semibold d's (in semibold italic slanted; its d has a cursive stroke instead). To decide: should semibold italic ƌ get that stroke? The width is unchanged.\par\medskip
+\begin{tabular}{@{}>{\footnotesize}p{3.6cm} l@{}}
+semibold, released & {\Orig\fontsize{90}{108}\selectfont\bfseries d\char"018C d{}\hspace{0.5em}\char"018C {}} \\[0pt]
+semibold, patch & {\fontsize{90}{108}\selectfont\bfseries d\char"018C d{}\hspace{0.5em}\char"018C {}} \\[7pt]
+semibold italic, released & {\Orig\fontsize{90}{108}\selectfont\bfseries\itshape d\char"018C d{}\hspace{0.5em}\char"018C {}} \\[0pt]
+semibold italic, patch & {\fontsize{90}{108}\selectfont\bfseries\itshape d\char"018C d{}\hspace{0.5em}\char"018C {}} \\[7pt]
+\end{tabular}\par
+\newpage
+\section*{3. Specks removed}
+Contours of 1 to 6 units, hardly visible even at this size: ₨ (semibold styles), β Ⅽ (semibold italic), ℵ (italic).\par\medskip
+\begin{tabular}{@{}>{\footnotesize}p{3.6cm} l@{}}
+semibold, released & {\Orig\fontsize{80}{96}\selectfont\bfseries \char"20A8 {}} \\[0pt]
+semibold, patch & {\fontsize{80}{96}\selectfont\bfseries \char"20A8 {}} \\[7pt]
+\end{tabular}\par
+\begin{tabular}{@{}>{\footnotesize}p{3.6cm} l@{}}
+semibold italic, released & {\Orig\fontsize{80}{96}\selectfont\bfseries\itshape \char"03B2 {}\hspace{0.5em}\char"20A8 {}\hspace{0.5em}\char"216D {}} \\[0pt]
+semibold italic, patch & {\fontsize{80}{96}\selectfont\bfseries\itshape \char"03B2 {}\hspace{0.5em}\char"20A8 {}\hspace{0.5em}\char"216D {}} \\[7pt]
+\end{tabular}\par
+\begin{tabular}{@{}>{\footnotesize}p{3.6cm} l@{}}
+italic, released & {\Orig\fontsize{80}{96}\selectfont\itshape \char"2135 {}} \\[0pt]
+italic, patch & {\fontsize{80}{96}\selectfont\itshape \char"2135 {}} \\[7pt]
+\end{tabular}\par
+\end{document}

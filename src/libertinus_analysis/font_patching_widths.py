@@ -22,6 +22,11 @@ the anchor stages, because the italic anchor candidates use the advance width.
    light styles): 20 less, and Æ Œ the same space at the right as E.
 7. Semibold italic j (2026-12-26, tex/j_f_spacing_test_sheet.pdf): 349, where its own ȷ has 280; it stood 28
    farther from every next letter than i does, unlike the other styles' j. 321; ĵ ǰ follow by 2.
+8. Semibold italic (2026-12-28): the space at the left of the accented letters (patch_left_side). In about 120
+   the letter stood 12 further right than the plain letter (some 24, 5, 7 ... or 12 left);
+   regular, italic and semibold have none. The whole glyph moves, with its anchors and its dotless
+   form, and the width changes by as much, so the space at the right stays. ǽ Ǣ Ǽ Ǯ Ǿ ẛ also get
+   the plain letter's width, as in the other styles. ư, another drawing than u, is left.
 """
 
 import unicodedata as ud
@@ -29,6 +34,7 @@ import unicodedata as ud
 from fontTools.pens.recordingPen import DecomposingRecordingPen, RecordingPen
 from fontTools.pens.transformPen import TransformPen
 
+from .font_patching_dotless import DOTLESS as DOTLESS_FORMS
 from .font_patching_kerning import Gaps
 from .font_patching_redraw import _replace_outline
 
@@ -154,6 +160,62 @@ def _move(ttfont, style, lookup_index):
     return f"{name}: outline moved {shift}"
 
 
+PLAIN_WIDTH = "ǽǢǼǮǾẛ"  # point 2 covers only letters built on a-z
+
+
+def _copy_offset(ttfont, name, base, tolerance=1.5):
+    """How far right of its place in `base` the letter stands in `name`; None if it is not the same outline there."""
+    def points(contour):
+        return [p for _, pts in contour for p in pts]
+
+    def covers(a, b, dx):
+        return all(any(abs(x + dx - u) <= tolerance and abs(y - v) <= tolerance for u, v in b) for x, y in a)
+
+    offsets, drawn = [], [points(c) for c in _contours(ttfont, name)]
+    for contour in map(points, _contours(ttfont, base)):
+        for other in drawn:
+            dx = min(x for x, _ in other) - min(x for x, _ in contour)
+            if covers(contour, other, dx) and covers([(x - dx, y) for x, y in other], contour, 0):
+                offsets.append(dx)
+                break
+        else:
+            return None
+    return round(offsets[0]) if max(offsets) - min(offsets) <= tolerance else None
+
+
+def patch_left_side(ttfont, lookup_index):
+    """Semibold italic: the plain letter's space at the left of every accented letter. Returns report lines."""
+    metrics, g, moved, widths = ttfont["hmtx"].metrics, Gaps(ttfont), [], []
+    for code, name in sorted(g.cmap.items()):
+        d = ud.normalize("NFD", chr(code))
+        if not (0xC0 <= code < 0x250 or 0x1E00 <= code < 0x1F00) or len(d) < 2:
+            continue
+        offset = None
+        for base in (d[0], {"i": "ı", "j": "ȷ"}.get(d[0])):
+            if offset is None and base:
+                offset = _copy_offset(ttfont, name, g.cmap[ord(base)])
+        base = g.cmap[ord(d[0])]
+        if offset is None:      # joined to its mark, or another drawing
+            (left, right, width), (left0, right0, width0) = _sides(g, name, d[0].isupper()), _sides(g, base, d[0].isupper())
+            if abs((width - left - right) - (width0 - left0 - right0)) > SAME_DRAWING:
+                continue
+            offset = round(left - left0)
+        old = metrics[name][0]
+        new = metrics[base][0] if chr(code) in PLAIN_WIDTH else old - (offset if abs(offset) >= MIN_CHANGE else 0)
+        if abs(offset) < MIN_CHANGE and new == old:
+            continue
+        shift = -offset if abs(offset) >= MIN_CHANGE else 0
+        for glyph in (name, DOTLESS_FORMS.get(name)):
+            if glyph in metrics:
+                _set(ttfont, glyph, new, shift)
+                _shift_anchors(ttfont, glyph, shift, lookup_index)
+        if shift:
+            moved.append(f"{chr(code)} {shift:+d}")
+        if new != old + shift:
+            widths.append(f"{chr(code)} {old}->{new}")
+    return [f"space at the left as the plain letter, {len(moved)}: {', '.join(moved)}", f"width of the plain letter: {', '.join(widths)}"]
+
+
 def patch_widths(ttfont, style, lookup_index):
     lines = []
     if style in MOVE:
@@ -200,4 +262,6 @@ def patch_widths(ttfont, style, lookup_index):
             _set(ttfont, name, old - extra)
             changed.append(f"{chr(code)} {old}->{old - extra}")
     lines.append(f"width as the plain letter, {len(changed)}: {', '.join(changed)}")
+    if style == "semibold_italic":
+        lines += patch_left_side(ttfont, lookup_index)
     return lines

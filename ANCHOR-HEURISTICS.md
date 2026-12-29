@@ -178,9 +178,18 @@ The shaper composes a letter and its first mark (c + caron → č), so the secon
 - It replaces the designer's anchors. Where Unicode has the letter with both marks, `ccmp` splits it into the letter with its first accent and a mark, so that it is stacked by this rule too (19 capitals; since 2026-12-27 also ḗ ḕ ṓ ṑ ṍ ṏ ṹ ṻ ǟ ȫ ǖ ȭ ǡ ȱ). The designer's glyph stands for ǘ ǜ ǚ ḯ ǻ, Ṥ Ṧ ṥ ṧ and the Vietnamese letters.
 - The base letter's axis was the first version of X for every letter; it was dropped because the designer's accents are often off it (`ANCHOR-MODEL-HISTORY.md`).
 
+### A second mark below on a precomposed letter (stage 9a, 2026-12-28)
+
+Every Latin letter with exactly one mark below, a cedilla or an ogonek (not ģ), whatever is above it (ḏ̣ ç̣ ǫ̱), gets a below anchor (`set_stacking_below`), over the designer's:
+
+- **Y** = the glyph's lowest point − 100, so a mark goes under the cedilla or ogonek.
+- **X** = the axis of the mark drawn on the letter, found as for the marks above; under a cedilla or ogonek, or a mark that is another drawing, the plain letter's below anchor (moved by `fit_base`). Carried down along the slant.
+
 ### A second above mark on a first mark (stage 9d, 2026-12-24)
 
 Where no precomposed letter exists (ɔ̃́), or a CGJ keeps it apart, the first mark stays a glyph and the second attaches to it by mark-to-mark (`font_patching_marktomark.py`), by the rule of stage 9a: **Y** = the first mark's top + 170 (+ 190 if either mark is a `.cap` form); **X** = the first mark's mark-to-base anchor X + (Y − its Y) tan θ. The second mark attaches by its mark-to-base anchor. Every mark of the above class but the `.sups` forms.
+
+Two marks below (d̪̥, 2026-12-28) follow the same rule downward, in a second subtable: **Y** = the first mark's lowest point − 100, **X** on its axis. Not the meteg, the iota subscript or the double arrow U+0362.
 
 ### Space before the next glyph (stage 9c, 2026-12-24)
 

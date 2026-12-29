@@ -17,6 +17,10 @@ The second mark attaches by its mark-to-base anchor, so it keeps the offset it h
 over a letter. The lookup covers every mark of the above class but the
 superscript forms (.sups), whose few anchors stay the designer's; it is the last in GPOS,
 and so overrides the designer's few mark-to-mark anchors and the dot lookup.
+
+Two marks below (d̪̥, 2026-12-28; tex/below_stacks_test_sheet.pdf): the same, mirrored, in a
+second subtable: the second mark's anchor is BELOW_CLEARANCE under the first
+mark's lowest point, on the first mark's axis. Precomposed letters: stage 9a.
 """
 
 from fontTools.otlLib.builder import buildAnchor, buildMarkBasePosSubtable
@@ -24,7 +28,7 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.ttLib.tables import otTables as ot
 
 from .font_patching_inherit import find_mark_to_base_subtables
-from .font_patching_stacking import ABOVE, CAPITAL_CLEARANCE, CLEARANCE, SLOPE
+from .font_patching_stacking import ABOVE, BELOW, BELOW_CLEARANCE, CAPITAL_CLEARANCE, CLEARANCE, SLOPE
 
 
 def above_marks(ttfont, lookup_index):
@@ -33,6 +37,40 @@ def above_marks(ttfont, lookup_index):
     sub = next(s for s in find_mark_to_base_subtables(ttfont, lookup_index) if acute in s.MarkCoverage.glyphs)
     return {g: (r.MarkAnchor.XCoordinate, r.MarkAnchor.YCoordinate)
             for g, r in zip(sub.MarkCoverage.glyphs, sub.MarkArray.MarkRecord) if r.Class == ABOVE and not g.endswith(".sups")}
+
+
+# Not marks below a Latin letter that others can hang from: the Hebrew meteg, the iota subscript
+# (it sorts after the marks above) and the double arrow, drawn over two letters.
+NOT_STACKED = {0x05BD, 0x0345, 0x0362}
+
+
+def below_marks(ttfont, lookup_index):
+    """{glyph: (x, y)}: the mark-to-base anchors of the below class."""
+    cmap = ttfont.getBestCmap()
+    left_out = {cmap.get(cp) for cp in NOT_STACKED}
+    sub = next(s for s in find_mark_to_base_subtables(ttfont, lookup_index) if cmap[0x0323] in s.MarkCoverage.glyphs)
+    anchors = {g: (r.MarkAnchor.XCoordinate, r.MarkAnchor.YCoordinate)
+               for g, r in zip(sub.MarkCoverage.glyphs, sub.MarkArray.MarkRecord) if r.Class == BELOW and g not in left_out}
+    # The low lines as wide as their letter (uni0332.450, chosen by the font's GSUB) have no anchor: at their middle, as high as U+0332's.
+    glyphs = ttfont.getGlyphSet()
+    for g in ttfont.getGlyphOrder():
+        if g.startswith("uni0332.") and g not in anchors:
+            pen = BoundsPen(glyphs)
+            glyphs[g].draw(pen)
+            anchors[g] = (round((pen.bounds[0] + pen.bounds[2]) / 2), anchors["uni0332"][1])
+    return anchors
+
+
+def first_mark_anchors_below(ttfont, style, lookup_index, clearance=BELOW_CLEARANCE):
+    """{glyph: {0: (x, y)}}: where a second mark attaches to each mark below."""
+    glyphs, out = ttfont.getGlyphSet(), {}
+    for g, (x, y) in below_marks(ttfont, lookup_index).items():
+        pen = BoundsPen(glyphs)
+        glyphs[g].draw(pen)
+        if pen.bounds:
+            anchor_y = round(pen.bounds[1]) - clearance
+            out[g] = {0: (round(x + (anchor_y - y) * SLOPE[style]), anchor_y)}
+    return out
 
 
 def is_flat(glyph):
@@ -83,11 +121,10 @@ def _add_to_feature(gpos, index):
             ls.ReqFeatureIndex = place[ls.ReqFeatureIndex]
 
 
-def add_mark_to_mark(ttfont, style, lookup_index):
-    """Append the lookup. Returns first_mark_anchors()."""
-    second = {g: (int(is_flat(g)), buildAnchor(*xy)) for g, xy in above_marks(ttfont, lookup_index).items()}
-    first = first_mark_anchors(ttfont, style, lookup_index)
-    built = buildMarkBasePosSubtable(second, {g: {c: buildAnchor(*xy) for c, xy in a.items()} for g, a in first.items()}, ttfont.getReverseGlyphMap())
+def _mark_mark_subtable(ttfont, second, first):
+    """second: {glyph: (class, (x, y))}; first: {glyph: {class: (x, y)}}."""
+    built = buildMarkBasePosSubtable({g: (c, buildAnchor(*xy)) for g, (c, xy) in second.items()},
+                                     {g: {c: buildAnchor(*xy) for c, xy in a.items()} for g, a in first.items()}, ttfont.getReverseGlyphMap())
     sub = ot.MarkMarkPos()      # MarkBasePos's layout under other names
     sub.Format, sub.ClassCount = 1, built.ClassCount
     sub.Mark1Coverage, sub.Mark1Array, sub.Mark2Coverage = built.MarkCoverage, built.MarkArray, built.BaseCoverage
@@ -98,17 +135,28 @@ def add_mark_to_mark(ttfont, style, lookup_index):
         r.Mark2Anchor = record.BaseAnchor
         sub.Mark2Array.Mark2Record.append(r)
     sub.Mark2Array.Mark2Count = len(sub.Mark2Array.Mark2Record)
+    return sub
+
+
+def add_mark_to_mark(ttfont, style, lookup_index):
+    """Append the lookup. Returns first_mark_anchors() and first_mark_anchors_below()."""
+    above = first_mark_anchors(ttfont, style, lookup_index)
+    below = first_mark_anchors_below(ttfont, style, lookup_index)
+    subtables = [
+        _mark_mark_subtable(ttfont, {g: (int(is_flat(g)), xy) for g, xy in above_marks(ttfont, lookup_index).items()}, above),
+        _mark_mark_subtable(ttfont, {g: (0, xy) for g, xy in below_marks(ttfont, lookup_index).items()}, below),
+    ]
     lookup = ot.Lookup()
-    lookup.LookupType, lookup.LookupFlag, lookup.SubTable, lookup.SubTableCount = 6, 0, [sub], 1
+    lookup.LookupType, lookup.LookupFlag, lookup.SubTable, lookup.SubTableCount = 6, 0, subtables, len(subtables)
     gpos = ttfont["GPOS"].table
     gpos.LookupList.Lookup.append(lookup)
     gpos.LookupList.LookupCount = len(gpos.LookupList.Lookup)
     _add_to_feature(gpos, len(gpos.LookupList.Lookup) - 1)
-    return first
+    return above, below
 
 
 def patch_mark_to_mark(ttfont, style, lookup_index):
     """Stage 9d. Returns report lines."""
-    first = add_mark_to_mark(ttfont, style, lookup_index)
+    above, below = add_mark_to_mark(ttfont, style, lookup_index)
     index = len(ttfont["GPOS"].table.LookupList.Lookup) - 1
-    return [f"mark-to-mark lookup {index}: {len(first)} above marks, each over any other"]
+    return [f"mark-to-mark lookup {index}: {len(above)} above marks, each over any other; {len(below)} below marks, each under any other"]

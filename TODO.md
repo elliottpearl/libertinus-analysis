@@ -7,8 +7,9 @@ Every revision of this file updates both the section it concerns (the details) a
 ## At a glance
 
 Waiting for Elliott (a review or a decision):
+- **Review what went into the patch on 2026-12-28:** two marks below, the left side of semibold italic's accented letters, semibold ƌ and the specks ("Review the patch of 2026-12-28").
+- **SFDs with references for copied outlines:** how to keep revised SFDs beside the release's ("Copies that could be references").
 - **The rest of the precomposed letters:** redraw any? 225 of 366 are 20 or more units off (`tex/precomposed_redraw_sheet.pdf`) ("Decide whether to redraw other precomposed letters").
-- **The descender of ⱨ ⱪ ⱬ:** right in form, but short, and stubby in the semibold styles: redraw it longer? ("The descender of ⱨ ⱪ ⱬ").
 - **Semibold j:** move the dot onto the stem, or put the above anchor over the dot ("Check the curated anchors"; "Dots, in letters and marks").
 - **Tone letters ˥–˩:** separate bars only, or joined contours too ("Add/reconcile Langscitinus changes").
 - **The SFD references as evidence for stages 4 and 9** ("Decide whether to read the designer's accent offsets from the SFD references").
@@ -16,14 +17,20 @@ Waiting for Elliott (a review or a decision):
 - **Missing glyphs:** the slant of ˹–˿ in the italics; the drafts of ᵜ ᵝ ᵞ ᵟ; the drafted revisions of regular ɋ Ɋ, semibold Ɉ and italic ẝ, to take or drop; the fat serifs of semibold ɑ ɒ ʊ ʠ (deferred) ("Missing glyphs, phase 2").
 
 Ready to work on:
-- **Side bearings of semibold italic's accented letters:** about 90 stand 12 too far right ("Normalize the side bearings").
 - **Curated anchors, A–Z and a–z:** start with the capitals that disagree between styles (P F below in italic, V W below in semibold italic; then P A above in semibold italic); then m above in the italics, semibold italic's designer anchors far from the candidate, and the small leftovers ("Check the curated anchors").
 - **Above anchors of the vowels:** measure again, then audit against the precomposed glyphs ("Audit the above anchors of the vowels").
 - **Langscitinus:** contour tone marks, a few letters, and its anchor and kerning changes to check ("Add/reconcile Langscitinus changes").
 - **Shear of the italic marks:** the asymmetric marks and `dotaccent.cap` ("Check the consistency of the shear").
 - **Ogonek, hooks and overlays:** two shared anchor classes, with anchors missing for a dozen or so attested bases each; rare, low priority ("Attach the hooks and solidus overlays").
 
-Long term: mark-to-mark for two marks below, and tight second marks on lowercase; component references in the SFD sources; errors in the SFD sources; missing glyphs, phase 2.
+Long term: tight second marks on lowercase; component references in the SFD sources; what is left of the errors in the SFD sources; missing glyphs, phase 2.
+
+## Review the patch of 2026-12-28 (opened 2026-12-28)
+
+- [ ] **Two marks below** (`tex/below_stacks_test_sheet.pdf`): is the gap right (38 to 75 units)? One number, `BELOW_CLEARANCE` in `font_patching_stacking.py`; 110 would give the gap between letter and mark.
+- [ ] **Left side of semibold italic's accented letters** (`tex/source_fixes_test_sheet.pdf`, page 1): 137 letters.
+- [ ] **ƌ in the semibold styles** (the same sheet, page 2): the new foot; should semibold italic ƌ get d's exit stroke instead? And its spacing, not changed: semibold ƌ has 15 units at the left and −1 at the right, against d's 37 and 17 (regular 44 and 4, d 39 and 4), so it stands too near its neighbours.
+- [ ] **Specks removed** (page 3).
 
 ## Decide whether to redraw other precomposed letters
 
@@ -42,20 +49,6 @@ Found while closing the weight of the semibold marks: an anchor question, not a 
   - **Now:** 58 bases in regular, 52 in semibold italic, only J.alt in italic, none in semibold. Without an anchor the mark falls where its own drawing puts it: the bar of i̶ is off to the left in italic and semibold.
   - **Corpus:** the tilde and the bars (d̴ 11, q̵ 8, o̵ i̶ 4, the rest 1 or 2). The solidus alone would not justify the work: U+0337 on one letter (o̷, book 176, about the character itself), U+0338 on none.
   - Check the tilde, a bar and the solidus together on each letter.
-
-## Normalize the side bearings of the accented letters of semibold italic (opened 2026-12-26)
-
-- [ ] In semibold italic the designer placed the letter 12 units further right in many precomposed glyphs than in the plain letter, so they have 12 more space at the left (h, ĥ: 83; ȟ ḧ: 95). Take the 12 off the left bearing and the advance width. The accent moves with the letter, so the glyph itself looks the same.
-  - **Which:** 39 lowercase letters (ǩ ǽ ș ț ȟ ḟ ḣ ḥ ḧ ḱ ḳ ḵ ḷ ḻ ḽ ṕ ṗ ṡ ṣ ṥ ṧ ṫ ṭ ṯ ṽ ṿ ẁ ẃ ẅ ẇ ẉ ẋ ẍ ẓ ẕ ẖ ẗ ẘ ẛ) and 52 capitals (Ĥ Ĺ Ľ Ǒ Ǧ Ǩ Ǯ Ǵ Ǹ …) at +12. Also ṩ and Ǖ Ǘ Ǚ Ǜ Ḹ Ṝ Ṩ at +24, ḹ at +28, and a few at other offsets (Ỳ Ỵ Ỷ Ỹ ị +5, Ữ Ự +10, Ȫ +14, Ǡ Ḝ Ậ −12 …), to be looked at one by one. Of 408 letters whose plain letter is an exact copy, 289 are at 0.
-  - **Only this style:** in regular, italic and semibold no letter is at +12.
-  - Stage 2b (`font_patching_widths.py`) already gives these letters the plain letter's space at the right (2026-12-24); this is the left side, and belongs there, before the anchor stages. The designer's anchors on a moved glyph move with it, as stage 2b does for ṟ.
-  - Fix all of them together: moving only some would make ȟ match h but not ḥ. The effect is small (0.12 pt at 10 pt).
-
-## The descender of ⱨ ⱪ ⱬ (opened 2026-12-28)
-
-Letters of the Uyghur and Kazakh Latin alphabets used in China (1960s to 1980s). The form is right: a short stroke from the right foot, as in Cyrillic қ ң, which Libertinus draws the same way. But it is short. Depth in % of the x-height, regular / bold: Libertinus 30 / 25, Gentium Plus 41 / 41, Noto Serif 39 / 39, Brill 43 / 44, Tinos 42 / 38. In semibold its foot is also twice as wide as in regular (14% against 6%; the others 9–13% in bold).
-
-- [ ] Leave it, or lengthen it (at least the semibold styles to regular's 30%, or all to about 40%)? The Cyrillic letters would then differ unless they are changed too. If ⱨ ⱪ are redrawn, check their below anchors (`tail_y`). None of these letters is in LangSci's books.
 
 ## Check the curated anchors in all styles, especially A–Z and a–z
 
@@ -148,8 +141,7 @@ The marks of the italic styles are not all sheared alike. The shear that makes a
 
 ## Long term: add mark-to-mark positioning (started 2026-11-18)
 
-Two above marks are done (stages 9a and 9d, 2026-12-24; letters with an ascender 2026-12-27; archive). Left:
-- [ ] Two marks below a letter (d̪̥).
+Two above marks are done (stages 9a and 9d, 2026-12-24; letters with an ascender 2026-12-27; archive), and two marks below (2026-12-28; under review above). Left:
 - [ ] On lowercase a double acute, breve, hook or double grave as the second mark is tight (medians 6–21; the double acute touches in semibold á, ẃ …).
 
 ## Long term: audit the SFD sources for consistent component references
@@ -160,12 +152,25 @@ Do this across the four styles, and perhaps redraw or redefine components for co
 
 These are glyphs that copy another glyph's splines: a derived letter drawn as a copy of its base, or a precomposed letter drawn as a copy of base and mark. As references, a correction to the base would reach every glyph built on it, and the derived and precomposed stages would not need to find the base in the outline again.
 
+Elliott is open to revising the SFDs for this (2026-12-28), above all where the glyph does not change its appearance.
+- **Survey of 2026-12-28**, the 497 accented Latin letters (U+00C0–024F, U+1E00–1EFF) by their foreground layer:
+
+  | | references only | references and an outline of their own | no reference |
+  |---|---|---|---|
+  | regular | 408 | 64 | 25 |
+  | italic | 407 | 59 | 31 |
+  | semibold | 418 | 60 | 19 |
+  | semibold italic | 298 | 171 | 28 |
+
+- **Where to start:** semibold italic, where about 110 more letters than in the other styles have an accent (or the letter: ñ ń ṅ ṫ …) drawn into the glyph. In all styles the double accents (Vietnamese, ḗ ṓ ǘ …) and ĩ ī ĭ ȋ. Those without any reference are mostly letters joined to a cedilla, ogonek or horn, which must stay outlines.
+- **Not counted yet:** which of the drawn accents are exact copies of a mark (no change in appearance) and which differ a little; the derived letters.
+- [ ] **To decide first:** where revised SFDs live. `fonts/*.sfd` are release 7.051, and `run_check_sfd_build.py` compares them with the released OTFs. Suggested: revised copies in a folder of their own, accepted only if the built font has the same outlines and widths as before, and later offered upstream.
+
 ### Dots, in letters and marks
 
 The dots below, the diaeresis below and the dot of ỵ are fixed in the patch, not in the SFDs (archive). Still open:
 - The shapes of the dots above differ within a style: in italic `uni0307` is a circle, but `dotaccent` is a skewed oval; in semibold italic `dotaccent` is a four-point skewed oval (regular and semibold: four-point circles throughout).
 - The dot of semibold j is 14 units left of its stem (regular −3), a flaw in the drawing of j; ĵ and ǰ put the accent on the stem (+2). Options: move the dot onto the stem, or leave it and put j's above anchor over the dot (see "Check the curated anchors").
-- Regular ṇ has two overlapping dots: see "Long term: fix errors in the Libertinus SFD sources".
 
 ### Accents scaled down in precomposed letters (2026-12-18)
 
@@ -193,15 +198,7 @@ The combining commas U+0312–U+0315 and U+0326 are done (stage 3b, 2026-12-24; 
 
 Errors in the designers' SFDs (release 7.051) that the patch may fix even where they have nothing to do with anchors. Fixes go in the patch (stage 2), not in the SFDs. Found 2026-11-30 by a scan of the four SFDs for single-point contours, open contours, tiny contours (up to 4 × 4 units) and identical references, checked against the released fonts; it is not a full audit. No open contour was found. Consistency of components (dots, rings, commas, horns) is the section above.
 
-Visible in the released fonts, if only just:
-- [ ] **∦ (U+2226), semibold italic:** the slash is drawn twice, in two slightly different positions, so it is too long and heavy. The glyph also references ∥ twice (harmless). Keep one slash.
-- [ ] **Specks:** a contour about 1–2 units across, which overlap removal did not delete. Remove it.
-  - semibold italic: β (359, 402), ₨ U+20A8 (289, 550), Ⅽ U+216D (612, 542), `f_t` (457, 58)
-  - semibold: ₨ U+20A8 (177, 550)
-  - italic: ℵ U+2135 (403, 207)
-  - regular: `uniE3ED` (188, 116)
-- [ ] **ƌ (U+018C), semibold and semibold italic** (found 2026-12-03, for later consideration): (1) jogs in the counter where the stem meets the bowl: the counter's curve ends at (319, 95) and a line goes back to (312, 92), a spike about 7 units into the corner, visible as a notch at high zoom; near the top (312, 348) steps to (315, 346) (semibold italic: (341, 95)→(333, 92), (393, 348)→(396, 346)); d, and ƌ in regular and italic, close cleanly. (2) An unbracketed foot: d runs from stem to serif in one curve, (444, 115) to (508, 59); ƌ comes down almost to a square corner in two curves, the last going a unit back, (434, 64)→(433, 60), and the serif top rises from 60 to 65 toward its end, 73 past the stem (d: 64). (3) Semibold italic ƌ is semibold ƌ slanted, with the roman flat foot serif, where semibold italic d has a cursive exit stroke (so ƌ below fits d only 57%). The release hints of semibold ƌ have no hstem for the foot serif (d: 28–59), which matters only at small sizes. Possible fix (stage 2): clean the jogs and bracket the foot as d's; optionally give semibold italic ƌ d's exit stroke.
-- [ ] **ṇ (U+1E47), regular:** references n twice and both the dot above (lowered) and the combining dot below, so its two dots overlap.
+Done 2026-12-28 (stage 2, `font_patching_sourceerrors.py`; archive): the specks, semibold ƌ, the advance of `dotaccent.cap`. ∦ and ṇ were no errors.
 
 In the sources only (the build drops them, so the fonts do not show them; worth reporting upstream):
 - [ ] **Stray single points** (a contour of one point).
@@ -212,7 +209,6 @@ In the sources only (the build drops them, so the fonts do not show them; worth 
 - [ ] **Tiny contours** that the build removes: regular `uniE13B` (1923, 282), `uniE3EA` (285, 453).
 
 To check (not known to be errors):
-- [ ] `dotaccent.cap` in regular and semibold has an advance of 291, though it is a mark; every other mark has none. HarfBuzz ignores a mark's advance, so shaping is not affected.
 - [ ] Alignment zones (BlueValues, used for hinting): italic's baseline zone ends at 1 in BlueValues but at 0 in FamilyBlues; semibold italic has a zone one unit tall (580–581), and its baseline zone is the only one that starts at −20 (−12 in the others).
 - [ ] The SFDs' version fields are old (5.3.0, 5.1.6, 5.1.2), though the fonts are released as 7.051.
 

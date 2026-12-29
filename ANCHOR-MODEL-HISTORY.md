@@ -173,6 +173,13 @@ None of these letters has a second above mark in the 330 LangSci books, so this 
 
 Tilde + tone on ɔ ɛ ɪ ʊ ɨ was the commonest collision left in the patched fonts in LangSci's TeX sources (`COMBO-COUNTS.md`; ɔ̃́ in 14 books). Approved for all above marks: stage 9a's rule applied mark-to-mark, so that ɔ̃́ and ã́ agree (gap and offset within 1 unit in every style and for five second marks; `tex/tilde_stacks_test_sheet.pdf`). This settles the open question of the clearance (one for all marks, on the first mark's axis; the "U" and "P" drafts of `stack_drafts.py` were not chosen). The designer's own mark-to-mark anchors between ordinary marks agree: grave in regular 7-8 (caron −26), acute and circumflex in italic within 16, breve in regular 24 (caron −10); they are overridden. Kept: the anchors of the `.sups` forms, which differ by 127-170.
 
+### Two marks below (2026-12-28, in the patch, to be reviewed)
+
+Stages 9a and 9d, downward (`ANCHOR-HEURISTICS.md`; `tex/below_stacks_test_sheet.pdf`). In LangSci's books 52 combinations have two marks below; in the patched regular 48 overlapped or lacked an anchor. Most are doubled marks (ɔ̰̰), probably typing errors, which now show as two marks. The frequent case is the macron on ǫ ę (book 398, about 1050 times).
+
+- **Clearance 100**, from the first mark's lowest point to the anchor. 110, the distance from the baseline to the anchor, would repeat the letter's gap (48–87); 100 gives 38–75, near the gap between two above marks (29–63) and that of Brill (40–61) and Noto Serif (39–72). Gentium Plus has 54–125.
+- **Under a cedilla or ogonek**, not beside it: so do Gentium Plus, Noto Serif, Brill and STIX Two; Junicode sets the macron through the ogonek. X is the letter's, as there. Regular's ą Ę ę Ų and semibold italic's ą ę had a designer's anchor at −110, off to the left, which put the macron beside the ogonek; replaced.
+
 ### Flat second marks (2026-12-24)
 
 Decided: on lowercase the second mark stays the ordinary one, so that the tone mark has one shape on a and ã. Flat (the `.cap` form at 190) would lower the top by 14-57 and widen the gap by 1-14; not chosen (`tex/flat_stacks_test_sheet.pdf`). The designer's single accents are flat on every capital (where the mark has a flat form) and ordinary on lowercase. On the double-accented letters the designer used neither: a third, narrower acute (regular: 127 × 146 on ḗ, 155 × 107 on Ṓ, against 159 × 162 ordinary and 201 × 122 flat), and on capitals the two accents overlap in height, side by side, except in semibold italic Ṓ Ḗ Ṍ, which stack. In LangSci's TeX sources ḗ ṍ are in 13 books, ṹ 12, ṓ 10; of the capitals only Ǡ and Ổ occur, in one book each.

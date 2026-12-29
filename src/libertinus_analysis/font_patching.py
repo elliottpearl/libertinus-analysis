@@ -65,6 +65,7 @@ from .font_patching_dotoutlines import patch_dot_outlines
 from .font_patching_dotless import add_dotless_glyphs, copy_dotless_anchors
 from .font_patching_addmarks import add_cap_dot, add_cap_tilde, add_missing_marks
 from .font_patching_redraw import redraw_glyphs, comma_below_d, move_u_horn, round_counter_corners, round_d_serifs, trim_eogonek
+from .font_patching_sourceerrors import fix_source_errors
 from .font_patching_rings import patch_rings
 from .font_patching_anchors import load_human_anchors, patch_anchors_human
 from .font_patching_capaccents import patch_capital_accents, raise_touching_accents
@@ -222,6 +223,9 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset(), mar
     # ------------------------------------------------------------
     add_custom_glyphs(ttfont, font_key)
     for line in redraw_glyphs(ttfont, font_key):
+        print(f"[{font_key}] {line}")
+    # Specks, semibold ƌ, the advance of dotaccent.cap (font_patching_sourceerrors.py)
+    for line in fix_source_errors(ttfont, font_key):
         print(f"[{font_key}] {line}")
     # The approved drafts of the letters the style lacks (data/draft_glyphs,
     # written by run_missing_glyphs_sheet.py), before the anchor stages.

@@ -1,0 +1,65 @@
+\documentclass[10pt]{article}
+\usepackage{fontspec}\usepackage{geometry}\usepackage{array}\usepackage{booktabs}
+\geometry{a4paper,left=1.5cm,right=1.5cm,top=1cm,bottom=1.2cm}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setmainfont{LibertinusSerif-Regular-patch.otf}[Path=../fonts/, BoldFont=LibertinusSerif-Semibold-patch.otf, ItalicFont=LibertinusSerif-Italic-patch.otf, BoldItalicFont=LibertinusSerif-SemiboldItalic-patch.otf]
+\newfontfamily\Before[Path=../fonts/, UprightFont=LibertinusSerif-Semibold-smallmarks.otf, ItalicFont=LibertinusSerif-SemiboldItalic-smallmarks.otf]{Before}
+\begin{document}
+\section*{Weight of the semibold marks: the last four drawings}
+Approved 2026-12-28 and in the patch. Each column is labelled with what is typed.\par\medskip
+\begin{minipage}{\textwidth}
+\subsection*{1. Hooks below U+0321 (palatalized) and U+0322 (retroflex). Made bolder}
+Before: the stroke of the light styles (37). Patch: 1.12 times the ink, a stroke of 41, as in the hook of the semibold ɖ (0256). LangSci uses U+0322 20 times, U+0321 once.\par\medskip
+\begin{tabular}{@{}>{\footnotesize}p{3.4cm} lllllllll@{}}
+ & \scriptsize u + 0322 & \scriptsize a + 0322 & \scriptsize i + 0322 & \scriptsize t + 0322 & \scriptsize t + 0321 & \scriptsize 0256 & \scriptsize 0288 & \scriptsize 0282 & \scriptsize 0273 \\[4pt]
+semibold, patch & {\bfseries\fontsize{32}{38}\selectfont u\char"0322 } & {\bfseries\fontsize{32}{38}\selectfont a\char"0322 } & {\bfseries\fontsize{32}{38}\selectfont i\char"0322 } & {\bfseries\fontsize{32}{38}\selectfont t\char"0322 } & {\bfseries\fontsize{32}{38}\selectfont t\char"0321 } & {\bfseries\fontsize{32}{38}\selectfont ɖ} & {\bfseries\fontsize{32}{38}\selectfont ʈ} & {\bfseries\fontsize{32}{38}\selectfont ʂ} & {\bfseries\fontsize{32}{38}\selectfont ɳ} \\[8pt]
+semibold, before & {\Before\fontsize{32}{38}\selectfont u\char"0322 } & {\Before\fontsize{32}{38}\selectfont a\char"0322 } & {\Before\fontsize{32}{38}\selectfont i\char"0322 } & {\Before\fontsize{32}{38}\selectfont t\char"0322 } & {\Before\fontsize{32}{38}\selectfont t\char"0321 } & {\Before\fontsize{32}{38}\selectfont ɖ} & {\Before\fontsize{32}{38}\selectfont ʈ} & {\Before\fontsize{32}{38}\selectfont ʂ} & {\Before\fontsize{32}{38}\selectfont ɳ} \\[8pt]
+regular & {\fontsize{32}{38}\selectfont u\char"0322 } & {\fontsize{32}{38}\selectfont a\char"0322 } & {\fontsize{32}{38}\selectfont i\char"0322 } & {\fontsize{32}{38}\selectfont t\char"0322 } & {\fontsize{32}{38}\selectfont t\char"0321 } & {\fontsize{32}{38}\selectfont ɖ} & {\fontsize{32}{38}\selectfont ʈ} & {\fontsize{32}{38}\selectfont ʂ} & {\fontsize{32}{38}\selectfont ɳ} \\[8pt]
+\addlinespace[5pt]
+semibold italic, patch & {\bfseries\fontsize{32}{38}\selectfont\itshape u\char"0322 } & {\bfseries\fontsize{32}{38}\selectfont\itshape a\char"0322 } & {\bfseries\fontsize{32}{38}\selectfont\itshape i\char"0322 } & {\bfseries\fontsize{32}{38}\selectfont\itshape t\char"0322 } & {\bfseries\fontsize{32}{38}\selectfont\itshape t\char"0321 } & {\bfseries\fontsize{32}{38}\selectfont\itshape ɖ} & {\bfseries\fontsize{32}{38}\selectfont\itshape ʈ} & {\bfseries\fontsize{32}{38}\selectfont\itshape ʂ} & {\bfseries\fontsize{32}{38}\selectfont\itshape ɳ} \\[8pt]
+semibold italic, before & {\Before\fontsize{32}{38}\selectfont\itshape u\char"0322 } & {\Before\fontsize{32}{38}\selectfont\itshape a\char"0322 } & {\Before\fontsize{32}{38}\selectfont\itshape i\char"0322 } & {\Before\fontsize{32}{38}\selectfont\itshape t\char"0322 } & {\Before\fontsize{32}{38}\selectfont\itshape t\char"0321 } & {\Before\fontsize{32}{38}\selectfont\itshape ɖ} & {\Before\fontsize{32}{38}\selectfont\itshape ʈ} & {\Before\fontsize{32}{38}\selectfont\itshape ʂ} & {\Before\fontsize{32}{38}\selectfont\itshape ɳ} \\[8pt]
+italic & {\fontsize{32}{38}\selectfont\itshape u\char"0322 } & {\fontsize{32}{38}\selectfont\itshape a\char"0322 } & {\fontsize{32}{38}\selectfont\itshape i\char"0322 } & {\fontsize{32}{38}\selectfont\itshape t\char"0322 } & {\fontsize{32}{38}\selectfont\itshape t\char"0321 } & {\fontsize{32}{38}\selectfont\itshape ɖ} & {\fontsize{32}{38}\selectfont\itshape ʈ} & {\fontsize{32}{38}\selectfont\itshape ʂ} & {\fontsize{32}{38}\selectfont\itshape ɳ} \\[8pt]
+\addlinespace[5pt]
+\end{tabular}
+\end{minipage}\par\bigskip
+\begin{minipage}{\textwidth}
+\subsection*{2. Voicing sign ˬ U+02EC (a spacing letter). Made bolder}
+Before: as light as in the light styles, beside ˇ and the voicing mark U+032C, which are bolder. Patch: the caron's ratio, 1.16.\par\medskip
+\begin{tabular}{@{}>{\footnotesize}p{3.4cm} lllll@{}}
+ & \scriptsize 02EC & \scriptsize aˬa & \scriptsize 02C7 & \scriptsize s + 032C & \scriptsize n + 032C \\[4pt]
+semibold, patch & {\bfseries\fontsize{32}{38}\selectfont ˬ} & {\bfseries\fontsize{32}{38}\selectfont aˬa} & {\bfseries\fontsize{32}{38}\selectfont ˇ} & {\bfseries\fontsize{32}{38}\selectfont s\char"032C } & {\bfseries\fontsize{32}{38}\selectfont n\char"032C } \\[8pt]
+semibold, before & {\Before\fontsize{32}{38}\selectfont ˬ} & {\Before\fontsize{32}{38}\selectfont aˬa} & {\Before\fontsize{32}{38}\selectfont ˇ} & {\Before\fontsize{32}{38}\selectfont s\char"032C } & {\Before\fontsize{32}{38}\selectfont n\char"032C } \\[8pt]
+regular & {\fontsize{32}{38}\selectfont ˬ} & {\fontsize{32}{38}\selectfont aˬa} & {\fontsize{32}{38}\selectfont ˇ} & {\fontsize{32}{38}\selectfont s\char"032C } & {\fontsize{32}{38}\selectfont n\char"032C } \\[8pt]
+\addlinespace[5pt]
+semibold italic, patch & {\bfseries\fontsize{32}{38}\selectfont\itshape ˬ} & {\bfseries\fontsize{32}{38}\selectfont\itshape aˬa} & {\bfseries\fontsize{32}{38}\selectfont\itshape ˇ} & {\bfseries\fontsize{32}{38}\selectfont\itshape s\char"032C } & {\bfseries\fontsize{32}{38}\selectfont\itshape n\char"032C } \\[8pt]
+semibold italic, before & {\Before\fontsize{32}{38}\selectfont\itshape ˬ} & {\Before\fontsize{32}{38}\selectfont\itshape aˬa} & {\Before\fontsize{32}{38}\selectfont\itshape ˇ} & {\Before\fontsize{32}{38}\selectfont\itshape s\char"032C } & {\Before\fontsize{32}{38}\selectfont\itshape n\char"032C } \\[8pt]
+italic & {\fontsize{32}{38}\selectfont\itshape ˬ} & {\fontsize{32}{38}\selectfont\itshape aˬa} & {\fontsize{32}{38}\selectfont\itshape ˇ} & {\fontsize{32}{38}\selectfont\itshape s\char"032C } & {\fontsize{32}{38}\selectfont\itshape n\char"032C } \\[8pt]
+\addlinespace[5pt]
+\end{tabular}
+\end{minipage}\par\bigskip
+\begin{minipage}{\textwidth}
+\subsection*{3. Long solidus overlay U+0338. Drawing replaced}
+Before: a solidus of the size of the short one, U+0337, which is made for x-height letters (shown on o). Patch: the light style's long one. Nobody in LangSci's books uses it, and ≠ ∉ are letters of their own.\par\medskip
+\begin{tabular}{@{}>{\footnotesize}p{3.4cm} llll@{}}
+ & \scriptsize O + 0338 & \scriptsize o + 0337 & \scriptsize 2260 & \scriptsize 2209 \\[4pt]
+semibold, patch & {\bfseries\fontsize{32}{38}\selectfont O\char"0338 } & {\bfseries\fontsize{32}{38}\selectfont o\char"0337 } & {\bfseries\fontsize{32}{38}\selectfont ≠} & {\bfseries\fontsize{32}{38}\selectfont ∉} \\[8pt]
+semibold, before & {\Before\fontsize{32}{38}\selectfont O\char"0338 } & {\Before\fontsize{32}{38}\selectfont o\char"0337 } & {\Before\fontsize{32}{38}\selectfont ≠} & {\Before\fontsize{32}{38}\selectfont ∉} \\[8pt]
+regular & {\fontsize{32}{38}\selectfont O\char"0338 } & {\fontsize{32}{38}\selectfont o\char"0337 } & {\fontsize{32}{38}\selectfont ≠} & {\fontsize{32}{38}\selectfont ∉} \\[8pt]
+\addlinespace[5pt]
+semibold italic, patch & {\bfseries\fontsize{32}{38}\selectfont\itshape O\char"0338 } & {\bfseries\fontsize{32}{38}\selectfont\itshape o\char"0337 } & {\bfseries\fontsize{32}{38}\selectfont\itshape ≠} & {\bfseries\fontsize{32}{38}\selectfont\itshape ∉} \\[8pt]
+semibold italic, before & {\Before\fontsize{32}{38}\selectfont\itshape O\char"0338 } & {\Before\fontsize{32}{38}\selectfont\itshape o\char"0337 } & {\Before\fontsize{32}{38}\selectfont\itshape ≠} & {\Before\fontsize{32}{38}\selectfont\itshape ∉} \\[8pt]
+italic & {\fontsize{32}{38}\selectfont\itshape O\char"0338 } & {\fontsize{32}{38}\selectfont\itshape o\char"0337 } & {\fontsize{32}{38}\selectfont\itshape ≠} & {\fontsize{32}{38}\selectfont\itshape ∉} \\[8pt]
+\addlinespace[5pt]
+\end{tabular}
+\end{minipage}\par\bigskip
+\begin{minipage}{\textwidth}
+\subsection*{4. Dot below U+0323 in the italics. Left as it is}
+It leans a little (98 wide, 96 high) where the dot above is round (96), and it is the dot the designer drew in ạ ọ ṇ, so the combining and the precomposed dot agree. The difference is 2 units.\par\medskip
+\begin{tabular}{@{}>{\footnotesize}p{3.4cm} llllll@{}}
+ & \scriptsize ɔ + 0323 & \scriptsize 1EA1 & \scriptsize ɛ + 0323 & \scriptsize 1EB9 & \scriptsize 0227 & \scriptsize ɔ + 0307 \\[4pt]
+italic & {\fontsize{32}{38}\selectfont\itshape ɔ\char"0323 } & {\fontsize{32}{38}\selectfont\itshape ạ} & {\fontsize{32}{38}\selectfont\itshape ɛ\char"0323 } & {\fontsize{32}{38}\selectfont\itshape ẹ} & {\fontsize{32}{38}\selectfont\itshape ȧ} & {\fontsize{32}{38}\selectfont\itshape ɔ\char"0307 } \\[8pt]
+semibold italic & {\bfseries\fontsize{32}{38}\selectfont\itshape ɔ\char"0323 } & {\bfseries\fontsize{32}{38}\selectfont\itshape ạ} & {\bfseries\fontsize{32}{38}\selectfont\itshape ɛ\char"0323 } & {\bfseries\fontsize{32}{38}\selectfont\itshape ẹ} & {\bfseries\fontsize{32}{38}\selectfont\itshape ȧ} & {\bfseries\fontsize{32}{38}\selectfont\itshape ɔ\char"0307 } \\[8pt]
+\addlinespace[5pt]
+\end{tabular}
+\end{minipage}\par\bigskip
+\end{document}

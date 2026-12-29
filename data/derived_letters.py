@@ -224,19 +224,21 @@ derived_y = {
     0x029D: (0x006A, {0: {
         "regular": 834, "italic": 810, "semibold": 837, "semibold_italic": 823,
     }}),
-    # ɠ g with hook < ɡ (script g, U+0261, not g): above, X as ɡ, Y at the ascender reference over the hook
-    # (regular's curated (239, 885), 2026-11-07); outline match 82-97%
+    # ɠ g with hook < ɡ (script g, U+0261, not g): above, X as ɡ; Y just clears the hook, which turns away from
+    # the mark's axis: the common above marks keep o's gap (2026-12-28, run_hook_clearance_sheet.py; before, the ascender
+    # reference); outline match 82-97%
     0x0260: (0x0261, {0: {
-        "regular": 885, "italic": 890, "semibold": 885, "semibold_italic": 890,
+        "regular": 810, "italic": 827, "semibold": 823, "semibold_italic": 827,
     }}),
     # ɕ c with curl < c: below, Y is the anchor model's, under the curl
     0x0255: (0x0063, {2: {
         "regular": -214, "italic": -208, "semibold": -209, "semibold_italic": -209,
     }}),
     # Group 4, 2026-11-11: the hook rises from the stem to the ascender, so above marks sit at the
-    # ascender reference, as on ɠ; X from the base letter plus the outline shift
+    # ascender reference; X from the base letter plus the outline shift. ʠ's hook turns away from the mark's axis, so
+    # Y just clears it, as on ɠ (2026-12-28)
     0x01A5: (0x0070, {0: {"regular": 885, "italic": 890, "semibold": 885, "semibold_italic": 890}}),  # ƥ < p
-    0x02A0: (0x0071, {0: {"regular": 885, "italic": 890, "semibold": 885, "semibold_italic": 890}}),  # ʠ < q
+    0x02A0: (0x0071, {0: {"regular": 820, "italic": 804, "semibold": 833, "semibold_italic": 826}}),  # ʠ < q
     0x01AD: (0x0074, {0: {"regular": 885, "italic": 890, "semibold": 885, "semibold_italic": 890}}),  # ƭ < t
     # ɋ q with hook tail < q: below at the descender reference in every style (2026-11-14), though
     # regular's designer tail ends at -188 (above q's -234), where the candidate would give -273
@@ -245,6 +247,22 @@ derived_y = {
     0x027C: (0x0072, {0: {
         "regular": 645, "italic": 645, "semibold": 645, "semibold_italic": 645,
     }}),
+}
+
+# Letters of stem_match whose below anchor has a fixed Y instead of the metric candidate's: their tail is beside the mark,
+# not over it, so the candidate, which clears the letter's lowest point, hung the marks too low. Y is where the closest of
+# the marks to be expected under a consonant (voiceless, voiced, syllabic, breathy, creaky) has the gap it has under the
+# base letter (2026-12-28). X still comes from the base letter, along the slant.
+tail_y = {
+    0x2C68: {"regular": -115, "italic": -123, "semibold": -140, "semibold_italic": -154},  # ⱨ
+    0x2C6A: {"regular": -123, "italic": -123, "semibold": -118, "semibold_italic": -122},  # ⱪ
+    0x019D: {"semibold": -186, "semibold_italic": -186},  # Ɲ: at N's Y in the light styles, whose tail stays clear
+    0x0272: {"regular": -258, "italic": -271, "semibold": -291, "semibold_italic": -295},  # ɲ
+    0x0273: {"regular": -274, "italic": -301, "semibold": -289, "semibold_italic": -301},  # ɳ
+    0x0256: {"regular": -249, "semibold": -257, "semibold_italic": -253},  # ɖ
+    0x0191: {"regular": -217},  # Ƒ
+    0x026D: {"semibold": -287},  # ɭ
+    0x0235: {"semibold": -179},  # ȵ
 }
 
 # Not derived, though the Unicode name says so: the outline is a different

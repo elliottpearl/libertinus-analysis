@@ -121,7 +121,20 @@ anchors = {
             0: (316, 850), # Z
             2: (316, -110) # Z
         },
+        0x0188: { # ƈ c with hook: c's halfway rule on ƈ without its hook, over the bowl; the hook turns away from the
+                  # marks, so Y is the x-height reference (tex/hook_decisions_sheet.pdf, 2026-12-28)
+            0: (242, 645),
+        },
+        0x025D: { # ɝ reversed open e with hook: above, ɜ's X (over the bowl, not the hook), as ɚ; Y just clears the hook,
+                  # which stands over the axis: the common above marks keep o's gap (tex/hook_decisions_sheet.pdf, 2026-12-28)
+            0: (217, 731),
+        },
+        0x01B4: { # ƴ y with hook: above, y's X at the x-height reference, as in the other styles; the hook turns away from
+                  # the marks, which keep o's gap (tex/hook_decisions_sheet.pdf, 2026-12-28)
+            0: (265, 645),
+        },
         0x025A: { # ɚ schwa with hook
+            0: (226, 645),  # above over the bowl: the centre of ɚ without its hook, which turns away from the marks (tex/hook_decisions_sheet.pdf, 2026-12-28)
             2: (199, -110),  # below under the lowest point of the bowl, as ə (2026-11-07)
         },
         0x025C: { # ɜ reversed open e

@@ -24,6 +24,9 @@ twin on the other side of the letter, is as much bolder than the light style's a
             U+033A its bridge U+032A turned by half; U+030E (semibold italic) semibold's, slanted.
     twins   TWINS: pushed outward to the light style's ink times the twin's ratio. The tie bar and
             the other double marks, half rings, x, arrowheads and left angle below, grave and acute below.
+    small   (tex/small_marks_test_sheet.pdf) the voicing sign ˬ U+02EC takes the caron's ratio; the hooks U+0321 and
+            U+0322 get HOOK_WEIGHT times the light style's ink, which makes the stroke 41, as in ɖ; U+0338 is the light
+            style's long solidus, unthickened, for a drawing of the size of the short one.
     commas  the comma of ș ț ķ ... (COMMA_LETTERS) and the turned comma of ģ, at COMMA_WEIGHT as U+0326: a
             shaper composes s + U+0326, so the mark's weight does not reach them.
 
@@ -33,7 +36,7 @@ tacks, plus, minus, bridge, square, seagull, vertical line below, low lines, str
 
 import math
 
-from .font_patching_addmarks import _bounds, _contours, _flat, _area, _recording, _segments, _set_outline, embolden
+from .font_patching_addmarks import SHIFT, _bounds, _contours, _flat, _area, _recording, _segments, _set_outline, embolden
 from .font_patching_dotoutlines import _write
 from .font_source import open_original
 
@@ -89,6 +92,9 @@ TWINS = {
     0x0316: 0x0300, 0x0317: 0x0301, 0x031C: 0x0351, 0x0339: 0x0357, 0x0349: 0x031A,
     0x0353: 0x033D, 0x0354: 0x0350, 0x0355: 0x0350, 0x0356: 0x0350,
 }
+VOICING, CARON = 0x02EC, 0x030C   # ˬ is a spacing letter: place() would take its width
+HOOKS, HOOK_WEIGHT = (0x0321, 0x0322), 1.12
+LONG_SOLIDUS = 0x0338
 SEMIBOLD_ITALIC_SLANT = math.tan(math.radians(11.5))
 COMMA_LETTERS = "ȘșȚțĢĶķĻļŅņŖŗḐḑ"
 COMMA_SMALL_CAPS = ("uni0219.sc", "uni021B.sc")
@@ -171,6 +177,15 @@ def patch_twin_weights(ttfont, font_key):
     lines.append(place(ttfont, 0x033A, transformed(_outline(ttfont, 0x032A), -1, 0, -1)))   # a half turn keeps the slant
     for cp in TWINS:
         lines.append(place(ttfont, cp, to_ink(_outline(ttfont, cp), ratio[cp] * ink(_outline(light, cp)))))
+    voicing = _outline(ttfont, VOICING)
+    want = ink(_outline(ttfont, CARON)) / ink(_outline(light, CARON)) * ink(_outline(light, VOICING))
+    _replace_contour(ttfont, ttfont.getBestCmap()[VOICING], _contours(voicing)[0], to_ink(voicing, want))
+    lines.append(f"semibold marks: U+02EC ink {ink(voicing):.0f} -> {want:.0f}")
+    for cp in HOOKS:
+        lines.append(place(ttfont, cp, to_ink(_outline(ttfont, cp), HOOK_WEIGHT * ink(_outline(light, cp)))))
+    _set_outline(ttfont, ttfont.getBestCmap()[LONG_SOLIDUS], _outline(light, LONG_SOLIDUS),
+                 SHIFT if font_key == "semibold_italic" else 0, 0)   # placed as stage 3 places U+0337
+    lines.append(f"semibold marks: U+0338 from {LIGHT[font_key]}")
 
     # The comma's weight is measured against U+0326 of the light style, whose drawing the letters have.
     cmap, want = ttfont.getBestCmap(), COMMA_WEIGHT * ink(_outline(light, 0x0326))

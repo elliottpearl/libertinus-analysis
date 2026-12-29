@@ -95,6 +95,10 @@ def load_derived_y():
     """Return derived_y from data/derived_letters.py."""
     return __import__("data.derived_letters", fromlist=["derived_y"]).derived_y
 
+def load_tail_y():
+    """Return tail_y from data/derived_letters.py: a fixed below Y for some letters of stem_match."""
+    return __import__("data.derived_letters", fromlist=["tail_y"]).tail_y
+
 def load_stem_axis():
     """Return stem_axis from data/derived_letters.py: letters placed on their own stem midline."""
     return __import__("data.derived_letters", fromlist=["stem_axis"]).stem_axis
@@ -252,7 +256,7 @@ def tail_anchor(ttfont, font_key, cp, derived_glyph, base_glyph, base_xy, cls):
     letter's (moved away where the derived letter reaches higher, as for the
     other derived letters). Below, where the tail has ink within BELOW_ZONE of
     the mark's axis, Y is the anchor-model candidate (the descender reference
-    and its clearance, from the letter's own outline) and X follows the slant
+    and its clearance, from the letter's own outline), or the letter's fixed Y in tail_y, and X follows the slant
     to it; elsewhere, Y is the base letter's. Where the stems match too
     little, nothing is inherited; below, a tail that reaches the mark still
     gets the candidate, X and Y.
@@ -284,12 +288,13 @@ def tail_anchor(ttfont, font_key, cp, derived_glyph, base_glyph, base_xy, cls):
             cand = get_anchor_candidate(font_key, {"codepoint": {cp: {
                 "bbox": list(get_glyph_bbox(gs, derived_glyph)), "width": ttfont["hmtx"][derived_glyph][0]}}},
                 cp, str(cls))
-        y = round(cand[1])
+        fixed = load_tail_y().get(cp, {}).get(font_key)
+        y = round(cand[1]) if fixed is None else fixed
         if not ok:
-            return ((round(cand[0]), y),
+            return ((round(cand[0] + (y - cand[1]) * slope), y),
                     f"stem match {match:.0%} below {MIN_MATCH:.0%}; tail under the mark: candidate")
         x = round(base_xy[0] + dx + (y - base_xy[1]) * slope)
-        return (x, y), f"shift {dx:+d} (stem match {match:.0%}); tail under the mark: candidate y"
+        return (x, y), f"shift {dx:+d} (stem match {match:.0%}); tail under the mark: {'candidate y' if fixed is None else 'fixed y (tail_y)'}"
     if not ok:
         return None, f"stem match {match:.0%} (shift {dx:+d}) below {MIN_MATCH:.0%}"
     return (base_xy[0] + dx, base_xy[1]), f"shift {dx:+d} (stem match {match:.0%}); tail clear of the mark"

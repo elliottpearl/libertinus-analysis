@@ -162,7 +162,17 @@ anchors = {
             0: (270, 645),  # 2026-11-12: X on the axis of the dot of j (stem-axis rule, stage 7b, which sets it over this value), was 283
             2: (-11, -319),  # below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, as f; was (70, -281) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
         },
+        0x0188: { # ƈ c with hook: c's halfway rule on ƈ without its hook, over the bowl; the hook turns away from the
+                  # marks, so Y is the x-height reference (tex/hook_decisions_sheet.pdf, 2026-12-28)
+            0: (358, 645),
+            2: (198, -110),  # below: the same rule (ƈ is slanted roman ƈ, not italic c)
+        },
+        0x025D: { # ɝ reversed open e with hook: above, ɜ's X (over the bowl, not the hook), as ɚ; Y just clears the hook,
+                  # which stands over the axis: the common above marks keep o's gap (tex/hook_decisions_sheet.pdf, 2026-12-28)
+            0: (341, 690),
+        },
         0x025A: { # ɚ schwa with hook
+            0: (362, 645),  # above over the bowl: the centre of ɚ without its hook, which turns away from the marks (tex/hook_decisions_sheet.pdf, 2026-12-28)
             2: (161, -110),  # below under the lowest point of the bowl, as ə (2026-11-07)
         },
         0x025C: { # ɜ reversed open e

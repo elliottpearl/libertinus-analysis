@@ -359,8 +359,8 @@ BASE_BELOW = [
 # letters with a full ascender, after which the above marks take their capital forms too:
 # @ascenders in data/fea/{style}/ccmp.fea (2026-12-19); the dot above only after @ascenders_dot
 BASE_ASCENDER = [ord(c) for c in (
-    "bdfhklßþðđħķļŀłſƀƃƌƒƙƚƥƭȡȴɓɖɗɠɦɧɫɬɭɮɸɺʃʄ"
-    "ʆʎʠβθꝥḅḇḍḏḑḓḥḩḫḳḵḷḻḽẖẜẝⱡⱨⱪỻ"
+    "bdfhklßþðđħķļŀłſƀƃƌƒƙƚƥƭȡȴɓɖɗɦɧɫɬɭɮɸɺʃʄ"
+    "ʆʎβθꝥḅḇḍḏḑḓḥḩḫḳḵḷḻḽẖẜẝⱡⱨⱪỻ"
 )]
 
 # bases to test for capital alternates

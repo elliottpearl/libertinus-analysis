@@ -4,14 +4,30 @@ Closed sections and decided items moved out of `TODO.md` (first on 2026-12-26), 
 
 # Closed sections
 
+## Revise the heuristic anchors of letters with a hook, tail or stroke (closed 2026-12-28)
+
+- [x] Marks below that hung too low under ⱨ ⱪ Ɲ ɲ ɳ ɖ Ƒ ɭ ȵ brought up (24 anchors, `tail_y`); the others left. Reasons, and the rules considered, in `ANCHOR-MODEL-HISTORY.md`, "Tails below"; before and now in `tex/hook_decisions_sheet.pdf`.
+- [x] Hooks above the x-height: next section.
+
+## Hooks that rise above the x-height: ʠ ɠ ƥ ƭ ʛ ẚ ɚ ƈ ɝ ƴ (opened 2026-12-17, decided and in the patch 2026-12-28)
+
+Part of "Revise the heuristic anchors of letters with a hook, tail or stroke" (above). Reasons in `ANCHOR-MODEL-HISTORY.md`, "Hooks above the x-height".
+
+- [x] ʠ ɠ above lowered to just clear the hook, and out of `@ascenders`; ƥ ƭ stay at the ascender reference.
+- [x] ʛ ẚ left as they are: no above mark on them is attested.
+- [x] ɚ above: the metric candidate without its hook; below unchanged. ƈ above and below: c's halfway rule without its hook.
+- [x] ɝ above: ɜ's X, Y just clear of the hook. Semibold ƴ above: y's X, at the x-height reference.
+
 ## Weight of the semibold marks (opened 2026-12-26, approved and in the patch 2026-12-28)
 
-Approved on `tex/mark_weight_test_sheet.pdf`; stage 3b (`PATCH-PIPELINE.md`; reasons in `ANCHOR-MODEL-HISTORY.md`, "Weight of the marks in the semibold styles"). Four small drawings are still open in `TODO.md`.
+Approved on `tex/mark_weight_test_sheet.pdf`; stage 3b (`PATCH-PIPELINE.md`; reasons in `ANCHOR-MODEL-HISTORY.md`, "Weight of the marks in the semibold styles").
 
 - [x] Tie bar and the other double marks; U+032C U+032D in semibold; half rings, x, arrowheads, left angle, grave and acute below; U+0334, U+033A; U+030E in semibold italic; the tildes of semibold italic.
 - [x] The commas of Ș ș Ț ț Ģ ģ Ķ ķ Ļ ļ Ņ ņ Ŗ ŗ Ḑ ḑ and of the small capitals; Ũ in semibold italic.
 - [x] **Capital accents** (approved on `tex/capital_accents_test_sheet.pdf`, stage 3c): as heavy, against the light style, as the same lowercase accents, and in semibold italic at 11.5°.
 - [x] **Touching accents in Vietnamese letters:** regular Ẳ Ẵ, italic Ẩ Ố, semibold italic ố; the upper accent raised 3 to 18 to a gap of 14, as in the semibold capitals (stage 3c).
+- [x] **The last small drawings** (approved on `tex/small_marks_test_sheet.pdf`, 2026-12-28), semibold styles: hooks U+0321 U+0322 at 1.12, the stroke of ɖ's hook; ˬ U+02EC at the caron's ratio; U+0338 the light style's long solidus.
+- **Dot below U+0323 of the italics:** left. It leans by 2 units, and it is the designer's dot of ạ ọ ṇ.
 - **Horns:** the horn is at regular weight in semibold (U+031B and Ơ ơ Ư ư). Fine as it is (Elliott, 2026-12-28).
 - Not a fault: Ȫ Ǟ Ǖ of semibold italic have the macron drawn on the dots, but `ccmp` splits them, so the drawing is never shown.
 

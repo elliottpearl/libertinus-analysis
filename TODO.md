@@ -8,7 +8,7 @@ Every revision of this file updates both the section it concerns (the details) a
 
 Waiting for Elliott (a review or a decision):
 - **The rest of the precomposed letters:** redraw any? 225 of 366 are 20 or more units off (`tex/precomposed_redraw_sheet.pdf`) ("Decide whether to redraw other precomposed letters").
-- **Letters with a hook, tail or stroke:** rule A, rule B or no change for the letters stage 8 moves; the proposal for ɚ ƈ (`tex/hooked_letters_test_sheet.pdf`) and the lower anchors for ʠ ɠ ʛ … (`tex/hook_clearance_test_sheet.pdf`) ("Revise the heuristic anchors of letters with a hook").
+- **The descender of ⱨ ⱪ ⱬ:** right in form, but short, and stubby in the semibold styles: redraw it longer? ("The descender of ⱨ ⱪ ⱬ").
 - **Semibold j:** move the dot onto the stem, or put the above anchor over the dot ("Check the curated anchors"; "Dots, in letters and marks").
 - **Tone letters ˥–˩:** separate bars only, or joined contours too ("Add/reconcile Langscitinus changes").
 - **The SFD references as evidence for stages 4 and 9** ("Decide whether to read the designer's accent offsets from the SFD references").
@@ -20,8 +20,8 @@ Ready to work on:
 - **Curated anchors, A–Z and a–z:** start with the capitals that disagree between styles (P F below in italic, V W below in semibold italic; then P A above in semibold italic); then m above in the italics, semibold italic's designer anchors far from the candidate, and the small leftovers ("Check the curated anchors").
 - **Above anchors of the vowels:** measure again, then audit against the precomposed glyphs ("Audit the above anchors of the vowels").
 - **Langscitinus:** contour tone marks, a few letters, and its anchor and kerning changes to check ("Add/reconcile Langscitinus changes").
-- **Four small mark drawings in the semibold styles:** the hooks U+0321 U+0322, the long solidus U+0338, ˬ, and the dot below of the italics ("Weight of the semibold marks").
 - **Shear of the italic marks:** the asymmetric marks and `dotaccent.cap` ("Check the consistency of the shear").
+- **Ogonek, hooks and overlays:** two shared anchor classes, with anchors missing for a dozen or so attested bases each; rare, low priority ("Attach the hooks and solidus overlays").
 
 Long term: mark-to-mark for two marks below, and tight second marks on lowercase; component references in the SFD sources; errors in the SFD sources; missing glyphs, phase 2.
 
@@ -30,15 +30,18 @@ Long term: mark-to-mark for two marks below, and tight second marks on lowercase
 Twelve are approved and in the patch (stage 9-, 2026-12-26; archive): ḱ ǩ ȟ ḧ ĥ in all four styles, and Ḓ Ḙ Ḽ Ṋ Ṱ Ṷ Ḍ in semibold italic. Another group had the designer's accent moved sideways on 2026-12-27 (I, i above, the R letters, Ṇ Ṉ in the italics, italic Ṋ, Ḓ ḓ and seven in semibold italic; stage 9-, archive), and Ů Ÿ Ẅ have their accents redrawn since the same day (archive), when the hook above of semibold italic's capitals, and of Ỏ in every style, was lowered as well (archive). The dot, diaeresis and macron below, and the dot above, have one height since then too (archive). This is about the others.
 - [ ] **The rest:** decide from sections 2 to 4 of `tex/precomposed_redraw_sheet.pdf`. Of the 366 with one accent per side, 225 are 20 or more units off the patched anchors in some style (counted 2026-12-28, after the capital accents). Horizontally (213 letters) they differ one by one: no group of letters with the same accent has a dx range under 20. Vertically (26 letters, 11 of them only vertically) most groups differ by a rule, so those are a few decisions. The apostrophe carons, Å and the horn letters are fine as they are and are not counted (`data/precomposed_fine.py`; archive).
 
-## Weight of the semibold marks (opened 2026-12-26)
+## Attach the hooks and solidus overlays (opened 2026-12-28)
 
-The marks, the commas of ș ț ģ ķ … and Ũ (stage 3b) and the capital accents (stage 3c) are done (2026-12-28; archive). Figures are ink against the light style.
+Found while closing the weight of the semibold marks: an anchor question, not a drawing one. These are two anchor classes, each shared by several marks, so an anchor added for one mark places the others too. Counts are from `data/combo_counts.tsv` and the patched fonts, 2026-12-28. Only the attested bases are proposed, not the whole alphabet.
 
-- [ ] **Small, not drafted:**
-  - Hooks U+0321 U+0322: 1.00 in both styles. Model: the hook of ɖ (32 thick at its lowest point in regular, 41 in semibold).
-  - U+0338 in both semibold styles is the size of the short solidus (407 × 482 in semibold, regular 555 × 671).
-  - The modifier ˬ U+02EC (1.01) should follow U+032C.
-  - Dot below U+0323 of the italics is slightly slanted; the dot above is round.
+- [ ] **Ogonek and hooks (U+0328, U+0321, U+0322):** add anchors for V n ı ɔ ʌ ɪ ɺ ž á í where the style lacks them, and s in semibold.
+  - **Now:** of a–z, regular and the italics have a c d e h i o s t u, semibold only a i t u; no capital A–Z in any style. ʌ ɪ ɺ have one in regular only.
+  - **Corpus:** mostly the ogonek (V 14, ɔ 10, ı 7, n s ʌ ž 2 each, ɪ 1). U+0322 20 times (u 6, ɺ 5, á 4, a i 2, í 1): ɺ̢ (book 96) is the one clear retroflex hook, and those of book 237 (*wichá̢*, *wánu̢*) are probably mistyped ogoneks. U+0321 once, on n, in a macro.
+  - Check the ogonek and the retroflex hook together on each letter.
+- [ ] **Overlays (tilde U+0334, bars U+0335 U+0336, solidus U+0337 U+0338):** add anchors for b d i ı í l n o q u ɐ ɡ: all of them in italic and semibold, í ı ɐ ɡ in semibold italic, ı ɐ ɡ in regular.
+  - **Now:** 58 bases in regular, 52 in semibold italic, only J.alt in italic, none in semibold. Without an anchor the mark falls where its own drawing puts it: the bar of i̶ is off to the left in italic and semibold.
+  - **Corpus:** the tilde and the bars (d̴ 11, q̵ 8, o̵ i̶ 4, the rest 1 or 2). The solidus alone would not justify the work: U+0337 on one letter (o̷, book 176, about the character itself), U+0338 on none.
+  - Check the tilde, a bar and the solidus together on each letter.
 
 ## Normalize the side bearings of the accented letters of semibold italic (opened 2026-12-26)
 
@@ -48,18 +51,11 @@ The marks, the commas of ș ț ģ ķ … and Ũ (stage 3b) and the capital accen
   - Stage 2b (`font_patching_widths.py`) already gives these letters the plain letter's space at the right (2026-12-24); this is the left side, and belongs there, before the anchor stages. The designer's anchors on a moved glyph move with it, as stage 2b does for ṟ.
   - Fix all of them together: moving only some would make ȟ match h but not ḥ. The effect is small (0.12 pt at 10 pt).
 
-## Revise the heuristic anchors of letters with a hook, tail or stroke (clear the mark zone, not the extreme point)
+## The descender of ⱨ ⱪ ⱬ (opened 2026-12-28)
 
-This is how stage 8 moves Y away from an added part (the hook, tail or stroke of a derived letter). Now the anchor moves by how much further the added part reaches than the base letter within 120 units of the mark's axis, and a tail at the bottom takes the candidate's Y, from the letter's lowest point. Both use the extreme point, not where the marks actually come close, so most anchors get more clearance than they need and a few too little (ʛ above overlaps one mark).
+Letters of the Uyghur and Kazakh Latin alphabets used in China (1960s to 1980s). The form is right: a short stroke from the right foot, as in Cyrillic қ ң, which Libertinus draws the same way. But it is short. Depth in % of the x-height, regular / bold: Libertinus 30 / 25, Gentium Plus 41 / 41, Noto Serif 39 / 39, Brill 43 / 44, Tinos 42 / 38. In semibold its foot is also twice as wide as in regular (14% against 6%; the others 9–13% in bold).
 
-Alternatives measured on 2026-11-11 with every IPA mark:
-- (A) The tightest mark on the derived letter gets the base letter's tightest gap. This removes over-clearance on 83 of 148 anchors but adds clearance on 43.
-- (B) The same, but only toward the glyph, with a floor of about 20, so that only over-clearance and near-collisions change.
-
-To decide:
-- [ ] For the letters that stage 8 moves: A, B, or as it is.
-- [ ] The above anchors of hooks that rise above the x-height, with o's clearance as the target (test sheet of 2026-12-17, `tex/hook_clearance_test_sheet.pdf`): ʠ and ɠ can come down from the ascender reference to about 805–833; ƥ ƭ stay there (the hook stands over the axis); ʛ collides now (needs 693–725); ƈ ƴ ɚ ɝ are mostly over-cleared; ẚ's ring is in the zone in regular and semibold.
-- [ ] ɚ and ƈ: accept the proposal with Y at the reference, a few units' tighter gap tolerated (`tex/hooked_letters_test_sheet.pdf`: ɚ the metric candidate without its hook; ƈ c's halfway rule on its hookless outline, since italic ƈ is slanted roman ƈ, not italic c).
+- [ ] Leave it, or lengthen it (at least the semibold styles to regular's 30%, or all to about 40%)? The Cyrillic letters would then differ unless they are changed too. If ⱨ ⱪ are redrawn, check their below anchors (`tail_y`). None of these letters is in LangSci's books.
 
 ## Check the curated anchors in all styles, especially A–Z and a–z
 

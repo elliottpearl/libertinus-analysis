@@ -12,8 +12,8 @@ For each, at the patch's above anchor X:
     target gap  the zone's tightest gap to o at o's above anchor (the clearance of an x-height letter),
                 so a hooked letter is as clear of its hook as o is of its top;
     clear Y     the lowest anchor Y (from the x-height reference up) at which the gap reaches the target gap.
-The clear Y is compared with the x-height reference (645) and the patch now (the ascender reference, 885/890,
-for ʠ ƥ ƭ ɠ, set by derived_y; stage 6's candidate or stage 8's extreme-point shift for the others).
+The clear Y is compared with the x-height reference (645) and the patch now (set by derived_y: the ascender reference,
+885/890, for ƥ ƭ, and since 2026-12-28 the clear Y for ʠ ɠ; stage 6's candidate or stage 8's extreme-point shift for the others).
 Reads the patched fonts; writes tex/hook_clearance_test_sheet.tex, no fonts.
 PDF: cd tex && xelatex hook_clearance_test_sheet.tex
 """
@@ -114,8 +114,8 @@ STROKES = {0x00F8, 0x0247, 0x2C65}  # ø ɇ ⱥ: a stroke through the letter, no
 
 def _letters(f, st):
     """[(cp, base cp)]: the derived letters whose base letter has its above anchor at the x-height reference and whose
-    ink rises more than RISE above the base letter's top (strokes left out), and the derived_y letters set at the
-    ascender reference (ʠ ƥ ƭ ɠ)."""
+    ink rises more than RISE above the base letter's top (strokes left out), and the derived_y letters with a hook
+    (ƥ ƭ at the ascender reference; ʠ ɠ, lowered from it on 2026-12-28)."""
     cm, gs = f.getBestCmap(), f.getGlyphSet()
     top = lambda g: max(p[1] for p in _pts(gs, g))
     out = []
@@ -128,7 +128,7 @@ def _letters(f, st):
         if top(cm[cp]) > top(cm[base]) + RISE:
             out.append((cp, base))
     for cp, (base, ys) in derived_y.items():
-        if cp in cm and ys.get(0, {}).get(st) == ASC_REF[st] and (cp, base) not in out:
+        if cp in cm and (ys.get(0, {}).get(st) == ASC_REF[st] or cp == 0x0260) and (cp, base) not in out:
             out.append((cp, base))
     return out
 
@@ -214,18 +214,18 @@ def write_hook_clearance_sheet():
 \definecolor{rec}{RGB}{0,90,160}\definecolor{dim}{RGB}{120,120,120}
 \begin{document}
 \section*{Hooks above the x-height: the above anchor's Y (opened 2026-12-17)}"""]
-    L.append(rf"""\textbf{{Question.}} An x-height letter with a hook (or another added part) that rises above the x-height, such as ʠ, has its above anchor at the ascender reference (ʠ ƥ ƭ ɠ, by \texttt{{derived\_y}}) or wherever stage 6 or stage 8 put it. Can it sit lower, at the x-height reference plus just enough clearance that the marks do not collide with the hook?
+    L.append(rf"""\textbf{{Question.}} An x-height letter with a hook (or another added part) that rises above the x-height, such as ʠ, had its above anchor at the ascender reference (ʠ ƥ ƭ ɠ, by \texttt{{derived\_y}}) or wherever stage 6 or stage 8 put it. Could it sit lower, at the x-height reference plus just enough clearance that the marks do not collide with the hook?
 
-\fbox{{\parbox{{0.97\textwidth}}{{\textbf{{Findings.}}
+\fbox{{\parbox{{0.97\textwidth}}{{\textbf{{Decided 2026-12-28, in the patch}} (before and now: \texttt{{hook\_decisions\_sheet.pdf}}).
 \begin{{itemize}}\itemsep0pt
-\item \textbf{{ʠ and ɠ can come down}}: their marks clear the hook at {_rng("ʠ")} (ʠ) and {_rng("ɠ")} (ɠ), 52--86 below the ascender reference where \texttt{{derived\_y}} puts them now. The hook turns away from the mark's axis, so the clearance needed is well short of its top. Proposal: Y = the clear Y, per letter and style, or one value per letter (the highest of its four styles).
-\item \textbf{{ƥ ƭ (and ɓ, for comparison) stay at the ascender reference}}: the hook rises over the mark's axis to about the ascender, so these are ascender letters. Their clear Y ({_rng("ƥ")}, {_rng("ƭ")}) is above the reference only because o's x-height clearance is wider than the ascender letters' (at the reference ƥ ƭ ɓ keep gaps of 20--34; the ascender letters b h k l have 11--39 there).
-\item \textbf{{ʛ collides now}} (gap {_gaps("ʛ")} against o's 36--46): the hook rises over the mark's axis, and the anchor sits at or near the x-height. Clear Y {_rng("ʛ")}.
-\item \textbf{{ẚ}}: the half ring is in the zone in regular and semibold (gap 1 and 4; clear Y 817, 806), against \texttt{{derived\_letters.py}}'s note that it stays out. Italic is clear at 726 only. It is a letter with a mark, not a flourish; a decision of its own.
-\item \textbf{{Hooks that turn away}} (ƈ ƴ ɚ ɝ): stage 6's candidate or stage 8 put them up to 75 above their clear Y (italic ƈ 713, semibold ƴ 768, ɚ 687--693, ɝ 757--795), because the candidate clears the bbox top, the extreme point, not the mark zone: the TODO item. Their clear Y is 645--656 for ƈ ƴ ɚ, and 745--819 for ɝ, whose hook stands over the axis.
+\item \textbf{{ʠ ɠ}}: at the clear Y ({_rng("ʠ")}, {_rng("ɠ")}); before, at the ascender reference.
+\item \textbf{{ƥ ƭ}} (and ɓ, for comparison): stay at the ascender reference. The hook rises over the mark's axis to about the ascender, so these are ascender letters. Their clear Y is above the reference only because o's clearance is wider than the ascender letters'.
+\item \textbf{{ɚ ƈ, semibold ƴ}}: X from the letter without its hook, Y at the x-height reference; a few units less gap than o's is accepted.
+\item \textbf{{ɝ}}: X from ɜ, Y at the clear Y.
+\item \textbf{{ʛ ẚ}}: left as they are, though the zone comes near the hook or ring (ʛ: gap {_gaps("ʛ")}): no above mark on them is attested, and the marks to be expected on ʛ are clear.
 \end{{itemize}}}}}}
 
-\textbf{{Method.}} The letters: the derived letters (\texttt{{data/derived\_letters.py}}) whose base letter has its above anchor at the x-height reference and whose ink rises more than {RISE} above the base letter's top, leaving out the strokes through the letter (ø ɇ ⱥ, whose clear Y is within 8 of 645), and the \texttt{{derived\_y}} letters now at the ascender reference (ʠ ƥ ƭ ɠ): {n_letters} letters. The \textbf{{mark zone}} is the common above marks (grave, acute, circumflex, tilde, macron, breve, dot, diaeresis, ring, double acute, caron) attached together at the anchor (red). Each letter should be as clear of its marks as o is: the \textbf{{target gap}} is the zone's tightest gap to o at o's anchor, per style. The \textbf{{clear Y}} is the lowest anchor Y at which the zone keeps that gap, at the patch's X (carried along the slant). It is reached by moving up from the x-height reference, so where the hook turns away from the mark the clear Y can stay at 645.
+\textbf{{Method.}} The letters: the derived letters (\texttt{{data/derived\_letters.py}}) whose base letter has its above anchor at the x-height reference and whose ink rises more than {RISE} above the base letter's top, leaving out the strokes through the letter (ø ɇ ⱥ, whose clear Y is within 8 of 645), and the \texttt{{derived\_y}} letters ʠ ƥ ƭ ɠ: {n_letters} letters. The \textbf{{mark zone}} is the common above marks (grave, acute, circumflex, tilde, macron, breve, dot, diaeresis, ring, double acute, caron) attached together at the anchor (red). Each letter should be as clear of its marks as o is: the \textbf{{target gap}} is the zone's tightest gap to o at o's anchor, per style. The \textbf{{clear Y}} is the lowest anchor Y at which the zone keeps that gap, at the patch's X (carried along the slant). It is reached by moving up from the x-height reference, so where the hook turns away from the mark the clear Y can stay at 645.
 
 \textbf{{Reading the table.}} Clear Y below the patch's Y means the patch gives more clearance than o has; above it means too little. Gaps are the smallest distance between a mark's ink and the letter's, in font units.
 """)

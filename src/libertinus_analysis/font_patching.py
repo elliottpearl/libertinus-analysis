@@ -270,7 +270,7 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset(), mar
         print(f"[{font_key}] {line}")
 
     # ------------------------------------------------------------
-    # 3b. Semibold styles: heavier combining commas, and U+031A redrawn
+    # 3b. Regular: U+032D is U+0302. Semibold styles: heavier combining commas, and U+031A redrawn
     #     from the light style; then the marks as heavy as their twins
     #     (tie bar, U+032C ...), and the commas of ș ț ... (font_patching_semibold_marks.py)
     # ------------------------------------------------------------

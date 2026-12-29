@@ -30,6 +30,9 @@ twin on the other side of the letter, is as much bolder than the light style's a
     commas  the comma of ș ț ķ ... (COMMA_LETTERS) and the turned comma of ģ, at COMMA_WEIGHT as U+0326: a
             shaper composes s + U+0326, so the mark's weight does not reach them.
 
+Regular, since 2026-12-29: U+032D is U+0302 too, as in the precomposed letters (ḓ ṱ ...); the designer's was lower
+and had 13% less ink. In the italic styles the two are alike already.
+
 Each new outline has the old one's middle, so the mark anchors stay. Left as light as in the light style:
 tacks, plus, minus, bridge, square, seagull, vertical line below, low lines, stroke overlays, U+0363-036F.
 """
@@ -162,6 +165,8 @@ def patch_tildes(ttfont, font_key):
 
 def patch_twin_weights(ttfont, font_key):
     """The second half of stage 3b. Returns a report."""
+    if font_key == "regular":
+        return [place(ttfont, 0x032D, _outline(ttfont, 0x0302), top=-82)]   # the top it had
     if font_key not in LIGHT:
         return []
     light = open_original(LIGHT[font_key])

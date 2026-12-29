@@ -42,6 +42,12 @@ RING_MARK = 0x030A
 RING_CODEPOINTS = (0x030A, 0x0325, 0x02DA, 0x00C5, 0x00E5, 0x016E, 0x016F, 0x01FA, 0x01FB,
                    0x1E00, 0x1E01, 0x1E98, 0x1E99)
 RING_NAMES = ("aring.sc", "uring.sc")
+# Signs with the ring of the degree sign, which has a size and stroke of its own (redraw_sign_rings). Semibold
+# italic's U+2218 is another drawing, a small leaning o; it is replaced by the degree ring, placed as in the
+# other styles: (advance, height of the centre), the centre on the middle of the slanted advance width.
+DEGREE, RING_OPERATOR = 0x00B0, 0x2218
+OPERATOR_PLACE = {"semibold_italic": (341, 172)}
+SIGN_CODEPOINTS = {"semibold": (0x00B0, 0x2218, 0x2103, 0x2109), "semibold_italic": (0x00B0, 0x2103, 0x2109)}
 
 
 def _contours(glyphset, name):
@@ -197,6 +203,33 @@ def redraw_rings(tt, style, factor):
         new[name] = rec
     for name, rec in new.items():
         _replace_outline(tt, name, rec, tt["hmtx"][name][0])
+    return report
+
+
+def redraw_sign_rings(tt, style, factor):
+    """Redraw the ring of the degree sign, and of the signs that have it, in place: the designer's centre and
+    outer size, `factor` x the stroke of the light style's degree sign. Returns [(glyph, old stroke, new stroke)]."""
+    t = SLANT[style]
+    size = (200, 200)
+    light = open_original(LIGHT[style])
+    cs, ((i, j),) = find_rings(light.getGlyphSet(), light.getBestCmap()[DEGREE], size, t)
+    stroke = [factor * s for s in ring_metrics(cs[i][0], cs[j][0], t)[4:]]
+    report = []
+    for cp in SIGN_CODEPOINTS[style]:
+        name = tt.getBestCmap()[cp]
+        contours, ((i, j),) = find_rings(tt.getGlyphSet(), name, size, t)
+        cx, cy, rx, ry, *old = ring_metrics(contours[i][0], contours[j][0], t)
+        rec = [seg for k, (c, _) in enumerate(contours) if k not in (i, j) for seg in c]
+        rec += ring(cx, cy, rx, ry, *stroke, t)
+        _replace_outline(tt, name, rec, tt["hmtx"][name][0])
+        report.append((name, tuple(round(s) for s in old), tuple(round(s) for s in stroke)))
+        if cp == DEGREE and style in OPERATOR_PLACE:
+            advance, y = OPERATOR_PLACE[style]
+            operator = tt.getBestCmap()[RING_OPERATOR]
+            contours = _contours(tt.getGlyphSet(), operator)
+            old = ring_metrics(*sorted((c for c, _ in contours), key=lambda c: -_w(c, t)), t)[4:]
+            _replace_outline(tt, operator, ring(advance / 2, y, rx, ry, *stroke, t), advance)
+            report.append((operator, tuple(round(s) for s in old), tuple(round(s) for s in stroke)))
     return report
 
 

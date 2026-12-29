@@ -20,11 +20,16 @@ semibold, 1.14 in semibold italic. Semibold 1.25 gives the rings 1.16 times
 regular's ink, semibold italic 1.20 gives them 1.15 times italic's
 (ANCHOR-MODEL-HISTORY.md, "Heavier rings").
 
+Since 2026-12-29 the degree sign U+00B0 gets the same factors on the light
+style's own degree sign, and so do the signs with its ring: U+2103, U+2109 and
+U+2218. Semibold italic's U+2218 was another, heavier drawing, a leaning o; it
+is the degree ring now, with the advance and height of the other styles'.
+
 Runs before stage 3, so that a mark copied there with a ring in it would take
 the style's new ring.
 """
 
-from .ring_drafts import redraw_rings
+from .ring_drafts import redraw_rings, redraw_sign_rings
 
 RING_FACTOR = {"semibold": 1.25, "semibold_italic": 1.20}
 
@@ -42,4 +47,6 @@ def patch_rings(ttfont, font_key):
             report.append(f"{name}: ring counter inset by {new[0]}/{new[1]} (ring x {factor})")
         else:
             report.append(f"{name}: ring redrawn, stroke {old[0]}/{old[1]} -> {new[0]}/{new[1]} (x {factor})")
+    for name, old, new in redraw_sign_rings(ttfont, font_key, factor):
+        report.append(f"{name}: degree ring redrawn, stroke {old[0]}/{old[1]} -> {new[0]}/{new[1]} (x {factor})")
     return report

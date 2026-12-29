@@ -4,6 +4,16 @@ Closed sections and decided items moved out of `TODO.md` (first on 2026-12-26), 
 
 # Closed sections
 
+## Accents scaled down in precomposed letters, and the degree sign (closed 2026-12-29)
+
+Every accent of the precomposed Latin letters was compared with its combining mark (either form, `.cap` or not) in the four patched fonts. Not compared: accents that touch the letter (ỡ), the apostrophe carons, and letters that ccmp splits.
+
+- [x] **Diaereses, rings, single dots:** exact copies in every style, except the ring of Å, merged with the apex and accepted. The dots of Ṥ Ṧ ṥ ṧ are 90%, decided 2026-12-27.
+- [x] **ĩ ī ĭ ȋ:** the accent is the mark at 90% across and full height in all four styles, the designer's rule for the narrow i. Kept.
+- [x] **Second accents of stacks** (ǘ ḯ ǻ ấ …) are smaller, the designer's compositions. Kept.
+- [x] **Regular's circumflex below:** Ḓ ḓ Ḙ ḙ Ḽ ḽ Ṋ ṋ Ṱ ṱ Ṷ ṷ have U+0302, but U+032D was another drawing (143 high against 159, 13% less ink). It is U+0302 now, with the top it had (stage 3b), as in semibold.
+- [x] **° in the semibold styles:** the stroke is 1.25 and 1.20 × the light style's °, the factors of the rings, and ℃ ℉ and semibold ∘, which have the same ring, follow (stage 2). Semibold italic's ∘ was another drawing, a leaning o, and is replaced by the ring of °, advance 366 → 341, as in the other styles.
+
 ## Dots, in letters and marks (closed 2026-12-29)
 
 Approved on `tex/dot_reconcile_test_sheet.pdf`, all four parts, with ḟ ẛ Ḃ as proposed; the diaeresis added at the same time. Evidence: `ANCHOR-MODEL-HISTORY.md`, "One dot in each style".

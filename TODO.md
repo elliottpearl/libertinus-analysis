@@ -8,10 +8,9 @@ Every revision of this file updates both the section it concerns (the details) a
 
 Waiting for Elliott (a review or a decision):
 - **References in the SFDs for copied letters:** which to use: exact copies (recommended: all), near copies, letters drawn differently in some styles, and semibold italic's widths ("Copies that could be references").
-- **The rest of the precomposed letters:** redraw any? 225 of 366 are 20 or more units off (`tex/precomposed_redraw_sheet.pdf`) ("Decide whether to redraw other precomposed letters").
+- **The rest of the precomposed letters:** redraw any? 183 of 366 are 20 or more units off (`tex/precomposed_redraw_sheet.pdf`) ("Decide whether to redraw other precomposed letters").
 - **Tone letters ˥–˩:** separate bars only, or joined contours too ("Add/reconcile Langscitinus changes").
 - **The SFD references as evidence for stages 4 and 9** ("Decide whether to read the designer's accent offsets from the SFD references").
-- **° and ∘ in the semibold styles:** as heavy as the redrawn rings, or left ("Rings").
 - **Missing glyphs:** the slant of ˹–˿ in the italics; the drafts of ᵜ ᵝ ᵞ ᵟ; the drafted revisions of regular ɋ Ɋ, semibold Ɉ and italic ẝ, to take or drop; the fat serifs of semibold ɑ ɒ ʊ ʠ (deferred) ("Missing glyphs, phase 2").
 
 Ready to work on:
@@ -26,7 +25,7 @@ Long term: tight second marks on lowercase; component references in the SFD sour
 ## Decide whether to redraw other precomposed letters
 
 Twelve are approved and in the patch (stage 9-, 2026-12-26; archive): ḱ ǩ ȟ ḧ ĥ in all four styles, and Ḓ Ḙ Ḽ Ṋ Ṱ Ṷ Ḍ in semibold italic. Another group had the designer's accent moved sideways on 2026-12-27 (I, i above, the R letters, Ṇ Ṉ in the italics, italic Ṋ, Ḓ ḓ and seven in semibold italic; stage 9-, archive), and Ů Ÿ Ẅ have their accents redrawn since the same day (archive), when the hook above of semibold italic's capitals, and of Ỏ in every style, was lowered as well (archive). The dot, diaeresis and macron below, and the dot above, have one height since then too (archive). This is about the others.
-- [ ] **The rest:** decide from sections 2 to 4 of `tex/precomposed_redraw_sheet.pdf`. Of the 366 with one accent per side, 225 are 20 or more units off the patched anchors in some style (counted 2026-12-28, after the capital accents). Horizontally (213 letters) they differ one by one: no group of letters with the same accent has a dx range under 20. Vertically (26 letters, 11 of them only vertically) most groups differ by a rule, so those are a few decisions. The apostrophe carons, Å and the horn letters are fine as they are and are not counted (`data/precomposed_fine.py`; archive).
+- [ ] **The rest:** decide from sections 2 to 4 of `tex/precomposed_redraw_sheet.pdf`. Of the 366 with one accent per side, 225 are 20 or more units off the patched anchors in some style (counted 2026-12-28, after the capital accents; 183 on 2026-12-29, so the breakdown that follows is older). Horizontally (213 letters) they differ one by one: no group of letters with the same accent has a dx range under 20. Vertically (26 letters, 11 of them only vertically) most groups differ by a rule, so those are a few decisions. The apostrophe carons, Å and the horn letters are fine as they are and are not counted (`data/precomposed_fine.py`; archive).
 
 ## Attach the hooks and solidus overlays (opened 2026-12-28)
 
@@ -165,15 +164,10 @@ Elliott is open to revising the SFDs for this (2026-12-28), above all where the 
 - **Leave as they are:** К к Λ Л Φ Ф ν υ σ Ϲ α ɑ γ ɣ ɸ φ β ß are different drawings in every style; ʜ ʙ in italic are small capitals, where н в are not the same letterform.
 - **Not letters, not reviewed:** superscript and subscript figures, marks with a spacing twin, and in italic the breathings and iota subscripts drawn into about 160 Greek letters (copies within 6 units).
 
-### Accents scaled down in precomposed letters (2026-12-18)
-
-Some precomposed letters draw their accent as a scaled copy of the combining mark (found on `tex/precomposed_redraw_sheet.pdf`, where the composed letter beside them looks heavier): ȋ's inverted breve is U+0311 at 90% across, at full height, in all four styles (the SFD draws it in the glyph; ȏ ȓ ȗ reference U+0311 unscaled), so its legs are 10% thinner; ṧ's dot is U+0307 at 90% both ways (smaller in the italics, 96 × 86 in italic). Composed text gets the full-size marks. ṧ's dot is decided (2026-12-27): 90%, as in Ṥ Ṧ ṥ (archive). Find the others (the ≈ rows of `tex/precomposed_redraw_sheet.pdf` are where to start: there the accent is not an exact copy) and decide per letter: keep the designer's smaller accent, or make the precomposed letter use the combining mark.
-
 ### Rings (heavier semibold rings in the patch, 2026-11-21)
 
 Every ring of semibold and semibold italic is redrawn in stage 2 (`font_patching_rings.py`) at 1.25 and 1.20 × the light style's stroke (`ANCHOR-MODEL-HISTORY.md`, "Heavier rings in the semibold styles"; sheet `tex/ring_draft_sheet.pdf`). Left:
 - The redrawn semibold italic rings have their on-curve points at the de-slanted extremes (sheared); the designer's have them at the horizontal extrema. Decide whether to add points there.
-- The degree sign ° (U+00B0) and the ring operator ∘ (U+2218) are as light as the old rings in both semibold styles (ink 1.05–1.06 × the light style's). They are not marks, but they sit beside the redrawn rings: redraw them at the same factors, or leave them.
 
 ### Commas and horns, in letters and marks (2026-11-11)
 

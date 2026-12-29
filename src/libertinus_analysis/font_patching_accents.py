@@ -16,11 +16,11 @@ one of six rules, each with its list in data/precomposed_redraw.py:
             with the combining marks on a baseline letter).
     LEVEL   the designer's accent, or another drawing of it, gets its foot level with the foot of
             the accent of a reference letter: the ring of Ů with Û's circumflex, the diaeresis of
-            Ÿ Ẅ, drawn as dieresis.cap, with Ü's. Its middle, across the slant, stays the designer's.
+            Ÿ Ẅ, drawn as dieresis.cap, with Ü's. Its middle, across the slant, stays the designer's, or where SHIFT put it.
     NESTED_DOT  the dot beside or inside another accent (Ṥ Ṧ ṥ ṧ) gets a size, a part of the single
             dot's, and in Ṧ ṧ the caron's axis.
 
-The letter and its width always stay. A letter is in one list only, but FOOT and TOP may follow SHIFT, and TOP may go with
+The letter and its width always stay. A letter is in one list only, but FOOT, TOP and LEVEL may follow SHIFT (Ẅ), and TOP may go with
 any rule for an accent above (patch_data_check.py).
 Drawings that are faulty in themselves are repaired earlier, in stages 2 and 2b.
 
@@ -46,7 +46,7 @@ from fontTools.pens.recordingPen import RecordingPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
-from data.precomposed_redraw import FOOT, LEVEL, NESTED_DOT, NESTED_GAP, PLACE, ROMANS, SHIFT, SHIFT_AS, TOP
+from data.precomposed_redraw import FOOT, LEVEL, NESTED_DOT, NESTED_GAP, PLACE, ROMANS, SHIFT, SHIFT_AS, SHIFT_UNFOUND, TOP
 from .font_context import FONTS
 from .font_patching_capmarks import _contours as _points
 from .font_patching_dotless import DOTLESS
@@ -178,7 +178,10 @@ def accent_dx(style, char, side):
     """How far right the patched anchors put the letter's accent on that side, across the slant."""
     if style.key in ROMANS:
         char = SHIFT_AS.get(char, char)
-    (dx,) = [row[2] for row in style.compare(ord(char), decompose(ord(char))).rows if row[1] == side]
+    rows = [row[2] for row in style.compare(ord(char), decompose(ord(char))).rows if row[1] == side]
+    if not rows and char in SHIFT_UNFOUND:
+        return accent_dx(style, SHIFT_UNFOUND[char], side)
+    (dx,) = rows
     return dx
 
 

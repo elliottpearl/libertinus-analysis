@@ -23,6 +23,18 @@ anchors = {
                   # stem side is the heavier; the comparison fonts put it 10 to 46 left (tex/accent_shift_test_sheet.pdf, 2026-12-26)
             2: (325, -110),
         },
+        0x0046: {  # F: below at the middle of the foot, along the slant, as Brill, Noto Serif and STIX Two; under the middle of the
+                   # letter the mark stands beside the foot, below the open side (tex/cap_anchors_test_sheet.pdf, 2026-12-29)
+            2: (162, -110),
+        },
+        0x0050: {  # P: below at the middle of the foot, as F
+            2: (165, -110),
+            0: (291, 850),  # above: the centroid of the ink above y 330, as B; no designer anchor, and the candidate (278) takes in
+                            # the open side; regular's designer anchor is on it, and the candidate within 5 in the italics
+        },
+        0x0056: {  # V: below at the vertex (tex/cap_anchors_test_sheet.pdf, 2026-12-29)
+            2: (312, -110),
+        },
         0x004C: { # L: above on the stem's axis (2026-11-07), where the designer centred the acute of Ĺ (8 left)
             0: (161, 850),
         },

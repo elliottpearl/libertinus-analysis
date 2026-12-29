@@ -18,6 +18,13 @@ anchors = {
                   # X: midway between the designer and that mean.
             2: (246, -110),
         },
+        0x0046: {  # F: below at the middle of the foot, along the slant, as Brill, Noto Serif and STIX Two; under the middle of the
+                   # letter the mark stands beside the foot, below the open side (tex/cap_anchors_test_sheet.pdf, 2026-12-29)
+            2: (112, -110),
+        },
+        0x0050: {  # P: below at the middle of the foot, as F
+            2: (121, -110),
+        },
         0x0048: { # H: above on the midline between the stems (2026-11-07). The designer's (481, 850), the same as V's,
                   # puts marks 23 left of it; the candidate (517) 13 right. Ĥ and Ḣ put theirs at 502-504
             0: (504, 850),

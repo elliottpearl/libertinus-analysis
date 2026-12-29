@@ -16,7 +16,7 @@ Waiting for Elliott (a review or a decision):
 - **Missing glyphs:** the slant of ˹–˿ in the italics; the drafts of ᵜ ᵝ ᵞ ᵟ; the drafted revisions of regular ɋ Ɋ, semibold Ɉ and italic ẝ, to take or drop; the fat serifs of semibold ɑ ɒ ʊ ʠ (deferred) ("Missing glyphs, phase 2").
 
 Ready to work on:
-- **Curated anchors, A–Z and a–z:** start with the capitals that disagree between styles (P F below in italic, V W below in semibold italic; then P A above in semibold italic); then m above in the italics, semibold italic's designer anchors far from the candidate, and the small leftovers ("Check the curated anchors").
+- **Curated anchors, A–Z and a–z:** start with X above in semibold italic and Ạ in the italics; then m above in the italics, semibold italic's designer anchors far from the candidate, and the small leftovers ("Check the curated anchors").
 - **Above anchors of the vowels:** measure again, then audit against the precomposed glyphs ("Audit the above anchors of the vowels").
 - **Langscitinus:** contour tone marks, a few letters, and its anchor and kerning changes to check ("Add/reconcile Langscitinus changes").
 - **Shear of the italic marks:** the asymmetric marks and `dotaccent.cap` ("Check the consistency of the shear").
@@ -46,15 +46,10 @@ Found while closing the weight of the semibold marks: an anchor question, not a 
 
 Curated anchors were made style by style and at different times, and some disagree between styles about where an anchor belongs. For each letter, compare the four styles' curated anchors (and the scripted ones they overrule) against the anchor model and the test sheets (`tex/curated_latin_test_sheet.pdf`), and make them agree, or note why they differ.
 
-### Capitals whose anchor disagrees between styles
+### Other capitals off their feature line (found 2026-12-29)
 
-(2026-12-25, `tex/anchor_grid_test_sheet.pdf`, page 1.) The anchor's distance from the middle of the letter's ink, across the slant, K taken out; regular / italic / semibold / semibold italic. The outlier is in bold; each has the designer's own X. Semibold's zeros here are metric candidates (no designer anchor). Start with P F below in italic and V W below in semibold italic.
-- [ ] P below: −20 / **−72** / 0 / +2
-- [ ] F below: −35 / **−65** / 0 / −30
-- [ ] V below: −7 / +3 / −16 / **+40**
-- [ ] W below: +6 / +9 / −19 / **+37**
-- [ ] P above: +17 / +9 / 0 / **+45**
-- [ ] A above: +15 / −9 / 0 / **−30**
+- [ ] X above in semibold italic: 332 is regular's anchor, copied; about 40 left of the other styles.
+- [ ] Ạ Ậ Ặ Ḁ in the italics: the accent below is 11 to 21 off A's below anchor.
 
 ### Letters the stem-axis rule leaves to a human
 
@@ -68,7 +63,7 @@ Semibold j: the stem-axis rule puts its above anchor on the stem, because the do
 ### Semibold italic designer anchors far from the candidate
 
 (`ANCHOR-MODEL-HISTORY.md`, "Semibold italic".) Curate one by one. These still have the designer's X (checked 2026-12-26 in `data/anchor_provenance/`); the others that were listed here are decided and archived.
-- [ ] Above: the bowl capitals D, B, W, 40 to 60 left of the candidate; A and X about 30 left, P 32 right; ȵ (−63).
+- [ ] Above: the bowl capitals D and B, 40 to 60 left of the candidate; X about 30 left; ȵ (−63).
 - [ ] Below: D (55 off).
 
 ### Left over from the curated-anchor reviews of 2026-10-29 and 2026-11-07

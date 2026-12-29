@@ -7,8 +7,8 @@ It reads the released OTF, whose anchors are the SFD build's (run_check_sfd_buil
     - data/anchor_deletions.py: an entry of DELETE or KEEP that is not the designer's anchor at the recorded
       place, or that is in both (stage 1's own test, on a copy in memory);
     - data/fontanchors_human/{style}.py: a base anchor that is not {class: (x, y)} with whole numbers;
-    - data/precomposed_redraw.py: a letter or drawing the font lacks, a letter in more than one of PLACE, SHIFT and
-      LEVEL in the style (FOOT may go with SHIFT, not with the others; NESTED_DOT with none; TOP with all but PLACE), or a SHIFT_AS
+    - data/precomposed_redraw.py: a letter or drawing the font lacks, a letter in PLACE and also in SHIFT or
+      LEVEL in the style (LEVEL may go with SHIFT; FOOT may go with SHIFT, not with the others; NESTED_DOT with none; TOP with all but PLACE), or a SHIFT_AS
       entry for a letter that is not in SHIFT.
 The stages still make their own tests.
 """
@@ -76,7 +76,7 @@ def _accents(font, style):
     nested = [char for letters, styles, *_ in NESTED_DOT if style in styles for char in letters]
     problems += [f"{where}: {char} is twice in NESTED_DOT" for char in sorted(set(nested)) if nested.count(char) > 1]
     nested = set(nested)
-    for a, b, names in ((placed, shifted, "PLACE and SHIFT"), (placed, level, "PLACE and LEVEL"), (shifted, level, "SHIFT and LEVEL"),
+    for a, b, names in ((placed, shifted, "PLACE and SHIFT"), (placed, level, "PLACE and LEVEL"),
                         (placed, feet, "PLACE and FOOT"), (level, feet, "LEVEL and FOOT"), (placed, tops, "PLACE and TOP"), (nested, placed | shifted | level | feet, "NESTED_DOT and another list")):
         problems += [f"{where}: {char} is in both {names}" for char in sorted(a & b)]
     ever_shifted = {char for letters, *_ in SHIFT for char in letters}

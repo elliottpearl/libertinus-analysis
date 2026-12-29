@@ -4,6 +4,11 @@ Closed sections and decided items moved out of `TODO.md` (first on 2026-12-26), 
 
 # Closed sections
 
+## Capitals whose anchor disagreed between styles (opened 2026-12-25, in the patch 2026-12-29)
+
+- [x] V W P F below, A P above: `ANCHOR-MODEL-HISTORY.md`, "V W P F below, A P above"; `tex/cap_anchors_test_sheet.pdf`.
+- [x] W F above, with the accents of Ŵ Ẅ Ẇ Ẃ Ẁ Ḟ: `ANCHOR-MODEL-HISTORY.md`, "W F above"; `tex/cap_above_test_sheet.pdf`.
+
 ## Two marks below, side bearings, errors of the SFDs (in the patch 2026-12-28; review closed 2026-12-29)
 
 - [x] **Two marks below a letter** (d̪̥ ḏ̣ ç̣ ǫ̱): stages 9a and 9d (`ANCHOR-MODEL-HISTORY.md`, "Two marks below"; `tex/below_stacks_test_sheet.pdf`). Of the 52 combinations in the books, 48 overlapped or lacked an anchor in regular. Left: a doubled ogonek (į̨ ǫ̨ ę̨, typing errors), and the low line under ǫ in regular and italic (ǫ̲, once), which has a fixed height and crosses the ogonek; `COMBO-COUNTS.md` still calls the doubled low lines unanchored, but they stack by mark-to-mark. The gap (`BELOW_CLEARANCE` 100: 38 to 77 units, x below 17 to 21) is approved.

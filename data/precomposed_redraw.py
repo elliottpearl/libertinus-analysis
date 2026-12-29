@@ -3,7 +3,7 @@
 Precomposed letters whose accents the patch moves or redraws, all in stage 9-
 (src/libertinus_analysis/font_patching_accents.py, which explains the rules). Only
 the accent changes; the letter and its width stay. A letter is in one list only, except
-that SHIFT may have it once above and once below, and FOOT, TOP and NESTED_DOT, which set heights and
+that SHIFT may have it once above and once below, LEVEL may have a letter of SHIFT (Ẅ), and FOOT, TOP and NESTED_DOT, which set heights and
 sizes, may each have it too (not FOOT with NESTED_DOT, nor TOP with PLACE); run_patch_font.py --check tests it.
 
 PLACE: {codepoint: (styles, reason)}. The accent is replaced by the mark that the patched
@@ -24,10 +24,12 @@ letters; tex/accent_shift_test_sheet.pdf, the rest). A letter's dotless form
 
 SHIFT_AS: {letter: other letter}: in the roman styles the letter moves by the other's
 amount. The patched grave would stand right of where the comparison fonts have it.
+SHIFT_UNFOUND: the same, only in a style where the letter's own accent is drawn apart from the combining mark, so
+that its distance cannot be measured (italic).
 
 LEVEL: {letter: (glyph or None, reference letter, reason)}. The accent, or the glyph
 in its place, stands with its foot level with that of the reference letter's accent; its middle,
-across the slant, stays the designer's. Approved 2026-12-27 (tex/capital_ring_test_sheet.pdf).
+across the slant, stays the designer's, or where SHIFT put it. Approved 2026-12-27 (tex/capital_ring_test_sheet.pdf).
 
 FOOT: [(letters, styles, y, reason)]. The foot of the designer's accent above goes to y,
 along the slant; its drawing stays. After SHIFT, so a letter may be in both (Ỉ). Approved
@@ -69,6 +71,7 @@ PLACE = {
 
 ON_STEM = "accent off the stem, where the comparison fonts have it"
 OFF_ANCHOR = "accent off the letter's anchor"
+OFF_VERTEX = "dot off the letter's vertex, or the middle between W's two"
 ROMANS, ITALICS = ("regular", "semibold"), ("italic", "semibold_italic")
 
 SHIFT = [
@@ -84,9 +87,16 @@ SHIFT = [
     ("ĺ", SEMIBOLD_ITALIC, "above", OFF_ANCHOR),
     ("Ḓ", ROMANS, "below", OFF_ANCHOR),        # semibold italic: PLACE
     ("ḓ", ALL, "below", OFF_ANCHOR),
+    # approved 2026-12-29 (tex/cap_anchors_test_sheet.pdf)
+    ("ṾẈ", ALL, "below", OFF_VERTEX),
+    ("ṔṖ", ALL, "above", OFF_ANCHOR),
+    ("ÀÁÂÃÄÅĀĂǍȀȂȦẢ", ALL, "above", OFF_ANCHOR),
+    ("ẤẦẨẪẬẮẰẲẴẶ", ALL, "above", "accents to stand as those of Â and Ă"),
+    ("ŴẄẆẂẀḞ", ALL, "above", OFF_ANCHOR),      # approved 2026-12-29 (tex/cap_above_test_sheet.pdf); Ẅ also in LEVEL
 ]
 
-SHIFT_AS = {"ì": "î", "ȉ": "î"}
+SHIFT_AS = {"ì": "î", "ȉ": "î", "À": "Â", "Ȁ": "Â"}
+SHIFT_UNFOUND = {"Ấ": "Ầ", "Ẳ": "Ằ"}
 
 LEVEL = {
     "Ů": (None, "Û", "ring below the top of the U, between its serifs"),

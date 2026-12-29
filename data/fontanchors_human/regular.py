@@ -36,10 +36,19 @@ anchors = {
         },
         0x0041: {  # A
             0: (361, 850),  # above the centre of the cut apex (x 334..389); the designer's 354 is left of it, the candidate 346 further left.
-                            # Only regular needs curation (all styles checked by eye, 2026-12-01): italic the designer's 505 and
-                            # semibold italic the designer's 354 sit well over the apex (the candidate, 28 right in semibold italic, does not);
-                            # semibold has no designer anchor, and the candidate 350 sits well
+                            # Only regular needs curation: its apex is cut at an angle; the others' is symmetric, and the
+                            # candidate is on it (within 6; tex/cap_anchors_test_sheet.pdf, 2026-12-29)
             2: (339, -110), # centre between the serif feet, 115.5 and 562.5; Ạ has 338; the designer's 308 is left of it
+        },
+        0x0046: {  # F: below at the middle of the foot, along the slant, as Brill, Noto Serif and STIX Two; under the middle of the
+                   # letter the mark stands beside the foot, below the open side (tex/cap_anchors_test_sheet.pdf, 2026-12-29)
+            2: (147, -110),
+        },
+        0x0050: {  # P: below at the middle of the foot, as F
+            2: (154, -110),
+        },
+        0x0057: {  # W: below at the middle between the two vertices, along the slant (tex/cap_anchors_test_sheet.pdf, 2026-12-29)
+            2: (460, -110),
         },
         0x0052: {  # R
             2: (276, -110),  # 25 left of the middle of the feet, as the comparison fonts' roman R (20 to 48 left, but Noto Serif 2) and our

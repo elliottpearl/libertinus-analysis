@@ -537,6 +537,8 @@ Not yet written.
 
 ## Bowl capitals: B D P R
 
+P (2026-12-29, `tex/cap_anchors_test_sheet.pdf`): below at the middle of the foot; above at the centroid of the upper ink, as semibold B (`ANCHOR-MODEL-HISTORY.md`, "V W P F below, A P above").
+
 No bowl-capital rule (an upper-ink-centroid rule for B D P R was declined on 2026-11-06); curated one by one (`TODO.md`). Semibold D below: 27 left of the middle, as regular's (curated, 2026-12-26; `ANCHOR-MODEL-HISTORY.md`, "U, Y and semibold D below"). R kept on the far-anchor sheet (2026-11-18). R below (2026-12-27, `tex/feet_below_test_sheet.pdf`): regular curated 25 left of the middle of the feet; the italics keep their anchors, along the slant and not straight below the feet; Ṟ in regular and the italics and Ṛ Ṝ in regular and semibold italic have their accent moved to them (stage 9-).
 
 <!-- BEGIN GENERATED: bowl capitals -->
@@ -578,18 +580,20 @@ No bowl-capital rule (an upper-ink-centroid rule for B D P R was declined on 202
 
 **P**
 
-- above, regular, italic, semibold italic: designer. Not reviewed
+- above, regular: designer. Not reviewed
   - regular (277, 850)
-  - italic (426, 850)
-  - semibold italic (316, 850)
-- above, semibold: metric candidate (stage 6). No designer anchor
-  - semibold (278, 850)
-- below, regular, italic, semibold italic: designer. Not reviewed
-  - regular (240, -110)
-  - italic (140, -110)
-  - semibold italic (240, -110)
-- below, semibold: metric candidate (stage 6). No designer anchor
-  - semibold (278, -110)
+- above, italic: metric candidate (stage 6). The designer's was deleted: left of the middle of the upper ink
+  - italic (430, 850)
+- above, semibold: curated (stage 7). Below at the middle of the foot, as F
+  - semibold (291, 850): above: the centroid of the ink above y 330, as B; no designer anchor, and the candidate (278) takes in the open side; regular's designer anchor is on it, and the candidate within 5 in the italics
+- above, semibold italic: metric candidate (stage 6). The designer's was deleted: right of the middle of the upper ink
+  - semibold italic (284, 850)
+- below, regular, italic, semibold italic: curated (stage 7). Below at the middle of the foot, as F
+  - regular (154, -110)
+  - italic (121, -110)
+  - semibold italic (143, -110)
+- below, semibold: curated (stage 7). Below at the middle of the foot, as F the open side; regular's designer anchor is on it, and the candidate within 5 in the italics
+  - semibold (165, -110)
 
 **R**
 
@@ -612,6 +616,8 @@ No bowl-capital rule (an upper-ink-centroid rule for B D P R was declined on 202
 <!-- END GENERATED: bowl capitals -->
 
 ## Stem capitals: E F H I J L T
+
+F below at the middle of the foot, as P (2026-12-29, `tex/cap_anchors_test_sheet.pdf`); above at the middle of the letter, with Ḟ's dot moved to it (2026-12-29, `tex/cap_above_test_sheet.pdf`; `ANCHOR-MODEL-HISTORY.md`, "W F above").
 
 The designer's Ì Í Î … Ị Ḭ have their accents moved sideways to I's anchors in every style (2026-12-27, stage 9-; `tex/accent_shift_test_sheet.pdf`).
 
@@ -637,19 +643,18 @@ I T: the stem-axis rule (stage 7b). L below: under the middle of the whole botto
 
 **F**
 
-- above, regular, italic, semibold italic: designer. Not reviewed
-  - regular (284, 850)
+- above, regular, semibold italic: metric candidate (stage 6). The designer's was deleted: off the letter's centre
+  - regular (244, 850)
+  - semibold italic (269, 850)
+- above, italic: designer. Not reviewed
   - italic (406, 850)
-  - semibold italic (276, 850)
 - above, semibold: metric candidate (stage 6). No designer anchor
   - semibold (268, 850)
-- below, regular, semibold italic: designer. Not reviewed
-  - regular (209, -110)
-  - semibold italic (201, -110)
-- below, italic: designer, Y snapped to the reference (stage 5). Not reviewed
-  - italic (131, -110)
-- below, semibold: metric candidate (stage 6). No designer anchor
-  - semibold (268, -110)
+- below, all styles: curated (stage 7). Below at the middle of the foot, along the slant, as Brill, Noto Serif and STIX Two; under the middle of the letter the mark stands beside the foot, below the open side (tex/cap_anchors_test_sheet.pdf, 2026-12-29)
+  - regular (147, -110)
+  - italic (112, -110)
+  - semibold (162, -110)
+  - semibold italic (145, -110)
 
 **H**
 
@@ -733,6 +738,8 @@ I T: the stem-axis rule (stage 7b). L below: under the middle of the whole botto
 
 ## Diagonal capitals: A K M N V W X Y Z
 
+V below at the vertex, W below between its two vertices, A above at the apex, in every style (2026-12-29, `tex/cap_anchors_test_sheet.pdf`; `ANCHOR-MODEL-HISTORY.md`, "V W P F below, A P above"). W above at the middle of the letter, with the accents of Ŵ Ẅ Ẇ Ẃ Ẁ moved to it (2026-12-29, `tex/cap_above_test_sheet.pdf`; the same file, "W F above").
+
 Y below: on its stem (stem-axis rule, stage 7b, approved 2026-12-26; `ANCHOR-MODEL-HISTORY.md`, "U, Y and semibold D below"). N below in the italics: at the middle between its two stems, with the accents of Ṇ Ṉ, and italic Ṋ, moved to it (stage 9-); semibold X below: at the middle, the metric candidate (both 2026-12-27, `tex/feet_below_test_sheet.pdf`; `ANCHOR-MODEL-HISTORY.md`, "R and other letters on two feet, below"). The rest is not yet written.
 
 <!-- BEGIN GENERATED: diagonal capitals -->
@@ -740,13 +747,14 @@ Y below: on its stem (stem-axis rule, stage 7b, approved 2026-12-26; `ANCHOR-MOD
 **A**
 
 - above, regular: curated (stage 7). A
-  - regular (361, 850): above the centre of the cut apex (x 334..389); the designer's 354 is left of it, the candidate 346 further left. Only regular needs curation (all styles checked by eye, 2026-12-01): italic the designer's 505 and semibold italic the designer's 354 sit well over the apex (the candidate, 28 right in semibold italic, does not); semibold has no designer anchor, and the candidate 350 sits well
-- above, italic, semibold italic: designer. Not reviewed
-  - italic (505, 850)
-  - semibold italic (354, 850)
+  - regular (361, 850): above the centre of the cut apex (x 334..389); the designer's 354 is left of it, the candidate 346 further left. Only regular needs curation: its apex is cut at an angle; the others' is symmetric, and the candidate is on it (within 6; tex/cap_anchors_test_sheet.pdf, 2026-12-29)
+- above, italic: metric candidate (stage 6). The designer's was deleted: off the letter's vertex (V), the middle between its two (W) or its apex (A)
+  - italic (514, 850)
 - above, semibold: metric candidate (stage 6). No designer anchor
   - semibold (350, 850)
-- below, regular: curated (stage 7). A Only regular needs curation (all styles checked by eye, 2026-12-01): italic the designer's 505 and semibold italic the designer's 354 sit well over the apex (the candidate, 28 right in semibold italic, does not); semibold has no designer anchor, and the candidate 350 sits well
+- above, semibold italic: metric candidate (stage 6). The designer's was deleted: regular's anchor, copied
+  - semibold italic (382, 850)
+- below, regular: curated (stage 7). A Only regular needs curation: its apex is cut at an angle; the others' is symmetric, and the candidate is on it (within 6; tex/cap_anchors_test_sheet.pdf, 2026-12-29)
   - regular (339, -110): centre between the serif feet, 115.5 and 562.5; Ạ has 338; the designer's 308 is left of it
 - below, italic: designer, Y snapped to the reference (stage 5). The designer's, kept: at the middle of the feet, along the slant, as in the comparison fonts
   - italic (308, -110)
@@ -816,27 +824,30 @@ Y below: on its stem (stem-axis rule, stage 7b, approved 2026-12-26; `ANCHOR-MOD
   - semibold (331, 850)
 - above, semibold italic: curated (stage 7). Above on the letter's axis, as italic V (2026-11-07): marks shaped with dot, macron, circumflex land on it (the bisector of the arms); the designer's (336, 850), regular's, put them 23 right
   - semibold italic (313, 850)
-- below, regular, italic, semibold italic: designer. Not reviewed
+- below, regular, italic: designer. Not reviewed
   - regular (318, -110)
   - italic (263, -110)
-  - semibold italic (318, -110)
-- below, semibold: designer, Y snapped to the reference (stage 5). Not reviewed
-  - semibold (303, -110)
+- below, semibold: curated (stage 7). Below at the vertex (tex/cap_anchors_test_sheet.pdf, 2026-12-29)
+  - semibold (312, -110)
+- below, semibold italic: metric candidate (stage 6). The designer's was deleted: regular's anchor, copied
+  - semibold italic (295, -110)
 
 **W**
 
-- above, regular, italic, semibold italic: designer. Not reviewed
-  - regular (450, 850)
-  - italic (610, 850)
-  - semibold italic (450, 850)
+- above, regular, italic: metric candidate (stage 6). The designer's was deleted: off the letter's centre
+  - regular (474, 850)
+  - italic (635, 850)
 - above, semibold: designer, Y snapped to the reference (stage 5). Not reviewed
   - semibold (493, 850)
-- below, regular, semibold italic: designer. Not reviewed
-  - regular (479, -110)
-  - semibold italic (479, -110)
-- below, italic, semibold: designer, Y snapped to the reference (stage 5). Not reviewed
-  - italic (439, -110)
-  - semibold (470, -110)
+- above, semibold italic: curated (stage 7). Above at the middle of the letter's ink, along the slant, less K, as the other styles; the designer's (450, 850), regular's, is 26 left of it, and the candidate (492) 16 right (tex/cap_above_test_sheet.pdf, 2026-12-29)
+  - semibold italic (476, 850)
+- below, regular: curated (stage 7). Below at the middle between the two vertices, along the slant (tex/cap_anchors_test_sheet.pdf, 2026-12-29)
+  - regular (460, -110)
+- below, italic, semibold: metric candidate (stage 6). The designer's was deleted: off the letter's vertex (V), the middle between its two (W) or its apex (A)
+  - italic (431, -110)
+  - semibold (489, -110)
+- below, semibold italic: metric candidate (stage 6). The designer's was deleted: regular's anchor, copied
+  - semibold italic (459, -110)
 
 **X**
 

@@ -18,6 +18,17 @@ anchors = {
         0x0268: { # ɨ
             0: (180, 823), # was (137, 795)
         },
+        0x0046: {  # F: below at the middle of the foot, along the slant, as Brill, Noto Serif and STIX Two; under the middle of the
+                   # letter the mark stands beside the foot, below the open side (tex/cap_anchors_test_sheet.pdf, 2026-12-29)
+            2: (145, -110),
+        },
+        0x0057: {  # W: above at the middle of the letter's ink, along the slant, less K, as the other styles; the designer's (450, 850),
+                   # regular's, is 26 left of it, and the candidate (492) 16 right (tex/cap_above_test_sheet.pdf, 2026-12-29)
+            0: (476, 850),
+        },
+        0x0050: {  # P: below at the middle of the foot, as F
+            2: (143, -110),
+        },
         0x004C: { # L: above on the stem's axis, less K = 150 (2026-11-07), where the designer centred the acute of Ĺ (8 left)
             0: (209, 850),
         },

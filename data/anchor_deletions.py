@@ -21,6 +21,7 @@ BELOW_CAPITAL = "below the capital reference"
 OFF_REFERENCE = "on no reference line"
 FULL_DESCENDER = "full-descender reference on a letter that is not one"
 DOT_CLEARANCE = "below the dot's clearance"
+OFF_VERTEX = "off the letter's vertex (V), the middle between its two (W) or its apex (A)"
 INSIDE = "inside the letter"
 INSIDE_HOOK = "inside the hook"
 SWAPPED = "above and below swapped"
@@ -43,6 +44,8 @@ def copied(letter):
 
 DELETE = {
     "regular": {
+        "W": {0: ((450, 850), OFF_CENTRE)},  # W
+        "F": {0: ((284, 850), OFF_CENTRE)},  # F
         "h": {0: ((299, 645), ASCENDER)},  # h
         "k": {0: ((306, 784), ASCENDER), 2: ((290, -214), OFF_REFERENCE)},  # k
         "thorn": {0: ((278, 646), ASCENDER)},  # þ
@@ -145,6 +148,9 @@ DELETE = {
         "uni0265": {2: ((219, -129), "beside the stem's descender")},  # ɥ
     },
     "italic": {
+        "W": {0: ((610, 850), OFF_CENTRE), 2: ((439, -107), OFF_VERTEX)},  # W
+        "P": {0: ((426, 850), "left of the middle of the upper ink")},  # P
+        "A": {0: ((505, 850), OFF_VERTEX)},  # A
         "N": {2: ((328, -109), OFF_CENTRE)},  # N
         "l": {2: ((115, -107), STEM_AXIS)},  # l
         "d": {0: ((218, 645), ASCENDER)},  # d
@@ -201,6 +207,7 @@ DELETE = {
         "L": {2: ((252, -110), OFF_CENTRE)},  # L
     },
     "semibold": {
+        "W": {2: ((470, -107), OFF_VERTEX)},  # W
         "X": {2: ((318, -107), OFF_CENTRE)},  # X
         "S": {0: ((252, 802), BELOW_CAPITAL)},  # S
         "J": {2: ((109, -319), FULL_DESCENDER)},  # J
@@ -240,7 +247,11 @@ DELETE = {
         "n": {0: ((264, 646), OFF_PRECOMPOSED), 2: ((265, -110), OFF_PRECOMPOSED)},  # n
         "t": {2: ((133, -107), OFF_PRECOMPOSED)},  # t
         "u": {2: ((239, -110), OFF_PRECOMPOSED)},  # u
-        "A": {2: ((308, -110), REGULAR_COPY)},  # A
+        "A": {0: ((354, 850), REGULAR_COPY), 2: ((308, -110), REGULAR_COPY)},  # A
+        "P": {0: ((316, 850), "right of the middle of the upper ink")},  # P
+        "V": {2: ((318, -110), REGULAR_COPY)},  # V
+        "F": {0: ((276, 850), OFF_CENTRE)},  # F
+        "W": {2: ((479, -110), REGULAR_COPY)},  # W
         "H": {0: ((361, 850), REGULAR_COPY)},  # H
         "O": {0: ((335, 850), REGULAR_COPY)},  # O
         "Q": {0: ((348, 850), REGULAR_COPY)},  # Q

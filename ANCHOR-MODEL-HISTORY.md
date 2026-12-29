@@ -12,6 +12,28 @@ In the patch on 2026-12-17 as stage 7c (`font_patching_roundedletters.py`), X on
 
 The round capitals O C G Q were tested separately on 2026-12-17 (`tex/round_capitals_test_sheet.pdf`): the rule does not carry over. First proposal: the precomposed letters' median. Approved the same day instead: the **peak rule**, halfway between O's middle and the letter's highest (above) or lowest (below) outline point, across the slant; Q takes O's. It reproduces the placements the designer made independently (regular O C G, italic O; the SFDs show semibold and partly italic reuse regular's accent offsets) within 1–2, italic O 8, and carries the humanist stress through the outline's peak. Halfway to O's counter peaks, more slanted, fits worse (above 17 off in total vs 12; below Ọ +9, +11 vs −1, +2). The designer's anchors on O C G Q are inconsistent (regular's disagree with regular's precomposed letters by 12 and 16; italic O vs Q 17). In the patch the same day, in stage 7c (`CAPITALS` in `font_patching_roundedletters.py`), with the peak taken as the mean x of the on-curve points at the extreme (within 1–4 units of the sheet's outline measure after halving); italic O's curated anchor (493, 850, the precomposed median) was removed, the rule giving 494. Largest moves: semibold and semibold italic C above +35, +30; italic C and G below −21, −28 (`LATIN-ANCHORS.md`, "Round capitals").
 
+### V W P F below, A P above (approved 2026-12-29)
+
+Six capitals whose anchor disagreed between the styles (`tex/cap_anchors_test_sheet.pdf`; found on the anchor grid sheet, whose distances are from the middle of the ink). Each is now measured from the part of the letter that the mark belongs with, across the slant. Mark's distance from it, before and now, regular / italic / semibold / semibold italic:
+
+- **V below**, the vertex: +1 / −2 / −9 / +29, now +1 / −2 / 0 / +6. **W below**, the middle between its two vertices: +19 / +7 / −15 / +23, now 0 / −1 / +4 / +3. Semibold italic's were regular's, copied.
+- **A above**, the apex: now 0 / −2 / −6 / 0. Regular's apex is cut at an angle, so its line is the middle of the whole cut (the curated 361, unchanged); the first version of the sheet drew its line 15 right of it, wrongly. Semibold italic has the metric candidate (382), which the review by eye of 2026-12-01 had rejected for the designer's 354, regular's copied and 28 left of the apex. The first version of the sheet proposed 369, as far left as the other styles then were; since those are now on the line, so is this one.
+- **P above**, the centroid of the ink above y 330, as semibold B: 0 / −9 / −13 / +28, now 0 / −5 / +1 / −4. It is 16 / 19 / 13 / 16 right of the middle of the ink. Not a rule for B D P R (declined 2026-11-06): D is 12 to 30 off it.
+- **P F below**, the middle of the foot: P +86 / +19 / +113 / +97, F +62 / +19 / +106 / +56, now 0. Brill, Noto Serif and STIX Two have the mark there (within 14); Gentium Plus and Pagella have it under the middle of the letter, not chosen. Ƥ Ᵽ Ƒ inherit; Ƒ's marks come nearer its hook.
+
+The metric candidate is used where it is within 6 of the line, else the anchor is curated. The accents of Ṿ Ẉ Ṕ Ṗ and of A (Á … Ả, Ấ … Ặ) moved to the anchors in every style (`SHIFT`); in the roman styles À and Ȁ move with Â, as ì with î. Not done: Ạ Ḁ in the italics (11 to 21).
+
+### W F above (approved 2026-12-29)
+
+The marks stand at the middle of the letter's ink, across the slant, in every style (`tex/cap_above_test_sheet.pdf`). Anchor X, regular / italic / semibold / semibold italic:
+
+- **W**: 450 / 610 / 493 / 450, now 474 / 635 / 493 / 476. All but semibold's were 24 to 26 left of the middle; most comparison fonts have the marks between 10 left and 30 right of it.
+- **F**: 284 / 406 / 268 / 276, now 244 / 406 / 268 / 269. Regular was the outlier, 40 right; the comparison fonts are mostly 0 to 20 right. Ƒ inherits.
+
+An anchor within 6 of the middle was left. The others are the metric candidate, except semibold italic W, curated: its candidate (492) is 16 right of the middle.
+
+The accents of Ŵ Ẅ Ẇ Ẃ Ẁ Ḟ moved to the anchors (`SHIFT`), by up to 64 (semibold Ẁ). Ẁ goes to its own anchor and not by Ŵ's amount, as À goes by Â's: that would have left its grave 60 (regular) and 76 (semibold) left, further than in any comparison font. Ẅ is in `LEVEL` too, which runs after `SHIFT` and keeps the middle that it set.
+
 ### i ı l below in the italic styles (approved 2026-12-27)
 
 Left out of the stem-axis rule on 2026-11-12, because the curled foot pulls the optical centre right of the stem. Now under the middle of the foot, from the stem's left edge to the tip of the curl (outermost ink at y 6 to 30, across the slant), as decided for L below on 2026-12-26.

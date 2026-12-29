@@ -221,7 +221,7 @@ anchors = {
             0: (-200, 613), # 2026-11-12: X on the mark's axis, mark-axis rule at threshold 0, was -205; was (-205, 625); Delta y -12 (ā ē ī ō ū ȳ ḡ, all -12)
         },
         0x0307: { # dot above
-            0: (-168, 661), # 2026-11-12: mark-zone consistency across styles: dot above at +30 relative to the style's above marks (the precomposed dots are loose in regular, tight in the other styles); was (-168, 678); 2026-11-12: X on the mark's axis, mark-axis rule at threshold 0, was -169; was (-169, 699); Delta y -21 (ċ ė ġ ż ȧ ȯ ṁ ṅ …, -20 to -23)
+            0: (-168, 658), # 2026-12-29: the dot's foot level with i's, as on the precomposed letters (tex/dot_reconcile_test_sheet.pdf), instead of the same clearance in every style; was (-168, 661); 2026-11-12: mark-zone consistency across styles: dot above at +30 relative to the style's above marks (the precomposed dots are loose in regular, tight in the other styles); was (-168, 678); 2026-11-12: X on the mark's axis, mark-axis rule at threshold 0, was -169; was (-169, 699); Delta y -21 (ċ ė ġ ż ȧ ȯ ṁ ṅ …, -20 to -23)
         },
         0x030F: { # double grave
             0: (-127, 744), # was (-127, 758); Delta y -14 (ȁ ȅ ȍ ȑ ȕ, -7 to -15; ȉ -41) (2026-12-03)

@@ -4,6 +4,22 @@ Closed sections and decided items moved out of `TODO.md` (first on 2026-12-26), 
 
 # Closed sections
 
+## Dots, in letters and marks (closed 2026-12-29)
+
+Approved on `tex/dot_reconcile_test_sheet.pdf`, all four parts, with ḟ ẛ Ḃ as proposed; the diaeresis added at the same time. Evidence: `ANCHOR-MODEL-HISTORY.md`, "One dot in each style".
+
+- [x] **Shape:** in the italic styles every dot above and below, and every diaeresis, is round (stage 2, `round_dots`).
+- [x] **Height:** U+0307 on lowercase is level with i's dot (curated mark anchors), as the precomposed letters are (stage 9-, `FOOT`).
+- [x] **Sideways:** the dots of the precomposed letters are where the anchors put U+0307 (stage 9-, `SHIFT`); Ṥ Ṧ ṥ ṧ keep their own places.
+- [x] **Semibold į ɨ ʝ і ј:** the dot 19 to 21 up, level with i's (stage 2, `STEM_DOTS`).
+- Left: the dots of the punctuation, which are leaning ovals in the italics; the larger diaeresis dots of italic Ǖ Ǘ Ǚ Ǜ Ǟ Ȫ (94 and 96 wide) and the small ones of Ṻ (82), all round; semibold's dots of 124 against i's and j's 120, and regular's capital dots of 104 against 100.
+
+## The dot of semibold j (opened 2026-11-12, in the patch 2026-12-29)
+
+- [x] The dot of semibold j stood 14 units left of the stem's axis (i 1, regular j 3.5). It is on the axis now, in the eight glyphs with that drawing (j ɉ ϳ ǉ ǋ ǌ ĳ and the ligature of i j), and so is Cyrillic ј's, which was 12 left (stage 2, `font_patching_sourceerrors.py`, `STEM_DOTS`). The above anchor of j, on the stem by the stem-axis rule, is therefore over the dot and did not change. Chosen over moving the anchor to the dot, which would have left the flaw in the letter. One stage that measures the ink follows: a letter with U+0315 before j ɉ needs up to 20 units less extra width (stage 9c).
+- [x] The dots of ʝ and semibold Cyrillic і (same day): regular ʝ 13 right, from 16.5 to 3.5 left of the stem, as regular j; semibold ʝ 6 and і 7 right, onto the stem. In Gentium Plus, Noto Serif, STIX Two, Junicode and Brill ʝ's dot has the offset of j's. Regular і is as i (1.5 left). The italic styles: next item.
+- [x] The dot of ʝ in the italic styles (same day): it was a skewed oval, 101 × 99 in italic and a flattened 140 × 102 in semibold italic, and stood 10 and 13 to the right of j's place over the stem. It is j's dot now, at j's distance from the stem (`TAIL_J_DOT`), as in Gentium Plus, Noto Serif, STIX Two, Junicode and Brill. Cyrillic і is left: in italic it is i, in semibold italic its dot is 3 units off i's.
+
 ## Capitals whose anchor disagreed between styles (opened 2026-12-25, in the patch 2026-12-29)
 
 - [x] V W P F below, A P above: `ANCHOR-MODEL-HISTORY.md`, "V W P F below, A P above"; `tex/cap_anchors_test_sheet.pdf`.

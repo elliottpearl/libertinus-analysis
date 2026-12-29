@@ -224,7 +224,7 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset(), mar
     add_custom_glyphs(ttfont, font_key)
     for line in redraw_glyphs(ttfont, font_key):
         print(f"[{font_key}] {line}")
-    # Specks, semibold ƌ, the advance of dotaccent.cap (font_patching_sourceerrors.py)
+    # Specks, semibold ƌ, the dots of semibold j and of ʝ, the advance of dotaccent.cap (font_patching_sourceerrors.py)
     for line in fix_source_errors(ttfont, font_key):
         print(f"[{font_key}] {line}")
     # The approved drafts of the letters the style lacks (data/draft_glyphs,

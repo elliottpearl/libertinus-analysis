@@ -9,7 +9,6 @@ Every revision of this file updates both the section it concerns (the details) a
 Waiting for Elliott (a review or a decision):
 - **References in the SFDs for copied letters:** which to use: exact copies (recommended: all), near copies, letters drawn differently in some styles, and semibold italic's widths ("Copies that could be references").
 - **The rest of the precomposed letters:** redraw any? 225 of 366 are 20 or more units off (`tex/precomposed_redraw_sheet.pdf`) ("Decide whether to redraw other precomposed letters").
-- **Semibold j:** move the dot onto the stem, or put the above anchor over the dot ("Check the curated anchors"; "Dots, in letters and marks").
 - **Tone letters ˥–˩:** separate bars only, or joined contours too ("Add/reconcile Langscitinus changes").
 - **The SFD references as evidence for stages 4 and 9** ("Decide whether to read the designer's accent offsets from the SFD references").
 - **° and ∘ in the semibold styles:** as heavy as the redrawn rings, or left ("Rings").
@@ -19,7 +18,7 @@ Ready to work on:
 - **Curated anchors, A–Z and a–z:** start with X above in semibold italic and Ạ in the italics; then m above in the italics, semibold italic's designer anchors far from the candidate, and the small leftovers ("Check the curated anchors").
 - **Above anchors of the vowels:** measure again, then audit against the precomposed glyphs ("Audit the above anchors of the vowels").
 - **Langscitinus:** contour tone marks, a few letters, and its anchor and kerning changes to check ("Add/reconcile Langscitinus changes").
-- **Shear of the italic marks:** the asymmetric marks and `dotaccent.cap` ("Check the consistency of the shear").
+- **Shear of the italic marks:** the asymmetric marks ("Check the consistency of the shear").
 - **Ogonek, hooks and overlays:** two shared anchor classes, with anchors missing for a dozen or so attested bases each; rare, low priority ("Attach the hooks and solidus overlays").
 
 Long term: tight second marks on lowercase; component references in the SFD sources; what is left of the errors in the SFD sources; missing glyphs, phase 2; italic letters with roman feet (ƌ ʉ ƙ ɲ …), an opportunity to redraw them with cursive strokes.
@@ -57,8 +56,6 @@ Curated anchors were made style by style and at different times, and some disagr
 - In italic and semibold italic, the above anchor of m, whose arches move the optical centre off the stem. The designer's value is not known to be reliable. (i ı l below: decided 2026-12-27, `ANCHOR-MODEL-HISTORY.md`.)
 - Evidence from the precomposed glyphs, composed minus precomposed with the anchor on the stem: italic ṁ +7, semibold italic −21.
 - Test sheets: `tex/stem_axis_test_sheet.pdf`, `tex/stem_angle_test_sheet.pdf`.
-
-Semibold j: the stem-axis rule puts its above anchor on the stem, because the dot rules apply only in the italic styles, but its dot is 14 units left of the stem (see "Dots, in letters and marks" below). An above anchor of dotted j should be over the dot, as in the italic styles, unless the dot is moved. ȷ, and so ĵ and ǰ, keep the stem.
 
 ### Semibold italic designer anchors far from the candidate
 
@@ -117,8 +114,7 @@ The marks of the italic styles are not all sheared alike. The shear that makes a
 | semibold italic, combining / `.cap` | 11.7 / 8.5 | 11.3 / 9.0 | 12.2 / 8.5 | 11.9 / 8.5 | round / 5.0 | round / round |
 
 - Done 2026-12-28 (stage 3c): the semibold italic capital forms of circumflex, caron, breve and inverted breve, and the other capital accents, lean 11.5° now; the 8.5–9.0 in the table are the release's.
-- `dotaccent.cap` is the dot of the precomposed İ in both italic styles (stage 3): 11.8° in italic, 5.0° in semibold italic.
-- Italic `dieresis.cap` has oval, sheared dots (19 points); its combining diaeresis, and every diaeresis of semibold italic, has round dots.
+- `dotaccent.cap` and the italic `dieresis.cap` are round since 2026-12-29 and have no shear (the table has the older drawings).
 - Still to measure: the asymmetric marks (grave, acute, double acute, hook, commas), which need another method than mirror symmetry (e.g. the shear that maps the combining form onto the `.cap` form, or the stroke axis); the below marks; the spacing accents (U+02C6 …) and the modifier letters.
 - Method (not in the repo): sample the outline, and for each shear s find the mirror asymmetry of x − s·y about the box's middle (mean nearest-point distance); the best s, as an angle. A round dot has no shear to measure.
 
@@ -169,12 +165,6 @@ Elliott is open to revising the SFDs for this (2026-12-28), above all where the 
 - **Leave as they are:** К к Λ Л Φ Ф ν υ σ Ϲ α ɑ γ ɣ ɸ φ β ß are different drawings in every style; ʜ ʙ in italic are small capitals, where н в are not the same letterform.
 - **Not letters, not reviewed:** superscript and subscript figures, marks with a spacing twin, and in italic the breathings and iota subscripts drawn into about 160 Greek letters (copies within 6 units).
 
-### Dots, in letters and marks
-
-The dots below, the diaeresis below and the dot of ỵ are fixed in the patch, not in the SFDs (archive). Still open:
-- The shapes of the dots above differ within a style: in italic `uni0307` is a circle, but `dotaccent` is a skewed oval; in semibold italic `dotaccent` is a four-point skewed oval (regular and semibold: four-point circles throughout).
-- The dot of semibold j is 14 units left of its stem (regular −3), a flaw in the drawing of j; ĵ and ǰ put the accent on the stem (+2). Options: move the dot onto the stem, or leave it and put j's above anchor over the dot (see "Check the curated anchors").
-
 ### Accents scaled down in precomposed letters (2026-12-18)
 
 Some precomposed letters draw their accent as a scaled copy of the combining mark (found on `tex/precomposed_redraw_sheet.pdf`, where the composed letter beside them looks heavier): ȋ's inverted breve is U+0311 at 90% across, at full height, in all four styles (the SFD draws it in the glyph; ȏ ȓ ȗ reference U+0311 unscaled), so its legs are 10% thinner; ṧ's dot is U+0307 at 90% both ways (smaller in the italics, 96 × 86 in italic). Composed text gets the full-size marks. ṧ's dot is decided (2026-12-27): 90%, as in Ṥ Ṧ ṥ (archive). Find the others (the ≈ rows of `tex/precomposed_redraw_sheet.pdf` are where to start: there the accent is not an exact copy) and decide per letter: keep the designer's smaller accent, or make the precomposed letter use the combining mark.
@@ -201,7 +191,7 @@ The combining commas U+0312–U+0315 and U+0326 are done (stage 3b, 2026-12-24; 
 
 Errors in the designers' SFDs (release 7.051) that the patch may fix even where they have nothing to do with anchors. Fixes go in the patch (stage 2), not in the SFDs. Found 2026-11-30 by a scan of the four SFDs for single-point contours, open contours, tiny contours (up to 4 × 4 units) and identical references, checked against the released fonts; it is not a full audit. No open contour was found. Consistency of components (dots, rings, commas, horns) is the section above.
 
-Done 2026-12-28 (stage 2, `font_patching_sourceerrors.py`; archive): the specks, semibold ƌ, the advance of `dotaccent.cap`. ∦ and ṇ were no errors.
+Done 2026-12-28 (stage 2, `font_patching_sourceerrors.py`; archive): the specks, semibold ƌ, the advance of `dotaccent.cap`. ∦ and ṇ were no errors. Since 2026-12-29 also the dots of semibold j, Cyrillic ј and і, and of ʝ in every style.
 
 In the sources only (the build drops them, so the fonts do not show them; worth reporting upstream):
 - [ ] **Stray single points** (a contour of one point).

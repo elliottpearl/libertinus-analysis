@@ -93,6 +93,9 @@ SHIFT = [
     ("ÀÁÂÃÄÅĀĂǍȀȂȦẢ", ALL, "above", OFF_ANCHOR),
     ("ẤẦẨẪẬẮẰẲẴẶ", ALL, "above", "accents to stand as those of Â and Ă"),
     ("ŴẄẆẂẀḞ", ALL, "above", OFF_ANCHOR),      # approved 2026-12-29 (tex/cap_above_test_sheet.pdf); Ẅ also in LEVEL
+    # The dot above, approved 2026-12-29 (tex/dot_reconcile_test_sheet.pdf). Not ḃ ḋ ḣ, which give the dot lookup its place.
+    ("ḂĊḊĖĠḢİṀṄȮṘṠṨṪẊẎŻ", ALL, "above", OFF_ANCHOR),
+    ("ȧċėḟġṁṅȯṗṙṡṩṫẇẋẏżẛ", ALL, "above", OFF_ANCHOR),
 ]
 
 SHIFT_AS = {"ì": "î", "ȉ": "î", "À": "Â", "Ȁ": "Â"}
@@ -105,6 +108,8 @@ LEVEL = {
 }
 
 DOT_TIGHT = "dot too close to the letter"
+AS_I, AS_COMBINING = "level with the dot of i", "where the combining dot stands on t"
+DOTTED = "ȧḃċḋėġḣṁṅȯṗṙṡṩẇẋẏż"
 
 # 666: the foot of the designer's hook on Ả Ẻ Ỉ Ủ Ỷ Ở Ử in regular, italic and semibold
 FOOT = [
@@ -112,11 +117,17 @@ FOOT = [
     ("Ỏ", ALL, 666, "hook higher than on Ở (24; semibold italic: as its other capitals)"),
     # The dot above. Capitals at 712; dotaccent.cap, curated in fontanchors_human, has the same height.
     ("ȦḂĊḊĖḞĠḢİṀṄȮṖṘṠṨṪẆẊẎŻ", ALL, 712, DOT_TIGHT),
-    ("ȧḃċḋėġḣṁṅȯṗṙṡṩẇẋẏż", ("semibold",), 530, "dot 20 lower than i's; level only in the other styles"),
-    ("ȯ", SEMIBOLD_ITALIC, 511, "dot 9 higher than that of ȧ ė"),
+    # Lowercase: level with i's, as U+0307 is since 2026-12-29 (curated in fontanchors_human).
+    (DOTTED, ("regular",), 547, AS_I),
+    (DOTTED, ("italic",), 522, AS_I),
+    (DOTTED, ("semibold",), 530, AS_I),
+    (DOTTED, SEMIBOLD_ITALIC, 511, AS_I),
     # where the combining dot stands on the same letter
-    ("ḟẛ", ("semibold",), 747, DOT_TIGHT),
-    ("ṫ", ("semibold",), 664, DOT_TIGHT),
+    ("ḟẛ", ROMANS, 747, DOT_TIGHT),
+    ("ṫ", ("regular",), 671, AS_COMBINING),
+    ("ṫ", ("italic",), 652, AS_COMBINING),
+    ("ṫ", ("semibold",), 667, AS_COMBINING),
+    ("ṫ", SEMIBOLD_ITALIC, 631, AS_COMBINING),
     ("ḟ", ITALICS, 752, DOT_TIGHT),
     ("ẛ", SEMIBOLD_ITALIC, 765, DOT_TIGHT),
 ]

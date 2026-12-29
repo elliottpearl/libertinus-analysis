@@ -10,6 +10,13 @@ the patching pipeline, 2026-12-28; tex/source_errors_test_sheet.pdf).
                     counter closes on the stem, as in d, and the foot is semibold d's, moved to ƌ's
                     stem; in semibold italic the same, slanted as its stem.
 
+    j ʝ, Cyrillic ј і
+                    In semibold the dot was 14 units (ј 12) left of the stem's axis; i's is 1 off (2026-12-29).
+                    The dot moves onto the stem, in j and the letters drawn with it (STEM_DOTS). So do
+                    semibold ʝ's (6 off) and Cyrillic і's (7); regular ʝ's (16.5) goes 3.5 left of the
+                    stem, as regular j's. In the italic styles ʝ's dot was a skewed oval (semibold
+                    italic 140 x 102), 10 to 13 right of where j has it: j's dot replaces it (TAIL_J_DOT). The dots of semibold į ɨ ʝ і ј were 19 to 21 lower than i's.
+
     dotaccent.cap   In regular and semibold it had an advance of 291, the only mark with one. 0.
 
 Each fix checks the source's points and raises if they have changed.
@@ -35,6 +42,28 @@ D_TO_TOPBAR = -15
 TOPBAR = {
     "semibold": ((0, 0), ((369, -12), (429, 122)), ((312, 92), (319, 95)), ((315, 346), (312, 348))),
     "semibold_italic": ((0.228, 1.2), ((366, -12), (458, 122)), ((333, 92), (341, 95)), ((396, 346), (393, 348))),
+}
+
+# Semibold j and the letters drawn with it: the box of j's dot, and its move to the right
+J_DOT, J_MOVE = (88, 530, 208, 650), 14
+_J_DOTS = {name: ((J_DOT[0] + x, J_DOT[1], J_DOT[2] + x, J_DOT[3]), J_MOVE, 0)
+          for name, x in {"j": 0, "uni0249": 0, "uni03F3": 0, "uni01C9": 229, "uni01CB": 663, "uni01CC": 498,
+                          "ij": 259, "i_j": 259}.items()}  # j ɉ ϳ ǉ ǋ ǌ ĳ and the ligature of i j
+# {style: {glyph: (box of the dot, move to the right, move up)}}
+STEM_DOTS = {
+    "regular": {"uni029D": ((96, 547, 196, 647), 13, 0)},  # ʝ
+    "semibold": {**_J_DOTS,
+                 "uni0458": ((93, 509, 217, 633), 12, 21),   # Cyrillic ј
+                 "uni0456": ((102, 509, 226, 633), 7, 21),   # Cyrillic і
+                 "uni029D": ((104, 510, 228, 634), 6, 20),  # ʝ
+                 "iogonek": ((95, 511, 215, 631), 0, 19),   # į
+                 "uni0268": ((95, 511, 215, 631), 0, 19)},  # ɨ
+}
+
+# ʝ in the italic styles: {style: (box of its dot, box of j's dot, ʝ's stem right of j's)}
+TAIL_J_DOT = {
+    "italic": ((232, 519, 333, 618), (206, 522, 302, 618), 18),
+    "semibold_italic": ((227, 518, 367, 620), (225, 511, 344, 631), 0),
 }
 
 
@@ -77,6 +106,42 @@ def redraw_topbar_d(ttfont, font_key):
     return ["uni018C: counter closed on the stem, foot as d's"]
 
 
+def _find_dot(contours, box, glyph):
+    """The index of the contour with this box."""
+    dots = [i for i, c in enumerate(contours) if tuple(round(v) for v in _bounds(c)) == box]
+    if len(dots) != 1:
+        raise ValueError(f"{glyph}: {len(dots)} dots at {box}, expected 1")
+    return dots[0]
+
+
+def _moved(contour, dx, dy=0):
+    return [(op, tuple((x + dx, y + dy) for x, y in pts)) for op, pts in contour]
+
+
+def replace_tail_j_dot(ttfont, font_key):
+    """ʝ of the italic styles with j's dot, at j's distance from the stem."""
+    if font_key not in TAIL_J_DOT:
+        return []
+    old, source, dx = TAIL_J_DOT[font_key]
+    glyphs = ttfont.getGlyphSet()
+    j, tail_j = (_split_contours(_recording(glyphs, g)) for g in ("j", "uni029D"))
+    tail_j[_find_dot(tail_j, old, "uni029D")] = _moved(j[_find_dot(j, source, "j")], dx)
+    _replace_outline(ttfont, "uni029D", [s for c in tail_j for s in c], ttfont["hmtx"]["uni029D"][0])
+    return [f"uni029D: the dot of j, moved {dx}"]
+
+
+def centre_dots(ttfont, font_key):
+    """The dots of STEM_DOTS, moved to the stem and to the height of i's."""
+    if font_key not in STEM_DOTS:
+        return []
+    for glyph, (box, dx, dy) in STEM_DOTS[font_key].items():
+        contours = _split_contours(_recording(ttfont.getGlyphSet(), glyph))
+        i = _find_dot(contours, box, glyph)
+        contours[i] = _moved(contours[i], dx, dy)
+        _replace_outline(ttfont, glyph, [s for c in contours for s in c], ttfont["hmtx"][glyph][0])
+    return [f"dot moved to the stem, or level with i's: {', '.join(f'{g} {dx:+d} {dy:+d}' for g, (_, dx, dy) in STEM_DOTS[font_key].items())}"]
+
+
 def zero_mark_advance(ttfont, font_key):
     if font_key not in ("regular", "semibold"):
         return []
@@ -89,4 +154,5 @@ def zero_mark_advance(ttfont, font_key):
 
 def fix_source_errors(ttfont, font_key):
     """Stage 2. Returns report lines."""
-    return remove_specks(ttfont, font_key) + redraw_topbar_d(ttfont, font_key) + zero_mark_advance(ttfont, font_key)
+    return remove_specks(ttfont, font_key) + redraw_topbar_d(ttfont, font_key) \
+        + centre_dots(ttfont, font_key) + replace_tail_j_dot(ttfont, font_key) + zero_mark_advance(ttfont, font_key)

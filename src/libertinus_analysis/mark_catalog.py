@@ -7,7 +7,7 @@ An anchor class is named three ways: a plain English name (above, below, ...),
 its index in the lookup (what FontForge shows, and what the rest of this repo
 uses), and the designer's name in the SFDs (above, komb_OR, ...). The names
 are stable across styles, the indices are not: semibold has no above-right,
-corner or overlay class (the patch adds a corner class, 5), so its attached-below and cedilla classes are 3 and
+corner or overlay class (the patch adds a corner class, 5, and an overlay class, 6), so its attached-below and cedilla classes are 3 and
 4, and its class 1 was the designer's second above class, top_punkt, which
 stage 1 of the patch merges into class 0.
 
@@ -137,6 +137,8 @@ def load():
             patched[1] = "above_right"
             # stage 7d adds a corner class for U+031A (font_patching_corneranchors.py)
             patched[5] = "corner"
+            # stage 9a2 adds an overlay class for U+0334-U+0338 (font_patching_attached.py)
+            patched[6] = "overlay"
         entry["patch"]["names"] = patched
         entry["cap"] = cap_forms(style)
         data[style] = entry

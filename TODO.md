@@ -8,37 +8,30 @@ Every revision of this file updates both the section it concerns (the details) a
 
 Waiting for Elliott (a review or a decision):
 - **References in the SFDs for copied letters:** which to use: exact copies (recommended: all), near copies, letters drawn differently in some styles, and semibold italic's widths ("Copies that could be references").
-- **The rest of the precomposed letters:** redraw any? 183 of 366 are 20 or more units off (`tex/precomposed_redraw_sheet.pdf`) ("Decide whether to redraw other precomposed letters").
+- **The rest of the precomposed letters:** which groups to snap to the anchors next, and which to leave; 167 of 366 are 20 or more units off (`tex/precomposed_redraw_sheet.pdf`); italic ó is a candidate ("Snap the other precomposed letters to the anchors").
 - **Tone letters ˥–˩:** separate bars only, or joined contours too ("Add/reconcile Langscitinus changes").
-- **The SFD references as evidence for stages 4 and 9** ("Decide whether to read the designer's accent offsets from the SFD references").
 - **Missing glyphs:** the slant of ˹–˿ in the italics; the drafts of ᵜ ᵝ ᵞ ᵟ; the drafted revisions of regular ɋ Ɋ, semibold Ɉ and italic ẝ, to take or drop; the fat serifs of semibold ɑ ɒ ʊ ʠ (deferred) ("Missing glyphs, phase 2").
 
 Ready to work on:
 - **Curated anchors, A–Z and a–z:** start with X above in semibold italic and Ạ in the italics; then m above in the italics, semibold italic's designer anchors far from the candidate, and the small leftovers ("Check the curated anchors").
-- **Above anchors of the vowels:** measure again, then audit against the precomposed glyphs ("Audit the above anchors of the vowels").
+- **Above anchors of the vowels:** measure again, then audit against the letterform and the comparison fonts ("Audit the above anchors of the vowels").
 - **Langscitinus:** contour tone marks, a few letters, and its anchor and kerning changes to check ("Add/reconcile Langscitinus changes").
 - **Shear of the italic marks:** the asymmetric marks ("Check the consistency of the shear").
-- **Ogonek, hooks and overlays:** two shared anchor classes, with anchors missing for a dozen or so attested bases each; rare, low priority ("Attach the hooks and solidus overlays").
+- **SFD references as a check of `fit_base`** ("Read the designer's accent offsets from the SFD references"); low priority.
 
-Long term: tight second marks on lowercase; component references in the SFD sources; what is left of the errors in the SFD sources; missing glyphs, phase 2; italic letters with roman feet (ƌ ʉ ƙ ɲ …), an opportunity to redraw them with cursive strokes.
+Long term: component references in the SFD sources; what is left of the errors in the SFD sources; missing glyphs, phase 2; italic letters with roman feet (ƌ ʉ ƙ ɲ …), an opportunity to redraw them with cursive strokes.
 
-## Decide whether to redraw other precomposed letters
+## Anchors fitted to the precomposed letters (opened 2026-12-29)
+
+The model is the default, and a consistent convention of the designer's may be kept as a recorded choice (`ANCHOR-HEURISTICS.md`, "What decides an anchor"). What is open is where an anchor was fitted to the designer's accents and stage 9- then moves those accents to it. The list, corrected 2026-12-29, is in `ANCHOR-MODEL-HISTORY.md`, "What has authority". The dots of b d h y, the height of the capital accents and semibold a stay as they are. The capital acute, grave and their doubles are done, and so are the ordinary double acute and double grave and the italic letters a N U V Y (archive). The ordinary acute and grave are alike in every style and stay.
+- [ ] **Double grave after T V W Y and other tall letters:** still touches in some pairs (Vȉ, Tə̏, Yz̏). Left until they turn up in a real text (2026-12-29); f ʃ ʄ are done (archive), and `font_patching_gravekern.py` takes other first letters in `FIRST`.
+- Settle these before snapping the letters that depend on them (next section), so that no accent is moved twice.
+
+## Snap the other precomposed letters to the anchors
 
 Twelve are approved and in the patch (stage 9-, 2026-12-26; archive): ḱ ǩ ȟ ḧ ĥ in all four styles, and Ḓ Ḙ Ḽ Ṋ Ṱ Ṷ Ḍ in semibold italic. Another group had the designer's accent moved sideways on 2026-12-27 (I, i above, the R letters, Ṇ Ṉ in the italics, italic Ṋ, Ḓ ḓ and seven in semibold italic; stage 9-, archive), and Ů Ÿ Ẅ have their accents redrawn since the same day (archive), when the hook above of semibold italic's capitals, and of Ỏ in every style, was lowered as well (archive). The dot, diaeresis and macron below, and the dot above, have one height since then too (archive). This is about the others.
-- [ ] **The rest:** decide from sections 2 to 4 of `tex/precomposed_redraw_sheet.pdf`. Of the 366 with one accent per side, 225 are 20 or more units off the patched anchors in some style (counted 2026-12-28, after the capital accents; 183 on 2026-12-29, so the breakdown that follows is older). Horizontally (213 letters) they differ one by one: no group of letters with the same accent has a dx range under 20. Vertically (26 letters, 11 of them only vertically) most groups differ by a rule, so those are a few decisions. The apostrophe carons, Å and the horn letters are fine as they are and are not counted (`data/precomposed_fine.py`; archive).
-
-## Attach the hooks and solidus overlays (opened 2026-12-28)
-
-Found while closing the weight of the semibold marks: an anchor question, not a drawing one. These are two anchor classes, each shared by several marks, so an anchor added for one mark places the others too. Counts are from `data/combo_counts.tsv` and the patched fonts, 2026-12-28. Only the attested bases are proposed, not the whole alphabet.
-
-- [ ] **Ogonek and hooks (U+0328, U+0321, U+0322):** add anchors for V n ı ɔ ʌ ɪ ɺ ž á í where the style lacks them, and s in semibold.
-  - **Now:** of a–z, regular and the italics have a c d e h i o s t u, semibold only a i t u; no capital A–Z in any style. ʌ ɪ ɺ have one in regular only.
-  - **Corpus:** mostly the ogonek (V 14, ɔ 10, ı 7, n s ʌ ž 2 each, ɪ 1). U+0322 20 times (u 6, ɺ 5, á 4, a i 2, í 1): ɺ̢ (book 96) is the one clear retroflex hook, and those of book 237 (*wichá̢*, *wánu̢*) are probably mistyped ogoneks. U+0321 once, on n, in a macro.
-  - Check the ogonek and the retroflex hook together on each letter.
-- [ ] **Overlays (tilde U+0334, bars U+0335 U+0336, solidus U+0337 U+0338):** add anchors for b d i ı í l n o q u ɐ ɡ: all of them in italic and semibold, í ı ɐ ɡ in semibold italic, ı ɐ ɡ in regular.
-  - **Now:** 58 bases in regular, 52 in semibold italic, only J.alt in italic, none in semibold. Without an anchor the mark falls where its own drawing puts it: the bar of i̶ is off to the left in italic and semibold.
-  - **Corpus:** the tilde and the bars (d̴ 11, q̵ 8, o̵ i̶ 4, the rest 1 or 2). The solidus alone would not justify the work: U+0337 on one letter (o̷, book 176, about the character itself), U+0338 on none.
-  - Check the tilde, a bar and the solidus together on each letter.
+- [ ] **The rest:** snapping is the default since 2026-12-29; what is to be decided is the order, and which letters to leave as drawn. Decide from sections 2 to 4 of `tex/precomposed_redraw_sheet.pdf`. Of the 366 with one accent per side, 167 are 20 or more units off the patched anchors in some style (2026-12-29). Horizontally they differ one by one; vertically most groups differ by a rule, so those are a few decisions. A large difference can also mean that the anchor is wrong: check it against the model and the comparison fonts before moving the accent. The apostrophe carons, Å and the horn letters are fine as they are and are not counted (`data/precomposed_fine.py`; archive).
+  - Candidate, **ó in the italic styles** (2026-12-29): the acute is 62 (italic) and 56 (semibold italic) left of where the patched anchor puts it, so ó and a composed acute on another letter disagree; it is even left of the letter's own symmetric accents (8 and 18). In regular and semibold it is 22 and 15 left. ò, looked at with it, is within 8 in both italic styles and could stay.
 
 ## Check the curated anchors in all styles, especially A–Z and a–z
 
@@ -65,14 +58,16 @@ Curated anchors were made style by style and at different times, and some disagr
 ### Left over from the curated-anchor reviews of 2026-10-29 and 2026-11-07
 
 - [ ] Semibold italic Ƶ U+01B5: above (312, 850) is italic's 462 − 150; the model gives (332, 873), because Ƶ's top is about 23 above the capline. Below (267, −110) matches the old bbox-centre slide; the model gives 299.
-- [ ] Semibold italic below anchors without K below (−12): Y (277, −110) against the designer's 295, and others about 12 off. Invisible in practice, but adding 12 would make them consistent.
+- [ ] Semibold italic below anchors without K below (−12): about 12 off (Y, listed here before, has the stem-axis rule since 2026-12-26). Invisible in practice, but adding 12 would make them consistent.
 - [ ] Regular small X adjustments of 4–10 units on designer anchors (r below 140, superscripts ʳ ʷ ʸ ᵐ ᵖ above): deliberate, or only rounding?
 
-## Audit the above anchors of the vowels against their precomposed glyphs
+## Audit the above anchors of the vowels
+
+Judge each against its letterform (the outline rule that fits it) and the comparison fonts. The precomposed letters show where to look; once an anchor is settled, their accents are snapped to it.
 
 - [ ] **Measure again first.** The figures below are of 2026-11-07 and 2026-11-09. Since then o O e have taken the rounded letter rule (stage 7c, 2026-12-17), and semibold italic y the candidate (2026-11-18).
 
-The precomposed glyphs are many and good evidence (survey of 2026-11-07). Where the patched anchor differs from the median mark centre of the precomposed glyphs by more than 15:
+From the survey of 2026-11-07, where the patched anchor differed from the median mark centre of the designer's precomposed glyphs by more than 15:
 - italic o +20, O +22, E −20, Y −17;
 - semibold y −19, Æ −16;
 - semibold italic y +29 (regular's anchor, copied), Y −58, a +18, A −15, Æ −19.
@@ -83,7 +78,7 @@ Two cautions:
 - Italic and semibold italic Y and U were curated so that shaped marks land on their axes, and their precomposed glyphs disagree by 14–58.
 - The semibold italic precomposed glyphs also run 30–40 right of the anchor model for g and E.
 
-With the symmetric marks on their axes (2026-11-09), the median offset of composed marks from the precomposed glyphs per letter confirms the lowercase figures (italic o +19, semibold y −18, semibold italic y +30, a +22). It also adds i: marks on ı land 12–18 right of ì í î ï in every style (regular +16, italic +18, semibold +18, semibold italic +12). The capitals were not remeasured.
+With the symmetric marks on their axes (2026-11-09), the median offset of composed marks from the precomposed glyphs per letter confirms the lowercase figures (italic o +19, semibold y −18, semibold italic y +30, a +22). (Marks on ı landed 12–18 right of ì í î ï; settled 2026-12-27, when those accents were moved to ı's anchor.) The capitals were not remeasured.
 
 O and o lean to the left, unlike most of the other humanist letters, so their optical centre at the top may lie right of the bbox midpoint. That is a reason to move their above anchors right, to weigh in the audit.
 
@@ -117,14 +112,9 @@ The marks of the italic styles are not all sheared alike. The shear that makes a
 - Still to measure: the asymmetric marks (grave, acute, double acute, hook, commas), which need another method than mirror symmetry (e.g. the shear that maps the combining form onto the `.cap` form, or the stroke axis); the below marks; the spacing accents (U+02C6 …) and the modifier letters.
 - Method (not in the repo): sample the outline, and for each shear s find the mirror asymmetry of x − s·y about the box's middle (mean nearest-point distance); the best s, as an angle. A round dot has no shear to measure.
 
-## Decide whether to read the designer's accent offsets from the SFD references (opened 2026-11-21)
+## Read the designer's accent offsets from the SFD references (opened 2026-11-21; low priority since 2026-12-29)
 
-- [ ] The SFDs build most precomposed glyphs from references, which record the designer's exact placement of base and accent. Decide whether to read them as the evidence for stages 4 and 9 (keeping `fit_base` for glyphs drawn as outlines and for derived letters), or only to check `fit_base`'s shifts. Counts and cautions: `ANCHOR-MODEL-HISTORY.md`, "Open decisions".
-
-## Long term: add mark-to-mark positioning (started 2026-11-18)
-
-Two above marks are done (stages 9a and 9d, 2026-12-24; letters with an ascender 2026-12-27; archive), and two marks below (2026-12-28; under review above). Left:
-- [ ] On lowercase a double acute, breve, hook or double grave as the second mark is tight (medians 6–21; the double acute touches in semibold á, ẃ …).
+- [ ] The SFDs build most precomposed glyphs from references, which record the designer's exact placement of base and accent. They could check `fit_base`'s shifts (where the base stands inside the glyph). As evidence for stage 4 they matter less now that the model places the accents. Counts and cautions: `ANCHOR-MODEL-HISTORY.md`, "Open decisions".
 
 ## Long term: audit the SFD sources for consistent component references
 

@@ -16,15 +16,16 @@ precomposed glyph, how far the mark was moved from its own glyph.
 
     x   a symmetric mark: the centre of its outline on its own axis,
         X = C + Y tan(theta), as in the anchor model.
-        An asymmetric mark (ASYMMETRIC): the median, over the precomposed
-        glyphs, of where the mark sits relative to the midline of the base,
-        W/2 + Y tan(theta).
+        An asymmetric mark (OFFSET): the same, less the distance at which the
+        middle of its ink is to stand from the letter's anchor, one distance
+        for every style (approved 2026-12-29,
+        tex/cap_accent_offset_test_sheet.pdf).
         In semibold italic both are moved left by K, as in the semibold
         italic anchor model.
 
-The x of an asymmetric mark assumes that the above-anchor of a capital is on
-the midline of its lane. Where the designer's capital anchors are not, the
-mark is displaced by the same amount.
+Until 2026-12-29 the x of an asymmetric mark was the median, per style, of
+its place in the precomposed glyphs relative to the midline of the base's
+advance lane. Many capitals no longer have their anchor there.
 
 This stage runs before the human-curated anchors, which overrule it.
 """
@@ -33,7 +34,9 @@ import math
 import statistics
 import unicodedata
 
+from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.recordingPen import RecordingPen
+from fontTools.pens.transformPen import TransformPen
 
 from .font_patching_addmarks import _mark_anchor, _set_mark_anchor
 
@@ -55,8 +58,10 @@ CAP_MARKS = {
     0x0311: "breveinvertedcmb.cap",
 }
 
-# Marks whose optical centre is not the centre of the outline.
-ASYMMETRIC = {"grave.cap", "acute.cap", "hungarumlaut.cap", "uni030F.cap"}
+# Marks without an axis of symmetry: how far right of the letter's anchor the middle of the ink stands, in every style.
+# The double accents: their feet stand evenly on either side of the anchor. The acute and the grave, which have one foot:
+# the designer's median over the precomposed capitals of the four styles, measured from the letters' final anchors.
+OFFSET = {"acute.cap": 12, "grave.cap": -31, "hungarumlaut.cap": 40, "uni030F.cap": -40}
 
 # Above-anchor reference height of capitals. The designer's semibold capitals
 # are near 805; stage 5 moves them to 850.
@@ -123,6 +128,13 @@ def _axis(contours, slope):
     return (min(xs) + max(xs)) / 2
 
 
+def _ink_middle(glyphset, glyph_name, slope):
+    """The middle of the ink, unslanted (_axis counts control points off the outline too)."""
+    pen = BoundsPen(glyphset)
+    glyphset[glyph_name].draw(TransformPen(pen, (1, 0, -slope, 1, 0, 0)))
+    return (pen.bounds[0] + pen.bounds[2]) / 2
+
+
 # ------------------------------------------------------------
 # Stage
 # ------------------------------------------------------------
@@ -164,8 +176,8 @@ def cap_mark_anchors(ttfont, font_key):
         y = statistics.median(reference_y - ty for (_, ty), _ in moves)
         implied_x = sorted(width / 2 + slope * reference_y - shift - tx
                            for (tx, _), width in moves)
-        if cap_name in ASYMMETRIC:
-            x = statistics.median(implied_x)
+        if cap_name in OFFSET:
+            x = _ink_middle(glyphset, cap_name, slope) + slope * y - shift - OFFSET[cap_name]
         else:
             x = _axis(mark, slope) + slope * y - shift
 

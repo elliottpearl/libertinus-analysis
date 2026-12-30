@@ -234,7 +234,7 @@ g̱	0067 0331	latin	4	0	19	ok	ok	ok	ok	ok	ok	ok	ok	g̱ešem	307
 ɑ̈	0251 0308	latin	4	0	19	ok	unanchored	unanchored	ok	ok	ok	ok	ok	ɑ̈	331
 æ̀	00E6 0300	latin	4	0	17	ok	ok	ok	ok	ok	ok	ok	ok	cæ̀w̃	415
 á̱	00E1 0331	latin	4	0	16	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	gagá̱howanęˀs	398
-V̨	0056 0328	latin	4	0	14	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	brV̨	94
+V̨	0056 0328	latin	4	0	14	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	brV̨	94
 ə̰	0259 0330	latin	4	0	14	ok	ok	ok	unanchored	ok	ok	ok	ok	ə̰	249
 ḭ̄	1E2D 0304	latin	4	0	14	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	tḭ̄á̰	495
 i̤	0069 0324	latin	4	0	13	ok	ok	ok	ok	ok	ok	ok	ok	i̤	331
@@ -253,7 +253,7 @@ p̣	0070 0323	latin	4	0	9	ok	ok	unanchored	ok	ok	ok	ok	ok	ˈhap̣ən	596
 ḛ́	1E1B 0301	latin	4	0	9	ok	unanchored	unanchored	ok	ok	ok	ok	ok	katamaːwḛ́ːʍ	563
 ḭ̂	1E2D 0302	latin	4	0	9	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	sḭ̂	495
 i̹	0069 0339	latin	4	0	8	ok	ok	missing	missing	ok	ok	ok	ok	i̹-	120
-o̧	006F 0327	latin	4	0	8	ok	ok	unanchored	ok	ok	ok	unanchored	ok	Ásbjo̧rn	436
+o̧	006F 0327	latin	4	0	8	ok	ok	unanchored	ok	ok	ok	ok	ok	Ásbjo̧rn	436
 C̥	0043 0325	latin	4	1	7	ok	ok	unanchored	ok	ok	ok	ok	ok	C̥	495
 f̣	0066 0323	latin	4	0	7	ok	ok	unanchored	overlap	ok	ok	ok	ok	ˈʔɔf̣ən	596
 ŕ̥	0155 0325	latin	4	0	7	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	yakṣabhŕ̥d	151
@@ -326,7 +326,7 @@ e̝	0065 031D	latin	3	0	10	ok	ok	unanchored	ok	ok	ok	ok	ok	e̝	228
 ö̂	00F6 0302	latin	3	0	9	ok	unanchored	unanchored	ok	ok	ok	ok	ok	brö̂χ	331
 ɡ̊	0261 030A	latin	3	0	9	ok	unanchored	unanchored	unanchored	ok	ok	ok	ok	ɡ̊	415
 V̆	0056 0306	latin	3	0	8	ok	ok	ok	ok	ok	ok	ok	ok	V̆	74
-a̧	0061 0327	latin	3	0	8	ok	ok	unanchored	ok	ok	ok	unanchored	ok	Ya̧g	312
+a̧	0061 0327	latin	3	0	8	ok	ok	unanchored	ok	ok	ok	ok	ok	Ya̧g	312
 d̀	0064 0300	latin	3	0	8	ok	ok	unanchored	ok	ok	ok	ok	ok	d̀endèŋé	245
 q͡	0071 0361	latin	3	0	8	ok	ok	ok	missing	ok	ok	ok	ok	q͡χ	250
 å̀	00E5 0300	latin	3	0	8	ok	ok	ok	ok	ok	ok	ok	ok	å̀ått	73
@@ -337,7 +337,7 @@ q͡	0071 0361	latin	3	0	8	ok	ok	ok	missing	ok	ok	ok	ok	q͡χ	250
 ɹ̩	0279 0329	latin	3	0	8	ok	ok	ok	ok	ok	ok	ok	ok	dɹ̩	403
 n̠	006E 0320	latin	3	0	7	ok	ok	ok	ok	ok	ok	ok	ok	n̠	249
 u̧	0075 0327	latin	3	0	7	ok	ok	ok	ok	ok	ok	ok	ok	u̧	226
-í̧	00ED 0327	latin	3	0	7	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	-í̧-	298
+í̧	00ED 0327	latin	3	0	7	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	-í̧-	298
 ɛ̰̋	025B 0330 030B	latin	3	0	7	ok	ok	unanchored	ok	ok	ok	ok	ok	tȅnṵ̋ɛ̰̋	530
 ɲ̥	0272 0325	latin	3	0	7	ok	ok	unanchored	ok	ok	ok	ok	ok	ɲ̥	563
 ʋ̩	028B 0329	latin	3	0	7	ok	ok	unanchored	ok	ok	ok	ok	ok	ʋ̩	513
@@ -539,7 +539,7 @@ x̠	0078 0320	latin	2	0	4	ok	ok	unanchored	unanchored	ok	ok	ok	ok	bax̠	439
 ʒ̩	0292 0329	latin	2	0	4	ok	ok	ok	ok	ok	ok	ok	ok	ʒ̩	249
 O̍	004F 030D	latin	2	0	3	ok	ok	overlap	ok	ok	ok	ok	ok	bjO̍	73
 a᷇	0061 1DC7	latin	2	0	3	missing	missing	missing	missing	missing	missing	missing	missing	ba᷇	495
-i̶	0069 0336	latin	2	0	3	ok	unanchored	missing	missing	ok	unanchored	unanchored	ok	i̶-mu-ʔa	307
+i̶	0069 0336	latin	2	0	3	ok	unanchored	missing	missing	ok	ok	ok	ok	i̶-mu-ʔa	307
 k̀	006B 0300	latin	2	0	3	ok	ok	unanchored	ok	ok	ok	ok	ok	kə̀-ɲàk̀ʊ̀m-àː-ɲàkʊ́m	491
 l̂	006C 0302	latin	2	0	3	ok	ok	ok	ok	ok	ok	ok	ok	val̂ks	551
 m̤	006D 0324	latin	2	0	3	ok	ok	ok	ok	ok	ok	ok	ok	m̤	415
@@ -550,7 +550,7 @@ z̩̀	007A 0329 0300	latin	2	0	3	ok	ok	unanchored	ok	ok	ok	ok	ok	zz̩̀	249
 å̄	00E5 0304	latin	2	0	3	ok	ok	ok	ok	ok	ok	ok	ok	bå̄χ	331
 è̃	00E8 0303	latin	2	0	3	ok	unanchored	unanchored	ok	ok	ok	ok	ok	dèkʰíːsɔ́dè̃ːmà	563
 ê̤	00EA 0324	latin	2	0	3	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	âê̤	363
-ì̧	00EC 0327	latin	2	0	3	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	-yì̧kad	491
+ì̧	00EC 0327	latin	2	0	3	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	-yì̧kad	491
 ï̃	00EF 0303	latin	2	0	3	ok	unanchored	unanchored	ok	ok	ok	ok	ok	maï̃	173
 ò̩	00F2 0329	latin	2	0	3	ok	ok	unanchored	ok	ok	ok	ok	ok	bò̩	226
 ô̰	00F4 0330	latin	2	0	3	ok	ok	unanchored	ok	ok	ok	ok	ok	ˈdrô̰w	495
@@ -577,7 +577,7 @@ k̄	006B 0304	latin	2	0	2	ok	overlap	unanchored	overlap	ok	ok	ok	ok	uk̄ɪ̄kɨn
 k̭	006B 032D	latin	2	0	2	ok	ok	unanchored	ok	ok	ok	ok	ok	k̭	395
 m͡	006D 0361	latin	2	0	2	ok	ok	ok	missing	ok	ok	ok	ok	m͡ŋ	403
 n̆	006E 0306	latin	2	0	2	ok	ok	ok	ok	ok	ok	ok	ok	Biţun̆a	235
-n̴	006E 0334	latin	2	0	2	ok	unanchored	missing	missing	ok	unanchored	unanchored	ok	n̴	331
+n̴	006E 0334	latin	2	0	2	ok	unanchored	missing	missing	ok	ok	ok	ok	n̴	331
 o̍	006F 030D	latin	2	0	2	ok	ok	unanchored	ok	ok	ok	ok	ok	pero̍	551
 o̩	006F 0329	latin	2	0	2	ok	ok	unanchored	ok	ok	ok	ok	ok	ôͅo̩ꭗ	363
 s͂	0073 0342	latin	2	0	2	ok	ok	unanchored	ok	ok	ok	unanchored	ok	s͂	415
@@ -588,11 +588,11 @@ y͡	0079 0361	latin	2	0	2	ok	ok	ok	missing	ok	ok	ok	ok	y͡ʑ	415
 z̍	007A 030D	latin	2	0	2	ok	ok	unanchored	ok	ok	ok	ok	ok	z̍	513
 z̹̍	007A 0339 030D	latin	2	0	2	ok	ok	missing	missing	ok	ok	ok	ok	z̹̍	513
 ï̄	00EF 0304	latin	2	0	2	ok	unanchored	unanchored	ok	ok	ok	ok	ok	ssï̄	97
-ò̧	00F2 0327	latin	2	0	2	ok	ok	unanchored	ok	ok	ok	unanchored	ok	ò̧	312
+ò̧	00F2 0327	latin	2	0	2	ok	ok	unanchored	ok	ok	ok	ok	ok	ò̧	312
 ó̩	00F3 0329	latin	2	0	2	ok	ok	unanchored	ok	ok	ok	ok	ok	ó̩yi	121
 ø̃	00F8 0303	latin	2	0	2	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	ø̃	483
 ù̃	00F9 0303	latin	2	0	2	ok	unanchored	unanchored	ok	ok	ok	ok	ok	táhòtɡù̃ː	563
-ú̧	00FA 0327	latin	2	0	2	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	-gú̧b	415
+ú̧	00FA 0327	latin	2	0	2	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	-gú̧b	415
 ą́́	0105 0301 0301	latin	2	0	2	ok	unanchored	unanchored	ok	ok	ok	ok	ok	hi’ą́́c	94
 Ŋ̀	014A 0300	latin	2	0	2	ok	ok	unanchored	ok	ok	ok	ok	ok	Ŋ̀kók	403
 ŋ̇	014B 0307	latin	2	0	2	ok	ok	unanchored	ok	ok	ok	ok	ok	ŋ̇	563
@@ -603,7 +603,7 @@ z̹̍	007A 0339 030D	latin	2	0	2	ok	ok	missing	missing	ok	ok	ok	ok	z̹̍	513
 ɛ̂̃	025B 0302 0303	latin	2	0	2	overlap	overlap	overlap	overlap	ok	ok	ok	ok	mánkɛ̂̃	298
 ɛ̈	025B 0308	latin	2	0	2	ok	ok	unanchored	ok	ok	ok	ok	ok	fɛ̈	228
 ɫ̣	026B 0323	latin	2	0	2	ok	ok	ok	ok	ok	ok	ok	ok	ɫ̣	563
-ʌ̨	028C 0328	latin	2	0	2	ok	unanchored	unanchored	unanchored	ok	unanchored	unanchored	unanchored	ʌ̨	495
+ʌ̨	028C 0328	latin	2	0	2	ok	unanchored	unanchored	unanchored	ok	ok	ok	ok	ʌ̨	495
 ʐ̹̍	0290 0339 030D	latin	2	0	2	ok	unanchored	missing	missing	ok	ok	ok	ok	ʐ̹̍	513
 ͻ́	037B 0301	greek	2	0	2	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	bùrͻ́	403
 ḛ̃	1E1B 0303	latin	2	0	2	ok	unanchored	unanchored	ok	ok	ok	ok	ok	ḛ̃	249
@@ -747,7 +747,7 @@ r̝	0072 031D	latin	1	0	12	ok	ok	unanchored	ok	ok	ok	ok	ok	r̝	415
 ɫ̥	026B 0325	latin	1	0	12	ok	ok	ok	ok	ok	ok	ok	ok	mạ̄lͅαdɫ̥	363
 ʌ̌	028C 030C	latin	1	0	12	ok	unanchored	unanchored	unanchored	ok	ok	ok	ok	mʌ̌t	190
 ܪ̈	072A 0308	syriac	1	0	12	missing	missing	missing	missing	missing	missing	missing	missing	ܪ̈ܝ	123
-d̴	0064 0334	latin	1	0	11	ok	unanchored	missing	missing	ok	unanchored	unanchored	ok	d̴	174
+d̴	0064 0334	latin	1	0	11	ok	unanchored	missing	missing	ok	ok	ok	ok	d̴	174
 j̱	006A 0331	latin	1	0	11	ok	ok	ok	ok	ok	ok	ok	ok	pa̱j̱nian	308
 vͥ	0076 0365	latin	1	0	11	ok	unanchored	missing	missing	ok	ok	ok	ok	vͥ	431
 è̤	00E8 0324	latin	1	1	11	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	è̤	18
@@ -784,7 +784,7 @@ i̝	0069 031D	latin	1	0	9	ok	ok	ok	ok	ok	ok	ok	ok	i̝	415
 ị̄ͅ	1ECB 0304 0345	latin	1	0	9	unanchored	unanchored	missing	missing	ok	ok	missing	missing	šlị̄ͅn	363
 a̱̲	0061 0331 0332	latin	1	0	8	unanchored	unanchored	missing	missing	unanchored	unanchored	overlap	overlap	Kwakwa̱̲ka̱̲ʼwakw	327
 f͓	0066 0353	latin	1	0	8	ok	overlap	missing	missing	ok	ok	ok	ok	s̩ôͅαf͓ə	363
-q̵	0071 0335	latin	1	0	8	ok	unanchored	missing	missing	ok	unanchored	unanchored	ok	q̵war-	261
+q̵	0071 0335	latin	1	0	8	ok	unanchored	missing	missing	ok	ok	ok	ok	q̵war-	261
 t̪͡	0074 032A 0361	latin	1	0	8	ok	ok	ok	missing	ok	ok	ok	ok	t̪͡s̪	249
 x̟	0078 031F	latin	1	0	8	ok	ok	unanchored	unanchored	ok	ok	ok	ok	x̟	331
 í̜	00ED 031C	latin	1	0	8	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	ðáalí̜	439
@@ -815,7 +815,7 @@ s̑	0073 0311	latin	1	0	7	ok	ok	unanchored	ok	ok	ok	ok	ok	nakt͡s̑í	563
 Ọ́	1ECC 0301	latin	1	0	7	unanchored	unanchored	ok	unanchored	ok	ok	ok	ok	Ọ́	306
 H́	0048 0301	latin	1	0	6	ok	unanchored	unanchored	ok	ok	ok	ok	ok	H́	446
 K̠	004B 0320	latin	1	0	6	ok	ok	unanchored	ok	ok	ok	ok	ok	K̠	439
-O̧	004F 0327	latin	1	0	6	ok	ok	unanchored	ok	ok	ok	unanchored	ok	O̧lvir	436
+O̧	004F 0327	latin	1	0	6	ok	ok	unanchored	ok	ok	ok	ok	ok	O̧lvir	436
 b͓	0062 0353	latin	1	0	6	ok	ok	missing	missing	ok	ok	ok	ok	b͓ruk	363
 e̊	0065 030A	latin	1	0	6	ok	ok	unanchored	ok	ok	ok	ok	ok	óre̊e̊	245
 i̊	0069 030A	latin	1	0	6	ok	ok	ok	ok	ok	ok	ok	ok	fóli̊nfǒórí	245
@@ -836,7 +836,7 @@ v̓	0076 0313	latin	1	0	6	ok	unanchored	unanchored	ok	ok	ok	ok	ok	dv̓	431
 ǝ̌	01DD 030C	latin	1	0	6	ok	ok	unanchored	ok	ok	ok	ok	ok	ǝ̌h-ǎn	291
 ɔ̀᷈	0254 0300 1DC8	latin	1	0	6	missing	missing	missing	missing	missing	missing	missing	missing	dɔ̀᷈ɔ̀	245
 ɔ̤́	0254 0324 0301	latin	1	1	6	ok	ok	ok	ok	ok	ok	ok	ok	glldhɔ̤́ɔŋ	18
-ɔ̨́	0254 0328 0301	latin	1	0	6	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	ɔ̨́	291
+ɔ̨́	0254 0328 0301	latin	1	0	6	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	ɔ̨́	291
 ə̘	0259 0318	latin	1	0	6	ok	ok	ok	unanchored	ok	ok	ok	ok	ə̘	249
 ɛ̀᷈	025B 0300 1DC8	latin	1	0	6	missing	missing	missing	missing	missing	missing	missing	missing	dɪ̂̀᷉ɛ̀᷈	245
 ɛ᷈	025B 1DC8	latin	1	0	6	missing	missing	missing	missing	missing	missing	missing	missing	dɔɔda᷈a᷈nɛ᷈ɛ᷈	245
@@ -865,7 +865,7 @@ q̇	0071 0307	latin	1	0	5	ok	ok	unanchored	ok	ok	ok	ok	ok	kueq̇anay	514
 ö̹	00F6 0339	latin	1	0	5	ok	ok	missing	missing	ok	ok	ok	ok	rö̹xŋ	331
 ø̜	00F8 031C	latin	1	0	5	ok	ok	unanchored	ok	ok	ok	ok	ok	fərnø̜χtərən	331
 ī̆	012B 0306	latin	1	0	5	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	ī̆gāre	551
-ı̨́	0131 0328 0301	latin	1	0	5	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	kshı̨́įkshe	446
+ı̨́	0131 0328 0301	latin	1	0	5	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	kshı̨́įkshe	446
 ĺ̩	013A 0329	latin	1	0	5	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	óóĺ̩le	495
 ǀ̥	01C0 0325	latin	1	0	5	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	ⁿǀ̥	351
 ǝ̑	01DD 0311	latin	1	0	5	ok	ok	unanchored	ok	ok	ok	ok	ok	ǝ̑	307
@@ -877,7 +877,7 @@ q̇	0071 0307	latin	1	0	5	ok	ok	unanchored	ok	ok	ok	ok	ok	kueq̇anay	514
 ɛ̯	025B 032F	latin	1	0	5	ok	ok	unanchored	ok	ok	ok	ok	ok	iɛ̯	400
 ɛ̱	025B 0331	latin	1	0	5	ok	ok	unanchored	ok	ok	ok	ok	ok	ɛ̱	191
 ɪ̏	026A 030F	latin	1	0	5	ok	ok	ok	ok	ok	ok	ok	ok	kāālɪ̏ɪ̏	74
-ɺ̢	027A 0322	latin	1	0	5	ok	unanchored	unanchored	unanchored	ok	unanchored	unanchored	unanchored	ɺ̢	96
+ɺ̢	027A 0322	latin	1	0	5	ok	unanchored	unanchored	unanchored	ok	ok	ok	ok	ɺ̢	96
 ʰ͜	02B0 035C	latin	1	0	5	ok	ok	ok	missing	ok	ok	ok	ok	t̥ʰ͜s	176
 ʰ͡	02B0 0361	latin	1	0	5	ok	ok	ok	missing	ok	ok	ok	ok	t̥ʰ͡s	176
 λ̱	03BB 0331	greek	1	0	5	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	hu-λ̱-e	261
@@ -896,20 +896,20 @@ e͈	0065 0348	latin	1	0	4	ok	ok	missing	missing	ok	ok	ok	ok	e͈	331
 i̠	0069 0320	latin	1	0	4	ok	ok	ok	ok	ok	ok	ok	ok	øi̠	331
 i̬	0069 032C	latin	1	0	4	ok	ok	ok	ok	ok	ok	ok	ok	i-yi̬k	191
 i̻	0069 033B	latin	1	0	4	ok	ok	missing	missing	ok	ok	ok	ok	i̻	415
-o̵	006F 0335	latin	1	0	4	ok	unanchored	missing	missing	ok	unanchored	unanchored	ok	lo̵no̵	73
+o̵	006F 0335	latin	1	0	4	ok	unanchored	missing	missing	ok	ok	ok	ok	lo̵no̵	73
 p̱	0070 0331	latin	1	0	4	ok	overlap	unanchored	ok	ok	ok	ok	ok	yôsēp̱	307
 q̄	0071 0304	latin	1	0	4	ok	ok	unanchored	ok	ok	ok	ok	ok	eq̄ečʼ-na	439
 w̥̃	0077 0325 0303	latin	1	0	4	ok	ok	unanchored	ok	ok	ok	ok	ok	w̥̃	415
 à̃	00E0 0303	latin	1	0	4	ok	unanchored	unanchored	ok	ok	ok	ok	ok	à̃	191
 á̜	00E1 031C	latin	1	0	4	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	má̜zeíe	439
-á̢	00E1 0322	latin	1	0	4	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	há̢ámu-kii-nu̢	237
+á̢	00E1 0322	latin	1	0	4	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	há̢ámu-kii-nu̢	237
 á̰̰	00E1 0330 0330	latin	1	0	4	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	gɔ̰̀á̰̰	495
 âͅ	00E2 0345	latin	1	0	4	unanchored	unanchored	missing	missing	ok	ok	missing	missing	d͈âͅn	363
 ã̃́	00E3 0303 0301	latin	1	0	4	overlap	ok	overlap	overlap	ok	ok	ok	ok	ɲɛ́wã̃́	74
 æ͡	00E6 0361	latin	1	0	4	ok	ok	ok	missing	ok	ok	ok	ok	ɸæ͡ı	212
 î̱	00EE 0331	latin	1	0	4	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	yà̱kî̱	420
 ô̱	00F4 0331	latin	1	0	4	ok	ok	unanchored	ok	ok	ok	ok	ok	tó̱kó̱rô̱ʔ	420
-ù̧	00F9 0327	latin	1	0	4	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	dèdù̧	306
+ù̧	00F9 0327	latin	1	0	4	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	dèdù̧	306
 û̱	00FB 0331	latin	1	0	4	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	sà̱pû̱k	420
 ą̈	0105 0308	latin	1	0	4	ok	unanchored	unanchored	ok	ok	ok	ok	ok	fuätsą̈	73
 ı̈	0131 0308	latin	1	0	4	ok	ok	ok	ok	ok	ok	ok	ok	hôı̈sər	363
@@ -1016,12 +1016,12 @@ x̌	0078 030C	latin	1	0	3	ok	ok	unanchored	unanchored	ok	ok	ok	ok	dix̌	19
 ɔ́́	0254 0301 0301	latin	1	0	3	overlap	overlap	overlap	overlap	ok	ok	ok	ok	dɔ́lɔ́́	245
 ɔ̄̃	0254 0304 0303	latin	1	0	3	overlap	overlap	overlap	overlap	ok	ok	ok	ok	ɔ̄̃	191
 ɔ̊́	0254 030A 0301	latin	1	0	3	overlap	overlap	unanchored	overlap	ok	ok	ok	ok	ɔ̌ŋ-sɔ̊́ɔ́rɪ́	245
-ɔ̨̂	0254 0328 0302	latin	1	0	3	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	ɔ̨̂	291
+ɔ̨̂	0254 0328 0302	latin	1	0	3	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	ɔ̨̂	291
 ɔ̰̈	0254 0330 0308	latin	1	0	3	ok	ok	unanchored	ok	ok	ok	ok	ok	yɔ̰̈	530
 ə̂̃	0259 0302 0303	latin	1	0	3	overlap	unanchored	unanchored	unanchored	ok	ok	ok	ok	ə̂̃	191
 ə̠	0259 0320	latin	1	0	3	ok	ok	ok	unanchored	ok	ok	ok	ok	lmə̠ˠ	415
 ɛ̊	025B 030A	latin	1	0	3	ok	ok	unanchored	ok	ok	ok	ok	ok	zɛ̊grʊ́ŋ	245
-ɛ̧	025B 0327	latin	1	0	3	ok	unanchored	unanchored	unanchored	ok	unanchored	unanchored	unanchored	kpɛ̧	245
+ɛ̧	025B 0327	latin	1	0	3	ok	unanchored	unanchored	unanchored	ok	ok	ok	ok	kpɛ̧	245
 ɪ̀᷉̂	026A 0300 1DC9 0302	latin	1	0	3	missing	missing	missing	missing	missing	missing	missing	missing	bɔ̀᷉ɪ̀᷉̂ɪ̀᷉	245
 ɪ́᷉̂	026A 0301 1DC9 0302	latin	1	0	3	missing	missing	missing	missing	missing	missing	missing	missing	dàbòzɪ́᷉ɪ́᷉̂	245
 ɪ̂̀᷉	026A 0302 0300 1DC9	latin	1	0	3	missing	missing	missing	missing	missing	missing	missing	missing	dɪ̂̀᷉ɛ̀᷈	245
@@ -1073,7 +1073,7 @@ Vͦ	0056 0366	latin	1	0	2	ok	ok	missing	missing	ok	ok	ok	ok	Vͦlrich	431
 X̑	0058 0311	latin	1	0	2	ok	ok	ok	ok	ok	ok	ok	ok	X̑ˊ	134
 a̢̢	0061 0322 0322	latin	1	0	2	ok	ok	ok	ok	ok	ok	ok	ok	wásíya̢̢a-nu̢	237
 a̦	0061 0326	latin	1	0	2	ok	ok	unanchored	ok	ok	ok	ok	ok	jitya̦a̦-	237
-b̶	0062 0336	latin	1	0	2	ok	unanchored	missing	missing	ok	unanchored	unanchored	ok	b̶	282
+b̶	0062 0336	latin	1	0	2	ok	unanchored	missing	missing	ok	ok	ok	ok	b̶	282
 c̆	0063 0306	latin	1	0	2	ok	ok	unanchored	ok	ok	ok	ok	ok	quc̆i-be	254
 d̃	0064 0303	latin	1	0	2	overlap	ok	unanchored	overlap	ok	ok	ok	ok	did-d̃əd-	123
 d̠̣	0064 0320 0323	latin	1	0	2	overlap	overlap	unanchored	overlap	ok	ok	ok	ok	n-umġud̠̣	439
@@ -1091,24 +1091,24 @@ i︠	0069 FE20	latin	1	0	2	missing	missing	missing	missing	missing	missing	missi
 j̰	006A 0330	latin	1	0	2	ok	ok	ok	ok	ok	ok	ok	ok	j̰	415
 k̊	006B 030A	latin	1	0	2	ok	ok	unanchored	ok	ok	ok	ok	ok	kam-ek̊	261
 l̩̥̄	006C 0329 0325 0304	latin	1	0	2	overlap	overlap	overlap	overlap	ok	ok	ok	ok	nọ̄ɡl̩̥̄	363
-l̴	006C 0334	latin	1	0	2	ok	unanchored	missing	missing	ok	unanchored	unanchored	ok	l̴	332
+l̴	006C 0334	latin	1	0	2	ok	unanchored	missing	missing	ok	ok	ok	ok	l̴	332
 m̅	006D 0305	latin	1	0	2	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	m̅	182
 m̰	006D 0330	latin	1	0	2	ok	ok	ok	ok	ok	ok	ok	ok	m̰	415
 n̈	006E 0308	latin	1	0	2	ok	ok	ok	ok	ok	ok	ok	ok	zun̈achst	340
 n̑	006E 0311	latin	1	0	2	ok	ok	ok	ok	ok	ok	ok	ok	amun̑caḥ	270
-n̨	006E 0328	latin	1	0	2	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	n̨o	94
+n̨	006E 0328	latin	1	0	2	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	n̨o	94
 o͜	006F 035C	latin	1	0	2	ok	ok	ok	missing	ok	ok	ok	ok	go͜ed	447
 o͞	006F 035E	latin	1	0	2	ok	ok	ok	missing	ok	ok	ok	ok	bo͞es͞a	526
 p̠	0070 0320	latin	1	0	2	ok	ok	unanchored	ok	ok	ok	ok	ok	gulp̠	98
 q́	0071 0301	latin	1	0	2	ok	ok	unanchored	ok	ok	ok	ok	ok	yǔq́i	439
 qͧ	0071 0367	latin	1	0	2	ok	ok	missing	missing	ok	ok	ok	ok	Quaqͧiha	528
 r͡	0072 0361	latin	1	0	2	ok	ok	ok	missing	ok	ok	ok	ok	r͡V	151
-s̨	0073 0328	latin	1	0	2	ok	ok	unanchored	ok	ok	ok	unanchored	ok	ːs̨	179
+s̨	0073 0328	latin	1	0	2	ok	ok	unanchored	ok	ok	ok	ok	ok	ːs̨	179
 s͞	0073 035E	latin	1	0	2	ok	ok	ok	missing	ok	ok	ok	ok	bo͞es͞a	526
 t̃̃	0074 0303 0303	latin	1	0	2	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	št̃̃	363
 t̤	0074 0324	latin	1	0	2	ok	ok	ok	ok	ok	ok	ok	ok	ʌt̤	174
 t̲	0074 0332	latin	1	0	2	unanchored	unanchored	missing	missing	unanchored	unanchored	ok	ok	t̲	563
-t̴	0074 0334	latin	1	0	2	ok	unanchored	missing	missing	ok	unanchored	unanchored	unanchored	75pt̴	363
+t̴	0074 0334	latin	1	0	2	ok	unanchored	missing	missing	ok	ok	ok	ok	75pt̴	363
 u̟	0075 031F	latin	1	0	2	ok	ok	ok	ok	ok	ok	ok	ok	u̟	415
 v̏	0076 030F	latin	1	0	2	ok	unanchored	unanchored	ok	ok	ok	ok	ok	v̏	74
 v̱	0076 0331	latin	1	0	2	ok	unanchored	unanchored	ok	ok	ok	ok	ok	v̱	191
@@ -1141,7 +1141,7 @@ z̞	007A 031E	latin	1	0	2	ok	ok	unanchored	ok	ok	ok	ok	ok	z̞	415
 í̀	00ED 0300	latin	1	0	2	ok	unanchored	unanchored	ok	ok	ok	ok	ok	piˈtʃ͡í̀kinili	324
 ð̩	00F0 0329	latin	1	0	2	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	ð̩anna	603
 ó̙	00F3 0319	latin	1	0	2	ok	ok	unanchored	ok	ok	ok	ok	ok	só̙ba	439
-ó̧	00F3 0327	latin	1	0	2	ok	ok	unanchored	ok	ok	ok	unanchored	ok	à-wó̧ó̧b-á	191
+ó̧	00F3 0327	latin	1	0	2	ok	ok	unanchored	ok	ok	ok	ok	ok	à-wó̧ó̧b-á	191
 ö̂̈	00F6 0302 0308	latin	1	0	2	overlap	unanchored	unanchored	overlap	ok	ok	ok	ok	ö̂̈	363
 ø̀	00F8 0300	latin	1	0	2	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	dvmø̀	295
 øͅ	00F8 0345	latin	1	0	2	ok	ok	missing	missing	ok	ok	missing	missing	ɡøͅn	331
@@ -1163,7 +1163,7 @@ z̞	007A 031E	latin	1	0	2	ok	ok	unanchored	ok	ok	ok	ok	ok	z̞	415
 ı̂	0131 0302	latin	1	0	2	ok	ok	ok	ok	ok	ok	ok	ok	Bı̂lbı̂ie	259
 ı̃́	0131 0303 0301	latin	1	0	2	overlap	ok	overlap	overlap	ok	ok	ok	ok	apahı̃́hãĩ	495
 ı̈ͅ	0131 0308 0345	latin	1	0	2	ok	ok	missing	missing	ok	ok	missing	missing	brı̈ͅɡ͈αl	363
-ı̨	0131 0328	latin	1	0	2	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	ruwı̨	94
+ı̨	0131 0328	latin	1	0	2	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	ruwı̨	94
 ı̰̏	0131 0330 030F	latin	1	0	2	ok	ok	ok	ok	ok	ok	ok	ok	mı̰̏ɛ̰̏	530
 ŋ̩́	014B 0329 0301	latin	1	0	2	overlap	overlap	unanchored	overlap	ok	ok	ok	ok	ŋ̩́	74
 ō̂ͅ	014D 0302 0345	latin	1	0	2	ok	ok	missing	missing	ok	ok	missing	missing	ō̂ͅọd	363
@@ -1174,7 +1174,7 @@ z̞	007A 031E	latin	1	0	2	ok	ok	unanchored	ok	ok	ok	ok	ok	z̞	415
 ū̜	016B 031C	latin	1	0	2	ok	unanchored	unanchored	ok	ok	ok	ok	ok	rū̜χ	331
 ų̀	0173 0300	latin	1	0	2	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	tcų̀k	446
 ź́	017A 0301	latin	1	0	2	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	ɑšəďäź́	307
-ž̨	017E 0328	latin	1	0	2	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	ž̨y	19
+ž̨	017E 0328	latin	1	0	2	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	ž̨y	19
 Ɛ̀	0190 0300	latin	1	0	2	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	Ɛ̀	530
 Ɛ̏	0190 030F	latin	1	0	2	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	Ɛ̏	530
 ƛ̱	019B 0331	latin	1	0	2	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	eƛ̱’-iri	261
@@ -1185,7 +1185,7 @@ z̞	007A 031E	latin	1	0	2	ok	ok	unanchored	ok	ok	ok	ok	ok	z̞	415
 ɐ̞	0250 031E	latin	1	0	2	ok	ok	ok	ok	ok	ok	ok	ok	ɐ̞ː	553
 ɐ̤	0250 0324	latin	1	0	2	ok	ok	ok	ok	ok	ok	ok	ok	a̰nɐ̤ˈanɐ̤	228
 ɐ̯	0250 032F	latin	1	0	2	ok	ok	ok	ok	ok	ok	ok	ok	ʔɛɐ̯ˈfaːʁʊŋk	305
-ɐ̴	0250 0334	latin	1	0	2	unanchored	unanchored	missing	missing	unanchored	unanchored	unanchored	unanchored	baˈnɐ̴na	358
+ɐ̴	0250 0334	latin	1	0	2	unanchored	unanchored	missing	missing	ok	ok	ok	ok	baˈnɐ̴na	358
 ɑ̃́	0251 0303 0301	latin	1	0	2	overlap	unanchored	unanchored	overlap	ok	ok	ok	ok	ɑ̃́	593
 ɑ̖̄ͅ	0251 0316 0304 0345	latin	1	0	2	overlap	unanchored	missing	missing	overlap	overlap	missing	missing	sxɑ̖̄ͅp	331
 ɑ͂	0251 0342	latin	1	0	2	ok	unanchored	unanchored	ok	ok	ok	unanchored	ok	ɑ͂ː	331
@@ -1211,7 +1211,7 @@ z̞	007A 031E	latin	1	0	2	ok	ok	unanchored	ok	ok	ok	ok	ok	z̞	415
 ɝ́	025D 0301	latin	1	0	2	ok	unanchored	unanchored	unanchored	ok	ok	ok	ok	bìpɝ́rɛ́	403
 ɟ̇	025F 0307	latin	1	0	2	ok	unanchored	unanchored	unanchored	ok	ok	ok	ok	ɟ̇i-	174
 ɠ͡	0260 0361	latin	1	0	2	ok	ok	ok	missing	ok	ok	ok	ok	ɠ͡ɓ	249
-ɡ̶	0261 0336	latin	1	0	2	unanchored	unanchored	missing	missing	unanchored	unanchored	unanchored	unanchored	naɡ̶ajo	237
+ɡ̶	0261 0336	latin	1	0	2	unanchored	unanchored	missing	missing	ok	ok	ok	ok	naɡ̶ajo	237
 ɣ̇	0263 0307	latin	1	0	2	ok	unanchored	unanchored	unanchored	ok	ok	ok	ok	qaŋvaɣ̇	174
 ɦ̃	0266 0303	latin	1	0	2	ok	overlap	unanchored	overlap	ok	ok	ok	ok	ɦ̃ĩʔ	446
 ɨ̃̀	0268 0303 0300	latin	1	0	2	ok	overlap	overlap	overlap	ok	ok	ok	ok	hupsɨ̃̀p	167
@@ -1296,7 +1296,7 @@ aͦ	0061 0366	latin	1	0	1	ok	ok	missing	missing	ok	ok	ok	ok	aͦ	486
 b̀	0062 0300	latin	1	0	1	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	kàríb̀ʊ̀	491
 b̄	0062 0304	latin	1	0	1	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	b̄	461
 b̤	0062 0324	latin	1	0	1	ok	ok	unanchored	ok	ok	ok	ok	ok	b̤ʰẹ	331
-b̴	0062 0334	latin	1	0	1	ok	unanchored	missing	missing	ok	unanchored	unanchored	ok	b̴	174
+b̴	0062 0334	latin	1	0	1	ok	unanchored	missing	missing	ok	ok	ok	ok	b̴	174
 c̈	0063 0308	latin	1	0	1	ok	ok	unanchored	ok	ok	ok	ok	ok	nc̈ha	237
 c̑	0063 0311	latin	1	0	1	ok	ok	unanchored	ok	ok	ok	ok	ok	-uc̑a-	121
 d̩̥	0064 0329 0325	latin	1	0	1	overlap	overlap	unanchored	overlap	ok	ok	ok	ok	ôͅsd̩̥	363
@@ -1330,7 +1330,7 @@ i̇̀	0069 0307 0300	latin	1	0	1	overlap	overlap	overlap	overlap	ok	ok	ok	ok	i̇
 i̇́	0069 0307 0301	latin	1	0	1	overlap	overlap	overlap	overlap	ok	ok	ok	ok	i̇́	320
 i̇̂	0069 0307 0302	latin	1	0	1	overlap	overlap	overlap	overlap	ok	ok	ok	ok	kù-ti̇̂ːn	320
 i̜̜	0069 031C 031C	latin	1	0	1	overlap	overlap	overlap	overlap	ok	ok	ok	ok	ði̜̜i̜hó̜	439
-i̶̶	0069 0336 0336	latin	1	0	1	ok	unanchored	missing	missing	ok	unanchored	unanchored	ok	-ti̶̶l-ni-	307
+i̶̶	0069 0336 0336	latin	1	0	1	ok	unanchored	missing	missing	ok	ok	ok	ok	-ti̶̶l-ni-	307
 i̼	0069 033C	latin	1	0	1	ok	ok	missing	missing	ok	ok	ok	ok	i̼s	282
 i͔	0069 0354	latin	1	0	1	ok	ok	missing	missing	ok	ok	ok	ok	si͔	331
 i͜	0069 035C	latin	1	0	1	ok	ok	ok	missing	ok	ok	ok	ok	i͜e͜u	385
@@ -1362,7 +1362,7 @@ m̱	006D 0331	latin	1	0	1	ok	ok	ok	ok	ok	ok	ok	ok	rinam̱paq	83
 n̉	006E 0309	latin	1	0	1	ok	ok	ok	ok	ok	ok	ok	ok	n̉	327
 n̋	006E 030B	latin	1	0	1	ok	ok	ok	ok	ok	ok	ok	ok	n̋	191
 n̍	006E 030D	latin	1	0	1	ok	ok	ok	ok	ok	ok	ok	ok	sin̍lototo	439
-n̡	006E 0321	latin	1	0	1	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	n̡	305
+n̡	006E 0321	latin	1	0	1	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	n̡	305
 n̦	006E 0326	latin	1	0	1	ok	ok	ok	ok	ok	ok	ok	ok	iɣvn̦	19
 n̩̪̰	006E 0329 032A 0330	latin	1	0	1	overlap	overlap	overlap	overlap	ok	ok	ok	ok	n̩̪̰	176
 n̩̰̪	006E 0329 0330 032A	latin	1	0	1	overlap	overlap	overlap	overlap	ok	ok	ok	ok	n̩̰̪	176
@@ -1375,7 +1375,7 @@ o̓	006F 0313	latin	1	0	1	ok	ok	unanchored	ok	ok	ok	ok	ok	mɛ̀o̓	430
 o̙	006F 0319	latin	1	0	1	ok	ok	unanchored	ok	ok	ok	ok	ok	keokedi̙hsho̙	439
 o̟	006F 031F	latin	1	0	1	ok	ok	unanchored	ok	ok	ok	ok	ok	ilo̟	237
 o̪	006F 032A	latin	1	0	1	ok	ok	unanchored	ok	ok	ok	ok	ok	ao̪	400
-o̷	006F 0337	latin	1	0	1	ok	unanchored	missing	missing	ok	unanchored	unanchored	ok	o̷	176
+o̷	006F 0337	latin	1	0	1	ok	unanchored	missing	missing	ok	ok	ok	ok	o̷	176
 o̼	006F 033C	latin	1	0	1	ok	ok	missing	missing	ok	ok	ok	ok	syno̼rsig	165
 oͦ	006F 0366	latin	1	0	1	ok	ok	missing	missing	ok	ok	ok	ok	oͦ	486
 oͧ	006F 0367	latin	1	0	1	ok	ok	missing	missing	ok	ok	ok	ok	oͧ	431
@@ -1398,17 +1398,17 @@ s̳	0073 0333	latin	1	0	1	ok	ok	missing	missing	ok	ok	ok	ok	s̳	526
 s͓	0073 0353	latin	1	0	1	ok	ok	missing	missing	ok	ok	ok	ok	inds͓dọ̄	363
 t̃	0074 0303	latin	1	0	1	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	t̃-	123
 t̪̚	0074 032A 031A	latin	1	0	1	ok	unanchored	unanchored	unanchored	ok	ok	ok	ok	hit̪̚	228
-t̷	0074 0337	latin	1	0	1	ok	unanchored	missing	missing	ok	unanchored	unanchored	unanchored	5pt̷	363
+t̷	0074 0337	latin	1	0	1	ok	unanchored	missing	missing	ok	ok	ok	ok	5pt̷	363
 t̺	0074 033A	latin	1	0	1	ok	ok	missing	missing	ok	ok	ok	ok	ˈd̥ʀɔˑxt̺nɐ	363
 t͈	0074 0348	latin	1	0	1	ok	ok	missing	missing	ok	ok	ok	ok	t͈	363
 u̘	0075 0318	latin	1	0	1	ok	ok	ok	ok	ok	ok	ok	ok	u̘o	385
 u̬	0075 032C	latin	1	0	1	ok	ok	ok	ok	ok	ok	ok	ok	nji-ku̬ákù-y-a	383
-u̶	0075 0336	latin	1	0	1	ok	unanchored	missing	missing	ok	unanchored	unanchored	ok	hãu̶	307
+u̶	0075 0336	latin	1	0	1	ok	unanchored	missing	missing	ok	ok	ok	ok	hãu̶	307
 u̹	0075 0339	latin	1	0	1	ok	ok	missing	missing	ok	ok	ok	ok	ɣaːju̹	445
 u͈	0075 0348	latin	1	0	1	ok	ok	missing	missing	ok	ok	ok	ok	u͈	331
 v́́	0076 0301 0301	latin	1	0	1	overlap	unanchored	unanchored	overlap	ok	ok	ok	ok	kèès-vv́́ʔi	291
 v̈	0076 0308	latin	1	0	1	ok	unanchored	unanchored	ok	ok	ok	ok	ok	v̈e	275
-v̧	0076 0327	latin	1	0	1	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	Pajanv̧ič	454
+v̧	0076 0327	latin	1	0	1	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	Pajanv̧ič	454
 v̲	0076 0332	latin	1	0	1	unanchored	unanchored	missing	missing	unanchored	unanchored	ok	ok	cv̲	351
 w̱	0077 0331	latin	1	0	1	ok	ok	unanchored	ok	ok	ok	ok	ok	gw̱aˀ-toh	398
 wͅ	0077 0345	latin	1	0	1	ok	ok	missing	missing	ok	ok	missing	missing	zwͅou	363
@@ -1420,7 +1420,7 @@ y̝	0079 031D	latin	1	0	1	ok	ok	unanchored	ok	ok	ok	ok	ok	y̝	415
 z̃	007A 0303	latin	1	0	1	ok	ok	unanchored	ok	ok	ok	ok	ok	z̃	415
 z̈	007A 0308	latin	1	0	1	ok	ok	unanchored	ok	ok	ok	ok	ok	z̈	327
 z̙	007A 0319	latin	1	0	1	ok	ok	unanchored	ok	ok	ok	ok	ok	z̙	415
-z̧	007A 0327	latin	1	0	1	ok	ok	unanchored	ok	ok	ok	unanchored	ok	z̧	327
+z̧	007A 0327	latin	1	0	1	ok	ok	unanchored	ok	ok	ok	ok	ok	z̧	327
 z̪͆	007A 032A 0346	latin	1	0	1	ok	ok	missing	missing	ok	ok	ok	ok	uˈʃ̪͆apuz̪͆ɐpɐˈɲaɾɐ̃w̃ɐʒ̪͆ˈmoʃ̪͆kɐʃ̪	358
 z͂	007A 0342	latin	1	0	1	ok	ok	unanchored	ok	ok	ok	unanchored	ok	z͂	415
 Î́	00CE 0301	latin	1	0	1	overlap	unanchored	unanchored	overlap	ok	ok	ok	ok	Î́ndî	463
@@ -1447,9 +1447,9 @@ z͂	007A 0342	latin	1	0	1	ok	ok	unanchored	ok	ok	ok	unanchored	ok	z͂	415
 ì̄	00EC 0304	latin	1	0	1	ok	unanchored	unanchored	ok	ok	ok	ok	ok	ì̄	191
 ì̩	00EC 0329	latin	1	0	1	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	Nwaò̩bò̩shì̩	293
 í́	00ED 0301	latin	1	0	1	ok	unanchored	unanchored	ok	ok	ok	ok	ok	guaraní́	236
-í̢	00ED 0322	latin	1	0	1	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	ndi-a-hur-í̢	351
+í̢	00ED 0322	latin	1	0	1	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	ndi-a-hur-í̢	351
 í̯	00ED 032F	latin	1	0	1	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	t͡ʃʰ-í̯e-s	385
-í̵	00ED 0335	latin	1	0	1	ok	unanchored	missing	missing	ok	unanchored	unanchored	unanchored	í̵	312
+í̵	00ED 0335	latin	1	0	1	ok	unanchored	missing	missing	ok	ok	ok	ok	í̵	312
 î̈	00EE 0308	latin	1	0	1	ok	unanchored	unanchored	ok	ok	ok	ok	ok	vî̈	331
 î̌	00EE 030C	latin	1	0	1	ok	unanchored	unanchored	ok	ok	ok	ok	ok	gîkî́î̌	463
 î̩	00EE 0329	latin	1	0	1	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	î̩dlɑ̣e̤	331
@@ -1495,14 +1495,14 @@ z͂	007A 0342	latin	1	0	1	ok	ok	unanchored	ok	ok	ok	unanchored	ok	z͂	415
 ı̃̄	0131 0303 0304	latin	1	0	1	overlap	overlap	overlap	overlap	ok	ok	ok	ok	ɡxı̃̄d	363
 ı̈̄	0131 0308 0304	latin	1	0	1	overlap	overlap	overlap	overlap	ok	ok	ok	ok	š̩d̩ı̈̄	363
 ı̰̃	0131 0330 0303	latin	1	0	1	ok	ok	ok	ok	ok	ok	ok	ok	ı̰̃	249
-ı̵	0131 0335	latin	1	0	1	unanchored	unanchored	missing	missing	unanchored	unanchored	unanchored	unanchored	tu-hu-tu-mı̵	284
+ı̵	0131 0335	latin	1	0	1	unanchored	unanchored	missing	missing	ok	ok	ok	ok	tu-hu-tu-mı̵	284
 ı͗	0131 0357	latin	1	0	1	ok	ok	ok	missing	ok	ok	ok	ok	ı͗wn	307
 ı᷇	0131 1DC7	latin	1	0	1	missing	missing	missing	missing	missing	missing	missing	missing	byāı᷇	191
 ĺ̥	013A 0325	latin	1	0	1	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	wĺ̥kʷ	431
 ŋ̄̀	014B 0304 0300	latin	1	0	1	ok	overlap	unanchored	overlap	ok	ok	ok	ok	ŋ̄̀bɔ́klɔ́	190
 ŋ̄̄	014B 0304 0304	latin	1	0	1	overlap	overlap	unanchored	overlap	ok	ok	ok	ok	ŋ̄̄mgbɛ̂	190
 ō̃ͅ	014D 0303 0345	latin	1	0	1	ok	ok	missing	missing	ok	ok	missing	missing	autō̃ͅ	461
-ō̧	014D 0327	latin	1	0	1	ok	ok	unanchored	ok	ok	ok	unanchored	ok	à-tō̧ò̧ŋ-á	191
+ō̧	014D 0327	latin	1	0	1	ok	ok	unanchored	ok	ok	ok	ok	ok	à-tō̧ò̧ŋ-á	191
 ŏ́	014F 0301	latin	1	0	1	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	did-ŏ́x	123
 ŏ̰	014F 0330	latin	1	0	1	ok	ok	unanchored	ok	ok	ok	ok	ok	ˑŏ̰	182
 ŏͅ	014F 0345	latin	1	0	1	ok	ok	missing	missing	ok	ok	missing	missing	dŏͅ	363
@@ -1545,7 +1545,7 @@ z͂	007A 0342	latin	1	0	1	ok	ok	unanchored	ok	ok	ok	unanchored	ok	z͂	415
 ɔ̃̂́	0254 0303 0302 0301	latin	1	0	1	overlap	overlap	overlap	overlap	ok	ok	ok	ok	ngɔ̃̀língɔ̃̂́lì	298
 ɔ̞́	0254 031E 0301	latin	1	0	1	ok	ok	ok	ok	ok	ok	ok	ok	èkɔ̞́ʔ	152
 ɔ̤	0254 0324	latin	1	0	1	ok	ok	ok	ok	ok	ok	ok	ok	ɔ̤	415
-ɔ̨̀	0254 0328 0300	latin	1	0	1	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	ɔ̨̀	291
+ɔ̨̀	0254 0328 0300	latin	1	0	1	unanchored	unanchored	unanchored	unanchored	ok	ok	ok	ok	ɔ̨̀	291
 ɔ̯̆	0254 032F 0306	latin	1	0	1	ok	ok	ok	ok	ok	ok	ok	ok	aɔ̯̆	228
 ɔ̯̊	0254 032F 030A	latin	1	0	1	ok	ok	unanchored	ok	ok	ok	ok	ok	ˈnmɛˑt̪ɔ̯̊	228
 ɔ̰̂	0254 0330 0302	latin	1	0	1	ok	ok	ok	ok	ok	ok	ok	ok	ɔ̰̂	345
@@ -1589,7 +1589,7 @@ z͂	007A 0342	latin	1	0	1	ok	ok	unanchored	ok	ok	ok	unanchored	ok	z͂	415
 ɪ̜	026A 031C	latin	1	0	1	ok	ok	ok	ok	ok	ok	ok	ok	kaːɪ̜f	331
 ɪ̠	026A 0320	latin	1	0	1	ok	ok	ok	ok	ok	ok	ok	ok	ɪ̠	279
 ɪ̥͡	026A 0325 0361	latin	1	0	1	ok	ok	ok	missing	ok	ok	ok	ok	ɪ̥͡e̥se̥-v̥	17
-ɪ̨	026A 0328	latin	1	0	1	ok	unanchored	unanchored	unanchored	ok	unanchored	unanchored	unanchored	glaːɪ̨ç	331
+ɪ̨	026A 0328	latin	1	0	1	ok	unanchored	unanchored	unanchored	ok	ok	ok	ok	glaːɪ̨ç	331
 ɯ̄	026F 0304	latin	1	0	1	ok	ok	ok	ok	ok	ok	ok	ok	ɯ̄	191
 ɯ̋	026F 030B	latin	1	0	1	ok	ok	ok	ok	ok	ok	ok	ok	ɯ̋	191
 ɰ̃	0270 0303	latin	1	0	1	ok	unanchored	unanchored	unanchored	ok	ok	ok	ok	hɨ̃ɰ̃ã́	495
@@ -1648,7 +1648,7 @@ z͂	007A 0342	latin	1	0	1	ok	ok	unanchored	ok	ok	ok	unanchored	ok	z͂	415
 ε̃́	03B5 0303 0301	greek	1	0	1	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	ε̃́	226
 η̄	03B7 0304	greek	1	0	1	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	gʹη̄ɑ̇̄χt	331
 ι̃	03B9 0303	greek	1	0	1	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	unanchored	γλυκει̃α	551
-λ̶	03BB 0336	greek	1	0	1	unanchored	unanchored	missing	missing	unanchored	unanchored	unanchored	unanchored	λ̶	327
+λ̶	03BB 0336	greek	1	0	1	unanchored	unanchored	missing	missing	ok	ok	ok	ok	λ̶	327
 χ͡	03C7 0361	latin	1	0	1	ok	ok	ok	missing	ok	ok	ok	ok	šiχ͡χər	331
 ϣ̄	03E3 0304	coptic	1	0	1	missing	missing	missing	missing	missing	missing	missing	missing	ϣ̄	461
 ϥ̄	03E5 0304	coptic	1	0	1	missing	missing	missing	missing	missing	missing	missing	missing	ϥ̄	461

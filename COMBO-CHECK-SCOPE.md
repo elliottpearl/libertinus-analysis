@@ -262,7 +262,8 @@ changes, so it carries its own version.
   (main, dot):
   - the original 7.051 base anchor,
   - the patched base anchor and its owner (designer, normalized, heuristic,
-    curated, stem, derived, precomposed; from `data/anchor_provenance/`),
+    curated, stem, rounded, corner, above_right, derived, precomposed,
+    stacking; from `data/anchor_provenance/`),
   - `deleted: true` and the reason, if stage 1 deletes it (`DELETE` in
     `data/anchor_deletions.py`).
 - **Per style, per mark**: the original and patched mark anchors, and the

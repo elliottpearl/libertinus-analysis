@@ -69,7 +69,7 @@ def _lookup(gpos, cmap):
     latn = next(r.Script for r in gpos.ScriptList.ScriptRecord if r.ScriptTag == "latn")
     features = [gpos.FeatureList.FeatureRecord[i] for i in latn.DefaultLangSys.FeatureIndex]
     kern = sorted({i for f in features if f.FeatureTag == "kern" for i in f.Feature.LookupListIndex})
-    found = [i for i in kern if any(st.Format == 2 and "a.sc" in st.Coverage.glyphs for st in gpos.LookupList.Lookup[i].SubTable)]
+    found = [i for i in kern if gpos.LookupList.Lookup[i].LookupType == 2 and any(st.Format == 2 and "a.sc" in st.Coverage.glyphs for st in gpos.LookupList.Lookup[i].SubTable)]
     if len(found) != 1:
         raise ValueError(f"small-cap kern lookup: {found}")
     return found[0]

@@ -1,5 +1,7 @@
 # Font semantics
 
+**Never carried out; kept as a record.** No data files were made and no code reads any. The metric candidate and the outline rules (`ANCHOR-HEURISTICS.md`) decide the midpoint of each letterform instead, from its metrics and contours.
+
 ## Purpose
 
 The semantic data stored in this directory describe how combining marks should be horizontally aligned relative to each base glyph in a given font style. These values are not derived from geometry or from the font’s SplineSets. Instead, they reflect typographic knowledge about the canonical shape of each Unicode character in a humanist serif style (e.g., Libertinus).
@@ -90,7 +92,7 @@ This is a subset of 106 Unicode characters, indexed by hex codepoints, including
 
 ## JSON format
 
-Semantic data are stored in JSON files named 'data/fontsematics/{font_key}.py` where 
+Semantic data are stored in JSON files named 'data/fontsemantics/{font_key}.py` where 
 `font_key` is `regular`, `italic`, `semibold`, `semibold_italic`.
 
 At present, only `regular` and `italic` are expected to differ in mark-position semantics.

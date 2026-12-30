@@ -32,19 +32,6 @@ anchors = {
         0x004C: { # L: above on the stem's axis (2026-11-07), not 75 right as the designer's (389, 850), where the designer centred the acute of Ĺ (10 right)
             0: (314, 850),
         },
-        0x0055: { # U
-            0: (508, 850), # above: median of the precomposed Ù Ú Û Ü Ũ Ū Ŭ … (497-511), where each combining mark lands as in the precomposed letter; on its stems' midline it was 494 (2026-11-07)
-        },
-        0x0056: { # V: above on the bisector of the arms (2026-11-07). The designer's (481, 850), the same as H's, puts marks
-                  # 23 right of it; U's marks land 8 left of its midline, Y's 11 right of its arms' bisector
-            0: (458, 850),
-        },
-        0x0059: { # Y
-            0: (441, 850), # above: median of the precomposed Ý Ŷ Ÿ Ẏ Ỳ (432-453), where each combining mark lands as in the precomposed letter; on its arms' bisector it was 424 (2026-11-07)
-        },
-        0x0061: { # a
-            0: (356, 645),  # above: median of the precomposed à á â ã ä å ā ă ǎ ȁ ȃ ả, where each combining mark lands as in the precomposed letter; was (341, 645), the designer's; the candidate is (380, 645) (2026-11-18)
-        },
         0x0256: {  # ɖ: above Y = 890 + 9 (ascender 707, d 698); X is the rounded letter rule's (its own ink centroid,
                    # set after stage 8, which cannot fit d inside the italic ɖ; 2026-12-17)
             0: (440, 899),
@@ -301,11 +288,11 @@ anchors = {
             2: (-246, -90), # 2026-11-12: X on the mark's axis (mark-axis rule for below marks), was -249; was (-249, -110)
         },
         0x030B: { # double acute above
-            0: (-55, 725), # -52 = x-mid of bbox, with -5 offset for acute weght; y was 714,
+            0: (-68, 725), # 2026-12-29: X by the feet rule, feet evenly about the anchor, as the capital forms (tex/double_grave_test_sheet.pdf), was -55; -52 = x-mid of bbox, with -5 offset for acute weght; y was 714,
                            # raised 11 by Delta y +11 (ő ű) (2026-11-09)
         },
         0x030F: { # double grave
-            0: (11, 744), # was (14, 758); Delta y -14 (ȁ ȅ ȍ ȑ ȕ, -7 to -15; ȉ -41), X moved by Delta y tan theta (2026-12-03)
+            0: (32, 744), # 2026-12-29: X by the feet rule, feet evenly about the anchor, as the capital forms (tex/double_grave_test_sheet.pdf), was 11; was (14, 758); Delta y -14 (ȁ ȅ ȍ ȑ ȕ, -7 to -15; ȉ -41), X moved by Delta y tan theta (2026-12-03)
         },
         0x0330: { # tilde below
             2: (-219, -70), # 2026-11-12: X on the mark's axis (mark-axis rule for below marks), was -220; x-mid of bbox
@@ -314,36 +301,6 @@ anchors = {
     "marks_by_name": {
         "dotaccent.cap": { # 2026-12-27: the dot's foot at 712 on capitals, as on the precomposed ones (tex/dot_above_test_sheet.pdf): 12 above stage 4's, along the slant
             0: (-5, 840),
-        },
-        # Italic .cap anchors fitted to the precomposed capitals (2026-11-07): each X is moved so that the
-        # accent's centre lands, as a median over the capitals, where the designer drew it in the
-        # precomposed glyph (as in regular, where every .cap mark is within a few units of them).
-        # Stage 4 and the earlier curated values left the symmetric marks about 14 left of the
-        # precomposed accents and the caron about 15 right. Measured after italic O, U, Y were set
-        # from their precomposed glyphs. Dieresis, dot above, hook above were within 4: stage 4 kept.
-        "grave.cap": {
-            0: (-6, 724),    # median +39 from (-45, 724), the earlier "scaled from regular"; graves vary by letter (+8..+89)
-        },
-        "acute.cap": {
-            0: (-50, 724),   # median -13 from stage 4's (-37, 724); acutes vary by letter (-78..+25)
-        },
-        "circumflex.cap": {
-            0: (15, 683),    # median -9 from stage 4's (24, 683)
-        },
-        "breve.cap": {
-            0: (-14, 702),   # median -12 from stage 4's (-1, 702)
-        },
-        "caron.cap": {
-            0: (-32, 677),   # median +18 from (-50, 677), the earlier "x vertex", which ignored the slant
-        },
-        "hungarumlaut.cap": {
-            0: (-109, 762),  # median -6 from stage 4's (-103, 762); only Ő Ű
-        },
-        "uni030F.cap": { # double grave
-            0: (-40, 766),   # median +7 from (-47, 766)
-        },
-        "breveinvertedcmb.cap": {
-            0: (-12, 703),   # median +10 from (-23, 703)
         },
     },
     "bases_by_name": {

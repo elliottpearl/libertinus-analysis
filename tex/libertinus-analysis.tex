@@ -158,7 +158,7 @@ in every style (see \secref{sec:vertical-references}).
 
 \paragraph{$X$.}
 In the roman styles the candidate is the midpoint of the glyph's bounding box.
-It suits mostly symmetric letters; where the optical centre differs, the anchor is curated.
+It suits mostly symmetric letters. Where the optical centre differs, a rule for the letterform sets $X$ from the outline (the axis of a central stem; the ink of a rounded letter; the peaks of O C G Q), or the anchor is curated.
 
 \paragraph{Marks.}
 A symmetric mark has its anchor on its horizontal centre; an asymmetric one, such as the acute, a few units to one side.
@@ -169,7 +169,7 @@ so a tall mark clears an x-height letter by about 75 units and a short one by a 
 The dot above and the dot below follow the designer's convention instead of the reference lines:
 on a letter with an ascender or descender the dot sits where it sits on an x-height letter, over the x-height body,
 as in the designer's ḃ ḋ ḣ (at the height of ȧ) and ỵ (at the height of ạ).
-A second mark-to-base lookup, after the main one, does this for the letters it lists (b d h k þ p q y ŋ \ldots, their derived letters and the precomposed letters built on them);
+A second mark-to-base lookup, after the main one, does this for the letters it lists (b d h k þ p q y \ldots, their derived letters and the precomposed letters built on them);
 its anchors replace the main lookup's for those letters only. The vertical line above goes with the dot above.
 
 \begin{figure}[htbp]
@@ -229,9 +229,9 @@ A few designer base anchors are still far from the candidate and are to be curat
 
 A mark anchor lies on the mark's own axis, $X = C + Y\tan\theta + d - K$, in every style
 ($\theta = 0$ in roman; $K$ is 0 except in semibold italic).
-An asymmetric mark (grave, acute, double acute, double grave, hook, commas, \ldots) keeps regular's offset $d$.
+An asymmetric mark (grave, acute, double acute, double grave, hook, commas, \ldots) keeps the same offset $d$ in every style.
 Vertically, each mark's anchor is at its own fixed distance from its outline.
-A composed mark should match the designer's precomposed glyphs, which HarfBuzz substitutes wherever they exist.
+HarfBuzz substitutes the precomposed glyphs wherever they exist, so they should agree with the composed letters: the patch moves many of their accents to the anchors.
 
 The evidence, figures, dates and rejected alternatives behind the anchor model are in \verb|ANCHOR-MODEL-HISTORY.md| in the repository.
 
@@ -255,14 +255,17 @@ Nothing is edited by hand in a font editor; human decisions are in data files th
 	Semibold's second above class is merged into the first, and wrong anchors are deleted.
 	A mark that the font classes as a base (semibold italic's capital caron) is classed as a mark.
 	\item \textbf{Add and correct glyphs.}
-	Missing letters and combining marks are added; some outlines are corrected (dots, the semibold rings, a few letters).
+	Missing letters and combining marks are added; some outlines are corrected (dots, the semibold rings, a few letters); the semibold styles get heavier commas and capital accents, and a few advance widths change.
 	\item \textbf{Set the anchors.}
 	First the mark anchors: capital forms, and the axis of symmetric marks.
 	Then the base anchors: the designer's are normalized in height, gaps are filled with candidates from the anchor model,
-	anchors curated by hand overrule both, and letters with a central stem get their $X$ from the stem's axis.
+	anchors curated by hand overrule both, and letters with a central stem, rounded letters and round capitals get their $X$ from their outline.
 	Derived and precomposed letters then inherit from their base letters, but never over a curated anchor;
 	precomposed letters only fill gaps.
-	A second lookup places the dots above and below on certain letters.
+	The accents of many precomposed letters are then moved to these anchors.
+	Further lookups place the dots above and below on certain letters, and a second mark above or below the first.
+	\item \textbf{Kerning and small capitals.}
+	Latin and small-capital kerning is corrected, and accented small capitals are added.
 	\item \textbf{Rebuild the substitutions (GSUB).}
 	All of Libertinus's features are kept; only \verb|ccmp| (dot removal, capital forms of marks) is replaced by the patch's own version.
 	A ligature (fi, fl, ffi, \ldots) followed by a mark is split again, so that the mark attaches to its own letter: Libertinus's ligatures have no anchors for a mark on one of their letters.
@@ -273,7 +276,7 @@ Nothing is edited by hand in a font editor; human decisions are in data files th
 \end{enumerate}
 
 The steps edit the compiled font in memory; the SFD sources are read but not changed.
-The stages are described in \verb|CLAUDE.md| in the repository.
+The stages are described in \verb|PATCH-PIPELINE.md| in the repository.
 
 \clearpage
 \subsection*{Mark outline zones}
@@ -612,7 +615,7 @@ But I think that the correction principle is valid for glyphs that are not withi
 For a non-full descender, if $y_\mathrm{min}$ is closest to the descender aspect, and the glyph looks like a bowl at this lowest point, 
 then the correction is 6; otherwise I assume that the glyph must look like a flat stem and the correction is 2.
 But for a non-full descender that is closer to the baseline, the bowl correction is 10.
-Full descender bowls tend to be flatter because the lower threhold of the descender really is a hard lower bound.
+Full descender bowls tend to be flatter because the lower threshold of the descender really is a hard lower bound.
 
 \newpage
 \section*{Combining grapheme joiner}\label{sec:cgj}
@@ -676,7 +679,7 @@ see \secref{sec:vowels-two-marks}.
 
 	\smallskip
 	Use it on every letter that takes the mark, throughout the text, not only where the difference was noticed; otherwise it adds another inconsistency.
-	The exception is the ring of Å and Ů, which the designer set close to the letter on purpose: a CGJ raises it.
+	The exception is the ring of Å, which the designer set close to the letter on purpose: a CGJ raises it.
 	For vowels with a mark below and a mark above, such as volume 530's \emph{gbɛ̰̏} (p.~120) and \emph{mı̰̏} (p.~134, typed with ı), see \secref{sec:vowels-cgj}.
 	\item Showing the anchor placement instead of the precomposed glyph, as in this document.
 \end{itemize}
@@ -691,8 +694,9 @@ The base coverage gets worse for italic and semibold.
 
 I will systematically survey above- and below anchors in the four styles, 
 commenting on any features and patching any problems. 
+This survey is where the project began, before the anchor model and its rules, and it describes the original fonts. Where it calls a designer's anchor good, the patch may have moved it since; the present decision for each letter is in \verb|LATIN-ANCHORS.md|.
 Refer to Tables \ref{table:fontmetrics_AZ_1}--\ref{table:fontmetrics_az_2} for anchor values.
-Missing anchors are readily apparaent as blank entries.
+Missing anchors are readily apparent as blank entries.
 Large anchor-midpoint offset values --- $a\delta$ and $b\delta$ --- indicate possible problems, 
 but these can often be explained by glyph symmetry.
 
@@ -718,11 +722,12 @@ So, this is a deliberate design decision to keep the mark closer to the stem, no
 Similarly, the above anchor of F is just right of the major stem, not right enough to be centered over cross strokes.
 For F, $ax = 284$.
 For Ḟ (U+1E1E), the dot is centered at $X = 254$.
-So, the designer is deliberately choosing to keep the mark cloder to the stem.
+So, the designer is deliberately choosing to keep the mark closer to the stem.
+The patch uses the candidate, 244, and moves the dot of Ḟ to it.
 
 The above-anchor of L is centered over the major stem, which is a valid design choice.
 
-The below-anchors of A--Z regular are good. 
+The below-anchors of A--Z regular are mostly good; the patch moves those of F and P under the foot. 
 But J's below anchor is too low, and Q is missing a below-anchor.
 Even though J and Q arguably do not need below-anchors for linguistic notation, 
 I will set this anchor by the heuristic algorithm.
@@ -732,19 +737,19 @@ I will set this anchor by the heuristic algorithm.
 J's below-anchor is too low.
 For J, $by = -319$, but J is not a full descender; 
 its bbox $Y_\mathrm{min} = -172$, which is well above $yrd = -232$.
-Yes, the designer set $by = byrd = -319$ for J in all fout font styles, but this is arguably too low.
+Yes, the designer set $by = byrd = -319$ for J in all four font styles, but this is arguably too low.
 According to the heuristic algorithm, the below-anchor anchor should be at 
-$by = Y_\mathrm{min} - by\delta d + \epsilon = -172 -87 + 5 = -254$, 
-where $\epsilon = 5$ accounts for the overshoot of J's tail.
+$by = Y_\mathrm{min} - by\delta d + \epsilon = -172 -87 + 2 = -257$, 
+where $\epsilon = 2$ accounts for the overshoot of J's tail.
 
 \subsubsection*{Patch Q regular, below-anchor}
 
 Q has bbox $Y_\mathrm{min} = -209$.
 Again, according to the heuristic algorithm, the below-anchor anchor should be at 
-$by = Y_\mathrm{min} - by\delta d + \epsilon = -209 -87 + 5 = -291$, 
-where $\epsilon = 5$ accounts for the overshoot of Q's tail.
+$by = Y_\mathrm{min} - by\delta d + \epsilon = -209 -87 + 2 = -294$, 
+where $\epsilon = 2$ accounts for the overshoot of Q's tail.
 For $bx$, observe that O and Q have the same counter outline, literally.
-So, the below-anchor for Q should be at $bx = 350$, the same as that for O.
+So, the below-anchor for Q should be at the same $bx$ as that for O (351 in the patch).
 
 \subsection*{a--z, regular, above- and below-anchor}
 
@@ -774,12 +779,8 @@ Patched: {\LibertinusSerifPatch k\char"0320\ k\char"0320 o ok\char"0320}
 
 For b, d, f, and h, set $ay = ayra = 885$.
 
-For $ax$ for b, d, f, and h, there are at least two strategies.
-First, set $ax$ at the bowl apex.
-So, for f, set $ax = 279$ at the apex of the bowl.
-But for b, d, and h, you could set $ax$ centered horizontally over the bowl, 
-in which case you also need to decide which two vertical aspects 
-of the bowl should be used for the centering.
+For $ax$, b and d follow the rounded letter rule (the centre of their ink), h has the candidate,
+and f has the counter apex, the highest point of the underside of its arch ($ax = 255$).
 
 \subsubsection*{Patch j regular, above-anchor}
 
@@ -790,7 +791,7 @@ the double overline U+033F.
 Such a mark must clear the dot.
 The designer's $(137, 795)$ on i (and the earlier curated j at $(126, 795)$) put the double overline
 only 13--16 above the dot in regular and semibold, against 69--74 above o.
-The patch (2026-11-07) curates i and j in every style on the stem's axis,
+The patch puts i and j in every style on the stem's axis (in the italics, over the dot),
 at the candidate's $Y$, the dot top plus the ascender clearance
 (regular 834, italic 810, semibold 837, semibold italic 823),
 so the double overline sits 55--60 above the dot.
@@ -800,7 +801,7 @@ of the stem (by 84 in semibold).
 \paragraph{Stem-axis rule (2026-11-12).}
 Letters with a central stem and no curl have their anchors on the axis of the stem (\verb|font_patching_stemaxis.py|, stage 7b, after the curated anchors:
 it sets $X$ over the designer's and the curated anchors alike, and reports each curated $X$ it changes; $Y$ is not touched).
-The group is the basest such letters: i, ı, j, ȷ, l, m (its middle stem), I, T, ɪ, above and below (j and ȷ above only, their below anchor being under the hook).
+The group is the basest such letters: i, ı, j, ȷ, l, m (its middle stem), I, T, ɪ, above and below (j, ȷ and Ⅎ above only, the below anchor of j and ȷ being under the hook; Y below only).
 The letters derived from them (ɨ ɩ ɫ ƚ Ŧ Ƭ ɱ \ldots) move with their base letter in stage 8; ɾ and ɿ are not in the group, because their hooked top puts the optical centre 40 to 55 units off the stem.
 
 The stem's midline is the mean of its two straight edges, read from the control points (a pair of line segments on opposite sides of one ink interval, overlapping in height;
@@ -822,7 +823,7 @@ In the italic styles, curls change the optical centre, and the rule is adapted:
 	\item The below anchors of i, ı and l go under the middle of the curled foot; the above anchor of m (arches) is left out, to be curated (\verb|TODO.md|, ``Check the curated anchors'').
 \end{itemize}
 In regular and semibold the rule applies to the whole group, above and below.
-The accents of the precomposed accented i are 16 to 20 units left of ı's stem there too, but the designer puts accents about 9 left of centre on lowercase letters generally, and the rule looked better on the test sheets.
+The designer's accents of the precomposed accented i were 16 to 20 units left of ı's stem there too; the patch moves them onto it.
 
 Moves, in units: regular and semibold m $+11$ to $+12$, T below $+8$ (regular), others 0 to 2;
 italic ı above $-10$, ȷ $-13$, I above $-5$ and below $-12$, T below $-16$, m below $-9$, i and j above (dot) $-12$, $-13$;
@@ -834,15 +835,6 @@ semibold italic ı above $-11$, ȷ $-21$, T above $-12$ and below $-26$, i and j
 In my patched version of the font, I regularize $ay$ to $ayrx = 645$ 
 for all letters that sit at the x-height, including n, p, r, v, w, x, z.
 
-
-\subsection*{Above-anchor, a--z regular}
-
-b, f, j, and t are missing the above-anchor.
-d and h have an above-anchor above the meanline but not above the ascender.
-l has an above-anchor above the ascender.
-k has an above-anchor, but it is just below the ascender, so any marks other than the do crash into the ascender.
-These are all legitimate design choices. 
-There are no above-marks, other than those with precomposed characters, the would ever be combined with b, f, or t.
 
 \subsection*{Patch Æ, all styles, above- and below-anchor}
 
@@ -923,7 +915,7 @@ Here are all precomposed characters with a cedilla.
 
 %c acute
 \verb|\char"1E08| \ribbiline{\char"1E08} &
-\verb|\char"1E08| \ribbiline{\char"1E09} &
+\verb|\char"1E09| \ribbiline{\char"1E09} &
 %g
 \verb|\char"0122| \ribbiline{\char"0122} &
 \verb|\char"0123| \ribbiline{\char"0123} \\
@@ -989,7 +981,7 @@ The other characters -- c, e, h, s, t -- with a cedilla should definitely be hoo
 
 By normalization, if the LaTeX source tries to combine any of these letters -- c, d, e, g, h, k, l, n, r, s, t -- 
 with the combining cedilla, U+0327, then the precomposed character is produced, 
-and that character will be comma-like or comma-like, e.g.  
+and that character will be comma-like or hook-like, e.g.  
 
 \verb|c\char"0327| \ribbiline{c\char"0327}
 
@@ -1030,10 +1022,10 @@ In semibold it is a reference to the horn \verb|uni031B|, moved 72 up and 72 rig
 In semibold italic it is an outline of its own, the horn's size (188 by 178, against the comma's 134 by 180), drawn right of the origin with the comma above's anchor, so $k$ was 371 against $K = 150$.
 The patch leaves both outlines and curates their anchors as regular's and italic's U+0313: 135 above the outline's bottom and 21 left of its ink centroid (along the slant, with $K$, in semibold italic):
 $(-92, 539)$ in semibold, $(128, 532)$ in semibold italic (2026-11-11).
-The glyph a reader actually sees on a letter is U+0313, which in semibold and semibold italic is drawn at the lighter style's weight
+The glyph a reader actually sees on a letter is U+0313, which in semibold and semibold italic the designer drew at the lighter style's weight; the patch makes it heavier
 (and in the original semibold attached only to the 24 bases with a \verb|top_punkt| anchor; stage 1 merges that class).
 The precomposed Greek letters reference neither mark: ἀ ἐ Ἀ ῤ are built from the modifier apostrophe U+02BC (U+1FBD in semibold italic ἀ), and italic draws its own.
-The outlines are an item of the to-do list (commas and horns).
+The outlines are an item of \verb|TODO.md| (commas and horns).
 
 \subsection*{IJ}
 
@@ -1091,7 +1083,7 @@ NBSP is a quarter em wide (250 units; 274 in semibold italic), so there is that 
 \end{enumerate}
 Two things to avoid.
 Do not write the base as \verb|~| or \verb|\nobreakspace|: in TeX these are glue, not a character, so HarfBuzz sees no base and the mark is set on its own at its default position.
-Do not leave out the CGJ when the floating tone repeats the vowel's mark: without it, HarfBuzz substitutes the precomposed glyph where one exists (ȅ), and a precomposed glyph may carry its mark at a different height from the anchor (the dot above U+0307 is 45 units higher in the precomposed glyphs of regular); with it, both marks are placed by anchors at the same height.
+Do not leave out the CGJ when the floating tone repeats the vowel's mark: without it, HarfBuzz substitutes the precomposed glyph where one exists (ȅ), and a precomposed glyph may carry its mark at a different height from the anchor (the italic macron is about 30 units higher in ī ō ū ȳ); with it, both marks are placed by anchors at the same height.
 \verb|\floattone| inserts the CGJ.
 When typing \verb|\nbsp| by hand before a literal combining mark, write \verb|\nbsp{}|, since XeTeX reads a combining mark as a letter of the command name; \verb|\floattone| has no such problem.
 
@@ -1174,29 +1166,29 @@ No command is needed.
 \item Write i, not ı: \verb|i\char"0330\char"0300| gives {\LibertinusSerifPatch i\char"0330\char"0300}. The font removes the dot, and the text stays i for searching, hyphenation and copying.
 \item Do not put a CGJ after the vowel, unless you put one after every marked vowel in the text (see \secref{sec:vowels-cgj}).
 \end{enumerate}
-With these, each mark sits where it sits when the vowel has that mark alone: the mark drawn in the precomposed glyph is the designer's by construction, and the mark attached to it by the inherited anchor lands where it does on the bare vowel.
-Measured with HarfBuzz on the patched fonts (18 vowels A E I O U Ɛ Ɔ Ə a e i o u ɛ ɔ ə ɪ ʊ, 7 below marks, 10 above marks, 1260 combinations per style; cedilla and ogonek, which are attached to the letter, not measured), the two marks are within 20 units of their single-mark positions in all but 36, 59, 50 and 60 combinations (regular, italic, semibold, semibold italic), and within 40 in all but 8, 11, 7 and 13.
-The larger differences are in the vowels' above anchors, where the anchor puts a mark elsewhere than the designer's precomposed letter with the same mark: semibold italic {\LibertinusSerifPatch\bfseries\itshape Ḛ́ Ẹ́} (the acute 87 units left of {\LibertinusSerifPatch\bfseries\itshape É}'s), {\LibertinusSerifPatch\bfseries\itshape Ḛ̏} (74), regular {\LibertinusSerifPatch Ṵ̏ Ṳ̏ Ụ̏} (58), italic {\LibertinusSerifPatch\itshape ọ́} (the acute 63 right of {\LibertinusSerifPatch\itshape ó}'s).
+With these, each mark sits where it sits when the vowel has that mark alone: the mark drawn in the precomposed glyph is the same glyph's, and the mark attached to it by the inherited anchor lands where it does on the bare vowel.
+Measured with HarfBuzz on the patched fonts of November 2026, before the patch moved the accents of many precomposed letters (18 vowels A E I O U Ɛ Ɔ Ə a e i o u ɛ ɔ ə ɪ ʊ, 7 below marks, 10 above marks, 1260 combinations per style; cedilla and ogonek, which are attached to the letter, not measured), the two marks are within 20 units of their single-mark positions in all but 36, 59, 50 and 60 combinations (regular, italic, semibold, semibold italic), and within 40 in all but 8, 11, 7 and 13.
+The larger differences were in the vowels' above anchors, where the anchor puts a mark elsewhere than the designer's precomposed letter with the same mark: semibold italic {\LibertinusSerifPatch\bfseries\itshape Ḛ́ Ẹ́} (the acute 87 units left of {\LibertinusSerifPatch\bfseries\itshape É}'s), {\LibertinusSerifPatch\bfseries\itshape Ḛ̏} (74), regular {\LibertinusSerifPatch Ṵ̏ Ṳ̏ Ụ̏} (58), italic {\LibertinusSerifPatch\itshape ọ́} (the acute 63 right of {\LibertinusSerifPatch\itshape ó}'s).
 That is an open question of the anchors (\verb|TODO.md|, ``Audit the above anchors of the vowels''), not of encoding.
 In the original fonts, between 151 and 325 combinations per style are off by 40 units or more, and another 294 to 341 cannot be measured, because a mark is not clear of the letter.
 
 \subsubsection*{When to use CGJ with two marks}\label{sec:vowels-cgj}
 Plain Unicode and CGJ follow two different references.
-Plain Unicode sets each mark as the designer's precomposed letters do, wherever one exists for the vowel and one of its marks, and by anchor otherwise.
+Plain Unicode sets each mark as the precomposed letters do, wherever one exists for the vowel and one of its marks, and by anchor otherwise.
 A CGJ after the vowel (\verb|e\cgj\char"0330\char"0301|) sets every mark by anchors on the bare vowel.
 The two agree only as far as the anchors agree with the precomposed letters, and they do not agree everywhere: besides the vowels' above anchors above, stage 9 inherits no anchor where the fit of the base is weak or a new overlap would result (the horn letters ơ ư above; semibold ą above; semibold italic ư ứ ừ ử ữ below, curated instead), and letters outside its lists (ɛ ɔ ə, and every IPA vowel) have no precomposed forms at all.
 So which encoding looks more consistent depends on the text.
 \begin{itemize}
 \item \textbf{CGJ on the two-mark vowels only} is the worst choice: their marks then differ from the same vowels' one-mark forms in the same text, which HarfBuzz takes from the precomposed letters.
-On the vowels with tilde below and acute, grave, caron, double acute or double grave, it moves the tilde below of ḛ ḭ ṵ (and capitals) by up to 16 units in regular, 47 in italic, 12 in semibold and 58 in semibold italic from the designer's ḛ ḭ ṵ, and the above mark of á à ǎ ő ȁ ó \ldots\ by up to 36, 63, 28 and 56 units from the designer's á ó.
+On the vowels with tilde below and acute, grave, caron, double acute or double grave, it moved (same measurement) the tilde below of ḛ ḭ ṵ (and capitals) by up to 16 units in regular, 47 in italic, 12 in semibold and 58 in semibold italic from the designer's ḛ ḭ ṵ, and the above mark of á à ǎ ő ȁ ó \ldots\ by up to 36, 63, 28 and 56 units from the designer's á ó.
 \item \textbf{CGJ after every marked vowel}, with one mark or two, sets every mark in the text by anchors.
 A mark then sits in the same relation to a vowel whatever other mark the vowel bears, and on e o a as on ɛ ɔ ə, so the result is consistent by construction, without further patching of the font.
 This includes the height of a mark, which varies among the precomposed letters: plain Unicode sets the italic macron of {\LibertinusSerifPatch\itshape ī} about 30 units higher than that of {\LibertinusSerifPatch\itshape ḭ\char"0304} or {\LibertinusSerifPatch\itshape ē}, and with a CGJ after each vowel all three are level (see \secref{sec:cgj}).
 It suits a text where many vowels carry two marks, or most vowels are IPA letters without precomposed forms, or a combination is visibly off with plain Unicode (semibold italic {\LibertinusSerifPatch\bfseries\itshape Ḛ́}).
-The cost: the designer's precomposed letters are not used, so a mark is placed by the patch's anchor model, which differs from them by the amounts above; and the text contains CGJs, which are invisible but are copied with it and may hinder searching.
+The cost: the precomposed letters are not used, so a mark is placed by the patch's anchor model, which differs from those whose accents have not been moved to it; and the text contains CGJs, which are invisible but are copied with it and may hinder searching.
 A command keeps it uniform, e.g.\ \verb|\newcommand{\anchored}[2]{#1\cgj#2}|, written \verb|\anchored{e}{\char"0330\char"0301}|.
 With the patched fonts, i works after a CGJ too (the dot is removed), so ı is not needed.
-\item \textbf{Plain Unicode} is the default: no markup, and each mark is the designer's where a precomposed letter has it.
+\item \textbf{Plain Unicode} is the default: no markup, and each mark is the precomposed letter's where there is one.
 \end{itemize}
 CGJ also remains the tool for showing an anchor on purpose (as this report does) and for floating tones (see \secref{sec:floating-tones}).
 
@@ -1292,8 +1284,8 @@ Use it for display where the descending form is wanted, and keep U+027F wherever
 
 \subsection*{Dots above and below}\label{sec:dots}
 
-Libertinus draws the single dot twice, in two sizes.
-The precomposed letters (ȧ ḃ ṅ \ldots, ạ ḅ ọ \ldots\ ỵ), the spacing dot U+02D9, U+0307 and the tittle of i share one outline per style,
+The original Libertinus draws the single dot twice, in two sizes.
+The precomposed letters (ȧ ḃ ṅ \ldots, ạ ḅ ọ \ldots\ ỵ), the spacing dot U+02D9, U+0307 and the tittle of i share one outline per style (nearly so in italic, where some are slightly oval),
 but the combining dot below U+0323 (and ṃ, the one precomposed letter built on it) has another:
 \begin{center}
 \begin{tabular}{lrrrr}
@@ -1306,12 +1298,13 @@ So a dot below placed by anchor (c̣ f̣ p̣ x̣, or any IPA letter) was larger 
 The diaeresis below U+0324 was likewise two U+0323 dots 198 apart, where the diaeresis of ä and ṳ has smaller dots, closer together.
 The precomposed letters also follow a convention of their own for where the dot goes: at the height of ȧ ṅ over ascender letters (ḃ ḋ ḣ), and at the depth of ạ ọ under descender letters (ỵ, beside the descender), where the anchors put marks above the ascender and below the descender.
 
-The patch makes the dots consistent in three steps.
+The patch makes the dots consistent as follows.
 \begin{itemize}
 	\item Stage 2 gives U+0323 and the dot of ṃ the outline of the precomposed letters' dot, and U+0324 the diaeresis of U+0308, keeping each mark's top edge and axis.
 	A composed dot below now matches the precomposed ones in size, in every style.
 	\item Stage 9b, the dot lookup, puts the dot above (with the vertical line above) and the dot below at the x-height and baseline of the letters listed in \verb|data/dot_letters.py|, as the designer's ḃ ḋ ḣ and ỵ have them, pushed sideways where needed to keep the designer's closest gap: above b d h k þ and letters derived from them; below p q y þ, letters whose hook, tail or curl descends (ɲ ɳ ɱ ɖ ʐ ɕ ʑ \ldots) and letters with a stroke below the baseline (ø ȼ ɇ \ldots). The other marks keep the main anchors.
 	\item The dot below (and the diaeresis below) has one height in every style, precomposed and combining: its top is 70 below the baseline. The macron below is at 87. The designer's precomposed dots were at 52 to 109, depending on the style.
+	The dot above of a lowercase letter, precomposed or combining, is level with the dot of i; on capitals its foot is at 712.
 \end{itemize}
 
 \origpatch{ạ ḅ ḍ ẹ ḥ ị ḳ ḷ ṃ ṇ ọ ṛ ṣ ṭ ụ ṿ ẉ ỵ ẓ\quad c\char"0323\ f\char"0323\ g\char"0323\ j\char"0323\ p\char"0323\ q\char"0323\ x\char"0323}
@@ -1567,7 +1560,7 @@ and the designer's name for it in the SFDs, which is the same in every style.
 
 \smallskip
 The table gives each class's index in each style, with the number of bases that have an anchor of that class in parentheses, original $\to$ patched where they differ.
-Semibold has no above-right, top-right corner or overlay class, so its attached-below and cedilla classes are 3 and 4; the patch adds a corner class, 5, for U+031A (\secref{sec:corner}).
+Semibold has no above-right, top-right corner or overlay class, so its attached-below and cedilla classes are 3 and 4; the patch adds a corner class, 5, for U+031A (\secref{sec:corner}), and an overlay class, 6.
 Its class 1 was a second above class, \texttt{top\_punkt}, for the dot-like marks and commas
 (dot above, diaeresis, hook above, ring above, U+0312--U+0315, U+031A, the half rings above, U+0363), with base anchors 96 lower than the above class on 24 bases.
 Stage 1 of the patch merges it into the above class and leaves only U+0315 in class 1, which is then semibold's above-right class; stage 7e adds U+0358 to it, and its bases.
@@ -1602,7 +1595,7 @@ The IPA mark for no audible release (p̚). The patch places it after the stops a
 
 \input{input/marks_overlay.tex}
 
-Semibold has no overlay class, so the overlays the patch adds to it have no anchor.
+The original semibold has no overlay class; the patch adds one. In every style the patch sets the anchors of this class, the ogonek and hooks, and the cedilla anew, on the letters they are used with (stage 9a2).
 
 \input{input/marks_none.tex}
 
@@ -1649,8 +1642,8 @@ the double overline (U+033F), the dot above right (U+0358), the double marks (U+
 These are copied without emboldening, since the designer's lines, modifier letters and most below-marks are not thicker in the bold styles (a below-mark or double mark with a bolder counterpart above, such as the half rings and the tie bar, is then made as bold as that);
 the dot above right is the bold style's own dot.
 The double marks have no anchors, as in regular.
-In semibold, the overlays and the dot above right have no anchors, because the semibold lookup table has no anchor class for them.
-The half rings above (U+0351, U+0357) already exist in semibold, drawn to the right of the origin, so they sit beside the base; they are left as they are.
+In semibold, the overlays have an anchor class of their own, which stage 9a2 adds; the dot above right has one on O and o.
+The half rings above (U+0351, U+0357) already exist in semibold, drawn to the right of the origin, so they sat beside the base; the patch curates their anchors.
 Not added: the custom-width low lines and overlines (see \secref{sec:overline}), U+0344, U+0345 and U+0483.
 
 \begingroup
@@ -2044,14 +2037,14 @@ The letters i, j and t, which are lower, are not included, nor are the glottal a
 \item \textbf{Marks without an alternate.} The other above-marks have no capital form and attach with their own anchors; the ring above and the vertical lines above have none by decision.
 \item \textbf{New forms.} The patch adds the dot above's capital form in italic and semibold italic, and the tilde's in every style 
 (for Guarani G̃, which has no precomposed form), taken from the designer's precomposed capitals.
-\item \textbf{Mark anchors.} Each capital alternate's anchor is set from the designer's precomposed capitals A--Z, so that a composed capital matches them:
-its height from the median height of the accent there, and its horizontal position on the mark's own axis (symmetric marks) or at the accent's median position 
-(grave, acute, double acute, double grave).
-In italic, eight of them are curated instead.
-Composed capitals match the precomposed ones in height (median difference 0), and horizontally within a median of 2--30 units.
+\item \textbf{Mark anchors.} Each capital alternate's anchor has its height from the designer's precomposed capitals A--Z (the median height of the accent there).
+Horizontally a symmetric mark is on its own axis; the grave, acute, double acute and double grave stand at one distance from the letter's anchor in every style,
+the double accents with their feet evenly on either side of it.
+The dot above in every style, and two others in the semibold styles, are curated instead.
+Composed capitals matched the designer's precomposed ones in height (median difference 0), and horizontally within a median of 2--30 units (November 2026; the patch has since moved the accents of some precomposed capitals to the anchors).
 \item \textbf{Capital anchors.} Every capital's above-anchor is at the capital reference, 850; the designer's semibold capitals, near 805, are moved there.
 The letters with an ascender keep their own, higher reference (885, or 890 in the italics).
-Beyond that, a capital A--Z keeps the designer's anchor, gets the heuristic candidate where the designer's was missing or bad, the stem's axis (I, T), 
+Beyond that, a capital A--Z keeps the designer's anchor, gets the heuristic candidate where the designer's was missing or bad, the stem's axis (I, T), the peak rule (O C G Q), 
 or a curated anchor (a few per style).
 Derived capitals (Ð, Ø, Ł, \ldots) inherit their base letter's anchors (see \secref{sec:derived}), 
 and precomposed capitals inherit theirs (see \secref{sec:precomposed}).
@@ -2087,7 +2080,7 @@ the base with the alternate only for the grave, acute, circumflex and breve, and
 \subsection*{Letters with an ascender}
 The same twelve marks on every letter after which the patched fonts substitute the alternates.
 Black cells are composed, with the alternate in the patched fonts except for the hook above, and the dot above where it is set beside the ascender.
-Blue cells are precomposed glyphs, not affected by the substitution; they are the designer's drawings, except that in ḱ ǩ ȟ ḧ ĥ the patch redraws the accent to match the composed letters 
+Blue cells are precomposed glyphs, not affected by the substitution; they are the designer's drawings, except that in ḱ ǩ ȟ ḧ ĥ the patch redraws the accent to match the composed letters, and in a few others (the dots of ḟ ẛ, semibold italic ĺ) moves it 
 (\verb|precomposed_redraw_sheet.pdf|).
 
 \input{input/cap_alt_ascenders.tex}
@@ -2134,7 +2127,7 @@ Not derived, although the Unicode name says so: Ƃ Ƌ (topbar), Ʋ ʋ ƒ ƺ ƾ �
 they keep stage 6's candidate or a curated anchor.
 ƕ Ƕ take no marks in any orthography; ƕ's copied anchors are deleted and both are in \verb|BASE_NO_MARK|.
 
-Inheritance carries the base letter's anchor, right or wrong: Ƈ and Ȼ follow C's below anchor, which the designer put right of centre.
+Inheritance carries the base letter's anchor, right or wrong: Ƈ and Ȼ follow C's below anchor, which the peak rule sets.
 
 The per-letter tables (designer, candidate, inherited and curated anchors in each style), the stem-midline check of the l-like and i-like letters, 
 and the detail and history of this stage are in \verb|DERIVED-LETTERS.md|.

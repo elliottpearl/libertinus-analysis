@@ -84,7 +84,7 @@ class Feet(Measured):
         pen = BoundsPen(self.glyphset)
         self.glyphset[self.order[info.codepoint]].draw(
             TransformPen(pen, (1, 0, -self.slope, 1, x - self.slope * pos.y_offset, pos.y_offset)))
-        if info.codepoint == 0 or pen.bounds is None or not pos.x_offset:
+        if info.codepoint == 0 or pen.bounds is None or not (pos.x_offset or pos.y_offset):
             return None
         x0, y0, x1, y1 = pen.bounds
         return ((x0 + x1) / 2 - self.middle(base)) * self.scale, (y0 + y1) / 2 * self.scale

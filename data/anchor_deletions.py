@@ -151,7 +151,7 @@ DELETE = {
         "W": {0: ((610, 850), OFF_CENTRE), 2: ((439, -107), OFF_VERTEX)},  # W
         "P": {0: ((426, 850), "left of the middle of the upper ink")},  # P
         "A": {0: ((505, 850), OFF_VERTEX)},  # A
-        "N": {2: ((328, -109), OFF_CENTRE)},  # N
+        "N": {0: ((476, 850), OFF_CENTRE), 2: ((328, -109), OFF_CENTRE)},  # N
         "l": {2: ((115, -107), STEM_AXIS)},  # l
         "d": {0: ((218, 645), ASCENDER)},  # d
         "h": {0: ((409, 645), ASCENDER)},  # h
@@ -204,6 +204,8 @@ DELETE = {
         "uni1E73": {0: ((255, 646), INHERITED)},  # ṳ
         "uni0195": {0: ((299, 645), copied("h")), 2: ((259, -111), copied("h"))},  # ƕ
         "a": {2: ((174, -108), "under the bowl, not between the bowl and the stem")},  # a
+        "U": {0: ((486, 850), OFF_CENTRE)},  # U
+        "Y": {0: ((435, 850), OFF_CENTRE)},  # Y
         "L": {2: ((252, -110), OFF_CENTRE)},  # L
     },
     "semibold": {
@@ -249,7 +251,8 @@ DELETE = {
         "u": {2: ((239, -110), OFF_PRECOMPOSED)},  # u
         "A": {0: ((354, 850), REGULAR_COPY), 2: ((308, -110), REGULAR_COPY)},  # A
         "P": {0: ((316, 850), "right of the middle of the upper ink")},  # P
-        "V": {2: ((318, -110), REGULAR_COPY)},  # V
+        "V": {0: ((336, 850), REGULAR_COPY), 2: ((318, -110), REGULAR_COPY)},  # V
+        "Y": {0: ((295, 850), REGULAR_COPY)},  # Y
         "F": {0: ((276, 850), OFF_CENTRE)},  # F
         "W": {2: ((479, -110), REGULAR_COPY)},  # W
         "H": {0: ((361, 850), REGULAR_COPY)},  # H

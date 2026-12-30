@@ -68,13 +68,17 @@ def _base_anchors(st, font):
 
 
 def _curated_comment(st, cp, cls):
-    """The comments of the curated entry for cp: the entry's own, then the class line's."""
+    """The comments of the curated entry for cp: the entry's own, then the class line's.
+
+    A comment line after a class line continues that class's comment. An entry comment that is only the
+    letter, or that speaks of the other side alone ("P: below at …" for the above anchor), is left out.
+    """
     lines = Path(f"data/fontanchors_human/{st}.py").read_text(encoding="utf-8").splitlines()
     key = re.compile(rf"^\s*0x{cp:04X}\s*:", re.I)
     for i, line in enumerate(lines):
         if not key.match(line):
             continue
-        head, cls_text, j = [], [], i
+        head, cls_text, current = [], [], None
         if "#" in line:
             head.append(line.split("#", 1)[1].strip())
         for line2 in lines[i + 1:i + 20]:
@@ -82,12 +86,20 @@ def _curated_comment(st, cp, cls):
                 break
             m = re.match(r"^\s*(\d)\s*:", line2)
             if m:
-                if int(m.group(1)) == cls and "#" in line2:
+                current = int(m.group(1))
+                if current == cls and "#" in line2:
                     cls_text.append(line2.split("#", 1)[1].strip())
                 continue
             if line2.strip().startswith("#"):
-                (cls_text if cls_text else head).append(line2.strip().lstrip("#").strip())
+                text = line2.strip().lstrip("#").strip()
+                if current is None:
+                    head.append(text)
+                elif current == cls:
+                    cls_text.append(text)
         head = re.sub(r"^\S+:\s*", "", " ".join(head), count=1) if head else ""
+        side, other = ("above", "below") if cls == 0 else ("below", "above")
+        if len(head) <= 1 or (head.lower().startswith(other) and side not in head.lower()):
+            head = ""
         return head, " ".join(cls_text)
     return "", ""
 
@@ -97,11 +109,11 @@ def _reason(st, glyph, cp, cls, owner):
     dele = load_deletions(st).get((glyph, cls))
     if owner == "curated":
         head, note = _curated_comment(st, cp, cls)
-        return (head or "no comment"), note
+        return (head or ("" if note else "no comment")), note
     if owner == "stem":
         return "X on the stem's axis", (f"the designer's was deleted: {dele[1]}" if dele else "")
     if owner == "rounded":
-        return ("X by the peak rule" if cp in (0x4F, 0x43, 0x47, 0x51) else "X by the rounded letter rule"), (f"the designer's was deleted: {dele[1]}" if dele else "")
+        return ("X by the peak rule" if cp in (0x4F, 0x43, 0x47, 0x51, 0x55) else "X by the rounded letter rule"), (f"the designer's was deleted: {dele[1]}" if dele else "")
     if keep:
         return f"the designer's, kept: {keep[1]}", ""
     if dele:

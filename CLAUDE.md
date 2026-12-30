@@ -66,6 +66,7 @@ Character sets (which bases, which marks) come from `data/ipa/ipa_unicode.py` as
 In short: the base anchor is where the mark goes, so the clearance lives in the base anchor. Y is the glyph's vertical aspect plus that aspect's clearance, the same in every style. X is the bbox midpoint in roman. In italic it is the midline of the slanted advance-width lane at the anchor's own height. Semibold italic keeps the designer's model: the italic position minus a shift K (150 above, −12 below).
 
 Standing rules:
+- **The geometric model is the default** (direction set 2026-12-29). Other well-designed fonts guide it where it leaves a choice. Normally precomposed accents are snapped to the anchors (stage 9-), not anchors fitted to the accents. But some continuity with the designer is wanted: a consistent convention of the designer's may be kept as a recorded choice, if the accents it comes from are not then moved to it (the dots of b d h y). Agreement between an anchor and accents moved to it is not evidence. See `ANCHOR-HEURISTICS.md`, "What decides an anchor", and `ANCHOR-MODEL-HISTORY.md`, "What has authority".
 - Candidates are geometric centres computable from metrics. They are not optical centres; a human curates where they fail.
 - Stage 6's candidate is the **metric candidate**: it reads only the glyph's metrics, never its contours. The rules that override it for groups of letterforms read the contours and are **outline rules**: the stem-axis rule, the rounded letter rule, the counter apex, the peak rule. In code the candidate is `get_anchor_candidate`, provenance owner `heuristic`.
 - Designer anchors are inconsistent (wrong, copied between glyphs or styles, not snapped to references). Trust them only in aggregate, never as evidence of intent for a single glyph. The patch is meant to normalize them.
@@ -90,16 +91,17 @@ Stages, in order (modules are `font_patching_*.py` unless named in full). Each o
 | 6 | `heuristicanchors` | Metric candidate for each Latin/IPA base without an anchor; fills gaps only |
 | 7 | (`data/fontanchors_human/{style}.py`) | Human-curated anchors; overwrite or create |
 | 7b | `stemaxis` | X on the stem's axis (i ı j l m I T Y …) |
-| 7c | `roundedletters` | X of rounded letters (o b d p q c e …) and round capitals (peak rule: O C G Q, U below) |
+| 7c | `roundedletters` | X of rounded letters (o b d p q c e …, italic a above) and round capitals (peak rule: O C G Q, U below) |
 | 7d, 7e | `corneranchors`, `aboveright` | U+031A (no audible release) after the stops and m n ŋ, like ʰ; U+0315 on consonants and U+0358 on O o |
 | 8 | `derivedanchors` | Letters in `data/derived_letters.py` inherit their base letter's final anchor; never over a curated one |
 | 9 | `precomposed_anchors` | Letters in `data/precomposed_letters.py` inherit from their base; fills gaps only |
 | 9- | `accents` | The accents of precomposed letters (`data/precomposed_redraw.py`): `PLACE` sets the mark at the patched anchors (ḱ ĥ …), `SHIFT` moves the designer's accent sideways only, `LEVEL` sets its height by another letter's (Ů Ÿ Ẅ), `FOOT` at a given height (the hook of Ỏ, and of semibold italic's capitals; the dot above), `TOP` the same below (dot and diaeresis −70, macron −87), `NESTED_DOT` size and axis of the dot of Ṥ Ṧ ṥ ṧ; before 9a, 9c and 9e, which measure them. Checked again on the finished font before stage 12 |
 | 9a | `stacking` | Above anchor for a second mark on precomposed letters (č̓), and below anchor for a second mark below (ç̣) |
+| 9a2 | `attached` | Ogonek and hooks, cedilla, and tilde, bar and solidus overlays: the three classes set anew on listed letters, the designer's deleted (small capitals keep their ogonek and cedilla anchors); adds semibold's overlay class (6) |
 | 9b | `dotanchors` | Second mark-to-base lookup for dots (`data/dot_letters.py`), overriding the main one |
 | 9c | `overhang` | Widens a letter whose U+0315 would run into the next glyph, and every letter with U+031A by the mark's width |
-| 9d | `marktomark` | Mark-to-mark for uncomposed stacks, above (ɔ̃́) and below (d̪̥); must stay the last attachment lookup in GPOS |
-| 9e, 9f | `kerning`, `smallcaps` | Latin kerning, then small-cap kerning (needs the font's GSUB) |
+| 9d | `marktomark` | Mark-to-mark for uncomposed stacks, above (ɔ̃́) and below (d̪̥), and a higher double acute and double grave as second marks (also on ã); must stay the last attachment lookup in GPOS |
+| 9e, 9e2, 9f | `kerning`, `gravekern`, `smallcaps` | Latin kerning, space between f ʃ ʄ and a double grave, then small-cap kerning (needs the font's GSUB) |
 | 9g | `smallcapaccents` | Anchors and glyphs for accented small capitals |
 | 10 | `libertinus_features.py` | Rebuilds the whole GSUB from `data/fea/libertinus/` (unmodified) with `data/fea/{style}/ccmp.fea`, which also splits most double-accented letters (Ṓ ṍ ǡ) so that they stack |
 | 11 | `sortcoverage` | Sorts BaseCoverage and MarkCoverage |
@@ -115,7 +117,7 @@ Rules when changing the patch:
 
 ### Mark anchors
 
-Reviewed by hand, style by style; the only scripted stages are the `.cap` forms and the **mark-axis rule** (both stage 4): a mirror-symmetric mark (`SYMMETRIC_ABOVE`, `SYMMETRIC_BELOW`) has its anchor X on its own axis, plus K in semibold italic. Otherwise the criterion is that a composed combination matches the precomposed glyph, which HarfBuzz substitutes wherever it exists (authors do not use CGJ). Where the designer's precomposed letters disagree between styles, the mark sits at the same place in its mark zone in every style.
+Reviewed by hand, style by style; the only scripted stages are the `.cap` forms and the **mark-axis rule** (both stage 4): a mirror-symmetric mark (`SYMMETRIC_ABOVE`, `SYMMETRIC_BELOW`) has its anchor X on its own axis, plus K in semibold italic. A composed combination and the precomposed glyph, which HarfBuzz substitutes wherever it exists (authors do not use CGJ), should agree; the model says where, and the precomposed accent moves (`PATCH-PIPELINE.md`, "Criterion"). A mark sits at the same place in its mark zone in every style.
 
 - Change mark anchors one at a time, as curated anchors in `marks` / `marks_by_name` of `data/fontanchors_human/{style}.py`, and check them by eye on the mark zone figures (`run_print_mark_zones.py`).
 - A curated mark anchor must obey the mark-axis rule itself: stage 4 skips it and only reports a violation. In an italic style a vertical move of Δy also moves X by Δy·tan θ.
@@ -123,7 +125,7 @@ Reviewed by hand, style by style; the only scripted stages are the `.cap` forms 
 
 ### Legacy code
 
-Files with `legacy` in the name (`font_patching_legacy.py`, `font_patching_helpers_legacy.py`, `legacy-geometry.py`, `data/legacy-fontdata/`) are superseded and not on the active paths. `data/vertical_data.py` predates the `*_OPT` tables in `fontmetrics_helpers.py` and disagrees with them in places; the `*_OPT` tables are the ones the code uses.
+Files with `legacy` in the name (`font_patching_legacy.py`, `legacy-geometry.py`, `data/legacy-fontdata/`) are superseded and not on the active paths. `data/vertical_data.py` predates the `*_OPT` tables in `fontmetrics_helpers.py` and disagrees with them in places; the `*_OPT` tables are the ones the code uses.
 
 ## LaTeX conventions
 

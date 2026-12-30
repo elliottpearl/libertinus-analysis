@@ -2,7 +2,7 @@
 
 This project uses **three separate Python virtual environments** (the third, for psautohint, is in section 4), because the system FontForge module is compiled for **Python 3.11**, while the rest of the project uses **modern Python (3.12+)** and modern versions of `fonttools`, `uharfbuzz`, and other dependencies.
 
-Both environments install dependencies from **`pyproject.toml`**, ensuring consistent versions across the project.
+The first two install dependencies from **`pyproject.toml`**, ensuring consistent versions across the project.
 
 ---
 
@@ -85,7 +85,8 @@ deactivate
 Use this environment for:
 
 ```
-./run_implied_anchors.py
+run_print_implied_anchors.py
+run_print_implied_cap_marks.py
 ```
 
 or any script that imports `fontforge`.
@@ -94,7 +95,7 @@ or any script that imports `fontforge`.
 
 # 3. Switching Between Environments
 
-You can freely switch between the two environments.  
+You can freely switch between the first two environments; the third is never activated.  
 There is no need to delete or recreate them.
 
 ### Normal → FontForge

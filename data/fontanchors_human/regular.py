@@ -325,10 +325,10 @@ anchors = {
             0: (-180, 622), # 2026-12-29: the dot's foot level with i's, as on the precomposed letters (tex/dot_reconcile_test_sheet.pdf), instead of the same clearance in every style; was (-180, 636); 2026-11-12: mark-zone consistency across styles: dot above at +30 relative to the style's above marks (the precomposed dots are loose in regular, tight in the other styles); was (-180, 622); was (-180, 667); Delta y -45 (ċ ė ġ ż ȧ ȯ ṁ ṅ ṗ ṙ ṡ ẇ ẋ ẏ, -44 to -46)
         },
         0x030B: { # double acute
-            0: (-219, 725), # was (-219, 714); Delta y +11 (ő ű)
+            0: (-216, 725), # 2026-12-29: X by the feet rule, feet evenly about the anchor, as the capital forms (tex/double_grave_test_sheet.pdf), was -219; was (-219, 714); Delta y +11 (ő ű)
         },
         0x030F: { # double grave
-            0: (-140, 744), # was (-140, 758); Delta y -14 (ȁ ȅ ȍ ȑ ȕ, -7 to -15; ȉ -41) (2026-12-03)
+            0: (-121, 744), # 2026-12-29: X by the feet rule, feet evenly about the anchor, as the capital forms (tex/double_grave_test_sheet.pdf), was -140; was (-140, 758); Delta y -14 (ȁ ȅ ȍ ȑ ȕ, -7 to -15; ȉ -41) (2026-12-03)
         },
 
         # Tall below marks (2026-11-08): anchor moved up so that the mark rises at most 62 above it,

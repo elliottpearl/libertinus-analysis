@@ -4,6 +4,21 @@ Closed sections and decided items moved out of `TODO.md` (first on 2026-12-26), 
 
 # Closed sections
 
+## Attach the hooks and solidus overlays (closed 2026-12-29)
+
+Approved on `tex/attached_test_sheet.pdf`, sections 1 to 7 (stage 9a2; evidence in `ANCHOR-MODEL-HISTORY.md`, "Ogonek, hooks, cedilla and overlays").
+
+- [x] **Ogonek and hooks U+0328 U+0321 U+0322**, and **overlays U+0334–U+0338:** the designer's anchors, mostly copied, are deleted and a chosen set of letters gets new ones, in every style. ʌ and ž approved as they are. Left: p̨ and the doubled ogoneks of the books, typing errors.
+- [x] **Corrections**, approved the same day: the ogonek on V (tip inside the point) and ʉ ɯ ɑ (on the stem), the overlays on ɐ a g (in the bowl).
+- [x] **Cedilla U+0327**, section 8 of the sheet, approved the same day: under the middle of the foot; m M under the middle stem or point; A under the left foot, as the designer had it.
+
+## Mark-to-mark positioning: tight second marks on lowercase (closed 2026-12-29)
+
+The last item of "Long term: add mark-to-mark positioning" (two above marks: 2026-12-24 and 2026-12-27; two below: 2026-12-28; sections below).
+
+- [x] **Double acute U+030B and double grave U+030F** as second marks on lowercase: the gap to the first mark goes from 2–7 (semibold double acute −6, touching) to 29–36, with the foot where the single acute or grave has it (stage 9d; `ANCHOR-MODEL-HISTORY.md`, "Double acute and double grave as second marks").
+- Left as they are: the breve (gap 18, 18, 9, 15) and the hook above (17). They do not touch; in the books the breve is a second mark 28 times and the hook never.
+
 ## Accents scaled down in precomposed letters, and the degree sign (closed 2026-12-29)
 
 Every accent of the precomposed Latin letters was compared with its combining mark (either form, `.cap` or not) in the four patched fonts. Not compared: accents that touch the letter (ỡ), the apostrophe carons, and letters that ccmp splits.
@@ -13,6 +28,29 @@ Every accent of the precomposed Latin letters was compared with its combining ma
 - [x] **Second accents of stacks** (ǘ ḯ ǻ ấ …) are smaller, the designer's compositions. Kept.
 - [x] **Regular's circumflex below:** Ḓ ḓ Ḙ ḙ Ḽ ḽ Ṋ ṋ Ṱ ṱ Ṷ ṷ have U+0302, but U+032D was another drawing (143 high against 159, 13% less ink). It is U+0302 now, with the top it had (stage 3b), as in semibold.
 - [x] **° in the semibold styles:** the stroke is 1.25 and 1.20 × the light style's °, the factors of the rings, and ℃ ℉ and semibold ∘, which have the same ring, follow (stage 2). Semibold italic's ∘ was another drawing, a leaning o, and is replaced by the ring of °, advance 366 → 341, as in the other styles.
+
+## Capital acute, grave and their doubles (closed 2026-12-29)
+
+- [x] One distance from the letter's anchor in every style: acute 12, grave −31, double acute 40, double grave −40, on every capital and every letter with an ascender (stage 4). Approved on `tex/cap_accent_offset_test_sheet.pdf`. Evidence: `ANCHOR-MODEL-HISTORY.md`, "Stage 4: capital forms".
+
+## Above marks on italic U Y V, and semibold italic Ő Ű Ȅ Ȍ Ȑ Ȕ (closed 2026-12-29)
+
+- [x] U (italic), Y and V (both italic styles) at the metric candidate, and the accents of their precomposed letters moved to the anchors. Approved on `tex/italic_above_test_sheet.pdf`; `ANCHOR-MODEL-HISTORY.md`, "U Y V above in the italic styles".
+- [x] The accents of semibold italic Ő Ű Ȅ Ȍ Ȑ Ȕ moved to the anchors (same sheet).
+- [x] Italic's capital circumflex, breve, inverted breve and caron on their own axis (same sheet; `ANCHOR-MODEL-HISTORY.md`, "Stage 4: capital forms").
+
+## Ordinary double grave and double acute (closed 2026-12-29)
+
+- [x] Both marks by the feet rule in every style, and the accents of ȁ ȅ ȉ ȍ ȑ ȕ ő ű moved to match. Approved on `tex/double_grave_test_sheet.pdf`; `ANCHOR-MODEL-HISTORY.md`, "Ordinary double grave and double acute".
+- [x] Space after f, ff, ʃ, ʄ before a vowel, r or z with the double grave (stage 9e2). Left: T V W Y (`TODO.md`).
+
+## Above marks on italic a and N, and the ring of Ů (closed 2026-12-29)
+
+`tex/italic_a_test_sheet.pdf`; `ANCHOR-MODEL-HISTORY.md`, "a and N above in the italic styles".
+
+- [x] **a, both italic styles:** the rounded letter rule (356 → 383, 251 → 262), with the accents of all its precomposed letters, á à ȁ included.
+- [x] **N, italic:** the metric candidate (476 → 514), with Ń Ǹ Ň Ñ Ṅ.
+- [x] **Ů, both italic styles:** the ring on U's anchor.
 
 ## Dots, in letters and marks (closed 2026-12-29)
 
@@ -120,7 +158,7 @@ Approved on `tex/hook_above_test_sheet.pdf` (`font_patching_accents.py`, stage 9
 
 Approved on `tex/capital_ring_test_sheet.pdf` (`font_patching_accents.py`, stage 9-). The ring of Ů dipped 6 to 9 below the top of the U, between its serifs; it is raised 50 to 56, its foot level with the circumflex of Û (43 to 49 above U; 35 to 84 in the comparison fonts). Not to where the anchors put the combining ring, which is 16 to 20 higher, and with no `ring.cap`. Ÿ Ẅ had the lowercase diaeresis in all four styles; they have `dieresis.cap` now, level with Ü's.
 - Å keeps the ring merged with its apex (`data/precomposed_fine.py`).
-- No kerning or width changed. Left: where the accents of Y and W stand sideways in semibold italic (`TODO.md`, "Decide whether to redraw other precomposed letters").
+- No kerning or width changed. Left: where the accents of Y and W stand sideways in semibold italic (`TODO.md`, "Snap the other precomposed letters to the anchors").
 
 ## Accents moved sideways (proposed 2026-12-26, closed 2026-12-27)
 

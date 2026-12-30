@@ -6,11 +6,21 @@ This file is the working reference: every number and formula needed to compute o
 
 A candidate is a geometric centre. The candidate of this model, which stage 6 writes, is called the **metric candidate** (since 2026-12-05): it reads only the glyph's metrics (bbox, advance width, slant, K, reference lines), never its contours. Rules that read the contours and override it for groups of letterforms (stem axis, the rounded letter rule, counter apex, the peak rule for the round capitals) are **outline rules**. A type designer places anchors at the optical centre, where a mark looks best; this project substitutes something it can compute. Designer anchors are inconsistent (many are copied or wrong), so compare candidates with them only in aggregate.
 
+**What decides an anchor** (direction set 2026-12-29, softened the same day: the model is the default, not the only authority; `ANCHOR-MODEL-HISTORY.md`, "What has authority"):
+
+1. By default the geometric model: the metric candidate, or the outline rule of the letterform.
+2. Where the model leaves a choice (which part of the letter a mark belongs with, which rule fits a letterform), the usage of the other well-designed fonts (Gentium Plus, Noto Serif, Junicode, STIX Two, Brill, TeX Gyre Pagella; not Langscitinus). A copy of their coordinates is never the reason.
+3. The designer's anchors and precomposed letters are evidence, in aggregate. Where a precomposed accent disagrees with a settled anchor, the accent normally moves to the anchor (stage 9-), not the anchor to the accent. Exceptions by decision, which stay as drawn: `data/precomposed_fine.py` (Å's ring, the apostrophe carons, the horn letters) and the Vietnamese double accents.
+
+4. **Continuity with the designer.** Some continuity with the designer's precomposed letters is wanted for its own sake. A convention that the designer follows consistently may be kept where the model would do otherwise, on three conditions: it is recorded as a choice, with what it keeps; it is a convention over several letters or styles, not one glyph's accent; and the accents it is taken from are not then moved to the anchors made from them. The dot lookup is the example: the dots of ḃ ḋ ḣ ỵ give b d h y their dot anchors, and stay where the designer has them sideways.
+
+**Circular evidence.** If an anchor is fitted to the designer's accents and those accents are then moved to the anchor, their agreement says nothing about whether the anchor is right; do not cite it. The anchors for which this matters are listed in the history section and in `TODO.md`.
+
 ## 1. The model
 
 - **The base anchor is where the mark goes.** The clearance between base and mark is built into the base anchor, not the mark. (Noto is the opposite: base anchors sit on the x-height or baseline, the mark anchor is at the origin, and the clearance is in the mark outline.)
 - **The mark anchor is near the centre of the mark.** For a symmetric mark it is at the horizontal centre of the outline. For an asymmetric mark such as the acute or grave, it is a few units to one side.
-- **The mark anchor's height:** for an above-mark it is about 140 above the bottom of the outline. That is near the top of a tall mark (circumflex) and above the top of a short one (macron, dot). An x-height base's above-anchor is 216 above the x-height, so the bottom of a tall mark is about 75 above the base, and a short mark sits a little higher. The report does not yet describe below-mark anchor heights.
+- **The mark anchor's height:** for an above-mark it is about 140 above the bottom of the outline. That is near the top of a tall mark (circumflex) and above the top of a short one (macron, dot). An x-height base's above-anchor is 216 above the x-height, so the bottom of a tall mark is about 75 above the base, and a short mark sits a little higher. A below-mark's anchor is typically about 50 below the top of its outline (median 46–54 by style). The medians per style, for both sides, are `MARK_ANCHOR_OFFSET_OPT` in `fontmetrics_helpers.py`.
 - **Italic:** the same model applies along the italic axis (section 3).
 
 ## 2. Anchor Y (all styles)
@@ -63,7 +73,7 @@ Calculate Y first: in italic styles X depends on the anchor's own height (aspect
 
 One rule for the letters drawn from o's bowl, with a method for each kind, measured across the slant (de-slanted about half the x-height) and carried at the slant; the same in every style, above and below alike (no lean):
 
-- **Closed** (o, b d p q, ɑ ꭤ ɒ; only on the bowl's side: b d below, p q above): X is the **ink centroid** of the letter cut to o's band (o's bbox bottom to top, overshoots included).
+- **Closed** (o, b d p q, ɑ ꭤ ɒ, and since 2026-12-29 a above in the italic styles, where it has one storey; only on the bowl's side: b d below, p q above): X is the **ink centroid** of the letter cut to o's band (o's bbox bottom to top, overshoots included).
 - **Open** (c e ɔ ə ǝ ɘ): the **halfway rule**: X halfway between o's middle (a copy of o set against the letter's bowl side, edge to edge) and the letter's bbox middle, i.e. o's middle moved m = (W_o − W)/4 toward the bowl.
 
 It replaces the round rule (decided 2026-12-04, never in the patch) and the counter axis of b d. It does not carry over to the round capitals O C G Q (`LATIN-ANCHORS.md`, "Round capitals"). Evidence: `tex/rounded_letter_rule_test_sheet.pdf` and `ANCHOR-MODEL-HISTORY.md`.
@@ -117,7 +127,7 @@ Example: semibold italic n has W = 606, giving `ax = 284` and `bx = 293`. The fo
 
 The cancellation is approximate. `k` for a mark is `Y tan θ` plus a constant, while the designer's base anchors sit near `W/2 − 9` at every height, so the error grows by 2 for every 10 units of height difference between the anchors. The median distance of a designer base anchor from the candidate is about 20 for lowercase and 30 for capitals.
 
-The italic model is the case K = 0. Using it here would put above-marks about 150 too far right. Patch only anchors that do not conform, moving them to these candidates. The non-conforming groups the patch corrected (`.cap` marks without K; a s h J above, set with the slant; marks with unusual k; many capitals; ʮ ʯ transposed) and the ones still open (bowl capitals D B W, A X P above; Æ q j C D d A below; ȵ c above) are listed in `ANCHOR-MODEL-HISTORY.md`, "Semibold italic", and the open ones in `TODO.md`.
+The italic model is the case K = 0. Using it here would put above-marks about 150 too far right. Patch only anchors that do not conform, moving them to these candidates. The non-conforming groups the patch corrected (`.cap` marks without K; a s h J above, set with the slant; marks with unusual k; many capitals; ʮ ʯ transposed) are listed in `ANCHOR-MODEL-HISTORY.md`, "Semibold italic"; those still open (2026-12-29: D B X ȵ above, D below) are in `TODO.md`.
 
 ### Mark anchors
 
@@ -126,10 +136,12 @@ A mark anchor lies on the mark's own axis: `X = C + Y tan θ + d − K`.
 - `Y` is the mark anchor's height (section 1).
 - K is the style's value from the table (0 except in semibold italic).
 - `d` is regular's offset of the mark from its axis (`X − C` in regular): 0 for a symmetric mark, e.g. −32 for the acute. An asymmetric mark keeps it in every style.
+- The ordinary double grave and double acute (2026-12-29) have their feet evenly on either side of the anchor in every style: the middle of the ink 47 left or right of it.
+- The capital forms of the four asymmetric accents have distances of their own, the same in every style (stage 4, `OFFSET`, 2026-12-29). The middle of the ink stands right of the letter's anchor by: acute 12, grave −31, double acute 40, double grave −40 (so `d` is the negative of these). For the double accents this is a rule: the feet stand evenly on either side of the anchor. The acute and the grave have one foot; theirs is the designer's median over the precomposed capitals of all four styles.
 
 When the anchors meet, the mark's axis lies on the base's midline: an italic mark is displaced along the italic axis, not straight up or down.
 
-The patch enforces this for the X of symmetric above marks and, since 2026-11-12, symmetric below marks (K below −12 in semibold italic; not the tacks), setting a mark's shift `k = C + Y tan θ − X` to K exactly (mark-axis rule, stage 4, 2026-11-09; threshold 10 until 2026-11-12, now none). `C` is the centre of the de-slanted ink bounds (within 2.2 units of the mirror or 180°-rotation symmetry axis on every symmetric mark; kept 2026-11-12), except for the combining letters that are not boxy: the area centroid for e c h r t (U+0364 U+0368 U+036A U+036C U+036D), and for combining i (U+0365) the stem's midline at the stem's top, carried to the baseline at the slant (`AXIS_MEASURE` in `font_patching_markaxis.py`). Other mark anchors are curated one at a time against the precomposed glyphs. The history of the mark anchors is in `ANCHOR-MODEL-HISTORY.md`, "Mark anchors".
+The patch enforces this for the X of symmetric above marks and, since 2026-11-12, symmetric below marks (K below −12 in semibold italic; not the tacks), setting a mark's shift `k = C + Y tan θ − X` to K exactly (mark-axis rule, stage 4, 2026-11-09; threshold 10 until 2026-11-12, now none). `C` is the centre of the de-slanted ink bounds (within 2.2 units of the mirror or 180°-rotation symmetry axis on every symmetric mark; kept 2026-11-12), except for the combining letters that are not boxy: the area centroid for e c h r t (U+0364 U+0368 U+036A U+036C U+036D), and for combining i (U+0365) the stem's midline at the stem's top, carried to the baseline at the slant (`AXIS_MEASURE` in `font_patching_markaxis.py`). Other mark anchors are curated one at a time (until 2026-12-29 against the precomposed glyphs; section "What decides an anchor" above). The history of the mark anchors is in `ANCHOR-MODEL-HISTORY.md`, "Mark anchors".
 
 ### Central-stem letters
 
@@ -149,7 +161,7 @@ The dot above (U+0307), the vertical line above (U+030D) and the dot below (U+03
 - **Height of the push below** (2026-12-27): the dot below is now at −70 on a baseline letter, 60 from a round one. The semibold styles measure the push there; regular and italic still measure it with the dot at −87 (`PUSH_TOP`), where the letters were approved, so there a dot below may be nearer than MIN_GAP.
 - **MIN_GAP** is the designer's closest dot among ḃ ḋ ḣ in the style: 61 regular, 63 italic, 31 semibold, 40 semibold italic, read from the released fonts (the patch raises semibold's dots, stage 9-). A vertical line is judged by its own gap on o (38–40 below, 52–67 above), since it is taller than a dot.
 - **Precomposed letters** of `data/precomposed_letters.py` (those without a mark on that side) whose base letter is listed inherit its dot anchor by `fit_base` (ḅ ḍ ḥ ķ above, ý ÿ ṕ … below).
-- The precomposed dots imply a Y 10–32 off the reference (regular above 659, below −128; the curated mark-zone moves of 2026-11-12, `ANCHOR-MODEL-HISTORY.md`), so a composed ḃ matches a composed ȧ in height, not the precomposed ḃ.
+- **Height, composed and precomposed:** the same since 2026-12-29. The dot below is at −70 everywhere (`TOP`, stage 9-), and U+0307 and the dots of the precomposed lowercase letters are level with i's (`FOOT`). Before, the precomposed dots stood 10–32 off the reference.
 
 ### No audible release: the left angle above U+031A (stage 7d, 2026-12-27)
 
@@ -190,7 +202,18 @@ Every Latin letter with exactly one mark below, a cedilla or an ogonek (not ģ),
 
 Where no precomposed letter exists (ɔ̃́), or a CGJ keeps it apart, the first mark stays a glyph and the second attaches to it by mark-to-mark (`font_patching_marktomark.py`), by the rule of stage 9a: **Y** = the first mark's top + 170 (+ 190 if either mark is a `.cap` form); **X** = the first mark's mark-to-base anchor X + (Y − its Y) tan θ. The second mark attaches by its mark-to-base anchor. Every mark of the above class but the `.sups` forms.
 
+**Double acute and double grave as second marks** (2026-12-29; ordinary forms only, on this path and on the lowercase letters of stage 9a): they hang lower from their anchors than the other marks, so as second marks they are raised until the foot is at the height of the single acute's or grave's: rise = (foot − anchor Y of the single) − (foot − anchor Y of the double), and the mark's own anchor goes to (X − rise tan θ, Y − rise). The rise is 26 to 35; the gap is then 29–36, as the single accents'. Over a plain letter they stay at their ordinary height.
+
 Two marks below (d̪̥, 2026-12-28) follow the same rule downward, in a second subtable: **Y** = the first mark's lowest point − 100, **X** on its axis. Not the meteg, the iota subscript, the double arrow U+0362 or the low line U+0332 (an underline at one height).
+
+### Ogonek, hooks, cedilla and overlays (stage 9a2, 2026-12-29)
+
+One base anchor serves the ogonek U+0328 and the hooks U+0321 U+0322, another the overlays U+0334–U+0338, a third the cedilla U+0327. The part of the letter is chosen by hand per shape; X is measured on the style's own outlines, across the slant.
+
+- **Ogonek:** as on the precomposed letter of the same shape. Letters with a stem (i ı ɨ ɪ l t r; the right stem of a d u n ɺ): as far from the stem's axis as in į. Round feet (e o ø œ æ ɔ ə ɛ ɐ ʊ s): as far from the foot's middle as in ǫ. ʌ and z: at the same fraction of the foot as in Ą and Ę. ʉ ɯ ɑ, whose stem ends in a roman spur in every style: the ogonek's upper end on the stem's axis, not on the spur, whose underside slopes up. V: the ogonek's upper tip wholly inside the point, raised as little as that takes (12, 17, 0, 0). Otherwise Y is the ogonek mark's own anchor Y.
+- **Hooks:** the same base anchor; the mark anchors put the hook's stroke on the stem's axis, as in ɖ ɳ ɭ.
+- **Overlays:** X = the stem's axis (i ı j l r t f ɾ I), else the middle of the letter's body. Y = half the x-height or capital height, but 252 on i ı u (the bar of ɨ ʉ), 262 on t (ŧ), 325 on l (the tilde of ɫ). a ɐ g: X and Y the middle of the bowl's counter, since a stroke closes the bowl at half the x-height. Letters: a–z, A–Z, ı ɐ ɡ λ ɾ.
+- **Cedilla:** its upper end on the middle of the letter's foot (i ı ɨ ɪ o ø ɔ ə ɛ ʊ v z, I O U Ø V Z Ɔ Ɛ), of the first foot (the bowl of a u ʉ; A), or of the middle one (m M). Y is the mark's own anchor Y, raised where the cedilla would overlap the foot by less than 8 (up to 8 on flat feet; about 22 on italic z, whose foot is arched).
 
 ### Space before the next glyph (stage 9c, 2026-12-24)
 
@@ -198,25 +221,32 @@ U+0315 and U+031A add no width of their own. A chaining lookup in `mark` (`font_
 
 ## 4. Where candidates fail
 
-These need curated anchors (`data/fontanchors_human/{style}.py`):
+These need an outline rule (stages 7b and 7c) or a curated anchor (`data/fontanchors_human/{style}.py`):
 - asymmetric letterforms, where the geometric centre is not the optical one;
 - letters that overhang their advance width, such as f and j, in every italic style (the lane midline comes from W);
-- the above-anchor of j in every style: the hook pulls the bbox midpoint left of the stem, so X is put on the stem's axis (section 3, central-stem letters). Its Y (and i's) is the candidate's, from the dot: only marks that skip the ccmp dotless swap (U+033F) attach to i or j, so the anchor must clear the dot;
+- the below-anchor of j, and of every letter whose descender curls left (f ſ ƒ ȷ ɟ ʄ ʝ): the counter apex of the hook, curated;
+- the above-anchor of j in every style: the hook pulls the bbox midpoint left of the stem, so the stem-axis rule sets X (section 3, central-stem letters). Its Y (and i's) is the candidate's, from the dot: only marks that skip the ccmp dotless swap (U+033F) attach to i or j, so the anchor must clear the dot;
 - Æ, whose top edge lies right of the glyph's midpoint: the above-anchor belongs where Ǣ and Ǽ put their accents, the below-anchor under the common stroke;
 - Œ and œ, whose anchors, above and below, belong on the stroke shared by the two letters, right of the midpoint;
-- in semibold italic, the non-conforming glyphs listed in `ANCHOR-MODEL-HISTORY.md`, "Semibold italic" (bowl capitals and others still open).
+- in semibold italic, the non-conforming glyphs listed in `ANCHOR-MODEL-HISTORY.md`, "Semibold italic" (D B X ȵ still open).
 
 ## 5. What the code implements
+
+The stages that compute candidates. The outline rules, the inheritance and the second marks (stages 7b to 9g) are in section 3 and `PATCH-PIPELINE.md`.
 
 - **Y:** `get_aya` / `get_bya` in `fontmetrics_helpers.py` implement section 2 with ε = 2. `anchor_audit.py` uses them.
 - **Mark anchors:** `font_patching_capmarks.py` and `font_patching_addmarks.py` implement `C + Y tan θ − K` with K = 150 in semibold italic.
 - **Audit X:** `anchor_audit.py` compares X in sheared coordinates against the centre of the sheared outline, not `W/2`, with K added back in semibold italic.
 - **Patch, stage 5:** `font_patching_normalizeanchors.py` moves semibold's capitals to the capital reference, snaps designer anchors within 5 of a Y reference to it, and reports the rest without moving them.
 - **Patch, stage 9b:** `font_patching_dotanchors.py` builds the dot lookup (section 3, "Dots"); `run_dot_lookup_sheet.py` tests every candidate.
-- **Patch, stage 6:** `font_patching_heuristicanchors.py` writes `get_anchor_candidate` (rounded) into the patched font for each Latin/IPA base that lacks an above- or below-anchor. Curated anchors overrule it; existing anchors are not moved. - **Patch, stage 7b:** after the curated anchors, `font_patching_stemaxis.py` moves the X of the central-stem letters onto the stem's axis (section 3), over designer and curated anchors alike.
+- **Patch, stage 6:** `font_patching_heuristicanchors.py` writes `get_anchor_candidate` (rounded) into the patched font for each Latin/IPA base that lacks an above- or below-anchor. Curated anchors overrule it; existing anchors are not moved.
+- **Patch, stage 7b:** after the curated anchors, `font_patching_stemaxis.py` moves the X of the central-stem letters onto the stem's axis (section 3), over designer and curated anchors alike.
+- **Patch, stage 7c:** `font_patching_roundedletters.py`, the rounded letter rule and the peak rule, X only, in the same way.
 - **Fontmetrics tables:** `get_anchor_candidate` in `fontmetrics_helpers.py` gives the candidate (X, Y) for the a? and b? rows: Y from `get_aya` / `get_bya`, X from section 3 at that Y (bbox midpoint in roman, `W/2 + Y tan θ − K` in italic styles). The marks tables use `get_mark_anchor_candidate`: Y is the outline bottom plus (above) or top minus (below) the style's median mark-anchor offset (`MARK_ANCHOR_OFFSET_OPT`), X is `axis_x + Y tan θ − K`, with `axis_x` the de-slanted outline centre stored by the extractor.
 
 ## 6. Possible second pass (not implemented)
+
+Mostly superseded: the outline rules (stem axis, rounded letter rule, counter apex, peak rule) do what this was meant to do, from the contours instead of tags. Kept as a record.
 
 An earlier design, never implemented and never validated, would shift X from the geometric centre by an amount depending on each glyph's horizontal visual weight:
 
@@ -225,7 +255,7 @@ An earlier design, never implemented and never validated, would shift X from the
 `dx_norm` would be set by boolean tags. The extractor already computes the tags (`has_left_weight`, `has_right_weight`, `is_symmetric`, `has_overhang_right`; see `data/fontmetrics/SCHEMA.md`). Nothing reads them yet. The proposed values were: symmetric 0, left weight −0.08, right weight +0.06, overhang right −0.20 added. They predate the lane model and would need re-measuring against it.
 
 Other ideas from that design:
-- attach counter-dominant glyphs (b d p q k y) by the counter and stem-dominant glyphs (f g j l t) by the stem;
+- attach counter-dominant glyphs (b d p q k y) by the counter and stem-dominant glyphs (f g j l t) by the stem (done otherwise for b d p q, f, j, l);
 - for diagonal-stress glyphs (v w y ʋ ɯ ɰ), use a centre that depends on height;
 - use the counter centroid or stem centre as an X candidate.
 

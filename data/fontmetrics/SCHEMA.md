@@ -1,7 +1,3 @@
-Here is the complete **SCHEMA.md** rewritten as a plain text file — **no backticks, no Markdown code fences**, so you can save it directly without triggering the Copilot crash.
-
----
-
 # Font Metrics JSON Schema
 
 For fontmetrics_extractor.py and fontmetrics_loader.py
@@ -63,6 +59,7 @@ Each glyph entry has the following structure:
     "0": [x, y],
     "2": [x, y]
   },
+  "axis_x": 300,
   "width": 600,
   "lsb": 50,
   "rsb": 40,
@@ -122,14 +119,12 @@ These tags capture the major horizontal‑balance features that influence anchor
 - **has_overhang_right** — True if the rightmost outline extends beyond the advance width.  
   Examples: f, j, y; many italic forms.
 
-- **is_italic_slanted** — True if the glyph is italic or oblique enough that its visual center shifts left.
-
-These tags are sufficient for a first‑pass heuristic that predicts `anchor_x` from the glyph’s horizontal balance.
+These tags were meant for a first‑pass heuristic that predicts `anchor_x` from the glyph’s horizontal balance. It was never implemented: the metric candidate and the outline rules (ANCHOR-HEURISTICS.md) took its place.
 
 ---
 
-### Intended usage of tags  
-The tags allow the extractor or layout engine to compute a predicted anchor x‑coordinate when the font lacks designer‑provided anchors.
+### Intended usage of tags (never implemented)  
+The tags were to allow the extractor or layout engine to compute a predicted anchor x‑coordinate when the font lacks designer‑provided anchors.
 
 A typical heuristic uses:
 
@@ -151,7 +146,7 @@ Then:
 anchor_x = bbox_center + dx_norm * outline_width
 ```
 
-This approach matches designer anchors well across styles and weights.
+This was never validated (ANCHOR-HEURISTICS.md, section 6).
 
 ---
 

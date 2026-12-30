@@ -96,10 +96,24 @@ SHIFT = [
     # The dot above, approved 2026-12-29 (tex/dot_reconcile_test_sheet.pdf). Not ḃ ḋ ḣ, which give the dot lookup its place.
     ("ḂĊḊĖĠḢİṀṄȮṘṠṨṪẊẎŻ", ALL, "above", OFF_ANCHOR),
     ("ȧċėḟġṁṅȯṗṙṡṩṫẇẋẏżẛ", ALL, "above", OFF_ANCHOR),
+    # approved 2026-12-29 (tex/italic_above_test_sheet.pdf); Ÿ also in LEVEL, Ủ Ỷ in FOOT
+    ("ŐŰȄȌȐȔ", SEMIBOLD_ITALIC, "above", OFF_ANCHOR),
+    ("ÙÚÛÜŨŪŬǓȖỦ", ITALICS, "above", OFF_ANCHOR),
+    ("ŰȔ", ("italic",), "above", OFF_ANCHOR),
+    ("ÝŶŸȲỲỶỸ", ITALICS, "above", OFF_ANCHOR),
+    ("Ṽ", ITALICS, "above", OFF_ANCHOR),
+    # approved 2026-12-29 (tex/italic_a_test_sheet.pdf); Ů also in LEVEL
+    ("Ů", ITALICS, "above", OFF_ANCHOR),
+    ("ŃǸŇÑ", ("italic",), "above", OFF_ANCHOR),
+    ("àáâãäåāăǎȁȃả", ITALICS, "above", OFF_ANCHOR),
+    ("ấầẩẫắằẳẵậặ", ITALICS, "above", "accents to stand as those of â and ă"),
+    # approved 2026-12-29 (tex/double_grave_test_sheet.pdf); ȁ in the italic styles and ȉ above
+    ("ȅȍȑȕőű", ALL, "above", OFF_ANCHOR),
+    ("ȁ", ROMANS, "above", OFF_ANCHOR),
 ]
 
-SHIFT_AS = {"ì": "î", "ȉ": "î", "À": "Â", "Ȁ": "Â"}
-SHIFT_UNFOUND = {"Ấ": "Ầ", "Ẳ": "Ằ"}
+SHIFT_AS = {"ì": "î", "À": "Â", "Ȁ": "Â"}
+SHIFT_UNFOUND = {"Ấ": "Ầ", "ấ": "ầ", "Ẳ": "Ằ"}
 
 LEVEL = {
     "Ů": (None, "Û", "ring below the top of the U, between its serifs"),

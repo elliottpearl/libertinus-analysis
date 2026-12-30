@@ -40,12 +40,6 @@ anchors = {
         0x0055: { # U: above on the letter's axis, as italic V (2026-11-07): marks shaped with dot, macron, circumflex land on it (the midline between the stems); the designer's (346, 850), regular's, put them 30 left
             0: (376, 850),
         },
-        0x0056: { # V: above on the letter's axis, as italic V (2026-11-07): marks shaped with dot, macron, circumflex land on it (the bisector of the arms); the designer's (336, 850), regular's, put them 23 right
-            0: (313, 850),
-        },
-        0x0059: { # Y
-            0: (291, 850), # on the bisector of the upper arms, as italic V, U, Y (2026-11-07): shaped marks land on it
-        },
         0x0066: { # f
             0: (300, 890),  # above: the counter apex, the highest point of the underside of the upper arch, right of the stem, carried to the anchor's height at the style's slant, less K; was (216, 890), the candidate; ḟ's dot implies 275 (tex/f_anchor_test_sheet.pdf, 2026-12-03)
             2: (14, -319),  # below: the counter apex, the lowest point of the lower hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, plus 12 (K below); was (62, -319) (tex/f_anchor_test_sheet.pdf, 2026-12-03)
@@ -264,10 +258,10 @@ anchors = {
             0: (-175, 714), # 2026-11-12: mark-zone consistency across styles: ring up 16, to +3 like the other styles (å is not evidence: a and A are discarded); was (-172, 731); 2026-11-12: X on the mark's axis, mark-axis rule at threshold 0, was -179; was (-184, 708); Delta y +23 (å ẙ +23, ẘ +16)
         },
         0x030B: { # double acute
-            0: (-217, 725), # was (-219, 714); Delta y +11 (ő)
+            0: (-208, 725), # 2026-12-29: X by the feet rule, feet evenly about the anchor, as the capital forms (tex/double_grave_test_sheet.pdf), was -217; was (-219, 714); Delta y +11 (ő)
         },
         0x030F: { # double grave
-            0: (-143, 744), # was (-140, 758); Delta y -14 (ȁ ȅ ȍ ȑ ȕ, -7 to -15; ȉ -41), X moved by Delta y tan theta (2026-12-03)
+            0: (-106, 744), # 2026-12-29: X by the feet rule, feet evenly about the anchor, as the capital forms (tex/double_grave_test_sheet.pdf), was -143; was (-140, 758); Delta y -14 (ȁ ȅ ȍ ȑ ȕ, -7 to -15; ȉ -41), X moved by Delta y tan theta (2026-12-03)
         },
 
         # Tall below marks (2026-11-08): anchor moved up so that the mark rises at most 62 above it,
@@ -336,20 +330,6 @@ anchors = {
     "marks_by_name": {
         "dotaccent.cap": { # 2026-12-27: the dot's foot at 712 on capitals, as on the precomposed ones (tex/dot_above_test_sheet.pdf): 22 above stage 4's, along the slant
             0: (-148, 828),
-        },
-        # Removed 2026-11-08 (acute.cap curated again 2026-12-24, below): acute.cap (-236, 723), grave.cap (-194, 724),
-        # hungarumlaut.cap (-282, 762), uni030F.cap (-214, 767), curated on
-        # 2026-11-06 at the mark-axis position (C + Y tan θ + d − K, d from regular).
-        # Stage 4 applies instead (-195, -168, -243, -167): it fits the accents to the
-        # designer's precomposed capitals, so composed capitals without a precomposed
-        # form match the precomposed ones in the same text. The curated values fitted
-        # only the designer's original capital anchors; with H I J K L N O U V Y Æ moved
-        # on 2026-11-07, stage 4 is closer to the precomposed glyphs (median 10/30/6/15
-        # against 32/30/45/37 for grave/acute/double acute/double grave).
-        "acute.cap": {
-            0: (-226, 723),  # 2026-12-24: 31 right of stage 4's (-195, 723), which assumes the capitals' anchors in the middle of the
-                             # advance lane; with the final anchors the composed acute then lands, as a median, where the designer drew
-                             # it on A-Z (as italic's was fitted), and leans 12 right of the axis, as semibold's (it leaned 19 left)
         },
         "hookabovecomb.cap": {
             0: (-182, 816),  # 2026-12-17: 32 lower than stage 4's (-189, 784), X + 32 tan 11.5 to keep its axis.

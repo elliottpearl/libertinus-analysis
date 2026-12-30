@@ -27,10 +27,12 @@ Stages, in order (each is its own module):
      9. precomposed inheritance       font_patching_precomposed_anchors
         accents of precomposed (9-)   font_patching_accents
         stacking anchors (9a)         font_patching_stacking
+        hooks and overlays (9a2)      font_patching_attached
         dot lookup (9b)               font_patching_dotanchors
         space after overhangs (9c)    font_patching_overhang
         mark-to-mark (9d)             font_patching_marktomark
         Latin kerning (9e)            font_patching_kerning
+        double grave after f (9e2)    font_patching_gravekern
         small-cap kerning (9f)        font_patching_smallcaps
         accented small capitals (9g)  font_patching_smallcapaccents
     10. GSUB ccmp                     font_patching_gsub
@@ -82,9 +84,11 @@ from .font_patching_stemaxis import patch_stem_axis
 from .font_patching_roundedletters import patch_rounded_letters
 from .font_patching_corneranchors import patch_corner_anchors
 from .font_patching_aboveright import patch_above_right
+from .font_patching_attached import patch_attached
 from .font_patching_overhang import patch_overhang
 from .font_patching_marktomark import patch_mark_to_mark
 from .font_patching_kerning import patch_kerning
+from .font_patching_gravekern import patch_grave_kerning
 from .font_patching_smallcaps import patch_small_caps
 from .font_patching_smallcapaccents import patch_small_cap_accents
 from .font_patching_widths import patch_widths
@@ -121,6 +125,7 @@ DELETE_BAD_ANCHORS = False
 #   derived      stage 8, inherited by a derived letter
 #   precomposed  stage 9, inherited by a precomposed letter
 #   stacking     stage 9a, for a second above mark on a precomposed letter
+#   attached     stage 9a2, for the ogonek and hooks, the cedilla and the overlays
 # The fontmetrics tables of the report read it.
 PROVENANCE_DIR = Path(__file__).resolve().parents[2] / "data" / "anchor_provenance"
 
@@ -412,13 +417,20 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset(), mar
         print(f"[{font_key}] {line}")
     snapshots.append(("stacking", _base_anchors(ttfont, lookup_index)))
 
+    # 9a2. Ogonek and hooks, cedilla, tilde, bar and solidus overlays: the classes set
+    #      anew on the letters they are used with (font_patching_attached.py)
+    attached_set = set()
+    for line in patch_attached(ttfont, font_key, lookup_index, touched=attached_set):
+        print(f"[{font_key}] {line}")
+    snapshots.append(("attached", _base_anchors(ttfont, lookup_index)))
+
     # The dotless forms of stage 2 take the dotted glyph's anchors of every
     # class but above (stage 8 gave them their above anchor, from ı / ȷ).
     for line in copy_dotless_anchors(ttfont, lookup_index):
         print(f"[{font_key}] {line}")
 
     PROVENANCE_DIR.mkdir(exist_ok=True)
-    owners = _owners(snapshots, {"curated": _curated_bases(font_key, cmap), "rounded": rounded_set, "corner": corner_set, "above_right": above_right_set, "derived": derived_set, "stacking": stacking_set})
+    owners = _owners(snapshots, {"curated": _curated_bases(font_key, cmap), "rounded": rounded_set, "corner": corner_set, "above_right": above_right_set, "derived": derived_set, "stacking": stacking_set, "attached": attached_set})
     # Every anchor stage 1 deleted must have been set again by some stage.
     for line in check_deletions(before_deletion, deleted, anchors_to_delete(font_key, DELETE_BAD_ANCHORS),
                                 _base_anchors(ttfont, lookup_index), owners, _curated_bases(font_key, cmap), cmap):
@@ -452,6 +464,7 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset(), mar
     # ------------------------------------------------------------
     # 9d. A second above mark over a first that stays a glyph (ɔ̃́):
     #     stage 9a's rule, mark-to-mark. Its lookup must stay the last.
+    #     Before it, the double acute and double grave on ã: a little higher.
     # ------------------------------------------------------------
     for line in patch_mark_to_mark(ttfont, font_key, lookup_index):
         print(f"[{font_key}] {line}")
@@ -461,6 +474,14 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset(), mar
     #     lookup in place, so 9d's stays the last.
     # ------------------------------------------------------------
     for line in patch_kerning(ttfont, font_key):
+        print(f"[{font_key}] {line}")
+
+    # ------------------------------------------------------------
+    # 9e2. Space between f ʃ ʄ and a letter with the double grave
+    #      (font_patching_gravekern.py), over 9e's kerns. It appends a
+    #      lookup to `kern`, which attaches no marks.
+    # ------------------------------------------------------------
+    for line in patch_grave_kerning(ttfont, lookup_index):
         print(f"[{font_key}] {line}")
 
     # ------------------------------------------------------------

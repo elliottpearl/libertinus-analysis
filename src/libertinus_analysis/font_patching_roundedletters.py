@@ -7,7 +7,7 @@ One rule for the letters drawn from o's bowl, with a method for each kind. Posit
 slant: the letter is sheared upright about half the x-height by the style's declared slant (SLOPE), and the
 anchor is carried back at the slant to its own height. Y is not touched.
 
-    closed  (o, b d p q, ɑ ꭤ ɒ): the ink centroid of the letter cut to o's band (o's bbox, bottom to top,
+    closed  (o, b d p q, ɑ ꭤ ɒ; in the italic styles a above): the ink centroid of the letter cut to o's band (o's bbox, bottom to top,
             overshoots included);
     open    (c e ɔ ə ǝ ɘ): the halfway rule, halfway between o's middle (a copy of o set against the letter's
             bowl side, edge to edge; the bowl side is the side where o covers more of the letter's ink) and
@@ -62,6 +62,10 @@ CLOSED = {
     0x0251: (0, 2),  # ɑ
     0xAB64: (0, 2),  # ꭤ
     0x0252: (0, 2),  # ɒ
+}
+# In the italic styles a has one storey, a bowl and a stem like ɑ (approved 2026-12-29, tex/italic_a_test_sheet.pdf).
+ITALIC_CLOSED = {
+    0x0061: (0,),    # a
 }
 OPEN = {
     0x0063: (0, 2),  # c
@@ -241,7 +245,8 @@ def rule_targets(ttfont, font_key, derived=False):
     cmap = ttfont.getBestCmap()
     out = {}
     if not derived:
-        for cps, method, fn in ((CLOSED, "ink centroid", ink_centroid), (OPEN, "halfway rule", halfway)):
+        closed = CLOSED | (ITALIC_CLOSED if font_key in ITALIC_STYLES else {})
+        for cps, method, fn in ((closed, "ink centroid", ink_centroid), (OPEN, "halfway rule", halfway)):
             for cp, classes in cps.items():
                 if cp in cmap:
                     out[cp] = (fn(ttfont, font_key, cmap[cp]), method, classes)

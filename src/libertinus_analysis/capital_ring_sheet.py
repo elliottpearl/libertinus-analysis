@@ -10,7 +10,7 @@ of the circumflex of Û. It moves along the slant; its drawing stays. Å is not 
 
 Ÿ Ẅ: the designer's have the lowercase diaeresis, where Ä Ë Ï Ö Ü Ḧ Ẍ have dieresis.cap. Proposed: dieresis.cap, its foot
 level with Ü's, its middle where the designer's is, across the slant. Where the anchors would put it sideways is a
-separate question (TODO.md, "Decide whether to redraw other precomposed letters").
+separate question (TODO.md, "Snap the other precomposed letters to the anchors").
 
 fonts/*-capring.otf, test fonts: the patch with these changes, and the stacking anchors (stage 9a) set again over the
 new accents. The kerning (stage 9e) is the patch's, not computed again.

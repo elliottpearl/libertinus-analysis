@@ -187,7 +187,7 @@ def latin_lookup(gpos):
     script = next(r.Script for r in gpos.ScriptList.ScriptRecord if r.ScriptTag == "latn")
     features = [gpos.FeatureList.FeatureRecord[i] for i in script.DefaultLangSys.FeatureIndex]
     lookups = {i for f in features if f.FeatureTag == "kern" for i in f.Feature.LookupListIndex}
-    found = [i for i in lookups if any(_kerns_av(st) for st in gpos.LookupList.Lookup[i].SubTable)]
+    found = [i for i in lookups if gpos.LookupList.Lookup[i].LookupType == 2 and any(_kerns_av(st) for st in gpos.LookupList.Lookup[i].SubTable)]
     if len(found) != 1:
         raise ValueError(f"Latin kern lookup: {found}")
     return found[0]

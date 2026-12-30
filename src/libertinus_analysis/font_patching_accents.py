@@ -10,7 +10,7 @@ one of six rules, each with its list in data/precomposed_redraw.py:
             anchors put it; its drawing and height stay, so that it stays level with the letters
             that are not moved (Ī with Ā Ē Ō Ū, Ṭ with Ḥ Ṣ).
     FOOT    the foot of the designer's accent goes to a given height, along the slant; its drawing stays
-            (the hook of Ỏ, and of semibold italic's other capitals; the dot above). The accent is the
+            (the hook of the capitals; the dot above). The accent is the
             contour with the highest foot, so that the dot of ḃ ḋ ḣ is found beside the ascender.
     TOP     the same for an accent below: its top goes to a given height (dot, diaeresis and macron below, level
             with the combining marks on a baseline letter).
@@ -19,6 +19,8 @@ one of six rules, each with its list in data/precomposed_redraw.py:
             Ÿ Ẅ, drawn as dieresis.cap, with Ü's. Its middle, across the slant, stays the designer's, or where SHIFT put it.
     NESTED_DOT  the dot beside or inside another accent (Ṥ Ṧ ṥ ṧ) gets a size, a part of the single
             dot's, and in Ṧ ṧ the caron's axis.
+
+The accents of the horned letters (Ớ ... ữ) then go where the plain letters have them (font_patching_horns.py).
 
 The letter and its width always stay. A letter is in one list only, but FOOT, TOP and LEVEL may follow SHIFT (Ẅ), and TOP may go with
 any rule for an accent above (patch_data_check.py).
@@ -46,12 +48,13 @@ from fontTools.pens.recordingPen import RecordingPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
-from data.precomposed_redraw import FOOT, LEVEL, NESTED_DOT, NESTED_GAP, PLACE, ROMANS, SHIFT, SHIFT_AS, SHIFT_UNFOUND, TOP
+from data.precomposed_redraw import CIRCUMFLEX_BELOW, COMMA_BELOW, FOOT, LEVEL, NESTED_ACUTE, NESTED_DOT, NESTED_GAP, PLACE, ROMANS, SHIFT, SHIFT_AS, SHIFT_UNFOUND, TOP
 from .font_context import FONTS
 from .font_patching_capmarks import _contours as _points
 from .font_patching_dotless import DOTLESS
 from .font_patching_dotoutlines import _contours, _replay, _write
 from .font_patching_gsub import patch_gsub_ccmp
+from .font_patching_horns import ACCENTED, horned_accents
 from .font_patching_sortcoverage import sort_mark_to_base_coverage
 from .font_patching_stacking import ascender_letters, capital_letters, lowercase_letters
 from .precomposed_redraw_report import CGJ, SLOPE, STYLES, Style, _find_all, decompose
@@ -193,7 +196,9 @@ def shift_accent(style, char, side, dx, ttfont=None, name=None):
     name, text = name or style.cmap[ord(char)], decompose(ord(char))
     base = style.shape(text[0] + chr(CGJ) + ("\u0302" if side == "above" else "\u0331"))[0][0]
     _, low, _, high = _contour_bounds(list(_contours(style.glyphset, base)))
-    contours = [(c, _contour_bounds([c])) for c in _contours(style.glyphset, name)]
+    # from the font written to: the accent on the other side may have moved already (Ậ ộ Ṝ)
+    glyphset = (ttfont or style.ttfont).getGlyphSet()
+    contours = [(c, _contour_bounds([c])) for c in _contours(glyphset, name)]
     move = [b[1] >= high - 8 if side == "above" else b[3] <= low + 8 for _, b in contours]
     if not any(move):
         raise ValueError(f"{style.key} {char}: no accent {side}")
@@ -253,11 +258,16 @@ def level_accents(ttfont, font_key):
 # ------------------------------------------------------------
 # FOOT
 # ------------------------------------------------------------
+STROKES_LEVEL = 12   # the strokes of one accent have their feet this nearly level
+
+
 def foot_accent(ttfont, font_key, char, y):
     """Move the letter's accent above along the slant until its foot is at y. Returns the rise."""
     cmap, glyphset = ttfont.getBestCmap(), ttfont.getGlyphSet()
     letter = list(_contours(glyphset, cmap[ord(char)]))
-    accent = [letter.pop(max(range(len(letter)), key=lambda i: _contour_bounds([letter[i]])[1]))]
+    feet = [_contour_bounds([c])[1] for c in letter]
+    accent = [c for c, foot in zip(letter, feet) if foot > max(feet) - STROKES_LEVEL]   # both strokes of a double grave
+    letter = [c for c, foot in zip(letter, feet) if foot <= max(feet) - STROKES_LEVEL]
     dy = round(y - _contour_bounds(accent)[1])
     dx = round(dy * SLOPE[font_key])
     if dy:
@@ -269,14 +279,15 @@ def foot_accent(ttfont, font_key, char, y):
 # ------------------------------------------------------------
 # TOP
 # ------------------------------------------------------------
-def top_accent(ttfont, font_key, name, y):
+def top_accent(ttfont, font_key, name, y, tall=False):
     """
     Move the glyph's accent below along the slant until its top is at y. Returns the rise.
-    The accent is every contour wholly under the baseline and no higher than a dot (not the tail of y).
+    The accent is every contour wholly under the baseline and no higher than a dot (not the tail of y); on the
+    letters in COMMA_BELOW and CIRCUMFLEX_BELOW, which have no tail, the comma or circumflex (tall).
     """
     contours = list(_contours(ttfont.getGlyphSet(), name))
     boxes = [_contour_bounds([c]) for c in contours]
-    found = [i for i, b in enumerate(boxes) if b[3] < -30 and b[3] - b[1] < 135]
+    found = [i for i, b in enumerate(boxes) if (b[3] < -10 if tall else b[3] < -30 and b[3] - b[1] < 135)]
     if not found:
         raise ValueError(f"{font_key} {name}: no accent below")
     dy = round(y - max(boxes[i][3] for i in found))
@@ -285,6 +296,27 @@ def top_accent(ttfont, font_key, name, y):
             contours[i] = _shifted(contours[i], round(dy * SLOPE[font_key]), dy)
         _write(ttfont, name, lambda pen: [_replay(c)(pen) for c in contours])
     return dy
+
+
+# ------------------------------------------------------------
+# NESTED_ACUTE
+# ------------------------------------------------------------
+def nest_acute(ttfont, font_key, char):
+    """The ring of the letter as on its plain letter, and the acute above it (NESTED_ACUTE). Returns a report line."""
+    plain, distance = NESTED_ACUTE[char]
+    cmap, glyphset, slope = ttfont.getBestCmap(), ttfont.getGlyphSet(), SLOPE[font_key]
+    (letter, accents), (plain_letter, ring) = (split_accent(cmap, glyphset, c) for c in (char, plain))
+    if _contour_bounds(letter) != _contour_bounds(plain_letter):
+        raise ValueError(f"{font_key} {char}: its letter is not that of {plain}")
+    accents.sort(key=lambda c: _contour_bounds([c])[1])
+    old_ring, acute = accents[:-1], accents[-1]
+    dy = round(_contour_bounds(ring)[3] - _contour_bounds(old_ring)[3])
+    acute_now = [_shifted(acute, dy * slope, dy)]
+    dx = _middle(ring, slope) + distance - _middle(acute_now, slope)
+    moved = _shifted(acute, round(dy * slope + dx), dy)
+    _write(ttfont, cmap[ord(char)], lambda pen: [_replay(c)(pen) for c in [*letter, *ring, moved]])
+    return (f"accent nested: {char} {cmap[ord(char)]}: ring as on {plain} "
+            f"({_middle(ring, slope) - _middle(old_ring, slope):+.0f}, {dy:+d}), acute {dx:+.0f}, {dy:+d}")
 
 
 # ------------------------------------------------------------
@@ -399,11 +431,14 @@ def patch_accents(ttfont, font_key, lookup_index):
         for char in letters if font_key in styles else "":
             check_anchor(char, "above")
             report.append(f"accent foot: {char} {style.cmap[ord(char)]} at {y} ({foot_accent(ttfont, font_key, char, y):+d})")
+    for char in ACCENTED:
+        check_anchor(char, "above")
+    report += horned_accents(ttfont, SLOPE[font_key])   # after SHIFT and FOOT: they follow the plain letters' accents
     for letters, styles, y, _ in TOP:
         for char in letters if font_key in styles else "":
             check_anchor(char, "below")
             name = style.cmap[ord(char)]
-            rise = top_accent(ttfont, font_key, name, y)
+            rise = top_accent(ttfont, font_key, name, y, char in COMMA_BELOW + CIRCUMFLEX_BELOW)
             if name in DOTLESS:
                 top_accent(ttfont, font_key, DOTLESS[name], y)
             report.append(f"accent top: {char} {name} at {y} ({rise:+d})")
@@ -411,6 +446,9 @@ def patch_accents(ttfont, font_key, lookup_index):
         for char in letters if font_key in styles else "":
             check_anchor(char, "above")
             report.append(nest_dot(ttfont, font_key, char, size, on_axis))
+    for char in NESTED_ACUTE:
+        check_anchor(char, "above")
+        report.append(nest_acute(ttfont, font_key, char))
     return report + level_accents(ttfont, font_key)
 
 

@@ -25,13 +25,13 @@ Stages, in order (each is its own module):
         rounded letter rule (7c)      font_patching_roundedletters
      8. derived-letter inheritance    font_patching_derivedanchors
      9. precomposed inheritance       font_patching_precomposed_anchors
-        accents of precomposed (9-)   font_patching_accents
+        accents of precomposed (9-)   font_patching_accents, _horns
         stacking anchors (9a)         font_patching_stacking
         hooks and overlays (9a2)      font_patching_attached
         dot lookup (9b)               font_patching_dotanchors
         space after overhangs (9c)    font_patching_overhang
         mark-to-mark (9d)             font_patching_marktomark
-        Latin kerning (9e)            font_patching_kerning
+        Latin kerning (9e)            font_patching_kerning, _horns
         double grave after f (9e2)    font_patching_gravekern
         small-cap kerning (9f)        font_patching_smallcaps
         accented small capitals (9g)  font_patching_smallcapaccents
@@ -87,6 +87,7 @@ from .font_patching_aboveright import patch_above_right
 from .font_patching_attached import patch_attached
 from .font_patching_overhang import patch_overhang
 from .font_patching_marktomark import patch_mark_to_mark
+from .font_patching_horns import caron_kerning
 from .font_patching_kerning import patch_kerning
 from .font_patching_gravekern import patch_grave_kerning
 from .font_patching_smallcaps import patch_small_caps
@@ -475,6 +476,8 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset(), mar
     # ------------------------------------------------------------
     for line in patch_kerning(ttfont, font_key):
         print(f"[{font_key}] {line}")
+    #     ď ľ ť before b h k l and closing punctuation (font_patching_horns.py)
+    print(f"[{font_key}] caron kerns: {caron_kerning(ttfont)}")
 
     # ------------------------------------------------------------
     # 9e2. Space between f ʃ ʄ and a letter with the double grave

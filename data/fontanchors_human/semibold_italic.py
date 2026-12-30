@@ -3,6 +3,9 @@
 
 anchors = {
     "bases": {
+        0x007A: {  # z
+            0: (201, 645),  # above: on the middle of the top stroke, as the comparison fonts nearly do; the candidate is the middle of the whole letter (tex/accent_rest_test_sheet.pdf, 2026-12-30)
+        },
         0x03B2: { # β: below at the baseline reference under the lower bowl's centre (ink x range, y 0-120, right of the stem), not the
                   # candidate's descender (-319) under the bbox midpoint: β̞ β̥ are the common combos, and narrow marks clear the stem
                   # here with o's clearance; diaeresis below still meets the stem in the roman styles (report, "Beta and below marks"; 2026-11-19)
@@ -236,6 +239,9 @@ anchors = {
         },
     },
     "marks": {
+        0x0326: { # comma below
+            2: (-236, -86),  # 20 left of the designer's place in every style, where the comparison fonts have the comma of ș ț (tex/accent_last_test_sheet.pdf, 2026-12-30); its top at -54 in every style, as on the letters drawn with a comma (TOP in data/precomposed_redraw.py; tex/accent_heights_test_sheet.pdf, 2026-12-30)
+        },
         0x0324: { # diaeresis below
             2: (-213, -99), # 2026-12-27: its top at -70 on a baseline letter, nearer the letter than the macron below (-87), in every style, as the precomposed letters (TOP in data/precomposed_redraw.py; tex/dot_macron_below_test_sheet.pdf); before: 2026-11-12: mark-zone consistency across styles: diaeresis below at +28, as the dot below (ṳ, its only precomposed letter, is unusually tight)
         },
@@ -332,11 +338,9 @@ anchors = {
             0: (-148, 828),
         },
         "hookabovecomb.cap": {
-            0: (-182, 816),  # 2026-12-17: 32 lower than stage 4's (-189, 784), X + 32 tan 11.5 to keep its axis.
-                             # The designer's precomposed Ả Ẻ Ỉ Ỏ Ủ Ỷ put the hook 32 higher in semibold italic
-                             # than in the other styles (gap to the letter 40-52, against 8-32), so stage 4 did;
-                             # now the hook sits on O as in the other styles (gap 8, top 815; it was 40, 847),
-                             # by the mark-zone consistency rule. Y as italic's (816).
+            0: (-187, 792),  # 2026-12-30: the hook's foot at 690 on capitals, as on the precomposed ones (tex/horn_caron_test_sheet.pdf):
+                             # 24 above the place of 2026-12-17, along the slant. That one was 32 below stage 4's,
+                             # which follows the designer's precomposed capitals, higher in this style than in the others
         },
     },
     "bases_by_name": {

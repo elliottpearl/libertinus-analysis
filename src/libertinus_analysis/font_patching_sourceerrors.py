@@ -17,6 +17,9 @@ the patching pipeline, 2026-12-28; tex/source_errors_test_sheet.pdf).
                     stem, as regular j's. In the italic styles ʝ's dot was a skewed oval (semibold
                     italic 140 x 102), 10 to 13 right of where j has it: j's dot replaces it (TAIL_J_DOT). The dots of semibold į ɨ ʝ і ј were 19 to 21 lower than i's.
 
+    Ḉ (U+1E08)      In italic it was drawn without its acute, exactly as Ç. It gets Ć's (2026-12-30);
+                    stage 9- then moves it to the anchor, as in the other styles.
+
     dotaccent.cap   In regular and semibold it had an advance of 291, the only mark with one. 0.
 
 Each fix checks the source's points and raises if they have changed.
@@ -142,6 +145,19 @@ def centre_dots(ttfont, font_key):
     return [f"dot moved to the stem, or level with i's: {', '.join(f'{g} {dx:+d} {dy:+d}' for g, (_, dx, dy) in STEM_DOTS[font_key].items())}"]
 
 
+def add_ccedilla_acute(ttfont, font_key):
+    """Italic Ḉ: Ç with the acute of Ć, whose C is the same."""
+    if font_key != "italic":
+        return []
+    glyphs = ttfont.getGlyphSet()
+    letter, plain, acute, c = (_recording(glyphs, g) for g in ("uni1E08", "Ccedilla", "Cacute", "C"))
+    accents = [k for k in _split_contours(acute) if _bounds(k)[1] > _bounds(c)[3]]
+    if letter != plain or len(accents) != 1 or sorted(map(str, _split_contours(acute))) != sorted(map(str, _split_contours(c) + accents)):
+        raise ValueError("Ḉ: not Ç without an acute, or Ć not C with one")
+    _replace_outline(ttfont, "uni1E08", letter + accents[0], ttfont["hmtx"]["uni1E08"][0])
+    return ["uni1E08: the missing acute added, from Ć"]
+
+
 def zero_mark_advance(ttfont, font_key):
     if font_key not in ("regular", "semibold"):
         return []
@@ -155,4 +171,5 @@ def zero_mark_advance(ttfont, font_key):
 def fix_source_errors(ttfont, font_key):
     """Stage 2. Returns report lines."""
     return remove_specks(ttfont, font_key) + redraw_topbar_d(ttfont, font_key) \
-        + centre_dots(ttfont, font_key) + replace_tail_j_dot(ttfont, font_key) + zero_mark_advance(ttfont, font_key)
+        + centre_dots(ttfont, font_key) + replace_tail_j_dot(ttfont, font_key) \
+        + add_ccedilla_acute(ttfont, font_key) + zero_mark_advance(ttfont, font_key)

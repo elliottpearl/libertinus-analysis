@@ -13,6 +13,8 @@ Overridden 2026-12-17 by the rounded letter rule above (halfway rule for c e and
 
 Rejected: the designer's o anchors (left of the middle; regular also tilted with o's humanist axis, above left of below); for c e the bbox middle (the metric candidate: c 30, e 26 toward the closed side in regular). Findings 2026-12-05: the extreme points (the bowl's top and bottom arc extrema) land at about m = 10 in roman (regular c −6 / −13, e −11), not in italic (e +3 / −25).
 
+The acute of ó is at o's anchor in every style since 2026-12-30 (stage 9-, `tex/accent_snap_test_sheet.pdf`); ò stays as drawn.
+
 <!-- BEGIN GENERATED: round -->
 
 **o**
@@ -141,21 +143,21 @@ The rest is not yet written.
   - semibold italic (262, 645): the designer's was deleted: set with the slant, without K
 - above, semibold: curated (stage 7)
   - semibold (226, 645): above: median of the precomposed â ã ä å ā ă ǎ ȃ ȧ (218-231), where each combining mark lands as in the precomposed letter; was (219, 645), x scaled from regular, 7 left (2026-12-03)
-- below, regular: designer. Not reviewed
-  - regular (196, -110)
+- below, regular, semibold: curated (stage 7)
+  - regular (226, -110): below: 20 left of the letter's middle, as the comparison fonts' roman a (medians 19 left); the tail widens the letter to the right (tex/accent_rest_test_sheet.pdf, 2026-12-30)
+  - semibold (235, -110): below: 20 left of the letter's middle, as the comparison fonts' roman a (medians 19 left); the tail widens the letter to the right (tex/accent_rest_test_sheet.pdf, 2026-12-30)
 - below, italic: metric candidate (stage 6). The designer's was deleted: under the bowl, not between the bowl and the stem
   - italic (220, -110)
-- below, semibold: metric candidate (stage 6). No designer anchor
-  - semibold (255, -110)
 - below, semibold italic: metric candidate (stage 6). The designer's was deleted: regular's anchor, copied
   - semibold italic (260, -110)
 
 **g**
 
-- above, regular, italic, semibold: designer. Not reviewed
-  - regular (231, 645)
+- above, regular, semibold: curated (stage 7)
+  - regular (242, 645): above: 14 left of the letter's middle, over the bowl, as the comparison fonts' roman g; the ear widens the letter to the right (tex/accent_rest_test_sheet.pdf, 2026-12-30)
+  - semibold (249, 645): above: 14 left of the letter's middle, over the bowl, as the comparison fonts' roman g; the ear widens the letter to the right (tex/accent_rest_test_sheet.pdf, 2026-12-30)
+- above, italic: designer. Not reviewed
   - italic (360, 645)
-  - semibold (231, 645)
 - above, semibold italic: metric candidate (stage 6). The designer's was deleted: right of the upper bowl
   - semibold italic (220, 645)
 - below, regular: designer. Not reviewed
@@ -197,12 +199,11 @@ m: the stem-axis rule (stage 7b) on its middle stem; in the italics m above is l
 - above, semibold, semibold italic: metric candidate (stage 6). The designer's was deleted: off the marks of its own precomposed letters
   - semibold (290, 645)
   - semibold italic (284, 645)
-- below, regular: designer. Not reviewed
-  - regular (265, -110)
+- below, regular, semibold: metric candidate (stage 6). The designer's was deleted: off the letter's centre
+  - regular (276, -110)
+  - semibold (290, -110)
 - below, italic: designer, Y snapped to the reference (stage 5). The designer's, kept: left of the middle of the feet, along the slant, as in the comparison fonts
   - italic (235, -110)
-- below, semibold: designer, Y snapped to the reference (stage 5). Not reviewed
-  - semibold (265, -110)
 - below, semibold italic: metric candidate (stage 6). The designer's was deleted: off the marks of its own precomposed letters
   - semibold italic (293, -110)
 
@@ -245,11 +246,10 @@ m: the stem-axis rule (stage 7b) on its middle stem; in the italics m above is l
 - above, italic, semibold: designer, Y snapped to the reference (stage 5). Not reviewed
   - italic (386, 645)
   - semibold (264, 645)
-- below, regular: designer. Not reviewed
-  - regular (239, -110)
-- below, italic, semibold: designer, Y snapped to the reference (stage 5). Not reviewed
-  - italic (226, -110)
-  - semibold (248, -110)
+- below, regular, italic, semibold: metric candidate (stage 6). The designer's was deleted: off the letter's centre
+  - regular (271, -110)
+  - italic (237, -110)
+  - semibold (276, -110)
 - below, semibold italic: metric candidate (stage 6). The designer's was deleted: off the marks of its own precomposed letters
   - semibold italic (270, -110)
 
@@ -330,11 +330,11 @@ The designer's ì í î … have their accents moved sideways to ı's anchor in 
   - italic (318, 775)
   - semibold (168, 782)
   - semibold italic (189, 765)
-- below, regular: designer. Not reviewed
-  - regular (163, -110)
-- below, italic, semibold: designer, Y snapped to the reference (stage 5). Not reviewed
+- below, regular, semibold: curated (stage 7)
+  - regular (175, -110): below: 12 right of the letter's middle, nearer the foot, as the comparison fonts (medians 17 and 11 right) (tex/accent_rest_test_sheet.pdf, 2026-12-30)
+  - semibold (180, -110): below: 12 right of the letter's middle, nearer the foot, as the comparison fonts (medians 17 and 11 right) (tex/accent_rest_test_sheet.pdf, 2026-12-30)
+- below, italic: designer, Y snapped to the reference (stage 5). Not reviewed
   - italic (133, -110)
-  - semibold (163, -110)
 - below, semibold italic: metric candidate (stage 6). The designer's was deleted: off the marks of its own precomposed letters
   - semibold italic (173, -110)
 
@@ -369,8 +369,8 @@ k above: the metric candidate at the ascender reference, confirmed 2026-12-19 ag
 - above, italic, semibold: metric candidate (stage 6). No designer anchor
   - italic (373, 645)
   - semibold (262, 645)
-- above, semibold italic: designer, Y snapped to the reference (stage 5). The designer's, kept: reviewed by eye; marks look right
-  - semibold italic (256, 645)
+- above, semibold italic: metric candidate (stage 6). The designer's was deleted: regular's anchor, copied
+  - semibold italic (220, 645)
 - below, regular, semibold italic: designer. Not reviewed
   - regular (241, -110)
   - semibold italic (241, -110)
@@ -415,8 +415,8 @@ k above: the metric candidate at the ascender reference, confirmed 2026-12-19 ag
 
 - above, regular: designer. Not reviewed
   - regular (262, 645)
-- above, italic: designer, Y snapped to the reference (stage 5). Not reviewed
-  - italic (367, 645)
+- above, italic: metric candidate (stage 6). The designer's was deleted: off the letter's centre
+  - italic (389, 645)
 - above, semibold: metric candidate (stage 6). No designer anchor
   - semibold (264, 645)
 - above, semibold italic: metric candidate (stage 6). The designer's was deleted: regular's anchor, copied
@@ -431,19 +431,21 @@ k above: the metric candidate at the ascender reference, confirmed 2026-12-19 ag
 
 **z**
 
-- above, regular, italic, semibold italic: designer, Y snapped to the reference (stage 5). Not reviewed
+- above, regular: designer, Y snapped to the reference (stage 5). Not reviewed
   - regular (220, 645)
-  - italic (360, 645)
-  - semibold italic (220, 645)
+- above, italic, semibold italic: curated (stage 7)
+  - italic (346, 645): above: on the middle of the top stroke, as the comparison fonts nearly do; the candidate is the middle of the whole letter (tex/accent_rest_test_sheet.pdf, 2026-12-30)
+  - semibold italic (201, 645): above: on the middle of the top stroke, as the comparison fonts nearly do; the candidate is the middle of the whole letter (tex/accent_rest_test_sheet.pdf, 2026-12-30)
 - above, semibold: metric candidate (stage 6). No designer anchor
   - semibold (222, 645)
-- below, regular, semibold italic: designer. Not reviewed
-  - regular (207, -110)
-  - semibold italic (207, -110)
+- below, regular: metric candidate (stage 6). The designer's was deleted: off the letter's centre
+  - regular (220, -110)
 - below, italic: designer, Y snapped to the reference (stage 5). Not reviewed
   - italic (187, -110)
 - below, semibold: metric candidate (stage 6). No designer anchor
   - semibold (222, -110)
+- below, semibold italic: metric candidate (stage 6). The designer's was deleted: regular's anchor, copied
+  - semibold italic (218, -110)
 
 <!-- END GENERATED: diagonals -->
 
@@ -455,9 +457,9 @@ Not yet written.
 
 **s**
 
-- above, regular, italic: designer. Not reviewed
-  - regular (206, 645)
-  - italic (327, 645)
+- above, regular, italic: metric candidate (stage 6). The designer's was deleted: off the letter's centre
+  - regular (199, 645)
+  - italic (314, 645)
 - above, semibold: metric candidate (stage 6). No designer anchor
   - semibold (201, 645)
 - above, semibold italic: metric candidate (stage 6). The designer's was deleted: set with the slant, without K
@@ -570,8 +572,8 @@ No bowl-capital rule (an upper-ink-centroid rule for B D P R was declined on 202
   - semibold italic (306, 850)
 - above, italic: curated (stage 7). Above (2026-11-07). The designer's (396, 850) is 70-80 left of the marks of Ď (467) and Ḋ (478) at y 850; the candidate (514, 850) rejected, 40 right of them. The upper-ink centroid (y > 330) is 490, and regular's designer D sits 22 left of its centroid, giving 468. X: mean of Ď, Ḋ, 468.
   - italic (471, 850)
-- above, semibold: metric candidate (stage 6). No designer anchor
-  - semibold (352, 850)
+- above, semibold: curated (stage 7). No designer anchors. Below 27 left of the bbox midpoint (352), as regular's designer anchor, since the stem side is the heavier; the comparison fonts put it 10 to 46 left (tex/accent_shift_test_sheet.pdf, 2026-12-26)
+  - semibold (325, 850): above: 27 left of the letter's middle, as below; the comparison fonts have 2 to 32 left (tex/accent_rest_test_sheet.pdf, 2026-12-30)
 - below, regular, semibold italic: designer. Not reviewed
   - regular (309, -110)
   - semibold italic (279, -110)
@@ -601,8 +603,8 @@ No bowl-capital rule (an upper-ink-centroid rule for B D P R was declined on 202
 - above, regular, italic: designer. Not reviewed
   - regular (269, 850)
   - italic (419, 850)
-- above, semibold: designer, Y snapped to the reference (stage 5). Not reviewed
-  - semibold (304, 850)
+- above, semibold: curated (stage 7)
+  - semibold (288, 850): above: 32 left of the letter's middle, as regular's; the comparison fonts have 24 to 74 left (tex/accent_rest_test_sheet.pdf, 2026-12-30)
 - above, semibold italic: designer. The designer's, kept: reviewed by eye; marks look right
   - semibold italic (269, 850)
 - below, regular: curated (stage 7)
@@ -624,14 +626,17 @@ The designer's Ì Í Î … Ị Ḭ have their accents moved sideways to I's anc
 
 I T: the stem-axis rule (stage 7b). L below: under the middle of the whole bottom stroke, foot serif to tip, which is the middle of the letter: the metric candidate in every style but regular, whose designer anchor is within 2 of it (decided 2026-12-26; evidence in `TODO-ARCHIVE.md`, "L's below anchor in the italic styles"). The rest not yet written.
 
+E above: the metric candidate in every style but regular, whose designer anchor puts the mark 10 right of the middle; the accents of its precomposed letters moved to the anchor (2026-12-30, `tex/accent_snap_test_sheet.pdf`).
+
 <!-- BEGIN GENERATED: stem capitals -->
 
 **E**
 
-- above, regular, italic, semibold italic: designer. Not reviewed
+- above, regular: designer. Not reviewed
   - regular (281, 850)
-  - italic (413, 850)
-  - semibold italic (273, 850)
+- above, italic, semibold italic: metric candidate (stage 6). The designer's was deleted: off the letter's centre
+  - italic (444, 850)
+  - semibold italic (292, 850)
 - above, semibold: metric candidate (stage 6). No designer anchor
   - semibold (283, 850)
 - below, regular, semibold italic: designer. Not reviewed
@@ -767,15 +772,15 @@ Y below: on its stem (stem-axis rule, stage 7b, approved 2026-12-26; `ANCHOR-MOD
 
 **K**
 
-- above, regular, italic: designer. Not reviewed
-  - regular (336, 850)
-  - italic (466, 850)
+- above, regular, italic: metric candidate (stage 6). The designer's was deleted: off the letter's centre
+  - regular (323, 850)
+  - italic (499, 850)
 - above, semibold: metric candidate (stage 6). No designer anchor
   - semibold (340, 850)
 - above, semibold italic: metric candidate (stage 6). The designer's was deleted: off the marks of its own precomposed letters
   - semibold italic (369, 850)
-- below, regular: designer. Not reviewed
-  - regular (342, -110)
+- below, regular: metric candidate (stage 6). The designer's was deleted: off the letter's centre
+  - regular (323, -110)
 - below, italic: designer. The designer's, kept: at the middle of the feet, along the slant, as in the comparison fonts
   - italic (292, -110)
 - below, semibold: metric candidate (stage 6). No designer anchor
@@ -785,12 +790,13 @@ Y below: on its stem (stem-axis rule, stage 7b, approved 2026-12-26; `ANCHOR-MOD
 
 **M**
 
-- above, regular, italic, semibold italic: designer. Not reviewed
-  - regular (431, 850)
-  - italic (557, 850)
-  - semibold italic (431, 850)
+- above, regular, italic: metric candidate (stage 6). The designer's was deleted: off the letter's centre
+  - regular (418, 850)
+  - italic (583, 850)
 - above, semibold: metric candidate (stage 6). No designer anchor
   - semibold (428, 850)
+- above, semibold italic: designer. Not reviewed
+  - semibold italic (431, 850)
 - below, regular, italic, semibold italic: designer. Not reviewed
   - regular (393, -110)
   - italic (363, -110)
@@ -853,12 +859,14 @@ Y below: on its stem (stem-axis rule, stage 7b, approved 2026-12-26; `ANCHOR-MOD
 
 **X**
 
-- above, regular, italic, semibold italic: designer. Not reviewed
+- above, regular: designer. Not reviewed
   - regular (332, 850)
-  - italic (482, 850)
-  - semibold italic (332, 850)
+- above, italic: metric candidate (stage 6). The designer's was deleted: off the letter's centre
+  - italic (495, 850)
 - above, semibold: designer, Y snapped to the reference (stage 5). Not reviewed
   - semibold (364, 850)
+- above, semibold italic: metric candidate (stage 6). The designer's was deleted: regular's anchor, copied
+  - semibold italic (362, 850)
 - below, regular, semibold italic: designer. Not reviewed
   - regular (307, -110)
   - semibold italic (307, -110)
@@ -885,14 +893,15 @@ Y below: on its stem (stem-axis rule, stage 7b, approved 2026-12-26; `ANCHOR-MOD
 
 **Z**
 
-- above, regular, italic, semibold italic: designer. Not reviewed
+- above, regular, semibold italic: designer. Not reviewed
   - regular (320, 850)
-  - italic (450, 850)
   - semibold italic (320, 850)
+- above, italic: metric candidate (stage 6). The designer's was deleted: off the letter's centre
+  - italic (470, 850)
 - above, semibold: designer, Y snapped to the reference (stage 5). Not reviewed
   - semibold (321, 850)
-- below, regular: designer. The designer's, kept: reviewed by eye; marks look right
-  - regular (287, -110)
+- below, regular: metric candidate (stage 6). The designer's was deleted: off the letter's centre
+  - regular (310, -110)
 - below, italic, semibold: designer, Y snapped to the reference (stage 5). Not reviewed
   - italic (267, -110)
   - semibold (308, -110)
@@ -915,12 +924,13 @@ U below: the peak rule, halfway between the letter's middle and its lowest point
   - semibold italic (232, 850)
 - above, semibold: metric candidate (stage 6). The designer's was deleted: below the capital reference
   - semibold (238, 850)
-- below, regular, semibold italic: designer. Not reviewed
+- below, regular: designer. Not reviewed
   - regular (234, -110)
-  - semibold italic (234, -110)
 - below, italic, semibold: designer, Y snapped to the reference (stage 5). Not reviewed
   - italic (204, -110)
   - semibold (234, -110)
+- below, semibold italic: metric candidate (stage 6). The designer's was deleted: regular's anchor, copied
+  - semibold italic (217, -110)
 
 **U**
 
@@ -928,8 +938,8 @@ U below: the peak rule, halfway between the letter's middle and its lowest point
   - regular (346, 850)
 - above, italic: metric candidate (stage 6). The designer's was deleted: off the letter's centre
   - italic (498, 850)
-- above, semibold: metric candidate (stage 6). No designer anchor
-  - semibold (339, 850)
+- above, semibold: curated (stage 7)
+  - semibold (351, 850): above: on the middle between the stems, as in the other styles; the candidate is 12 left of it (tex/accent_last_test_sheet.pdf, 2026-12-30)
 - above, semibold italic: curated (stage 7). Above on the letter's axis, as italic V (2026-11-07): marks shaped with dot, macron, circumflex land on it (the midline between the stems); the designer's (346, 850), regular's, put them 30 left
   - semibold italic (376, 850)
 - below, all styles: rounded letter rule, or the peak rule for O C G Q and U below (stage 7c). X by the peak rule

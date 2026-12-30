@@ -146,8 +146,16 @@ DELETE = {
         "uni029F": {2: ((196, -110), copied("a"))},  # ʟ
         "p": {2: ((179, -319), "under neither the stem nor the letter's middle")},  # p
         "uni0265": {2: ((219, -129), "beside the stem's descender")},  # ɥ
+        "K": {0: ((336, 850), OFF_CENTRE), 2: ((342, -110), OFF_CENTRE)},  # K
+        "M": {0: ((431, 850), OFF_CENTRE)},  # M
+        "Z": {2: ((287, -110), OFF_CENTRE)},  # Z
+        "n": {2: ((265, -110), OFF_CENTRE)},  # n
+        "s": {0: ((206, 645), OFF_CENTRE)},  # s
+        "u": {2: ((239, -110), OFF_CENTRE)},  # u
+        "z": {2: ((207, -110), OFF_CENTRE)},  # z
     },
     "italic": {
+        "E": {0: ((413, 850), OFF_CENTRE)},  # E
         "W": {0: ((610, 850), OFF_CENTRE), 2: ((439, -107), OFF_VERTEX)},  # W
         "P": {0: ((426, 850), "left of the middle of the upper ink")},  # P
         "A": {0: ((505, 850), OFF_VERTEX)},  # A
@@ -207,6 +215,13 @@ DELETE = {
         "U": {0: ((486, 850), OFF_CENTRE)},  # U
         "Y": {0: ((435, 850), OFF_CENTRE)},  # Y
         "L": {2: ((252, -110), OFF_CENTRE)},  # L
+        "K": {0: ((466, 850), OFF_CENTRE)},  # K
+        "M": {0: ((557, 850), OFF_CENTRE)},  # M
+        "Z": {0: ((450, 850), OFF_CENTRE)},  # Z
+        "s": {0: ((327, 645), OFF_CENTRE)},  # s
+        "u": {2: ((226, -111), OFF_CENTRE)},  # u
+        "y": {0: ((367, 644), OFF_CENTRE)},  # y
+        "X": {0: ((482, 850), OFF_CENTRE)},  # X
     },
     "semibold": {
         "W": {2: ((470, -107), OFF_VERTEX)},  # W
@@ -218,14 +233,16 @@ DELETE = {
         "uni0250": {2: ((228, -114), OFF_CENTRE)},  # ɐ
         "uni025B": {0: ((229, 645), OFF_CENTRE)},  # ɛ
         "uni029C": {2: ((351, -110), OFF_CENTRE)},  # ʜ
-        "n": {0: ((264, 646), OFF_PRECOMPOSED)},  # n
+        "n": {0: ((264, 646), OFF_PRECOMPOSED), 2: ((265, -111), OFF_CENTRE)},  # n
         "uni0279": {2: ((190, -114), TURNED)},  # ɹ
         "dotlessi": {0: ((151, 645), STEM_AXIS), 2: ((135, -108), STEM_AXIS)},  # ı
         "uni026A": {0: ((146, 645), STEM_AXIS), 2: ((156, -114), STEM_AXIS)},  # ɪ
         "uni1EE4": {0: ((362, 833), INHERITED)},  # Ụ
         "uni1EE5": {0: ((272, 646), INHERITED)},  # ụ
+        "u": {2: ((248, -111), OFF_CENTRE)},  # u
     },
     "semibold_italic": {
+        "E": {0: ((273, 850), OFF_CENTRE)},  # E
         "l": {2: ((135, -110), REGULAR_COPY)},  # l
         "ae": {2: ((327, -109), REGULAR_COPY)},  # æ
         "d": {0: ((218, 645), ASCENDER)},  # d
@@ -313,12 +330,15 @@ DELETE = {
         "p": {2: ((179, -319), "under neither the stem nor the letter's middle")},  # p
         "uni0265": {2: ((219, -129), "beside the stem's descender")},  # ɥ
         "L": {2: ((260, -110), OFF_CENTRE)},  # L
+        "S": {2: ((234, -110), REGULAR_COPY)},  # S
+        "z": {2: ((207, -110), REGULAR_COPY)},  # z
+        "X": {0: ((332, 850), REGULAR_COPY)},  # X
+        "v": {0: ((256, 646), REGULAR_COPY)},  # v
     },
 }
 
 KEEP = {
     "regular": {
-        "Z": {2: ((287, -110), "reviewed by eye; marks look right")},  # Z
         "y": {2: ((242, -319), "under the vertex")},  # y
         "uni0269": {2: ((153, -114), "on the stem's axis")},  # ɩ
         "uni027F": {2: ((196, -110), "a baseline ɿ takes a below anchor not under its stem")},  # ɿ
@@ -352,7 +372,6 @@ KEEP = {
         "p": {0: ((271, 646), "on the x-height reference, over the bowl")},  # p
         "q": {0: ((238, 645), "reviewed by eye; marks look right")},  # q
         "r": {2: ((135, -110), "under the stem")},  # r
-        "v": {0: ((256, 646), "reviewed by eye; marks look right")},  # v
         "w": {2: ((352, -110), "near the midpoint of the baseline vertices")},  # w
         "y": {2: ((242, -319), "under the vertex")},  # y
         "uni0269": {2: ((153, -114), "on the stem's axis")},  # ɩ

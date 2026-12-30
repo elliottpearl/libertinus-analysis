@@ -51,7 +51,7 @@ The precomposed placement is reproduced exactly where a capital's above anchor i
 
 ### Composed against precomposed
 
-Each composed capital (base, capital alternate, anchors) compared with the designer's precomposed glyph, over the capitals that have one. Vertically every capital alternate matches: the median difference is 0 in every style, and no single capital differs by more than 12. (Ỏ U+1ECE did: the designer's hook was 24 units higher than the composed one in all styles but semibold italic. Since 2026-12-27 the patch has the hook of Ỏ, and of semibold italic's other capitals, at the height of the composed one; stage 9-, `tex/hook_above_test_sheet.pdf`.)
+Each composed capital (base, capital alternate, anchors) compared with the designer's precomposed glyph, over the capitals that have one. Vertically every capital alternate matches: the median difference is 0 in every style, and no single capital differs by more than 12. (Ỏ U+1ECE did: the designer's hook was 24 units higher than the composed one in all styles but semibold italic. Since 2026-12-27 the patch has the hook of Ỏ, and of semibold italic's other capitals, at the height of the composed one; stage 9-, `tex/hook_above_test_sheet.pdf`. Since 2026-12-30 both are 24 higher, foot at 690: `tex/horn_caron_test_sheet.pdf`.)
 
 **These figures are of November 2026**, before the four asymmetric accents were given one distance in every style (2026-12-29), before the anchors of O C G Q, W F P A and others changed and before stage 9- moved the accents of many precomposed capitals (I, A, W, P F, every dot above, 2026-12-27 and 2026-12-29). They show how stage 4 was fitted, not the present patch, whose differences per letter and accent are in `tex/precomposed_redraw_sheet.pdf`.
 

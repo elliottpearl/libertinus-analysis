@@ -3,6 +3,18 @@
 anchors = {
 
     "bases": {
+        0x0055: {  # U
+            0: (351, 850),  # above: on the middle between the stems, as in the other styles; the candidate is 12 left of it (tex/accent_last_test_sheet.pdf, 2026-12-30)
+        },
+        0x0074: {  # t
+            2: (180, -110),  # below: 12 right of the letter's middle, nearer the foot, as the comparison fonts (medians 17 and 11 right) (tex/accent_rest_test_sheet.pdf, 2026-12-30)
+        },
+        0x0067: {  # g
+            0: (249, 645),  # above: 14 left of the letter's middle, over the bowl, as the comparison fonts' roman g; the ear widens the letter to the right (tex/accent_rest_test_sheet.pdf, 2026-12-30)
+        },
+        0x0052: {  # R
+            0: (288, 850),  # above: 32 left of the letter's middle, as regular's; the comparison fonts have 24 to 74 left (tex/accent_rest_test_sheet.pdf, 2026-12-30)
+        },
         0x03B2: { # β: below at the baseline reference under the lower bowl's centre (ink x range, y 0-120, right of the stem), not the
                   # candidate's descender (-319) under the bbox midpoint: β̞ β̥ are the common combos, and narrow marks clear the stem
                   # here with o's clearance; diaeresis below still meets the stem in the roman styles (report, "Beta and below marks"; 2026-11-19)
@@ -22,6 +34,7 @@ anchors = {
         0x0044: { # D: no designer anchors. Below 27 left of the bbox midpoint (352), as regular's designer anchor, since the
                   # stem side is the heavier; the comparison fonts put it 10 to 46 left (tex/accent_shift_test_sheet.pdf, 2026-12-26)
             2: (325, -110),
+            0: (325, 850),  # above: 27 left of the letter's middle, as below; the comparison fonts have 2 to 32 left (tex/accent_rest_test_sheet.pdf, 2026-12-30)
         },
         0x0046: {  # F: below at the middle of the foot, along the slant, as Brill, Noto Serif and STIX Two; under the middle of the
                    # letter the mark stands beside the foot, below the open side (tex/cap_anchors_test_sheet.pdf, 2026-12-29)
@@ -40,6 +53,7 @@ anchors = {
         },
         0x0061: {  # a
             0: (226, 645),  # above: median of the precomposed â ã ä å ā ă ǎ ȃ ȧ (218-231), where each combining mark lands as in the precomposed letter; was (219, 645), x scaled from regular, 7 left (2026-12-03)
+            2: (235, -110),  # below: 20 left of the letter's middle, as the comparison fonts' roman a (medians 19 left); the tail widens the letter to the right (tex/accent_rest_test_sheet.pdf, 2026-12-30)
         },
         0x0066: {  # f
             0: (268, 885),  # above: the counter apex, the highest point of the underside of the upper arch, right of the stem, carried to the anchor's height at the style's slant; equals ḟ's dot (266); was (226, 885), the candidate (tex/f_anchor_test_sheet.pdf, 2026-12-03)
@@ -198,6 +212,9 @@ anchors = {
     },
 
     "marks": {
+        0x0326: { # comma below
+            2: (-235, -81),  # 20 left of the designer's place in every style, where the comparison fonts have the comma of ș ț (tex/accent_last_test_sheet.pdf, 2026-12-30); its top at -54 in every style, as on the letters drawn with a comma (TOP in data/precomposed_redraw.py; tex/accent_heights_test_sheet.pdf, 2026-12-30)
+        },
         0x032E: { # breve below
             2: (-240, -104), # 2026-11-12: mark-zone consistency across styles: breve below down 6, to +1 like the other styles
         },
@@ -314,6 +331,9 @@ anchors = {
         },
     },
     "marks_by_name": {
+        "hookabovecomb.cap": { # 2026-12-30: the hook's foot at 690 on capitals, as on the precomposed ones (tex/horn_caron_test_sheet.pdf): 24 above stage 4's, along the slant
+            0: (-166, 792),
+        },
         "dotaccent.cap": { # 2026-12-27: the dot's foot at 712 on capitals, as on the precomposed ones (tex/dot_above_test_sheet.pdf): 24 above stage 4's, along the slant
             0: (147, 836),
         },

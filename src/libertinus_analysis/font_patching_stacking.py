@@ -18,7 +18,7 @@ letter. The rule replaces the designer's anchors too.
        or capital form), whose mark anchor, moved with it, is where the letter
        would attach that mark. So the second mark sits over the first as both
        would sit over one letter. In semibold italic the mark anchors contain K.
-       Where the drawn accent is not the style's mark (ĩ ī ĭ ȋ Å, and italic Ḉ:
+       Where the drawn accent is not the style's mark (ĩ ī ĭ ȋ Å:
        MATCH_TOLERANCE), X is the base letter's own above anchor, moved with the
        base (fit_base) and carried up the same way. Until later on 2026-12-24
        that was the rule for every letter, but the designer's accents are often

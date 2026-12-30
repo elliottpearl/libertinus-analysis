@@ -29,6 +29,8 @@ the anchor stages, because the italic anchor candidates use the advance width.
    the plain letter's width, as in the other styles. ư, another drawing than u, is left.
 9. Semibold ƌ (2026-12-28): 15 units at the left and -1 at the right, against d's 37 and 17, so it stood too
    near its neighbours; regular's ƌ and d agree. It gets d's (TOPBAR_D).
+10. Carons beside the letter, and horned letters (2026-12-30, tex/horn_caron_test_sheet.pdf; CARONS_AND_HORNS), in
+   regular and the semibold styles. Semibold ơ ư Ư had regular's widths, though o u U are wider there. Last, after 8.
 """
 
 import unicodedata as ud
@@ -67,6 +69,19 @@ SMALL_CAPS = {
     },
 }
 KEEP = "ďľťĽ"
+# {style: {letters: (width before, new width)}}
+CARONS_AND_HORNS = {
+    "regular": {"ť": (374, 335)},           # t + 19, as semibold; it was t + 58
+    "semibold": {
+        "ơớờởỡợ": (501, 519),               # o's; the o is the same drawing
+        "ưứừửữự": (531, 550),               # u's; the u is the same drawing
+        "ƯỨỪỬỮỰ": (690, 726),               # Ư before N as far as U before N, as in regular
+    },
+    "semibold_italic": {
+        "Ľ": (543, 575),                    # L's; the L is the same drawing
+        "ơ": (541, 532), "ư": (584, 566), "Ư": (745, 728),   # as their accented forms
+    },
+}
 HORN = "\u031b"
 MIN_CHANGE = 3  # smaller differences are left
 SAME_DRAWING = 2
@@ -219,7 +234,23 @@ def patch_left_side(ttfont, lookup_index):
     return [f"space at the left as the plain letter, {len(moved)}: {', '.join(moved)}", f"width of the plain letter: {', '.join(widths)}"]
 
 
+def _carons_and_horns(ttfont, style):
+    metrics, cmap, lines = ttfont["hmtx"].metrics, ttfont.getBestCmap(), []
+    for letters, (old, new) in CARONS_AND_HORNS.get(style, {}).items():
+        for char in letters:
+            name = cmap[ord(char)]
+            if metrics[name][0] != old:
+                raise ValueError(f"{name}: width {metrics[name][0]}, expected {old}")
+            _set(ttfont, name, new)
+        lines.append(f"{letters}: width {old} -> {new}")
+    return lines
+
+
 def patch_widths(ttfont, style, lookup_index):
+    return _widths(ttfont, style, lookup_index) + _carons_and_horns(ttfont, style)
+
+
+def _widths(ttfont, style, lookup_index):
     lines = []
     if style in MOVE:
         lines.append(_move(ttfont, style, lookup_index))

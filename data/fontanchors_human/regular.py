@@ -18,6 +18,12 @@ TODO: delete any human anchor for AE, Ezh and any letter whose only expected com
 anchors = {
 
     "bases": {
+        0x0067: {  # g
+            0: (242, 645),  # above: 14 left of the letter's middle, over the bowl, as the comparison fonts' roman g; the ear widens the letter to the right (tex/accent_rest_test_sheet.pdf, 2026-12-30)
+        },
+        0x0061: {  # a
+            2: (226, -110),  # below: 20 left of the letter's middle, as the comparison fonts' roman a (medians 19 left); the tail widens the letter to the right (tex/accent_rest_test_sheet.pdf, 2026-12-30)
+        },
         0x03B2: { # β: below at the baseline reference under the lower bowl's centre (ink x range, y 0-120, right of the stem), not the
                   # candidate's descender (-319) under the bbox midpoint: β̞ β̥ are the common combos, and narrow marks clear the stem
                   # here with o's clearance; diaeresis below still meets the stem in the roman styles (report, "Beta and below marks"; 2026-11-19)
@@ -78,6 +84,7 @@ anchors = {
         },
         0x0074: {  # t
             0: (139, 769),  # apex center; ascender clearance
+            2: (175, -110),  # below: 12 right of the letter's middle, nearer the foot, as the comparison fonts (medians 17 and 11 right) (tex/accent_rest_test_sheet.pdf, 2026-12-30)
         },
         0x00A0: { # no-break space, base for a floating mark, width = 250
             0: (125, 645), # x-height aspect; x = W/2
@@ -308,6 +315,9 @@ anchors = {
     },
 
     "marks": {
+        0x0326: { # comma below
+            2: (-235, -97),  # 20 left of the designer's place in every style, where the comparison fonts have the comma of ș ț (tex/accent_last_test_sheet.pdf, 2026-12-30); its top at -54 in every style, as on the letters drawn with a comma (TOP in data/precomposed_redraw.py; tex/accent_heights_test_sheet.pdf, 2026-12-30)
+        },
         0x0324: { # diaeresis below
             2: (-218, -146), # 2026-12-27: its top at -70 on a baseline letter, nearer the letter than the macron below (-87), in every style, as the precomposed letters (TOP in data/precomposed_redraw.py; tex/dot_macron_below_test_sheet.pdf); before: X -217 -> -218 on 2026-11-21, to stay on the axis of the new outline (U+0308's, stage 2); 2026-11-12: mark-zone consistency across styles: diaeresis below at +28, as the dot below (ṳ, its only precomposed letter, is unusually tight)
         },
@@ -367,6 +377,9 @@ anchors = {
     },
 
     "marks_by_name": {
+        "hookabovecomb.cap": { # 2026-12-30: the hook's foot at 690 on capitals, as on the precomposed ones (tex/horn_caron_test_sheet.pdf): 24 above stage 4's, along the slant
+            0: (-166, 792),
+        },
         "dotaccent.cap": { # 2026-12-27: the dot's foot at 712 on capitals, as on the precomposed ones (tex/dot_above_test_sheet.pdf): 10 above stage 4's, along the slant
             0: (146, 726),
         },

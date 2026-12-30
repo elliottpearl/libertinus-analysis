@@ -7,40 +7,63 @@ Every revision of this file updates both the section it concerns (the details) a
 ## At a glance
 
 Waiting for Elliott (a review or a decision):
+- **Precomposed letters:** the grave of semibold italic Ầ Ề Ồ, and the differences of 10 to 19 ("Precomposed letters: what is left").
 - **References in the SFDs for copied letters:** which to use: exact copies (recommended: all), near copies, letters drawn differently in some styles, and semibold italic's widths ("Copies that could be references").
-- **The rest of the precomposed letters:** which groups to snap to the anchors next, and which to leave; 167 of 366 are 20 or more units off (`tex/precomposed_redraw_sheet.pdf`); italic ó is a candidate ("Snap the other precomposed letters to the anchors").
 - **Tone letters ˥–˩:** separate bars only, or joined contours too ("Add/reconcile Langscitinus changes").
 - **Missing glyphs:** the slant of ˹–˿ in the italics; the drafts of ᵜ ᵝ ᵞ ᵟ; the drafted revisions of regular ɋ Ɋ, semibold Ɉ and italic ẝ, to take or drop; the fat serifs of semibold ɑ ɒ ʊ ʠ (deferred) ("Missing glyphs, phase 2").
 
 Ready to work on:
-- **Curated anchors, A–Z and a–z:** start with X above in semibold italic and Ạ in the italics; then m above in the italics, semibold italic's designer anchors far from the candidate, and the small leftovers ("Check the curated anchors").
+- **Curated anchors, A–Z and a–z:** start with m above in the italics, semibold italic's designer anchors far from the candidate, and the small leftovers ("Check the curated anchors").
 - **Above anchors of the vowels:** measure again, then audit against the letterform and the comparison fonts ("Audit the above anchors of the vowels").
 - **Langscitinus:** contour tone marks, a few letters, and its anchor and kerning changes to check ("Add/reconcile Langscitinus changes").
 - **Shear of the italic marks:** the asymmetric marks ("Check the consistency of the shear").
 - **SFD references as a check of `fit_base`** ("Read the designer's accent offsets from the SFD references"); low priority.
 
+Deferred:
+- **Greek and Cyrillic** after the Latin changes: macron heights, accents sideways, capital breve, missing anchors, widths ("Greek and Cyrillic: what the Latin decisions leave inconsistent").
+- **Horned letters:** the semibold horn's place on Ơ ơ, and the wider o and u in italic; a redraw ("Horned letters: drawings").
+- **Double grave after T V W Y and other tall letters:** kerning, until a pair turns up in a real text ("Kerning before a double grave").
+
 Long term: component references in the SFD sources; what is left of the errors in the SFD sources; missing glyphs, phase 2; italic letters with roman feet (ƌ ʉ ƙ ɲ …), an opportunity to redraw them with cursive strokes.
 
-## Anchors fitted to the precomposed letters (opened 2026-12-29)
+## Horned letters: drawings
 
-The model is the default, and a consistent convention of the designer's may be kept as a recorded choice (`ANCHOR-HEURISTICS.md`, "What decides an anchor"). What is open is where an anchor was fitted to the designer's accents and stage 9- then moves those accents to it. The list, corrected 2026-12-29, is in `ANCHOR-MODEL-HISTORY.md`, "What has authority". The dots of b d h y, the height of the capital accents and semibold a stay as they are. The capital acute, grave and their doubles are done, and so are the ordinary double acute and double grave and the italic letters a N U V Y (archive). The ordinary acute and grave are alike in every style and stay.
-- [ ] **Double grave after T V W Y and other tall letters:** still touches in some pairs (Vȉ, Tə̏, Yz̏). Left until they turn up in a real text (2026-12-29); f ʃ ʄ are done (archive), and `font_patching_gravekern.py` takes other first letters in `FIRST`.
-- Settle these before snapping the letters that depend on them (next section), so that no accent is moved twice.
+The widths, accents and hooks are done (2026-12-30, archive). Not on that sheet, since they need a redraw:
 
-## Snap the other precomposed letters to the anchors
+- The semibold horn of Ơ ơ is regular's, at regular's place, though the bowl is wider: 22 to 28 further in.
+- The o and u of the italic horned letters are wider than the plain ones: ơ ư about 28, Ơ Ư about 20; semibold Ư 20, semibold italic ơ 10.
 
-Twelve are approved and in the patch (stage 9-, 2026-12-26; archive): ḱ ǩ ȟ ḧ ĥ in all four styles, and Ḓ Ḙ Ḽ Ṋ Ṱ Ṷ Ḍ in semibold italic. Another group had the designer's accent moved sideways on 2026-12-27 (I, i above, the R letters, Ṇ Ṉ in the italics, italic Ṋ, Ḓ ḓ and seven in semibold italic; stage 9-, archive), and Ů Ÿ Ẅ have their accents redrawn since the same day (archive), when the hook above of semibold italic's capitals, and of Ỏ in every style, was lowered as well (archive). The dot, diaeresis and macron below, and the dot above, have one height since then too (archive). This is about the others.
-- [ ] **The rest:** snapping is the default since 2026-12-29; what is to be decided is the order, and which letters to leave as drawn. Decide from sections 2 to 4 of `tex/precomposed_redraw_sheet.pdf`. Of the 366 with one accent per side, 167 are 20 or more units off the patched anchors in some style (2026-12-29). Horizontally they differ one by one; vertically most groups differ by a rule, so those are a few decisions. A large difference can also mean that the anchor is wrong: check it against the model and the comparison fonts before moving the accent. The apostrophe carons, Å and the horn letters are fine as they are and are not counted (`data/precomposed_fine.py`; archive).
-  - Candidate, **ó in the italic styles** (2026-12-29): the acute is 62 (italic) and 56 (semibold italic) left of where the patched anchor puts it, so ó and a composed acute on another letter disagree; it is even left of the letter's own symmetric accents (8 and 18). In regular and semibold it is 22 and 15 left. ò, looked at with it, is within 8 in both italic styles and could stay.
+## Precomposed letters: what is left
+
+Every letter, those with an open difference first: `tex/precomposed_redraw_sheet.pdf`. A difference that stays on purpose goes in `LEFT` (`data/precomposed_redraw.py`).
+
+- [ ] **Ầ Ề Ồ ầ ề ồ in semibold italic:** the grave stands right of the circumflex, in the other three styles left of it. The designer's (release 7.051). Ằ ằ are alike in every style.
+- [ ] **Differences of 10 to 19**, 87 letters, mostly sideways in some styles only (Ĝ Ȟ Ẓ ẹ ÿ ć …). Decide whether to move these too, or to leave everything under 20.
+
+## Greek and Cyrillic: what the Latin decisions leave inconsistent
+
+Opened 2026-12-30. Elliott takes these scripts up separately; nothing here is decided. The patch has changed Latin letters, and the Greek and Cyrillic letters with the same form keep the release's drawing. Measured on the patched fonts against the Latin twin (dx from the middle of the letter, across the slant; plus is right of the twin's accent). The four figures are regular, italic, semibold, semibold italic.
+
+- [ ] **Height of the macron.** Latin has one height per style since 2026-12-30: capitals 723, 743, 740, 741; lowercase 518, 538, 535, 536.
+  - Ӣ 713, 718, 730, 716; Ӯ 713, 765, 730, 720.
+  - Ᾱ 705, 725, 722, 723; Ῑ 708, 728, 725, 726; Ῡ 699, 719, 716, 717.
+  - Lowercase: only italic is off, ӣ 499 and ӯ 570. ᾱ ῑ ῡ are within 4.
+- [ ] **Accents sideways.** Latin accents were moved to the anchors (2026-12-27 to 2026-12-30, `SHIFT`); their Cyrillic and Greek twins were not. Where they are 20 or more apart:
+  - Ѐ, against È: 23, 25, 21 in regular, italic, semibold.
+  - ё against ë: −22 in italic. It was the same as ë in every style of the release; now it differs by 5 to 22.
+  - Ё against Ë: 45 in semibold italic (71 in the release).
+  - ї against ï: −24 in semibold, 34 in semibold italic.
+  - Ӑ against Ă: −30 in semibold italic; ӑ against ă: −24 in italic. Ӗ against Ĕ: −21 and −24 in italic and semibold italic. Ӓ against Ä: 20 in semibold.
+  - Ϋ against Ÿ: 28 in semibold italic.
+  - ӓ ӧ and ї were exact twins of ä ö ï in some styles and are now 1 to 13 apart there.
+- [ ] **Weight and shape of the capital accents** in the semibold styles (stage 3c, 2026-12-28): done for Ѐ Ѓ Ќ Ѝ Ѷ Ӳ and Ᾰ Ῐ Ῠ, which have the Latin accents. Not for the Cyrillic breve, a drawing of its own (Ӑ Ӗ are the ones measured; Й Ў Ӂ to be checked), nor for the Greek tonos, varia and breathings.
+- [ ] **No anchors on the lookalikes.** А В Е К М Н О Р С Т Х а е о р с у х and Α Β Ε Ζ Η Ι Κ Μ Ν Ο Ρ Τ Υ Χ ο ν have no above or below anchor in the release or the patch (exception: К in regular), so a combining mark on them is not placed: а́ е́ о́, as in Russian stress marks. Only 6 to 15 Cyrillic letters per style have an anchor in the main lookup. The Latin twins' anchors could be inherited, as stage 8 does for derived letters. К in regular has the release's anchors, 13 and 19 right of K's.
+- [ ] **Widths and kerning.** Semibold italic's Latin letters had their widths and side bearings normalized (stage 2b); the twins keep the release's (Μ М, Ρ Р, Χ …: "Copies that could be references", item 4). Kerning of both scripts was left out on 2026-12-24 (archive, "Kerning").
+- Checked, no difference: the round dots of the italic styles (2026-12-29) and the dots of ј and і follow Latin already; the comma below, the hook above and the horn occur only in Latin.
 
 ## Check the curated anchors in all styles, especially A–Z and a–z
 
 Curated anchors were made style by style and at different times, and some disagree between styles about where an anchor belongs. For each letter, compare the four styles' curated anchors (and the scripted ones they overrule) against the anchor model and the test sheets (`tex/curated_latin_test_sheet.pdf`), and make them agree, or note why they differ.
-
-### Other capitals off their feature line (found 2026-12-29)
-
-- [ ] X above in semibold italic: 332 is regular's anchor, copied; about 40 left of the other styles.
-- [ ] Ạ Ậ Ặ Ḁ in the italics: the accent below is 11 to 21 off A's below anchor.
 
 ### Letters the stem-axis rule leaves to a human
 
@@ -52,7 +75,7 @@ Curated anchors were made style by style and at different times, and some disagr
 ### Semibold italic designer anchors far from the candidate
 
 (`ANCHOR-MODEL-HISTORY.md`, "Semibold italic".) Curate one by one. These still have the designer's X (checked 2026-12-26 in `data/anchor_provenance/`); the others that were listed here are decided and archived.
-- [ ] Above: the bowl capitals D and B, 40 to 60 left of the candidate; X about 30 left; ȵ (−63).
+- [ ] Above: the bowl capitals D and B, 40 to 60 left of the candidate; ȵ (−63).
 - [ ] Below: D (55 off).
 
 ### Left over from the curated-anchor reviews of 2026-10-29 and 2026-11-07
@@ -111,6 +134,10 @@ The marks of the italic styles are not all sheared alike. The shear that makes a
 - `dotaccent.cap` and the italic `dieresis.cap` are round since 2026-12-29 and have no shear (the table has the older drawings).
 - Still to measure: the asymmetric marks (grave, acute, double acute, hook, commas), which need another method than mirror symmetry (e.g. the shear that maps the combining form onto the `.cap` form, or the stroke axis); the below marks; the spacing accents (U+02C6 …) and the modifier letters.
 - Method (not in the repo): sample the outline, and for each shear s find the mirror asymmetry of x − s·y about the box's middle (mean nearest-point distance); the best s, as an angle. A round dot has no shear to measure.
+
+## Kerning before a double grave (deferred 2026-12-29)
+
+- [ ] The double grave U+030F on a short letter still touches T V W Y and other tall letters before it in some pairs (Vȉ, Tə̏, Yz̏). Left until they turn up in a real text; f ʃ ʄ are done (archive), and `font_patching_gravekern.py` takes other first letters in `FIRST`.
 
 ## Read the designer's accent offsets from the SFD references (opened 2026-11-21; low priority since 2026-12-29)
 
@@ -175,7 +202,7 @@ The combining commas U+0312–U+0315 and U+0326 are done (stage 3b, 2026-12-24; 
 
 Errors in the designers' SFDs (release 7.051) that the patch may fix even where they have nothing to do with anchors. Fixes go in the patch (stage 2), not in the SFDs. Found 2026-11-30 by a scan of the four SFDs for single-point contours, open contours, tiny contours (up to 4 × 4 units) and identical references, checked against the released fonts; it is not a full audit. No open contour was found. Consistency of components (dots, rings, commas, horns) is the section above.
 
-Done 2026-12-28 (stage 2, `font_patching_sourceerrors.py`; archive): the specks, semibold ƌ, the advance of `dotaccent.cap`. ∦ and ṇ were no errors. Since 2026-12-29 also the dots of semibold j, Cyrillic ј and і, and of ʝ in every style.
+Done 2026-12-28 (stage 2, `font_patching_sourceerrors.py`; archive): the specks, semibold ƌ, the advance of `dotaccent.cap`. ∦ and ṇ were no errors. Since 2026-12-29 also the dots of semibold j, Cyrillic ј and і, and of ʝ in every style; since 2026-12-30 the missing acute of italic Ḉ.
 
 In the sources only (the build drops them, so the fonts do not show them; worth reporting upstream):
 - [ ] **Stray single points** (a contour of one point).

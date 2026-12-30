@@ -4,6 +4,73 @@ Closed sections and decided items moved out of `TODO.md` (first on 2026-12-26), 
 
 # Closed sections
 
+## ǻ, and the circumflex below (proposed and closed 2026-12-30)
+
+Approved on `tex/ring_circumflex_test_sheet.pdf` and in the patch (stage 9-); evidence in `ANCHOR-MODEL-HISTORY.md`, "ǻ, and the circumflex below".
+
+- [x] **ǻ:** its ring where å has it, the acute 14 right of the ring's middle in every style (`NESTED_ACUTE`).
+- [x] **Circumflex below:** its top at −59 on Ḓ ḓ Ḙ ḙ Ḽ ḽ Ṋ ṋ Ṱ ṱ Ṷ ṷ in every style (`TOP`), as U+032D.
+
+## Small capitals with a comma below (closed 2026-12-30)
+
+- [x] ș ț ķ ļ ņ ŗ ģ ḑ: the top of the comma at −54 in every style, as on the full-size letters (stage 9g, `COMMA_TOP`); before, −41, −62, −46, −51.
+
+With this the section "Snap the other precomposed letters to the anchors" (opened 2026-12-26) is closed for Latin: all the letters with one accent per side are within 20 units of the anchors but regular Ů, level with Û by the decision of 2026-12-27. Greek and Cyrillic are in `TODO.md`.
+
+## Apostrophe carons and horned letters: widths, kerning, accents, hook (proposed and closed 2026-12-30)
+
+Approved on `tex/horn_caron_test_sheet.pdf` and in the patch (stages 2b, 7, 9- and 9e); evidence in `ANCHOR-MODEL-HISTORY.md`, "Horned letters, and the hook above of the capitals".
+
+- [x] **Widths:** semibold ơ ư Ư and their accented forms, semibold italic Ľ ơ ư Ư, regular ť.
+- [x] **Kerning:** ď ľ ť before b h k l, š and closing punctuation, to a gap of 30.
+- [x] **Accents:** those of the horned letters where the plain letters have them, clear of the horn.
+- [x] **Hook above:** Ả Ẻ Ỉ Ỏ Ủ Ỷ Ở Ử and the combining capital form 24 higher, at 690 (semibold italic's precomposed letters were set from the designer's 698).
+
+## Heights of the comma below, ȉ, ḹ (proposed and closed 2026-12-30)
+
+Approved on `tex/accent_heights_test_sheet.pdf` and in the patch (stages 7 and 9-); evidence in `ANCHOR-MODEL-HISTORY.md`, "Heights of the comma below, ȉ, ḹ".
+
+- [x] **Comma below:** its top at −54 in every style, on ș ț ķ ļ ņ ŗ ḑ and their capitals and Ģ (`TOP`), and for U+0326.
+- [x] **ȉ:** the double grave 27 lower, level with ȅ ȍ (`FOOT`).
+- [x] **ḹ:** the macron where the combining one stands on l (`FOOT`).
+
+## The last 30 letters, ẗ, the comma below (proposed and closed 2026-12-30)
+
+Approved on `tex/accent_last_test_sheet.pdf` and in the patch (stages 1, 6, 7 and 9-); evidence in `ANCHOR-MODEL-HISTORY.md`, "The last accents, and the comma below".
+
+- [x] **Accents:** 40 moved sideways (`SHIFT`): the last 30 letters, the rest of U's in the roman styles, and ș. This includes Ḁ in the italics.
+- [x] **ẗ:** the diaeresis redrawn at t's anchor (`PLACE`).
+- [x] **Comma below U+0326:** 20 to the left in every style.
+- [x] **Base anchors:** U above in semibold curated; X above in both italic styles and v above in semibold italic, the metric candidate.
+
+## Italic Ḉ without its acute (found and closed 2026-12-30)
+
+- [x] The released italic draws Ḉ U+1E08 exactly as Ç, so the text shows the wrong letter; the other styles are right. Repaired in stage 2 (`add_ccedilla_acute` in `font_patching_sourceerrors.py`): the acute of Ć, at the same place on C. It is the only glyph the repair changes in the four fonts.
+
+## Seven accents to the anchors, and 29 base anchors (proposed and closed 2026-12-30)
+
+Approved on `tex/accent_rest_test_sheet.pdf` and in the patch (stages 1, 6, 7 and 9-); evidence in `ANCHOR-MODEL-HISTORY.md`, "29 base anchors, and the accents still off".
+
+- [x] **Base anchors:** the metric candidate for 19 (K M s y Z z Ʒ above, K n S u Z z below, in some styles), curated for 10 (D g R z above, a t below).
+- [x] **Accents:** 124 moved sideways in every style (`SHIFT`): dot below, acute, circumflex, caron, macron, macron below, grave, and ṳ ṵ ṷ ḁ ț ỹ ẙ ỷ ğ, whose letter's anchor moved.
+- Left as drawn: ò; the nested accents of Ṥ ṥ.
+
+## Macron heights, E above, ó (proposed and closed 2026-12-30)
+
+Approved on `tex/accent_snap_test_sheet.pdf` and in the patch (stages 1, 6 and 9-); evidence in `ANCHOR-MODEL-HISTORY.md`, "Macron heights, E above, ó".
+
+- [x] **Macron:** one foot for the capitals (723, 743, 740, 741) and one for the lowercase (518, 538, 535, 536) in each style, that of the combining macron (`FOOT`). Not ḹ.
+- [x] **E above** in the italic styles: the metric candidate; in every style the accents of E, and of Ế Ề Ể Ễ Ệ, moved to the anchor (`SHIFT`).
+- [x] **ó:** the acute moved to o's anchor in every style. ò stays.
+
+## Anchors fitted to the precomposed letters (opened 2026-12-29, closed 2026-12-30)
+
+Where an anchor was fitted to the designer's accents and stage 9- then moved those accents to it. The list is in `ANCHOR-MODEL-HISTORY.md`, "What has authority".
+
+- [x] **Changed:** the capital acute, grave and their doubles; the ordinary double acute and double grave; the italic letters a N U V Y (sections below).
+- **Kept by decision:** the dots of b d h y, the height of the capital accents, semibold a. The ordinary acute and grave are alike in every style and stay.
+- The double grave after tall letters, which was listed in this section, is kerning: `TODO.md`, "Kerning before a double grave".
+
 ## Attach the hooks and solidus overlays (closed 2026-12-29)
 
 Approved on `tex/attached_test_sheet.pdf`, sections 1 to 7 (stage 9a2; evidence in `ANCHOR-MODEL-HISTORY.md`, "Ogonek, hooks, cedilla and overlays").
@@ -188,7 +255,7 @@ A fault of the release in all four styles, in P R and the letters built on them 
 - The hint now ends at H's flat top. Measured with FreeType at 10 to 120 pixels per em, P and R follow H within 0.03 pixel. The outlines are the same. Below 38 pixels the bowl's top row gets a faint gray that was suppressed before.
 - Left as they are: E F in regular and D E F N in semibold round differently from H at a few sizes, because their flat tops are 1 or 2 units lower than H's.
 
-## Apostrophe carons and horn letters: fine as they are (decided 2026-12-26)
+## Apostrophe carons and horn letters: fine as they are (decided 2026-12-26; reopened and changed 2026-12-30, above)
 
 - **ď Ľ ľ ť:** custom drawings, not a letter with the ordinary caron. They could be built with a comma above right, which is not worth a redraw.
 - **Ơ ơ Ư ư with an accent above** (Ớ … ữ): the designer's own compositions for Vietnamese, left as they are. No above anchor is added to Ơ ơ ư.

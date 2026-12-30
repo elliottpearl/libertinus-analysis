@@ -23,11 +23,16 @@ which uses `decomposition` below.
 2. Glyphs for the 13 letters whose mark touches the letter or is a comma below (ATTACHED):
    small capital + the style's own combining mark, placed as in the capital, overlaps merged; Ơ Ư take
    the horn of the designer's capital, grown out of the bowl and the serif. Kerned as the plain small capital.
+3. The comma of the eight small capitals with one, the designer's ș ț included, at COMMA_TOP, as on the full-size letters
+   (2026-12-30).
 """
 
 import unicodedata as ud
 
 import pathops
+
+from data.precomposed_redraw import COMMA_TOP
+
 from fontTools.misc.bezierTools import splitCubicAtT
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.recordingPen import DecomposingRecordingPen, RecordingPen
@@ -35,6 +40,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.otlLib.builder import buildCoverage, buildSinglePosSubtable, buildValue
 from fontTools.ttLib.tables import otTables
 
+from .font_patching_accents import top_accent
 from .font_patching_addmarks import _set_outline
 from .font_patching_inherit import (
     ensure_base_record_for_glyph, find_mark_to_base_subtables, get_anchor_from_baserec, get_base_record_for_glyph,
@@ -368,6 +374,9 @@ def _raise_marks(ttfont, style, lookup_index):
 
 def patch_small_cap_accents(ttfont, style, lookup_index):
     cmap, g, lines = ttfont.getBestCmap(), Gaps(ttfont), []
+    # The designer's ș ț first: the new glyphs take the comma's height from ș
+    rise = [top_accent(ttfont, style, sc_name(cmap, char), COMMA_TOP, tall=True) for char in "șț"]
+    lines.append(f"small capitals ș ț: top of the comma at {COMMA_TOP} ({rise[0]:+d}, {rise[1]:+d})")
     new = [_new_glyph(ttfont, g, char, style) for char in ATTACHED]
     lines.append(f"small capitals added: {', '.join(n for n, _ in new)}")
     _kern_like(ttfont, new)

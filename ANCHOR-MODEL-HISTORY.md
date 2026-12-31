@@ -32,6 +32,27 @@ In the patch on 2026-12-17 as stage 7c (`font_patching_roundedletters.py`), X on
 
 The round capitals O C G Q were tested separately on 2026-12-17 (`tex/round_capitals_test_sheet.pdf`): the rule does not carry over. First proposal: the precomposed letters' median. Approved the same day instead: the **peak rule**, halfway between O's middle and the letter's highest (above) or lowest (below) outline point, across the slant; Q takes O's. It reproduces the placements the designer made independently (regular O C G, italic O; the SFDs show semibold and partly italic reuse regular's accent offsets) within 1–2, italic O 8, and carries the humanist stress through the outline's peak. Halfway to O's counter peaks, more slanted, fits worse (above 17 off in total vs 12; below Ọ +9, +11 vs −1, +2). The designer's anchors on O C G Q are inconsistent (regular's disagree with regular's precomposed letters by 12 and 16; italic O vs Q 17). In the patch the same day, in stage 7c (`CAPITALS` in `font_patching_roundedletters.py`), with the peak taken as the mean x of the on-curve points at the extreme (within 1–4 units of the sheet's outline measure after halving); italic O's curated anchor (493, 850, the precomposed median) was removed, the rule giving 494. Largest moves: semibold and semibold italic C above +35, +30; italic C and G below −21, −28 (`LATIN-ANCHORS.md`, "Round capitals").
 
+### Curated anchors that a stage reproduces within 10 units (approved 2026-12-31)
+
+`tex/curated_trim_test_sheet.pdf` (`AUDIT.md`, finding 6): 34 curated anchors, each removed alone. 16 dropped, with no `DELETE` entry, since no designer's anchor comes back; 18 kept.
+
+- **Dropped, off the feature they were set for** (what replaces them is nearer): Ʃ above in regular and semibold, below in semibold; semibold Ƶ above and below (now Z's), ʀ ʓ above; italic ɨ above; semibold italic ɭ ʑ ʒ above. Italic ɨ was i's anchor + 14, and i has moved 12 left since. Semibold italic ʒ had the candidate's X for a height of 667 at the height 645; ǯ moves with it, 5 left.
+- **Dropped though on their feature**, a move of 3 to 4 units: italic ʉ above and below, semibold ɶ above and below, ɨ above.
+- **Kept:** regular A į ʳ ʷ ʸ ᵐ ᵖ above, f r below; semibold V ɟ ɮ below; semibold italic æ ŋ ƈ ʀ above, Ƣ ɜ below. For 14 of them the designer's anchor would come back. r stands on its stem's axis and the superscripts over their middle: chosen, not rounded.
+
+### One-foot letters below; į ị ḭ ɨ above; italic æ below (approved 2026-12-31)
+
+- **r ɾ F, and f in the upright styles, below (q too at first, see below): on the stem's axis, by stage 7b** (`ONE_FOOT`). It gives the curated values within 3, so they were dropped. The reason is not that of the central-stem letters: the stem is all that stands on the baseline.
+- **Italic r 113 → 99** (the designer's was 13 right of the stem). Macron below on r from the stem, per 1000, in the four styles: ours 0, −1, 0, −2; Brill 0, 1, 0, 2; Gentium Plus 0, 3, −3, 12; Noto Serif 1, 0, 4, −7; STIX Two 9, 8, 12, 5. Pagella and Junicode centre it under the letter (34 to 60 right). ṛ ṝ ṟ ŗ moved with it; ɍ too.
+- **F:** Brill, STIX Two and Noto Serif on the stem; Gentium Plus, Pagella and Junicode under the letter's middle (83 to 115 right). Decided on 2026-12-29; unchanged but for 1 to 3 units.
+- **q: under the middle of the letter, as p** (approved the same day, `tex/q_below_test_sheet.pdf`): the metric candidate, 268, 178, 273, 233, instead of the stem (386, 299, 390, 337; decided 2026-11-18). ɋ moves with it, and ʠ in the upright styles; italic ʠ had the candidate already. The evidence: Marks on p and q, in regular, italic, semibold, semibold italic, from the stem's axis, per 1000:
+  - Below the descender, as ours: Brill p 131, 125, 113, 127, q −126, −123, −123, −127; STIX Two p 98, 80, 96, 82, q −122, −142, −122, −129; Pagella p 148, 90, 136, 117, q −137, −129, −136, −121 (macron). They put both letters' marks under the middle of the letter, p and q mirrored. Noto Serif puts both on the stem in the romans (2, −1; 7, 10), and in the italics p at 31, 49 and q at −153, −162.
+  - At the baseline, beside the descender: Gentium Plus and Junicode.
+  - Ours before: p 122, 110, 114, 125, under the middle of the letter; q 0, −1, 0, 0, on the stem. No comparison font treats p and q this differently in the romans, and the reason for q, that only the stem is there at the height of the anchor, held for p too.
+  - The dot (dot lookup, at the baseline under the bowl) is mirrored on p and q. Brill does the same: its dot and vertical line stand at the baseline (tops at −70 and −41), its other marks below the descender.
+- **į ị ḭ ɨ above:** inherit i's anchor (stage 8), in place of curated anchors in regular and semibold italic; ɨ (approved the same day) with the shift of its outline: 156, 314, 156, 170. Italic and semibold had none, nor had ḭ in any style. Seen only under U+033F and U+0342; the other marks go on the dotless forms.
+- **Italic æ below** 327 → 320: regular's anchor, copied; the metric candidate.
+
 ### V W P F below, A P above (approved 2026-12-29)
 
 Six capitals whose anchor disagreed between the styles (`tex/cap_anchors_test_sheet.pdf`; found on the anchor grid sheet, whose distances are from the middle of the ink). Each is now measured from the part of the letter that the mark belongs with, across the slant. Mark's distance from it, before and now, regular / italic / semibold / semibold italic:

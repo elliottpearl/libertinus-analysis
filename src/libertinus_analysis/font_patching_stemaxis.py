@@ -11,6 +11,10 @@ axis of its stem:
 
     X = m(y_ref) + (Y - y_ref) tan(theta) - K
 
+One-foot letters (ONE_FOOT: r, ɾ, F, and f in the upright styles) have their below
+anchor, never the above one, on the axis of their stem by the same formula. Their stem is
+not in the middle of the letter, but it is all that stands on the baseline (2026-12-31).
+
 where m is the midline of the stem (stem_line in font_patching_inherit.py:
 the mean of the stem's two straight edges, from the control points), y_ref is
 the top of the straight part for the above anchor and its bottom for the
@@ -53,6 +57,9 @@ from .font_patching_inherit import (
     stem_line,
 )
 
+ITALIC_STYLES = ("italic", "semibold_italic")
+UPRIGHT_STYLES = ("regular", "semibold")
+
 # Central-stem letters and the classes (0 above, 2 below) set on the stem's axis.
 # j and ȷ below are left out: their below anchor is under the hook, not the stem.
 CENTRAL_STEM = {
@@ -68,14 +75,23 @@ CENTRAL_STEM = {
     0x026A: (0, 2),  # ɪ small capital I
     0x2132: (0,),    # Ⅎ turned F: above, where its top is the bare stem (as Noto Serif; 2026-11-14)
 }
+# Letters that stand on one foot, a stem at the side of the letter, and the styles where they do: their below anchor (only)
+# is on the axis of that stem (2026-12-31). Not p and q, whose marks go below the descender, under the middle of the letter
+# (the metric candidate; tex/q_below_test_sheet.pdf), nor f in the italic styles (its marks go under the hook, curated),
+# nor P (curated at the middle of its foot, 5 to 10 right of the stem's axis).
+ONE_FOOT = {
+    0x0072: UPRIGHT_STYLES + ITALIC_STYLES,  # r
+    0x027E: UPRIGHT_STYLES + ITALIC_STYLES,  # ɾ
+    0x0046: UPRIGHT_STYLES + ITALIC_STYLES,  # F
+    0x0066: UPRIGHT_STYLES,                  # f
+}
 # Letters whose stem is found as the one nearest the centre of the glyph, not the tallest.
 CENTRAL = (0x006D,)
 # Letters whose stem is found as the one that reaches lowest: Y, whose arms are taller.
 FOOT = (0x0059,)
-# Not central-stem letters (2026-11-12, test sheets): ɾ U+027E and ɿ U+027F, whose hooked top puts
+# Not central-stem letters (2026-11-12, test sheets): ɾ U+027E (below: ONE_FOOT) and ɿ U+027F, whose hooked top puts
 # the optical centre 40-55 units off the stem; never letters derived from the basest ones.
 CLASS_NAMES = {0: "above", 2: "below"}
-ITALIC_STYLES = ("italic", "semibold_italic")
 # In the italic styles the above anchor of dotted i and j is centred on the dot, which is
 # drawn 11-13 left of the stem's axis: only U+033F attaches there, right over the dot (2026-11-12).
 DOT_CENTRED = (0x0069, 0x006A)
@@ -142,7 +158,7 @@ def foot_centre_x(ttfont, font_key, glyph_name, y):
 
 
 def patch_stem_axis(ttfont, font_key, lookup_index):
-    """Move the X of each central-stem letter's above/below anchor onto its stem's axis."""
+    """Move the X of each central-stem letter's above/below anchor, and each one-foot letter's below anchor, onto its stem's axis."""
     report = []
     subtables = find_mark_to_base_subtables(ttfont, lookup_index)
     if not subtables:
@@ -151,7 +167,8 @@ def patch_stem_axis(ttfont, font_key, lookup_index):
     cmap = ttfont.getBestCmap()
     human = load_human_anchors(font_key)
 
-    for cp, classes in CENTRAL_STEM.items():
+    letters = {**CENTRAL_STEM, **{cp: (2,) for cp, styles in ONE_FOOT.items() if font_key in styles}}
+    for cp, classes in letters.items():
         glyph_name = cmap.get(cp)
         if glyph_name is None:
             report.append(f"U+{cp:04X}: not in the font; SKIPPED")

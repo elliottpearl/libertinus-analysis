@@ -62,7 +62,7 @@ The acute of ó is snapped to o's anchor in every style since 2026-12-30 (stage 
 
 - Approved 2026-12-17 and in the patch (stage 7c), as part of the **rounded letter rule** (proposed 2026-12-06, `tex/rounded_letter_rule_test_sheet.pdf`): for the closed rounded letters (o, b d p q, ɑ ꭤ ɒ; sides by the bowl) the ink centroid of the letter in o's band, taken across the slant. It is the best fit or tied for it on the six comparison fonts (roman b d p q median 4, italic 11; ɑ ɒ 3 and 6), it counts the stem with its real weight, and it needs no o, so it also holds where the bowl is not o's (Libertinus italic b d q; the halfway rule fails there). In roman b d p q it is the same point as the halfway rule. A bowl reconstructed by fitting an ellipse to the letter's outer arc was tested and rejected: it is narrower than o and centred away from the stem, and the fonts centre their marks on neither it nor halfway from it. No lean: the counters' chord-midpoint lines predict tens of units of parting between above and below marks, and the fonts part them by 0 (roman) to 25 (italic). It replaces the counter axis for b d and decides p q above.
 - b d, above and below: the rounded letter rule (ink centroid), 2026-12-17; the curated counter-axis anchors were removed (regular d above: the designer's (218, 645) deleted, `ASCENDER`, which the curated anchor had masked). Above b d takes the same X as below (the comparison fonts follow no convention above b d). Italic ƀ ƃ ƌ ɖ ȡ, curated on their own counter axes before, now take the rule (their own ink centroid; ȡ d's, by the stems' shift); in the other styles ƀ ƃ ƌ ȡ ɖ ɓ ɗ đ inherit from b d through stage 8, and ḅ ḇ ḃ ḍ ḏ ḑ ḓ ḋ ď through stage 9. Before: on the counter axis (midway between the centres of the stem and the bowl's far stroke, median over y 120–320, carried at the style's slant), all four styles, decided 2026-12-01 (`tex/bd_anchor_test_sheet.pdf`): the candidate (bbox middle) takes in the stem. The extremum (the top of the bowl's arch; the bowl's lowest point) was compared and not chosen. Found 2026-12-06 (`tex/round_rule_test_sheet.pdf`, "b and d"): the round rule (o's middle, m = 0) is 8–25 toward the stem from the counter axis; every comparison roman puts the marks below b and d 4–31 toward the stem from o's middle (none on its own counter axis, which is 6–16 away from the stem), and Libertinus's precomposed letters are split (ḍ ḏ on d's counter axis, ḅ ḇ at or past the round rule). Found 2026-12-06, the model the comparison fonts follow (marks above p q and below b d; six romans, 24 cases): halfway between o's middle and the bbox middle (median 4 off, 19/24 within 10), about the ink centroid of the x-height body; the round rule is 13 off (toward the bbox), the bbox middle 7 (Pagella and Gentium use it), the counter axis 25 (always on the side away from the stem), the extreme points 44, the counter extremes 18–19. A bbox with the serifs excused is about the counter axis (26 off). The italics follow no model (best median 16).
-- p q below: decided 2026-11-18 (`TODO-ARCHIVE.md`): p the metric candidate; q on the stem's axis at the descender. A baseline anchor beside the descender was rejected: the bridge, tilde and macron below overlap the descender unless the anchor is pushed to the bowl's outer edge.
+- p q below: decided 2026-11-18 (`TODO-ARCHIVE.md`): p the metric candidate; q on the stem's axis at the descender. Since 2026-12-31 q takes the metric candidate too (`tex/q_below_test_sheet.pdf`): the comparison fonts treat p and q alike. A baseline anchor beside the descender was rejected: the bridge, tilde and macron below overlap the descender unless the anchor is pushed to the bowl's outer edge.
 - p q above: decided 2026-12-17 by the rounded letter rule (ink centroid), in the patch. Before: q's designer anchor was kept on the far-anchor sheet (2026-11-18); p's was kept in italic and semibold italic ("on the x-height reference, over the bowl"); regular p is the designer's, not reviewed; semibold p and q are the metric candidate. They were never compared on the counter axis, which b and d use, though p's and q's x-height body is b's and d's. Findings 2026-12-05, counter axis vs the patch now: regular p +7 vs +1, q −12 vs −8; semibold p +21 vs −8, q −18 vs +12. The round rule (m = 0) is 0 by definition; p's extreme point is +34 (its arch springs from the stem as n's does), the counter's top +6. What other fonts do (2026-12-06, relative to o's middle, per 1000 em; table on the round rule sheet): above, every comparison roman (Gentium Plus, Pagella, STIX Two, Noto Serif, Junicode, Brill) puts the marks 1–32 toward the stem (median about 15), between the round rule and the metric candidate; Libertinus's designer (= Langscitinus) has p 0, q 9 away. Below, no shared convention: at the baseline under the bowl (Gentium, Junicode, Libertinus italic), at the descender between o's middle and the stem (Pagella, STIX), under the stem (Noto; Libertinus regular q), or nearly the round rule (Brill −8, +12).
 
 <!-- BEGIN GENERATED: bowl and stem -->
@@ -115,14 +115,14 @@ The acute of ó is snapped to o's anchor in every style since 2026-12-30 (stage 
   - italic (384, 645)
   - semibold (261, 645)
   - semibold italic (255, 645)
-- below, regular: curated (stage 7). Below at the descender, on the stem's axis (385.5)
-  - regular (386, -319)
-- below, italic: curated (stage 7). Below at the descender reference, under the stem (2026-11-07), as regular's curated q (386, -319). Fonts with the anchor at descender depth centre it on the stem (Noto Serif, DejaVu Serif, Libertinus regular patch and semibold italic designer); those that centre under the bowl (Gentium, Charis, Andika, Pagella, Junicode, the designer's (169, -110)) put it at the baseline. The candidate (178, -319) at the lane midline is under neither. X: stem axis (368 at y 0) + Y tan 12.
-  - italic (300, -319)
-- below, semibold: curated (stage 7). Below at the descender, on the stem's axis, as in regular and italic (2026-11-18); was the candidate (273, -319), the bbox midpoint, 117 left of the stem
-  - semibold (390, -319)
-- below, semibold italic: curated (stage 7). Below at the descender, on the stem's axis (at the bottom of its straight part, carried down at the slant, less K), as in regular and italic (2026-11-18); the designer's (348, -319) is regular's, 11 right
-  - semibold italic (337, -319)
+- below, regular: metric candidate (stage 6). The designer's was deleted: under neither the stem nor the letter's middle
+  - regular (268, -319)
+- below, italic: metric candidate (stage 6). The designer's was deleted: baseline reference on a descender letter
+  - italic (178, -319)
+- below, semibold: metric candidate (stage 6). No designer anchor
+  - semibold (273, -319)
+- below, semibold italic: metric candidate (stage 6). The designer's was deleted: regular's anchor, copied
+  - semibold italic (233, -319)
 
 <!-- END GENERATED: bowl and stem -->
 
@@ -179,6 +179,8 @@ n above: halfway between the two stems, as u (`tex/n_above_test_sheet.pdf`), app
 
 u above: halfway between the two stems (`tex/a_u_above_test_sheet.pdf`), approved 2026-12-30 and in the patch (stage 7c). Of twelve rules tried it predicts the comparison fonts' accents best (mean 5 off in the romans, 7 in the italics; the letter's middle 7 and 18). Before: the designer's, 6 to 13 further left.
 
+r below: on the stem's axis in every style, by the stem-axis rule (`ONE_FOOT`, stage 7b, 2026-12-31); italic r moved 14 left.
+
 <!-- BEGIN GENERATED: arches -->
 
 **h**
@@ -234,14 +236,11 @@ u above: halfway between the two stems (`tex/a_u_above_test_sheet.pdf`), approve
   - semibold italic (191, 645)
 - above, semibold: metric candidate (stage 6). No designer anchor
   - semibold (212, 645)
-- below, regular: curated (stage 7). No comment
-  - regular (140, -110)
-- below, italic: designer. Not reviewed
-  - italic (113, -110)
-- below, semibold: curated (stage 7). Below under the stem, as r in the other styles; the designer's (212, -110) was 60 right of it (2026-11-07)
+- below, all styles: stem-axis rule (stage 7b). X on the stem's axis
+  - regular (140, -110): the designer's was deleted: set by the stem-axis rule
+  - italic (99, -110): the designer's was deleted: set by the stem-axis rule
   - semibold (152, -110)
-- below, semibold italic: designer. The designer's, kept: under the stem
-  - semibold italic (135, -110)
+  - semibold italic (135, -110): the designer's was deleted: regular's anchor, copied
 
 **u**
 
@@ -265,7 +264,7 @@ The designer's ì í î … have their accents snapped to ı's anchor in every s
 
 - i j l: the stem-axis rule (stage 7b, `CENTRAL_STEM` in `font_patching_stemaxis.py`; j above only): X on the stem's axis, over designer and curated anchors. In the italics dotted i and j take the centre of the dot (`DOT_CENTRED`), and the below anchors of i ı l go under the middle of the curled foot (`CURL_FOOT`, 2026-12-27), as do those of ł ɫ ɬ ƚ ɨ; the accents of ị ḭ ḷ ḹ ḻ ḽ are snapped to it (stage 9-).
 - f above: the counter apex, the highest point of the underside of the upper arch, right of the stem (2026-12-03, `tex/f_anchor_test_sheet.pdf`).
-- f below: in roman, the stem's midline; in the italics, where f descends into a hook, the counter apex, the lowest point of the hook's upper edge, carried at the slant (2026-12-03). Why: the counter apex is the bottom of the cup the hook forms, 3–25 units from the hook's lowest ink point, so a mark there is centred under the lowest part of the letter, as a mark below o is centred under the bottom of the bowl; the stem's axis is about 80 to the right and the hook's tip about 90 to the left, so a mark centred on either would hang off one side of the hook. Every below mark goes there, the dot included (reconfirmed 2026-12-22, `tex/f_dot_below_test_sheet.pdf`).
+- f below: in roman, the stem's midline (since 2026-12-31 by the same rule); in the italics, where f descends into a hook, the counter apex, the lowest point of the hook's upper edge, carried at the slant (2026-12-03). Why: the counter apex is the bottom of the cup the hook forms, 3–25 units from the hook's lowest ink point, so a mark there is centred under the lowest part of the letter, as a mark below o is centred under the bottom of the bowl; the stem's axis is about 80 to the right and the hook's tip about 90 to the left, so a mark centred on either would hang off one side of the hook. Every below mark goes there, the dot included (reconfirmed 2026-12-22, `tex/f_dot_below_test_sheet.pdf`).
 - ſ below in the italics: f's anchor (curated at its own counter apex, 13 and 18, 2026-12-22); ẜ ẝ inherit from ſ (stage 8). Its descender is f's; it had the metric candidate, 69 and 105 right of f.
 - j below (and ȷ ɟ ʄ ʝ ƒ): the counter apex, as italic f, in all four styles (2026-12-22, `tex/f_dot_below_test_sheet.pdf`); ɉ inherits from j, ǰ from ȷ. The designer's j was at the counter apex in italic, about halfway to the stem's axis in regular and semibold italic (semibold's a copy of regular's); halfway was compared and not chosen. Y −319, except ƒ outside regular (−255, −257) and ʝ (−252 to −262), whose hooks end higher.
 - t: not yet written.
@@ -320,10 +319,11 @@ The designer's ì í î … have their accents snapped to ı's anchor in every s
   - italic (451, 890): above: the counter apex, the highest point of the underside of the upper arch, right of the stem, carried to the anchor's height at the style's slant; was (346, 890), the candidate; ḟ's dot implies 407 (tex/f_anchor_test_sheet.pdf, 2026-12-03)
   - semibold (268, 885): above: the counter apex, the highest point of the underside of the upper arch, right of the stem, carried to the anchor's height at the style's slant; equals ḟ's dot (266); was (226, 885), the candidate (tex/f_anchor_test_sheet.pdf, 2026-12-03)
   - semibold italic (300, 890): above: the counter apex, the highest point of the underside of the upper arch, right of the stem, carried to the anchor's height at the style's slant, less K; was (216, 890), the candidate; ḟ's dot implies 275 (tex/f_anchor_test_sheet.pdf, 2026-12-03)
-- below, all styles: curated (stage 7)
-  - regular (136, -110): below: on the stem's midline, as in the comparison fonts' roman f (tex/f_anchor_test_sheet.pdf, 2026-12-03)
+- below, regular, semibold: stem-axis rule (stage 7b). X on the stem's axis
+  - regular (136, -110): the designer's was deleted: set by the stem-axis rule
+  - semibold (154, -110)
+- below, italic, semibold italic: curated (stage 7)
   - italic (8, -319): below: the counter apex, the lowest point of the lower hook's upper edge, left of the stem, carried to the anchor's height at the style's slant; was (30, -319), the counter apex upright (tex/f_anchor_test_sheet.pdf, 2026-12-03)
-  - semibold (154, -110): below: on the stem's midline, as in the comparison fonts' roman f; was (226, -110), the candidate, 70 right of the stem (tex/f_anchor_test_sheet.pdf, 2026-12-03)
   - semibold italic (14, -319): below: the counter apex, the lowest point of the lower hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, plus 12 (K below); was (62, -319) (tex/f_anchor_test_sheet.pdf, 2026-12-03)
 
 **t**
@@ -621,7 +621,7 @@ No bowl-capital rule (an upper-ink-centroid rule for B D P R was declined on 202
 
 ## Stem capitals: E F H I J L T
 
-F below at the middle of the foot, as P (2026-12-29, `tex/cap_anchors_test_sheet.pdf`); above at the middle of the letter, with Ḟ's dot snapped to it (2026-12-29, `tex/cap_above_test_sheet.pdf`; `ANCHOR-MODEL-HISTORY.md`, "W F above").
+F below at the middle of the foot, as P (2026-12-29, `tex/cap_anchors_test_sheet.pdf`), since 2026-12-31 by the stem-axis rule (`ONE_FOOT`, stage 7b; the same place within 3); above at the middle of the letter, with Ḟ's dot snapped to it (2026-12-29, `tex/cap_above_test_sheet.pdf`; `ANCHOR-MODEL-HISTORY.md`, "W F above").
 
 The designer's Ì Í Î … Ị Ḭ have their accents snapped to I's anchors in every style (2026-12-27, stage 9-; `tex/accent_shift_test_sheet.pdf`).
 
@@ -657,11 +657,11 @@ E above: the metric candidate in every style but regular, whose designer anchor 
   - italic (406, 850)
 - above, semibold: metric candidate (stage 6). No designer anchor
   - semibold (268, 850)
-- below, all styles: curated (stage 7). Below at the middle of the foot, along the slant, as Brill, Noto Serif and STIX Two; under the middle of the letter the mark stands beside the foot, below the open side (tex/cap_anchors_test_sheet.pdf, 2026-12-29)
-  - regular (147, -110)
-  - italic (112, -110)
+- below, all styles: stem-axis rule (stage 7b). X on the stem's axis
+  - regular (148, -110): the designer's was deleted: set by the stem-axis rule
+  - italic (111, -110): the designer's was deleted: set by the stem-axis rule
   - semibold (162, -110)
-  - semibold italic (145, -110)
+  - semibold italic (142, -110): the designer's was deleted: set by the stem-axis rule
 
 **H**
 

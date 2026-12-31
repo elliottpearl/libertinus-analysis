@@ -24,9 +24,6 @@ anchors = {
             2: (338, -110),
         },
         # Dotted i letters: above as i (2026-11-08); marks that keep the dot (all marks on į ị, U+033F on ɨ) crowded it
-        0x0268: { # ɨ
-            0: (156, 837), # was (152, 818)
-        },
         0x0042: { # B: no designer anchors. Above at the centroid of the ink above y 330 (2026-11-06),
                   # where regular's designer B, P, R sit (within 4); the bbox midpoint (300) ignores the
                   # narrower upper bowl. Only semibold needs curation (all styles checked by eye, 2026-12-01): the
@@ -38,10 +35,6 @@ anchors = {
                   # stem side is the heavier; the comparison fonts put it 10 to 46 left (tex/accent_shift_test_sheet.pdf, 2026-12-26)
             2: (325, -110),
             0: (325, 850),  # above: 27 left of the letter's middle, as below; the comparison fonts have 2 to 32 left (tex/accent_rest_test_sheet.pdf, 2026-12-30)
-        },
-        0x0046: {  # F: below at the middle of the foot, along the slant, as Brill, Noto Serif and STIX Two; under the middle of the
-                   # letter the mark stands beside the foot, below the open side (tex/cap_anchors_test_sheet.pdf, 2026-12-29)
-            2: (162, -110),
         },
         0x0050: {  # P: below at the middle of the foot, as F
             2: (165, -110),
@@ -59,7 +52,6 @@ anchors = {
         },
         0x0066: {  # f
             0: (268, 885),  # above: the counter apex, the highest point of the underside of the upper arch, right of the stem, carried to the anchor's height at the style's slant; equals ḟ's dot (266); was (226, 885), the candidate (tex/f_anchor_test_sheet.pdf, 2026-12-03)
-            2: (154, -110),  # below: on the stem's midline, as in the comparison fonts' roman f; was (226, -110), the candidate, 70 right of the stem (tex/f_anchor_test_sheet.pdf, 2026-12-03)
         },
         0x029d: { # ʝ j with crossed tail
             2: (72, -252),  # below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, as italic f; Y: its own, under the crossed tail; was (132, -252) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
@@ -75,9 +67,6 @@ anchors = {
         },
         0x006a: { # j
             2: (58, -319),  # below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, as italic f; was (109, -319) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
-        },
-        0x0072: { # r: below under the stem, as r in the other styles; the designer's (212, -110) was 60 right of it (2026-11-07)
-            2: (152, -110),
         },
         0x00A0: { # no-break space, base for a floating mark, width = 250
             0: (125, 645), # x-height aspect; x = W/2
@@ -95,10 +84,6 @@ anchors = {
         0x0153: { # œ: below under the stroke shared by o and e (428), as the designer's above anchor,
                   # not the candidate's midpoint (402) (2026-12-25)
             2: (428, -110),
-        },
-        0x0071: { # q: below at the descender, on the stem's axis, as in regular and italic (2026-11-18); was the candidate
-                  # (273, -319), the bbox midpoint, 117 left of the stem
-            2: (390, -319),
         },
         0x014A: { # Ŋ: above and below on the counter's midline (inner stem edges 221 and 511), at the reference Y
                   # (2026-11-18); were the candidates (328, 850) and (328, -267), the bbox midpoint
@@ -129,10 +114,6 @@ anchors = {
             0: (336, 885),  # apex, as regular f: 10 left of the apex centre (346)
             2: (88, -255),  # below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, as italic f; Y: its own, where its shallower hook ends; was (104, -255) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
         },
-        0x01A9: { # Esh
-            0: (283, 850), # xm above
-            2: (298, -110) # xm below
-        },
         0x01B1: { # Upsilon
             0: (361, 850), # xm above
             2: (333, -110), # ymin
@@ -140,10 +121,6 @@ anchors = {
         0x01B2: { # V hook
             0: (369, 850), # xm above
             2: (324, -110) # ymin
-        },
-        0x01B5: { # Z stroke
-            0: (316, 850), # Z
-            2: (316, -110) # Z
         },
         0x0188: { # ƈ c with hook: c's halfway rule on ƈ without its hook, over the bowl; the hook turns away from the
                   # marks, so Y is the x-height reference (tex/hook_decisions_sheet.pdf, 2026-12-28)
@@ -171,10 +148,6 @@ anchors = {
                    # X = middle-stem centre; Y = ɯ's candidate (same arches); no below mark collides except U+0347
             2: (390, -125),
         },
-        0x0276: { # ɶ: above over the stroke shared by the o and the E, regular's method (2026-11-07)
-            0: (338, 645),
-            2: (338, -110),  # below under the stroke shared with the E, as regular (2026-11-07)
-        },
         0x0279: { # ɹ: above over the stem top, regular's method (2026-11-07)
             0: (205, 645),
         },
@@ -183,12 +156,6 @@ anchors = {
         },
         0x027C: { # ɼ r with long leg: below on the stem's axis, at the descender reference
             2: (141, -319),
-        },
-        0x027E: { # ɾ: below under the stem, as r (2026-11-07)
-            2: (138, -110),
-        },
-        0x0280: { # ʀ: above as R: R's patched offset from the centre of its upper ink, scaled by the widths, regular's method (2026-11-07)
-            0: (241, 645),
         },
         0x0283: { # ʃ: below under the stem, at the descender reference (2026-11-07)
             2: (141, -319),
@@ -199,10 +166,6 @@ anchors = {
         0x028E: { # ʎ turned y: X at the centre of the turned V: midpoint of the feet's outer edges at the baseline (across the slant), carried at the slant to the anchor's height (2026-11-21; above was 230, below the candidate 243)
             0: (243, 885),  # ascender reference
             # below: not curated since 2026-12-31, the candidate is the same
-        },
-        0x0293: { # ʓ: above as ʒ's above anchor, at ʒ's Y; the tops match within a few units, regular's method (2026-11-07)
-            0: (231, 645),
-            # below: not curated since 2026-12-31, stage 8 gives it within 2
         },
         0x029F: { # ʟ: above over the stem, as L, regular's method (2026-11-07)
             0: (148, 645),

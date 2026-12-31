@@ -90,7 +90,7 @@ Stages, in order (modules are `font_patching_*.py` unless named in full). Each o
 | 5 | `normalizeanchors` | Snaps designer anchor Y to the reference lines (capitals to 850) |
 | 6 | `heuristicanchors` | Metric candidate for each Latin/IPA base without an anchor; fills gaps only |
 | 7 | (`data/fontanchors_human/{style}.py`) | Human-curated anchors; overwrite or create |
-| 7b | `stemaxis` | X on the stem's axis (i ı j l m I T Y …) |
+| 7b | `stemaxis` | X on the stem's axis (i ı j l m I T Y …; below only, the one-foot letters r ɾ F and upright f) |
 | 7c | `roundedletters` | X of rounded letters (o b d p q c e …, a above, s below), of n u above and roman v y (between the stems), and round capitals (peak rule: O C G Q, U below) |
 | 7d, 7e | `corneranchors`, `aboveright` | U+031A (no audible release) after the stops and m n ŋ, like ʰ; U+0315 on consonants and U+0358 on O o |
 | 8 | `derivedanchors` | Letters in `data/derived_letters.py` inherit their base letter's final anchor; never over a curated one |

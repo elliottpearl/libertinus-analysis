@@ -48,10 +48,16 @@ def copied(letter):
 
 DELETE = {
     "regular": {
+        "uni0268": {0: ((155, 795), INHERITED)},  # ɨ
+        "r": {2: ((135, -110), STEM_AXIS)},  # r
+        "f": {2: ((132, -110), STEM_AXIS)},  # f
+        "q": {2: ((348, -319), "under neither the stem nor the letter's middle")},  # q
+        "iogonek": {0: ((132, 825), INHERITED)},  # į
+        "uni1ECB": {0: ((132, 775), INHERITED)},  # ị
         "uni0237": {0: ((140, 645), OFF_STEM_AXIS)},  # ȷ
         "N": {0: ((346, 850), OFF_CENTRE)},  # N
         "W": {0: ((450, 850), OFF_CENTRE)},  # W
-        "F": {0: ((284, 850), OFF_CENTRE)},  # F
+        "F": {0: ((284, 850), OFF_CENTRE), 2: ((209, -110), STEM_AXIS)},  # F
         "h": {0: ((299, 645), ASCENDER)},  # h
         "k": {0: ((306, 784), ASCENDER), 2: ((290, -214), OFF_REFERENCE)},  # k
         "thorn": {0: ((278, 646), ASCENDER)},  # þ
@@ -131,7 +137,7 @@ DELETE = {
         "uni0274": {0: ((209, 645), copied("a"))},  # ɴ
         "uni0277": {0: ((209, 645), copied("a"))},  # ɷ
         "uni0278": {0: ((209, 645), copied("a")), 2: ((196, -110), copied("a"))},  # ɸ
-        "uni027E": {0: ((209, 645), copied("a"))},  # ɾ
+        "uni027E": {0: ((209, 645), copied("a")), 2: ((196, -110), copied("a"))},  # ɾ
         "uni027F": {0: ((209, 645), copied("a"))},  # ɿ
         "uni0280": {2: ((196, -110), copied("a"))},  # ʀ
         "uni0281": {0: ((209, 645), copied("a")), 2: ((196, -110), copied("a"))},  # ʁ
@@ -181,6 +187,10 @@ DELETE = {
         "uni1E73": {0: ((255, 645), INHERITED)},  # ṳ
     },
     "italic": {
+        "r": {2: ((113, -110), STEM_AXIS)},  # r
+        "q": {2: ((169, -110), BASELINE_ON_DESCENDER)},  # q
+        "F": {2: ((131, -111), STEM_AXIS)},  # F
+        "ae": {2: ((327, -109), REGULAR_COPY)},  # æ
         "uni0237": {0: ((140, 645), REGULAR_COPY)},  # ȷ
         "H": {2: ((320, -107), OFF_CENTRE)},  # H
         "E": {0: ((413, 850), OFF_CENTRE)},  # E
@@ -285,6 +295,11 @@ DELETE = {
         "u": {2: ((248, -111), OFF_CENTRE)},  # u
     },
     "semibold_italic": {
+        "uni0268": {0: ((137, 795), INHERITED)},  # ɨ
+        "r": {2: ((135, -110), REGULAR_COPY)},  # r
+        "q": {2: ((348, -319), REGULAR_COPY)},  # q
+        "iogonek": {0: ((132, 775), INHERITED)},  # į
+        "uni1ECB": {0: ((132, 775), INHERITED)},  # ị
         "uni0237": {0: ((140, 645), REGULAR_COPY)},  # ȷ
         "E": {0: ((273, 850), OFF_CENTRE)},  # E
         "l": {2: ((135, -110), REGULAR_COPY)},  # l
@@ -314,7 +329,7 @@ DELETE = {
         "P": {0: ((316, 850), "right of the middle of the upper ink")},  # P
         "V": {0: ((336, 850), REGULAR_COPY), 2: ((318, -110), REGULAR_COPY)},  # V
         "Y": {0: ((295, 850), REGULAR_COPY)},  # Y
-        "F": {0: ((276, 850), OFF_CENTRE)},  # F
+        "F": {0: ((276, 850), OFF_CENTRE), 2: ((201, -110), STEM_AXIS)},  # F
         "W": {2: ((479, -110), REGULAR_COPY)},  # W
         "H": {0: ((361, 850), REGULAR_COPY)},  # H
         "O": {0: ((335, 850), REGULAR_COPY)},  # O
@@ -433,7 +448,6 @@ KEEP = {
         "g": {2: ((199, -319), "a little right of the lower loop's centre, as in every style")},  # g
         "p": {0: ((271, 646), "on the x-height reference, over the bowl")},  # p
         "q": {0: ((238, 645), "reviewed by eye; marks look right")},  # q
-        "r": {2: ((135, -110), "under the stem")},  # r
         "w": {2: ((352, -110), "near the midpoint of the baseline vertices")},  # w
         "y": {2: ((242, -319), "under the vertex")},  # y
         "uni0269": {2: ((153, -114), "on the stem's axis")},  # ɩ

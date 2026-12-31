@@ -15,19 +15,6 @@ anchors = {
             2: (356, -110),
         },
         # Dotted i letters: above as i (2026-11-08); marks that keep the dot (all marks on į ị, U+033F on ɨ) crowded it
-        0x012F: { # į
-            0: (180, 823), # was (132, 775)
-        },
-        0x1ECB: { # ị
-            0: (180, 823), # was (132, 775)
-        },
-        0x0268: { # ɨ
-            0: (180, 823), # was (137, 795)
-        },
-        0x0046: {  # F: below at the middle of the foot, along the slant, as Brill, Noto Serif and STIX Two; under the middle of the
-                   # letter the mark stands beside the foot, below the open side (tex/cap_anchors_test_sheet.pdf, 2026-12-29)
-            2: (145, -110),
-        },
         0x0057: {  # W: above at the middle of the letter's ink, along the slant, less K, as the other styles; the designer's (450, 850),
                    # regular's, is 26 left of it, and the candidate (492) 16 right (tex/cap_above_test_sheet.pdf, 2026-12-29)
             0: (476, 850),
@@ -81,10 +68,6 @@ anchors = {
         0x0153: { # œ: below under the stroke shared by o and e (de-slanted 434, less K), as the designer's above anchor,
                   # not the candidate's midpoint (393) (2026-12-25)
             2: (424, -110),
-        },
-        0x0071: { # q: below at the descender, on the stem's axis (at the bottom of its straight part, carried down at the
-                  # slant, less K), as in regular and italic (2026-11-18); the designer's (348, -319) is regular's, 11 right
-            2: (337, -319),
         },
         0x014A: { # Ŋ: above and below on the counter's midline (de-slanted 401, y 100-450), carried to each anchor's
                   # height at the slant, less K, at the reference Y (2026-11-18). Above was the candidate (390, 850);
@@ -160,9 +143,6 @@ anchors = {
         0x0290: { # ʐ: above on the midline of the top bar (103..422), less K = 150; the hook does not count
             0: (244, 645),
         },
-        0x0291: { # ʑ: above on the midline of the top bar (60..407), less K = 150; the curl does not count
-            0: (215, 645),
-        },
         0x0237: { # ȷ dotless j: above by the stem-axis rule (stage 7b)
             2: (36, -319),  # below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, plus 12 (K below), as f; was (93, -292) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
         },
@@ -185,7 +165,6 @@ anchors = {
             2: (121, -223),  # below: under the stem side of the tail, where l's stem would put it: l's own below anchor is under its curled foot (2026-12-27), which this letter does not have
         },
         0x026D: { # ɭ l with retroflex hook
-            0: (205, 890),  # above over the stem midline, less K = 150 (2026-11-07)
             2: (120, -319),  # below: under the stem side of the tail, where l's stem would put it: l's own below anchor is under its curled foot (2026-12-27), which this letter does not have
         },
         0x026E: { # ɮ: below ʒ's below anchor (141) + the shift of the ezh (+90), as regular, plus 12 (K below) (2026-11-07)
@@ -209,9 +188,6 @@ anchors = {
         0x027C: { # ɼ r with long leg: below on the stem's axis, at the descender reference
             2: (78, -319),
         },
-        0x027E: { # ɾ: below under the stem, as r, plus 12 (K below) (2026-11-07)
-            2: (132, -110),
-        },
         0x0280: { # ʀ: above as R: R's patched offset from the centre of its upper ink, scaled by the widths less K = 150, regular's method (2026-11-07)
             0: (206, 645),
         },
@@ -224,10 +200,6 @@ anchors = {
         0x028E: { # ʎ turned y: X at the centre of the turned V: midpoint of the feet's outer edges at the baseline (across the slant), carried at the slant to the anchor's height, less K (150 above, -12 below) (2026-11-21; above was 286, below the candidate 256, pulled right by the advance lane)
             0: (283, 890),  # ascender reference
             2: (242, -110),
-        },
-        0x0292: { # ʒ: above, the candidate's X (211; the designer's 218 was regular's) at the x-height reference, as ʒ in
-                  # the other styles: the candidate's Y (667) is raised by the top's 14-unit overshoot (2026-11-07)
-            0: (211, 645),
         },
         0x029F: { # ʟ: above over the stem, as L less K = 150, regular's method (2026-11-07)
             0: (137, 645),

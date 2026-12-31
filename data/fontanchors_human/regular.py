@@ -30,25 +30,11 @@ anchors = {
             2: (305, -110),
         },
         # Dotted i letters: above as i (2026-11-08); marks that keep the dot (all marks on į ị, U+033F on ɨ) crowded it
-        0x012F: { # į
-            0: (142, 834), # was (132, 825)
-        },
-        0x1ECB: { # ị
-            0: (142, 834), # was (132, 775)
-        },
-        0x0268: { # ɨ: above on the stem's axis, over the dot, as i (2026-11-10): ɨ is i moved 14 right (stage 8, 93%), so i's 142 + 14;
-                  # the bar does not count. Was (142, 834), i's own, and the designer's (155, 795)
-            0: (156, 834),
-        },
         0x0041: {  # A
             0: (361, 850),  # above the centre of the cut apex (x 334..389); the designer's 354 is left of it, the candidate 346 further left.
                             # Only regular needs curation: its apex is cut at an angle; the others' is symmetric, and the
                             # candidate is on it (within 6; tex/cap_anchors_test_sheet.pdf, 2026-12-29)
             2: (339, -110), # centre between the serif feet, 115.5 and 562.5; Ạ has 338; the designer's 308 is left of it
-        },
-        0x0046: {  # F: below at the middle of the foot, along the slant, as Brill, Noto Serif and STIX Two; under the middle of the
-                   # letter the mark stands beside the foot, below the open side (tex/cap_anchors_test_sheet.pdf, 2026-12-29)
-            2: (147, -110),
         },
         0x0050: {  # P: below at the middle of the foot, as F
             2: (154, -110),
@@ -62,7 +48,6 @@ anchors = {
         },
         0x0066: {  # f
             0: (255, 885),  # above: the counter apex, the highest point of the underside of the upper arch, right of the stem, carried to the anchor's height at the style's slant; equals ḟ's dot (254); was (273, 885), the apex of the arch (tex/f_anchor_test_sheet.pdf, 2026-12-03)
-            2: (136, -110),  # below: on the stem's midline, as in the comparison fonts' roman f (tex/f_anchor_test_sheet.pdf, 2026-12-03)
         },
         0x029d: { # ʝ j with crossed tail
             2: (56, -262),  # below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, as italic f; Y: its own, under the crossed tail; was (126, -262) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
@@ -75,12 +60,6 @@ anchors = {
         },
         0x006a: { # j
             2: (58, -319),  # below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, as italic f; was (109, -319) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
-        },
-        0x0071: {  # q: below at the descender, on the stem's axis (385.5)
-            2: (386, -319),
-        },
-        0x0072: {  # r
-            2: (140, -110),
         },
         0x0074: {  # t
             0: (139, 769),  # apex center; ascender clearance
@@ -141,10 +120,6 @@ anchors = {
             0: (323, 885),  # apex, as f: 10 left of the apex centre (333)
             2: (60, -319),  # below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, as italic f; was (84, -319) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
         },
-        0x01A9: { # Esh
-            0: (268, 850), # xm above
-            # below: not curated since 2026-12-31, the candidate is the same
-        },
         0x01B1: { # Upsilon
             0: (329, 850), # xm above
             2: (327, -110), # ymin
@@ -202,9 +177,6 @@ anchors = {
         0x027C: { # ɼ r with long leg: below on the stem's axis, at the descender reference
             2: (134, -319),
         },
-        0x027E: { # ɾ: below under the stem, as r's below anchor; the designer's was a's (196, -110) (2026-11-07)
-            2: (126, -110),
-        },
         0x0280: { # ʀ: above as R's: R's (269, 850) is 3 left of the centre of its upper ink (y > 330); ʀ's centre (y > 215) is 228,
                   # and 3 scaled by the widths (473/587) is 2 (2026-11-07; the designer's was a's (209, 645))
             0: (226, 645),
@@ -237,7 +209,8 @@ anchors = {
             0: (136, 645),
         },
 
-        # Superscript consonants: above anchors only (2026-12-24: the above-right and corner anchors were removed;
+        # Superscript consonants: above the middle of the letter, at every one; no stage sets them, and the designer's, where there is one,
+        # is up to 10 off it (tex/curated_trim_test_sheet.pdf, 2026-12-31). Above anchors only (2026-12-24: the above-right and corner anchors were removed;
         # U+0315, U+0358 and U+031A go on full-size letters, never on a superscript)
         0x02B0: {
             0: (155, 914),

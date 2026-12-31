@@ -27,10 +27,6 @@ anchors = {
                   # X: midway between the designer and that mean.
             2: (246, -110),
         },
-        0x0046: {  # F: below at the middle of the foot, along the slant, as Brill, Noto Serif and STIX Two; under the middle of the
-                   # letter the mark stands beside the foot, below the open side (tex/cap_anchors_test_sheet.pdf, 2026-12-29)
-            2: (112, -110),
-        },
         0x0050: {  # P: below at the middle of the foot, as F
             2: (121, -110),
         },
@@ -63,13 +59,6 @@ anchors = {
         },
         0x006a: { # j
             2: (-11, -319),  # below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, as f; was (0, -319) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
-        },
-        0x0071: { # q: below at the descender reference, under the stem (2026-11-07), as regular's curated q (386, -319).
-                  # Fonts with the anchor at descender depth centre it on the stem (Noto Serif, DejaVu Serif,
-                  # Libertinus regular patch and semibold italic designer); those that centre under the bowl
-                  # (Gentium, Charis, Andika, Pagella, Junicode, the designer's (169, -110)) put it at the baseline.
-                  # The candidate (178, -319) at the lane midline is under neither. X: stem axis (368 at y 0) + Y tan 12.
-            2: (300, -319),
         },
         0x0079: { # y: below under the baseline vertex, along the slant, as regular; the designer's
                   # (368, -107) is regular's tucked position, which only suits the dot of ỵ
@@ -139,16 +128,8 @@ anchors = {
         0x01B7: { # Ezh: below at -319 as in the other styles: at the candidate's -296 five marks overlap
             2: (236, -319),
         },
-        0x0268: { # ɨ: above on the stem's axis, over the dot, as i (2026-11-10): ɨ is i moved 14 right (stage 8, 93%), so i's
-                  # (312, 810) + 14. The stage 6 lane (316) was pulled by the bar, which widens the advance by 12
-            0: (326, 810),
-        },
         # Redrawn derived letters that cannot inherit by outline match: anchors on the geometric centre of their major
         # strokes, measured in sheared coordinates and carried up the slant to the anchor's height (2026-11-10)
-        0x0289: { # ʉ: midline of the two stems (264.5 at y 0, below the bar); the stage 6 lane was pulled by the bar
-            0: (402, 645),
-            2: (241, -110),
-        },
         0x027D: { # ɽ: above midway between the stem (127) and the ball (317); the left slab serif and the tail do not count
             0: (359, 645),
         },
@@ -203,9 +184,6 @@ anchors = {
         },
         0x027C: { # ɼ r with long leg: below on the stem's axis, at the descender reference
             2: (53, -319),
-        },
-        0x027E: { # ɾ: below under the stem, as r (2026-11-07)
-            2: (104, -110),
         },
         0x0280: { # ʀ: above as R: R's patched offset from the centre of its upper ink, scaled by the widths, regular's method (2026-11-07)
             0: (346, 645),

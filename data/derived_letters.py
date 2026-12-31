@@ -48,7 +48,11 @@ derived = {
     0x019F: (0x004F, (0, 2)),  # Ɵ O with middle tilde (barred O) < O
     0x0275: (0x006F, (0, 2)),  # ɵ barred o < o
     0x0197: (0x0049, (0, 2)),  # Ɨ I with stroke < I
-    0x0268: (0x0069, (2,)),    # ɨ i with stroke < i (above: see derived_by_name)
+    # The dotted form shows this anchor only under the marks that keep the dot (U+033F, U+0342): over the dot, as i (2026-12-31)
+    0x012F: (0x0069, (0,)),    # į i with ogonek < i
+    0x1ECB: (0x0069, (0,)),    # ị i with dot below < i
+    0x1E2D: (0x0069, (0,)),    # ḭ i with tilde below < i
+    0x0268: (0x0069, (0, 2)),  # ɨ i with stroke < i (above as į; the dotless form: derived_by_name)
     0x0289: (0x0075, (0, 2)),  # ʉ u bar < u
     0x026B: (0x006C, (0, 2)),  # ɫ l with middle tilde < l
     0x026C: (0x006C, (0, 2)),  # ɬ l with belt < l

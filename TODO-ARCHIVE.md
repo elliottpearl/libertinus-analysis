@@ -4,6 +4,16 @@ Closed sections and decided items moved out of `TODO.md` (first on 2026-12-26), 
 
 # Closed sections
 
+## q below (opened and closed 2026-12-31)
+
+- [x] Marks below q stood on its stem, those below p under the middle of the letter. The comparison fonts treat the two alike.
+  - Decided: q takes the metric candidate, as p (`tex/q_below_test_sheet.pdf`). p unchanged.
+
+## Small X adjustments in regular (closed 2026-12-31)
+
+- [x] Regular small X adjustments of 4–10 units on designer anchors (r below 140, superscripts ʳ ʷ ʸ ᵐ ᵖ above): deliberate, or only rounding?
+  - Deliberate: r is on its stem's axis, the superscripts over the middle of the letter, as every other superscript. Kept (`tex/curated_trim_test_sheet.pdf`).
+
 ## Tilde of ỡ and of semibold italic ữ (opened and closed 2026-12-31)
 
 - [x] **Tilde of ỡ, and of semibold italic ữ** (found 2026-12-31): the designer's narrower and taller tilde. ỡ: 250 × 116, 265 × 106, 260 × 130, 266 × 126 (regular, italic, semibold, semibold italic) against 278 × 106, 295 × 96, 289 × 118, 295 × 114 on õ; probably to make room for the horn, so perhaps to be left. Semibold italic ữ has it too, though ữ of the other styles has the tilde of ũ; give it that (`HORNED_DRAWING`)?

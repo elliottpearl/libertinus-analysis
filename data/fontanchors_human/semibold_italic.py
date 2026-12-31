@@ -3,6 +3,9 @@
 
 anchors = {
     "bases": {
+        0x00E6: {  # æ
+            0: (358, 645),  # above: over the middle of the letter's top quarter, as regular's designer anchor and nearly the comparison fonts (tex/accent_final_test_sheet.pdf, 2026-12-30)
+        },
         0x007A: {  # z
             0: (201, 645),  # above: on the middle of the top stroke, as the comparison fonts nearly do; the candidate is the middle of the whole letter (tex/accent_rest_test_sheet.pdf, 2026-12-30)
         },
@@ -239,6 +242,9 @@ anchors = {
         },
     },
     "marks": {
+        0x0308: { # diaeresis
+            0: (-247, 651),  # 2026-12-30: at the height of the drawn diaeresis, one per style (tex/diaeresis_test_sheet.pdf); X on the mark's axis
+        },
         0x0326: { # comma below
             2: (-236, -86),  # 20 left of the designer's place in every style, where the comparison fonts have the comma of ș ț (tex/accent_last_test_sheet.pdf, 2026-12-30); its top at -54 in every style, as on the letters drawn with a comma (TOP in data/precomposed_redraw.py; tex/accent_heights_test_sheet.pdf, 2026-12-30)
         },
@@ -260,8 +266,11 @@ anchors = {
         0x0307: { # dot above
             0: (-180, 679), # 2026-12-29: the dot's foot level with i's, as on the precomposed letters (tex/dot_reconcile_test_sheet.pdf), instead of the same clearance in every style; was (-183, 662); 2026-11-12: mark-zone consistency across styles: dot above at +30 relative to the style's above marks (the precomposed dots are loose in regular, tight in the other styles); was (-180, 678); 2026-11-12: X on the mark's axis, mark-axis rule at threshold 0, was -178; was (-180, 667); Delta y +11 (ċ ė ġ ż ȧ ṁ ṅ …, +11 to +12)
         },
+        0x0306: { # breve
+            0: (-162, 674),  # 2026-12-30: at the height of the designer's ă ĕ ğ ŏ ŭ, which is even in every style (within 3); it stood 7 lower on ă. X on the mark's axis
+        },
         0x030A: { # ring above
-            0: (-175, 714), # 2026-11-12: mark-zone consistency across styles: ring up 16, to +3 like the other styles (å is not evidence: a and A are discarded); was (-172, 731); 2026-11-12: X on the mark's axis, mark-axis rule at threshold 0, was -179; was (-184, 708); Delta y +23 (å ẙ +23, ẘ +16)
+            0: (-175, 715), # 2026-12-30: its foot at 500, one height in every style and on å ů ẘ ẙ (tex/ring_height_test_sheet.pdf), was 714; 2026-11-12: mark-zone consistency across styles: ring up 16, to +3 like the other styles (å is not evidence: a and A are discarded); was (-172, 731); 2026-11-12: X on the mark's axis, mark-axis rule at threshold 0, was -179; was (-184, 708); Delta y +23 (å ẙ +23, ẘ +16)
         },
         0x030B: { # double acute
             0: (-208, 725), # 2026-12-29: X by the feet rule, feet evenly about the anchor, as the capital forms (tex/double_grave_test_sheet.pdf), was -217; was (-219, 714); Delta y +11 (ő)

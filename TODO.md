@@ -7,7 +7,7 @@ Every revision of this file updates both the section it concerns (the details) a
 ## At a glance
 
 Waiting for Elliott (a review or a decision):
-- **Precomposed letters:** the grave of semibold italic Ầ Ề Ồ, and the differences of 10 to 19 ("Precomposed letters: what is left").
+- **Clearance of accents side by side** (Ấ ế ṥ ắ …): look at the 28 letters and record what is good ("Precomposed letters: what is left").
 - **References in the SFDs for copied letters:** which to use: exact copies (recommended: all), near copies, letters drawn differently in some styles, and semibold italic's widths ("Copies that could be references").
 - **Tone letters ˥–˩:** separate bars only, or joined contours too ("Add/reconcile Langscitinus changes").
 - **Missing glyphs:** the slant of ˹–˿ in the italics; the drafts of ᵜ ᵝ ᵞ ᵟ; the drafted revisions of regular ɋ Ɋ, semibold Ɉ and italic ẝ, to take or drop; the fat serifs of semibold ɑ ɒ ʊ ʠ (deferred) ("Missing glyphs, phase 2").
@@ -37,8 +37,8 @@ The widths, accents and hooks are done (2026-12-30, archive). Not on that sheet,
 
 Every letter, those with an open difference first: `tex/precomposed_redraw_sheet.pdf`. A difference that stays on purpose goes in `LEFT` (`data/precomposed_redraw.py`).
 
-- [ ] **Ầ Ề Ồ ầ ề ồ in semibold italic:** the grave stands right of the circumflex, in the other three styles left of it. The designer's (release 7.051). Ằ ằ are alike in every style.
-- [ ] **Differences of 10 to 19**, 87 letters, mostly sideways in some styles only (Ĝ Ȟ Ẓ ẹ ÿ ć …). Decide whether to move these too, or to leave everything under 20.
+- [ ] **Heights, 5 to 9 off** (low priority; sideways, and 10 or more, all is done, 2026-12-30; archive). They come from the combining marks: the circumflex in italic stands 8 lower than the drawn one, the acute in semibold italic 5 to 9 higher, semibold's double acute 8 lower. Too small to see; a few mark anchors would settle them.
+- [ ] **Clearance of accents side by side** (opened 2026-12-30): `tex/precomposed_redraw_sheet.pdf`, "Side by side on purpose" (20 letters) and "Nested on purpose" (8) (`data/precomposed_beside.py`). None is recorded as checked yet; 14 of the 112 letter-styles have a gap set by an approved rule. Record with `run_precomposed_redraw_report.py --checked LETTERS [--styles …] [--note …]`.
 
 ## Greek and Cyrillic: what the Latin decisions leave inconsistent
 
@@ -88,7 +88,7 @@ Curated anchors were made style by style and at different times, and some disagr
 
 Judge each against its letterform (the outline rule that fits it) and the comparison fonts. The precomposed letters show where to look; once an anchor is settled, their accents are snapped to it.
 
-- [ ] **Measure again first.** The figures below are of 2026-11-07 and 2026-11-09. Since then o O e have taken the rounded letter rule (stage 7c, 2026-12-17), and semibold italic y the candidate (2026-11-18).
+- [ ] **Measure again first.** The figures below are of 2026-11-07 and 2026-11-09. Since then a and u are settled (2026-12-30; archive), o O e have taken the rounded letter rule (stage 7c, 2026-12-17), and semibold italic y the candidate (2026-11-18).
 
 From the survey of 2026-11-07, where the patched anchor differed from the median mark centre of the designer's precomposed glyphs by more than 15:
 - italic o +20, O +22, E −20, Y −17;

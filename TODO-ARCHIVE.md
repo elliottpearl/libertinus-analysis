@@ -4,6 +4,65 @@ Closed sections and decided items moved out of `TODO.md` (first on 2026-12-26), 
 
 # Closed sections
 
+## The last letters with one accent per side (proposed and closed 2026-12-30)
+
+- [x] 55 accents to the anchors, uneven heights levelled (stage 9-), and five base anchors: v y above in the romans between the arms (stage 7c), N above in regular and H below in italic the metric candidate, æ above curated in three styles. Approved on `tex/accent_final_test_sheet.pdf`; evidence in `ANCHOR-MODEL-HISTORY.md`, "The last letters with one accent per side".
+
+## ǘ ǜ ǚ ḯ stacked (found and closed 2026-12-30)
+
+- [x] Split in `ccmp` in every style, as their capitals are; they had been kept nested on 2026-12-27. The other side-by-side, nested and stacked letters reviewed against the comparison fonts and confirmed. `ANCHOR-MODEL-HISTORY.md`, "u and i with a diaeresis and a second accent".
+
+## ë, Ä and Š: the height of the diaeresis (proposed and closed 2026-12-30)
+
+- [x] One height per style for the diaeresis, drawn and combining (stage 9-, `FOOT`; curated marks); the e of semibold ë 4 lower (stage 2); S above in italic curated; Š's caron at the anchor. Approved on `tex/diaeresis_test_sheet.pdf`; evidence in `ANCHOR-MODEL-HISTORY.md`, "The diaeresis, ë and Š".
+
+## The accents of ź ž ẑ (proposed and closed 2026-12-30)
+
+- [x] At z's above anchor, which stays (stage 9-, `SHIFT`). Approved on `tex/z_above_test_sheet.pdf`; evidence in `ANCHOR-MODEL-HISTORY.md`, "Above z, and the accents of ź ž ẑ".
+
+## The height of the breve above (found and closed 2026-12-30)
+
+- [x] ă and ẵ differed from the anchors by 7 to 10 in height: U+0306 stood lower than the designer's breves, which are even. The mark raised to them (curated, y 674 in every style); no letter redrawn. `ANCHOR-MODEL-HISTORY.md`, "The height of the breve above".
+
+## Below s, and the dots of ṣ ṩ ṭ Ṭ (proposed and closed 2026-12-30)
+
+- [x] s below on its ink centroid in every style (stage 7c); the dots at the anchors (stage 9-, `SHIFT`); t's anchors stay. Approved on `tex/s_t_below_test_sheet.pdf`; evidence in `ANCHOR-MODEL-HISTORY.md`, "Below s, and the dots of ṣ ṭ".
+
+## The height of the ring above (proposed and closed 2026-12-30)
+
+- [x] Its foot at 500 on å ů ẘ ẙ ǻ and for U+030A in every style (stage 9-, `FOOT`; curated marks). Approved on `tex/ring_height_test_sheet.pdf`; evidence in `ANCHOR-MODEL-HISTORY.md`, "The height of the ring above".
+
+## The commas of Ģ Ķ ķ Ļ ļ Ņ ņ Ŗ ŗ Ḑ ḑ, sideways (found and closed 2026-12-30)
+
+- [x] To the below anchors, as Ș ș Ț ț, by up to 95 (italic Ŗ; Ņ 91). Approved on `tex/comma_test_sheet.pdf` and in the patch (stage 9-, `SHIFT`); evidence in `ANCHOR-MODEL-HISTORY.md`, "The commas that Unicode calls cedillas".
+
+## Above n, with its accents (proposed and closed 2026-12-30)
+
+- [x] Halfway between its stems in every style, as u (stage 7c); ñ ń ň with it (stage 9-, `SHIFT`). Approved on `tex/n_above_test_sheet.pdf`; evidence in `ANCHOR-MODEL-HISTORY.md`, "Above n".
+
+## Above a and u, with their accents (proposed and closed 2026-12-30)
+
+- [x] a in the romans at the ink centroid, u halfway between its stems in every style (stage 7c); 33 accents moved with them (stage 9-, `SHIFT`). Approved on `tex/a_u_above_test_sheet.pdf`; evidence in `ANCHOR-MODEL-HISTORY.md`, "Above a and u".
+
+## Common letters 5 to 19 off an anchor with a geometric rule (proposed and closed 2026-12-30)
+
+- [x] 24 accents moved sideways to the anchors: š ć ě ē ĕ ǒ ŏ ȏ Ö Ô Ǒ Ŏ Ȏ Ố Ồ Ổ Ỗ Ộ above and ẹ ệ ṇ below in every style, ň in all but regular, ž in regular, ḥ in the romans. Approved on `tex/accent_common_test_sheet.pdf` and in the patch (stage 9-, `SHIFT`).
+- [x] è stays, as ò (`LEFT`): the comparison fonts have the grave left of the middle.
+
+## Italic Ǣ, and the letters "not compared" (found and closed 2026-12-30)
+
+- [x] **Italic Ǣ** had an Æ of its own, 41 wider than that of Æ and Ǽ (advance 873, not 829). Rebuilt in stage 2b (`REBUILD`) from Æ, its macron at the patched anchor.
+- [x] **Ǣ in the semibold styles:** the macron 15 and 18 left, to the anchor (stage 9-, `SHIFT`). Regular is within 3.
+- [x] **`tex/precomposed_redraw_sheet.pdf`, "Not compared":** no longer lists the letters that `ccmp` splits (Ǖ Ṍ Ṓ …), whose own glyph is not used. Left there: Ấ ấ Ẳ in italic and ế in semibold italic, whose two accents are one outline; the lower one is within 1 of the anchor sideways. Since separated (below, "Joined accents").
+
+## Joined accents of italic Ấ ấ Ẳ and semibold italic ế (found and closed 2026-12-30)
+
+- [x] The two accents, one outline in the designer's drawing, separated. Approved on `tex/joined_accents_test_sheet.pdf` and in the patch (stage 9-, `JOINED`); `ANCHOR-MODEL-HISTORY.md`, "Joined accents".
+
+## The grave of Ầ Ề Ồ ầ ề ồ in semibold italic (proposed and closed 2026-12-30)
+
+- [x] Left of the circumflex, as in the other three styles, at semibold's distance; on the capitals semibold's low grave, slanted, instead of the lowercase one. Approved on `tex/grave_circumflex_test_sheet.pdf` and in the patch (stage 9-, `GRAVE_BY_SEMIBOLD`); evidence in `ANCHOR-MODEL-HISTORY.md`, "The grave beside the circumflex".
+
 ## ǻ, and the circumflex below (proposed and closed 2026-12-30)
 
 Approved on `tex/ring_circumflex_test_sheet.pdf` and in the patch (stage 9-); evidence in `ANCHOR-MODEL-HISTORY.md`, "ǻ, and the circumflex below".
@@ -279,6 +338,14 @@ Done: the designer's below anchor of L is deleted in italic (252, −110) and se
 - A mark's distance from the middle of the letter's ink, across the slant (regular / italic / semibold / semibold italic): before +1 / +35 / 0 / −21, now +1 / +19 / 0 / −4. Small capital: before +1 / +27 / 0 / −20, now +1 / +14 / 0 / −4.
 - The middle of the ink is the middle of the whole bottom stroke, foot serif to tip (within 11). The comparison fonts put marks at or near it: Gentium Plus and Noto Serif's combining marks within 5, Brill −2 to 0 in roman and +16 to +21 in italic, STIX Two about −13 in roman and +7 to +18 in italic, Junicode +12 to +23 in roman and −12 to −36 in italic.
 - Not chosen: the middle of the arm alone (about 90 to 105 further right) and a point halfway to the stem (about 55 left), which no comparison font uses; the stem's axis, where only TeX Gyre Pagella's combining marks go (its own Ḷ has the dot in the middle).
+
+## A nested ǩ as an alternate (opened and closed 2026-12-30)
+
+Done: `uni01E9.nested` behind `cv01`, with the ordinary caron (stage 9h; `tex/nested_k_caron_test_sheet.pdf`). The default ǩ (U+01E9) keeps its caron above the ascender.
+
+- Why ǩ only: Skolt Sami is said to use the caron above the k or nested on it (Denis Moyogo Jacquerye, TypeDrawers, 2023; no preference given). No such use was found for ĥ ȟ ḧ ḱ.
+- The ordinary caron rather than the flat one, to match č š beside it.
+- No PUA code, which would break searching and copying. A character variant rather than a stylistic set, since it concerns one letter. Not by language tag (`locl`), since no preference of Skolt readers is known.
 
 ## Redraw the precomposed letters on h and k (decided 2026-12-19, closed 2026-12-26)
 

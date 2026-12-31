@@ -92,6 +92,7 @@ from .font_patching_kerning import patch_kerning
 from .font_patching_gravekern import patch_grave_kerning
 from .font_patching_smallcaps import patch_small_caps
 from .font_patching_smallcapaccents import patch_small_cap_accents
+from .font_patching_nestedcaron import add_nested_k_caron
 from .font_patching_widths import patch_widths
 from .slant import normalize_slant
 from .font_patching_semibold_marks import patch_semibold_marks, patch_tildes, patch_twin_weights
@@ -101,6 +102,8 @@ from .font_patching_precomposed_anchors import patch_precomposed_anchors
 from .font_patching_stacking import patch_stacking_anchors
 from .font_patching_sortcoverage import sort_mark_to_base_coverage
 from .font_patching_accents import check_accents, patch_accents
+from .font_patching_gravecircumflex import patch_circumflex_graves
+from .font_patching_joinedaccents import patch_joined_accents
 from .font_hinting import fix_hints, hint_new_glyphs
 from .font_naming import save_renamed
 from .font_source import get_source, open_original
@@ -408,7 +411,7 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset(), mar
     #     SHIFT, FOOT and LEVEL in data/precomposed_redraw.py): set where the
     #     patched anchors put them, moved sideways only, or level with
     #     another letter's; before the stages that measure them
-    for line in patch_accents(ttfont, font_key, lookup_index):
+    for line in patch_accents(ttfont, font_key, lookup_index) + patch_circumflex_graves(ttfont, font_key) + patch_joined_accents(ttfont, font_key):
         print(f"[{font_key}] {line}")
 
     # 9a. Above anchors for a second above mark on the precomposed letters
@@ -500,6 +503,14 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset(), mar
     #     whose kerning the new glyphs copy; stage 10 has the rules.
     # ------------------------------------------------------------
     for line in patch_small_cap_accents(ttfont, font_key, lookup_index):
+        print(f"[{font_key}] {line}")
+
+    # ------------------------------------------------------------
+    # 9h. uni01E9.nested, ǩ with the caron beside the ascender, for
+    #     cv01 (font_patching_nestedcaron.py). After every stage that
+    #     measures or kerns ǩ; stage 10 has the feature.
+    # ------------------------------------------------------------
+    for line in add_nested_k_caron(ttfont, font_key, lookup_index):
         print(f"[{font_key}] {line}")
 
     # ------------------------------------------------------------

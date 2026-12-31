@@ -3,6 +3,9 @@
 anchors = {
 
     "bases": {
+        0x00E6: {  # æ
+            0: (368, 645),  # above: over the middle of the letter's top quarter, as regular's designer anchor and nearly the comparison fonts (tex/accent_final_test_sheet.pdf, 2026-12-30)
+        },
         0x0055: {  # U
             0: (351, 850),  # above: on the middle between the stems, as in the other styles; the candidate is 12 left of it (tex/accent_last_test_sheet.pdf, 2026-12-30)
         },
@@ -52,7 +55,6 @@ anchors = {
             0: (161, 850),
         },
         0x0061: {  # a
-            0: (226, 645),  # above: median of the precomposed â ã ä å ā ă ǎ ȃ ȧ (218-231), where each combining mark lands as in the precomposed letter; was (219, 645), x scaled from regular, 7 left (2026-12-03)
             2: (235, -110),  # below: 20 left of the letter's middle, as the comparison fonts' roman a (medians 19 left); the tail widens the letter to the right (tex/accent_rest_test_sheet.pdf, 2026-12-30)
         },
         0x0066: {  # f
@@ -219,7 +221,7 @@ anchors = {
             2: (-240, -104), # 2026-11-12: mark-zone consistency across styles: breve below down 6, to +1 like the other styles
         },
         0x0308: { # diaeresis
-            0: (-186, 644), # 2026-11-12: mark-zone consistency across styles: diaeresis up 9, to +24 like the other styles
+            0: (-186, 647),  # 2026-12-30: at the height of the drawn diaeresis, one per style (tex/diaeresis_test_sheet.pdf); X on the mark's axis. This takes back 3 of the 9 it was raised on 2026-11-12
         },
         0x0324: { # diaeresis below
             2: (-218, -99), # 2026-12-27: its top at -70 on a baseline letter, nearer the letter than the macron below (-87), in every style, as the precomposed letters (TOP in data/precomposed_redraw.py; tex/dot_macron_below_test_sheet.pdf); before: 2026-11-12: mark-zone consistency across styles: diaeresis below at +28, as the dot below (ṳ, its only precomposed letter, is unusually tight)
@@ -308,6 +310,9 @@ anchors = {
         0x0341: { # acute tone mark
             0: (-180, 683), # was (-180, 713)
         },
+        0x0306: { # breve
+            0: (-149, 674),  # 2026-12-30: at the height of the designer's ă ĕ ğ ŏ ŭ, which is even in every style (within 3); it stood 10 lower on ă. X on the mark's axis
+        },
         0x030A: { # ring above
             0: (-170, 715), # was (-170, 742) after stage 1; height of the ring in ů
         },
@@ -336,9 +341,6 @@ anchors = {
         },
         "dotaccent.cap": { # 2026-12-27: the dot's foot at 712 on capitals, as on the precomposed ones (tex/dot_above_test_sheet.pdf): 24 above stage 4's, along the slant
             0: (147, 836),
-        },
-        "dieresis.cap": { # 2026-11-12: mark-zone consistency: up 9 with the lowercase diaeresis (stage 4 gave (-238, 849))
-            0: (-238, 840),
         },
     },
     "bases_by_name": {

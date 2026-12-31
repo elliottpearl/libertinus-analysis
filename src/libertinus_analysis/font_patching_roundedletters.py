@@ -7,11 +7,14 @@ One rule for the letters drawn from o's bowl, with a method for each kind. Posit
 slant: the letter is sheared upright about half the x-height by the style's declared slant (SLOPE), and the
 anchor is carried back at the slant to its own height. Y is not touched.
 
-    closed  (o, b d p q, ɑ ꭤ ɒ; in the italic styles a above): the ink centroid of the letter cut to o's band (o's bbox, bottom to top,
+    closed  (o, b d p q, ɑ ꭤ ɒ; a above, s below): the ink centroid of the letter cut to o's band (o's bbox, bottom to top,
             overshoots included);
     open    (c e ɔ ə ǝ ɘ): the halfway rule, halfway between o's middle (a copy of o set against the letter's
             bowl side, edge to edge; the bowl side is the side where o covers more of the letter's ink) and
             the letter's bbox middle.
+
+n and u above (since 2026-12-30), no round letters but set in the same pass: halfway between the middles of the two stems, at
+half the letter's height, so that the serifs do not count. v and y the same, in the roman styles only.
 
 No lean: above and below alike. The target is where a symmetric mark's ink lands (the middle of its de-slanted
 ink bounds), measured with the circumflex U+0302 above and the macron below U+0331 below, so the anchor
@@ -62,10 +65,27 @@ CLOSED = {
     0x0251: (0, 2),  # ɑ
     0xAB64: (0, 2),  # ꭤ
     0x0252: (0, 2),  # ɒ
+    0x0073: (2,),    # s: no bowl of o's, but its ink centroid (approved 2026-12-30, tex/s_t_below_test_sheet.pdf)
 }
 # In the italic styles a has one storey, a bowl and a stem like ɑ (approved 2026-12-29, tex/italic_a_test_sheet.pdf).
 ITALIC_CLOSED = {
     0x0061: (0,),    # a
+}
+# The same in the roman styles, where a has two storeys (approved 2026-12-30, tex/a_u_above_test_sheet.pdf).
+ROMAN_CLOSED = {
+    0x0061: (0,),    # a
+}
+# The middle between the two stems, at half the letter's height (approved 2026-12-30, tex/a_u_above_test_sheet.pdf;
+# n tex/n_above_test_sheet.pdf).
+STEM_MIDDLE = {
+    0x006E: (0,),    # n
+    0x0075: (0,),    # u
+}
+# The same in the roman styles only: letters with two slanted arms, whose left one is curved in the italics
+# (approved 2026-12-30, tex/accent_final_test_sheet.pdf).
+ROMAN_ARMS = {
+    0x0076: (0,),    # v
+    0x0079: (0,),    # y
 }
 OPEN = {
     0x0063: (0, 2),  # c
@@ -153,6 +173,16 @@ def halfway(ttfont, font_key, glyph_name):
     oh = (ob[2] - ob[0]) / 2
     xo = b[0] + oh if cover["left"] >= cover["right"] else b[2] - oh
     return (xo + (b[0] + b[2]) / 2) / 2
+
+
+def stem_middle(ttfont, font_key, glyph_name):
+    """De-slanted x halfway between the middles of the glyph's outer stems, at half its height (without a descender)."""
+    p = _path(ttfont.getGlyphSet(), glyph_name, _frame(ttfont, font_key)[2])
+    y = (max(p.bounds[1], -20) + p.bounds[3]) / 2
+    boxes = sorted(c.bounds for c in op(p, _rect(-9999, 9999, y, y + 1), PathOp.INTERSECTION).contours)
+    if len(boxes) < 2:
+        raise ValueError(f"{font_key} {glyph_name}: no two stems at y {y:.0f}")
+    return (boxes[0][0] + boxes[0][2] + boxes[-1][0] + boxes[-1][2]) / 4
 
 
 def _o_middle(ttfont, font_key, glyph_name):
@@ -245,8 +275,9 @@ def rule_targets(ttfont, font_key, derived=False):
     cmap = ttfont.getBestCmap()
     out = {}
     if not derived:
-        closed = CLOSED | (ITALIC_CLOSED if font_key in ITALIC_STYLES else {})
-        for cps, method, fn in ((closed, "ink centroid", ink_centroid), (OPEN, "halfway rule", halfway)):
+        closed = CLOSED | (ITALIC_CLOSED if font_key in ITALIC_STYLES else ROMAN_CLOSED)
+        for cps, method, fn in ((closed, "ink centroid", ink_centroid), (OPEN, "halfway rule", halfway),
+                                (STEM_MIDDLE | ({} if font_key in ITALIC_STYLES else ROMAN_ARMS), "middle between the stems", stem_middle)):
             for cp, classes in cps.items():
                 if cp in cmap:
                     out[cp] = (fn(ttfont, font_key, cmap[cp]), method, classes)

@@ -26,7 +26,7 @@ from .cap_anchors_sheet import CGJ, COMPARISON, Letters, _anchor, _comparison_pa
 from .config import TEX_DIR
 from .flat_stacks_sheet import FILES
 from .kerning_sheet import patched
-from .precomposed_redraw_report import SLOPE, STYLE_LABEL, STYLE_TEX, STYLES, FINE, Style, _letters, _short_mark
+from .precomposed_redraw_report import SLOPE, STYLE_LABEL, STYLE_TEX, STYLES, FINE, Style, _letters, _short_mark, decompose
 
 ABOVE, BELOW = 0, 2
 
@@ -47,6 +47,11 @@ class Proposal:
     foot: list = field(default_factory=list)        # as FOOT
     top: list = field(default_factory=list)         # as TOP
     nested_acute: dict = field(default_factory=dict)   # as NESTED_ACUTE
+    grave_by_semibold: dict = field(default_factory=dict)   # as GRAVE_BY_SEMIBOLD
+    joined: dict = field(default_factory=dict)      # as JOINED
+    outline: dict = field(default_factory=dict)     # {table of font_patching_roundedletters: {code point: classes}}
+    marks_by_name: dict = field(default_factory=dict)   # {style: {mark glyph: {class: (x, y)}}}
+    raised: dict = field(default_factory=dict)      # as RAISED in font_patching_sourceerrors.py
     place: str = ""                                 # letters for PLACE, in every style
     extra_section: Callable | None = None           # more LaTeX before the base anchors
 
@@ -61,12 +66,19 @@ def _anchor_y(char, side):
 
 def _build(job):
     p, style = job
-    from . import font_patching
+    from . import font_patching, font_patching_roundedletters, font_patching_sourceerrors
+    listed = lambda rows: {(char, side) for letters, styles, side, _ in rows if style in styles for char in letters}
+    if twice := listed(p.shift) & listed(redraw.SHIFT):
+        raise ValueError(f"{style}: already in SHIFT, would move twice: {sorted(twice)}")
     redraw.SHIFT.extend(p.shift)
     redraw.SHIFT_UNFOUND.update(p.unfound)
     redraw.FOOT.extend(p.foot)
     redraw.TOP.extend(p.top)
     redraw.NESTED_ACUTE.update(p.nested_acute)
+    for table, letters in p.outline.items():
+        getattr(font_patching_roundedletters, table).update(letters)
+    redraw.GRAVE_BY_SEMIBOLD.update(p.grave_by_semibold)
+    redraw.JOINED.update(p.joined)
     bases = importlib.import_module(f"data.fontanchors_human.{style}").anchors["bases"]
     for char, anchors in p.curated.get(style, {}).items():
         bases.setdefault(ord(char), {}).update({side: (x, _anchor_y(char, side)) for side, x in anchors.items()})
@@ -75,6 +87,10 @@ def _build(job):
     marks = importlib.import_module(f"data.fontanchors_human.{style}").anchors["marks"]
     for mark, anchors in p.marks.get(style, {}).items():
         marks.setdefault(ord(mark), {}).update(anchors)
+    by_name = importlib.import_module(f"data.fontanchors_human.{style}").anchors["marks_by_name"]
+    for glyph, anchors in p.marks_by_name.get(style, {}).items():
+        by_name.setdefault(glyph, {}).update(anchors)
+    font_patching_sourceerrors.RAISED.update(p.raised)
     redraw.PLACE.update({ord(char): (STYLES, "accent too low") for char in p.place})
     # the test fonts must not overwrite the patch's own provenance records
     font_patching.PROVENANCE_DIR = Path(mkdtemp())
@@ -103,6 +119,9 @@ def moved_anchors(p):
     found = {(glyph, side, style) for style, anchors in p.deletions.items() for glyph, side in anchors}
     found |= {(char, side, style) for style, letters in p.curated.items() for char, anchors in letters.items() for side in anchors}
     found |= {(char, side, style) for style, anchors in p.dropped.items() for char, side in anchors}
+    styles = {"ROMAN_CLOSED": ("regular", "semibold")}
+    found |= {(chr(cp), side, style) for table, letters in p.outline.items() for cp, sides in letters.items() for side in sides
+              for style in styles.get(table, STYLES)}
     return sorted(found, key=lambda m: (m[1], m[0].lower(), m[0], STYLES.index(m[2])))
 
 
@@ -214,7 +233,7 @@ def _letters_of(p, side, mark):
 
 def _marks(char, side):
     """The accents of the letter on that side."""
-    return [m for m in unicodedata.normalize("NFD", char)[1:] if (unicodedata.combining(m) == 220) == (side == "below")]
+    return [m for m in decompose(ord(char))[1:] if (unicodedata.combining(m) == 220) == (side == "below")]
 
 
 def _group(letters, side, moves):
@@ -269,16 +288,17 @@ def write_sheet(p):
     body = [_head((REST, p.name)).replace("run_cap_anchors_sheet", p.script).replace(
                 r"\usepackage{booktabs}", r"\usepackage{booktabs}\usepackage{longtable}"),
             p.intro.replace("@ANCHORS@", str(len(moved_anchors(p)))).replace("@ACCENTS@", str(count)).replace("@COMPARED@", str(len(compared)))
-            .replace("@BEFORE@", str(before)).replace("@AFTER@", str(after)), p.extra_section(p) if p.extra_section else "",
-            r"\section*{1. Base anchors}" "\n",
+            .replace("@BEFORE@", str(before)).replace("@AFTER@", str(after)).replace("@LARGEST@", str(largest[0])), p.extra_section(p) if p.extra_section else "",
+            *([] if not moved_anchors(p) else [r"\section*{1. Base anchors}" "\n",
             "Mark: the middle of a symmetric mark from the middle of the letter's ink, across the slant, per 1000; minus is left. "
             "Other fonts: the same in their precomposed letters (Brill in the numbers only).\n\n",
-            _anchor_table(p, anchors), "\n" r"\newpage\section*{2. Accents}" "\nUnder each letter: how far its accent moves; plus is right.\n\n"]
+            _anchor_table(p, anchors), "\n\\newpage"]), (r"\section*{2. Accents}" if moved_anchors(p) else r"\section*{Accents}") + "\nUnder each letter: how far its accent moves; plus is right.\n\n"]
     for title, side, mark in p.groups:
         body += [rf"\subsection*{{{title}}}" "\n", _group(_letters_of(p, side, mark), side, moves), "\n"]
-    body.append(rf"\subsection*{{{OTHERS}}}" "\n")
+    if any(_letters_of(p, side, None) for side in ("below", "above")):
+        body.append(rf"\subsection*{{{OTHERS}}}" "\n")
     body += [_group(_letters_of(p, side, None), side, moves) + "\n" for side in ("below", "above")]
-    body.append(r"\section*{3. What would be left}" "\n")
+    body.append((r"\section*{3. What would be left}" if moved_anchors(p) else r"\section*{What would be left}") + "\n")
     if groups:
         body += [f"{len(left)} letters are still {REACH} or more units off sideways in some style:\\par\\medskip\n",
                  r"\begin{tabular}{@{}lr>{\raggedright\arraybackslash}p{19cm}@{}}\toprule accent & letters & \\\midrule" "\n",

@@ -20,6 +20,9 @@ the patching pipeline, 2026-12-28; tex/source_errors_test_sheet.pdf).
     Ḉ (U+1E08)      In italic it was drawn without its acute, exactly as Ç. It gets Ć's (2026-12-30);
                     stage 9- then moves it to the anchor, as in the other styles.
 
+    ë               In the semibold styles its e was drawn 4 higher than e. It goes down; the diaeresis was level with
+                    ä's already (2026-12-30, tex/diaeresis_test_sheet.pdf).
+
     dotaccent.cap   In regular and semibold it had an advance of 291, the only mark with one. 0.
 
 Each fix checks the source's points and raises if they have changed.
@@ -68,6 +71,9 @@ TAIL_J_DOT = {
     "italic": ((232, 519, 333, 618), (206, 522, 302, 618), 18),
     "semibold_italic": ((227, 518, 367, 620), (225, 511, 344, 631), 0),
 }
+
+# A letter inside its accented letter that stands higher than on its own: {style: {glyph: (the letter's glyph, how much)}}
+RAISED = {"semibold": {"edieresis": ("e", 4)}, "semibold_italic": {"edieresis": ("e", 4)}}
 
 
 def remove_specks(ttfont, font_key):
@@ -158,6 +164,21 @@ def add_ccedilla_acute(ttfont, font_key):
     return ["uni1E08: the missing acute added, from Ć"]
 
 
+def lower_letters(ttfont, font_key):
+    """The letter of RAISED glyphs down to where it stands on its own; the accent stays."""
+    lines = []
+    for glyph, (plain, rise) in RAISED.get(font_key, {}).items():
+        glyphs = ttfont.getGlyphSet()
+        contours = _split_contours(_recording(glyphs, glyph))
+        lowered = {str(_moved(c, 0, rise)): _moved(c, 0, 0) for c in _split_contours(_recording(glyphs, plain))}
+        if sum(str(_moved(c, 0, 0)) in lowered for c in contours) != len(lowered):
+            raise ValueError(f"{glyph}: not {plain} raised by {rise}")
+        contours = [lowered.get(str(_moved(c, 0, 0)), c) for c in contours]
+        _replace_outline(ttfont, glyph, [s for c in contours for s in c], ttfont["hmtx"][glyph][0])
+        lines.append(f"{glyph}: its {plain} {rise} lower, as {plain} itself")
+    return lines
+
+
 def zero_mark_advance(ttfont, font_key):
     if font_key not in ("regular", "semibold"):
         return []
@@ -172,4 +193,4 @@ def fix_source_errors(ttfont, font_key):
     """Stage 2. Returns report lines."""
     return remove_specks(ttfont, font_key) + redraw_topbar_d(ttfont, font_key) \
         + centre_dots(ttfont, font_key) + replace_tail_j_dot(ttfont, font_key) \
-        + add_ccedilla_acute(ttfont, font_key) + zero_mark_advance(ttfont, font_key)
+        + add_ccedilla_acute(ttfont, font_key) + lower_letters(ttfont, font_key) + zero_mark_advance(ttfont, font_key)

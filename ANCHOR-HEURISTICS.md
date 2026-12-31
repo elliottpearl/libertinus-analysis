@@ -73,8 +73,10 @@ Calculate Y first: in italic styles X depends on the anchor's own height (aspect
 
 One rule for the letters drawn from o's bowl, with a method for each kind, measured across the slant (de-slanted about half the x-height) and carried at the slant; the same in every style, above and below alike (no lean):
 
-- **Closed** (o, b d p q, ɑ ꭤ ɒ, and since 2026-12-29 a above in the italic styles, where it has one storey; only on the bowl's side: b d below, p q above): X is the **ink centroid** of the letter cut to o's band (o's bbox bottom to top, overshoots included).
+- **Closed** (o, b d p q, ɑ ꭤ ɒ, and a above: in the italic styles, where it has one storey, since 2026-12-29, in the romans since 2026-12-30; only on the bowl's side: b d below, p q above): X is the **ink centroid** of the letter cut to o's band (o's bbox bottom to top, overshoots included).
 - **Open** (c e ɔ ə ǝ ɘ): the **halfway rule**: X halfway between o's middle (a copy of o set against the letter's bowl side, edge to edge) and the letter's bbox middle, i.e. o's middle moved m = (W_o − W)/4 toward the bowl.
+
+**Two stems** (n and u above, 2026-12-30, same stage): X halfway between the middles of the letter's two stems at half its height, across the slant. The serifs, which lie on opposite sides at the top and the bottom, do not count. In the roman styles v and y take the same rule (2026-12-30), between their two arms at half the height above the baseline: 7 to 14 right of the letter's middle, since the left arm is the heavier. Not w, nor the italics, whose left arm is curved.
 
 It replaces the round rule (decided 2026-12-04, never in the patch) and the counter axis of b d. It does not carry over to the round capitals O C G Q (`LATIN-ANCHORS.md`, "Round capitals"). Evidence: `tex/rounded_letter_rule_test_sheet.pdf` and `ANCHOR-MODEL-HISTORY.md`.
 
@@ -187,7 +189,7 @@ The shaper composes a letter and its first mark (c + caron → č), so the secon
 
 - **Y** = the glyph's top + 170 for lowercase (the designer's median; 166–173 in every style), + 190 for capitals and, since 2026-12-27, for lowercase letters with an ascender (ĥ ĺ ǩ ȟ ḧ ḱ ḹ ḟ ẛ ḃ ḋ ḣ; not ṫ ẗ), after which the second mark takes its flatter `.cap` form (not the hook above).
 - **X** = the axis of the accent drawn on the letter: the style's own mark (ordinary or `.cap`) is laid on it, and its mark anchor there, + (Y − Y_there) tan θ, is the X. K is already in the mark anchors. Where the drawn accent is not the style's mark (ĩ ī ĭ ȋ Å, italic Ḉ), X = the base letter's above anchor (ı ȷ for i j), moved with the base inside the glyph (`fit_base`) and carried up the same way. So too on ḃ ḋ ḣ, whose dot stands beside the ascender.
-- It replaces the designer's anchors. Where Unicode has the letter with both marks, `ccmp` splits it into the letter with its first accent and a mark, so that it is stacked by this rule too (19 capitals; since 2026-12-27 also ḗ ḕ ṓ ṑ ṍ ṏ ṹ ṻ ǟ ȫ ǖ ȭ ǡ ȱ). The designer's glyph stands for ǘ ǜ ǚ ḯ ǻ, Ṥ Ṧ ṥ ṧ and the Vietnamese letters.
+- It replaces the designer's anchors. Where Unicode has the letter with both marks, `ccmp` splits it into the letter with its first accent and a mark, so that it is stacked by this rule too (19 capitals; since 2026-12-27 also ḗ ḕ ṓ ṑ ṍ ṏ ṹ ṻ ǟ ȫ ǖ ȭ ǡ ȱ, and since 2026-12-30 ǘ ǜ ǚ ḯ). The designer's glyph stands for ǻ, Ṥ Ṧ ṥ ṧ and the Vietnamese letters.
 - The base letter's axis was the first version of X for every letter; it was dropped because the designer's accents are often off it (`ANCHOR-MODEL-HISTORY.md`).
 
 ### A second mark below on a precomposed letter (stage 9a, 2026-12-28)
@@ -264,5 +266,5 @@ Other ideas from that design:
 - **Y above: 645**, the x-height's reference, in every style (clearance 183 over the small-cap height, 462). Not a scaled capital reference: the designer's 56 accented small capitals have the ordinary accents, not the flat ones, at the lowercase height. The anchor heights they imply have a median of 648 (regular, italic), 654 and 652 (semibold, semibold italic). The designer's own anchors were at 685 in regular and 645 in semibold.
 - **Y below**: the capital's distance under the letter: -110; J and Q lower, by their own depth.
 - **X**: the capital's final anchor at the same fraction of the letter's de-slanted width, `x = x0' + (X + K - Y tan θ - x0) / w * w' + Y' tan θ - K`. Against the designer's drawn accents: median difference 3 (regular), -10 (italic), -2 (semibold), -14 (semibold italic); median absolute difference 7, 12, 15, 22.
-- **Raised after a small capital**: a mark whose foot would stand below 505 is raised so that it stands at 509, the designer's height for most accents: double acute 32-40, double grave about 28, hook 17, caron and circumflex 7 in italic, 11-17 in the semibold styles. The breve takes the designer's own height on ğ ă (20, 20, 39, 36).
+- **Raised after a small capital**: a mark whose foot would stand below 505 is raised so that it stands at 509, the designer's height for most accents: double acute 32-40, double grave about 28, hook 17, caron and circumflex 7 in italic, 11-17 in the semibold styles. The breve takes the designer's own height on ğ ă (13, 13, 29, 29 since U+0306 was raised on 2026-12-30).
 - A second mark follows stage 9d. On ơ the above mark stands 35 (semibold styles 40) further left, on ư 20, clear of the horn: the tilde of ỡ keeps 21-28 from it (the designer's least distance is 19).

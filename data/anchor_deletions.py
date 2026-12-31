@@ -44,6 +44,7 @@ def copied(letter):
 
 DELETE = {
     "regular": {
+        "N": {0: ((346, 850), OFF_CENTRE)},  # N
         "W": {0: ((450, 850), OFF_CENTRE)},  # W
         "F": {0: ((284, 850), OFF_CENTRE)},  # F
         "h": {0: ((299, 645), ASCENDER)},  # h
@@ -155,6 +156,7 @@ DELETE = {
         "z": {2: ((207, -110), OFF_CENTRE)},  # z
     },
     "italic": {
+        "H": {2: ((320, -107), OFF_CENTRE)},  # H
         "E": {0: ((413, 850), OFF_CENTRE)},  # E
         "W": {0: ((610, 850), OFF_CENTRE), 2: ((439, -107), OFF_VERTEX)},  # W
         "P": {0: ((426, 850), "left of the middle of the upper ink")},  # P

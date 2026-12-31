@@ -16,6 +16,7 @@ import unicodedata
 from pathlib import Path
 
 FEATURES_DIR = Path("data/fea/libertinus")
+NESTED = "uni01E9.nested"
 
 _DIRECTIVE = re.compile(r"^\s*#(ifdef|ifndef|if|else|endif|define|include)\b\s*(.*?)\s*$")
 
@@ -202,6 +203,21 @@ def small_cap_accents(ttfont, lines):
     return "\n".join(text)
 
 
+def nested_k_caron(ttfont):
+    """cv01: ǩ with the caron beside the ascender, for a font that has the glyph (stage 9h, font_patching_nestedcaron.py)."""
+    if NESTED not in ttfont.getGlyphOrder():
+        return ""
+    return f"""feature cv01 {{
+  cvParameters {{
+    FeatUILabelNameID {{ name "Nested caron on k"; }};
+    FeatUITooltipTextNameID {{ name "Caron beside the ascender, for Skolt Sami"; }};
+    Character 0x01E9;
+  }};
+  sub {ttfont.getBestCmap()[0x01E9]} by {NESTED};
+}} cv01;
+"""
+
+
 def gsub_feature_text(ttfont, font_key, ccmp_path=None):
     """The whole GSUB of `font_key` as feature text; `ccmp_path` replaces
     upstream's ccmp.fea (None: upstream's own, to rebuild the release's GSUB).
@@ -216,4 +232,5 @@ def gsub_feature_text(ttfont, font_key, ccmp_path=None):
         slot = out.index(_LIGATURE_MARK_SLOT)
         out[slot] = _ligatures_before_marks(ttfont, out[:slot])
     small_caps = small_cap_accents(ttfont, out) if after else ""
-    return "\n".join(out) + "\n" + small_caps + "\n" + _line_feature(ttfont) + "\n"
+    variants = nested_k_caron(ttfont) if after else ""   # after sc.fea, so that small capitals win
+    return "\n".join(out) + "\n" + small_caps + "\n" + variants + "\n" + _line_feature(ttfont) + "\n"

@@ -95,7 +95,7 @@ IOGONEK_LEFT = {"italic": 18}  # į: italic's hung over the right end of the ser
 IOGONEK_TOP = 24  # į: the mark's upper end stays inside the serif
 FOOT = 509  # the lowest a mark's foot may stand over a small capital: the designer's height for most accents
 RAISE_FROM, RAISE_MOST = 505, 45  # marks whose foot is lower are raised, but not those made to hang much lower
-BREVE = {"regular": 20, "italic": 20, "semibold": 39, "semibold_italic": 36}  # the designer's ğ, ă
+BREVE = {"regular": 13, "italic": 13, "semibold": 29, "semibold_italic": 29}  # to the designer's ğ, ă; from U+0306's height since 2026-12-30
 DRAWN_ATTACHED = "çşţșțąę"  # drawn by the designer: the plain letter's above anchor
 TOUCHING_MARKS = {"\u0326", "\u0327", "\u0328", "\u031b"}
 

@@ -121,6 +121,8 @@
 \newcommand{\floattone}[2]{#1\cgj#2\nbsp#2}
 % reversed r with fishhook and descender, U+E27F in the patched fonts (PUA)
 \newcommand{\rfishdesc}{\char"E27F }
+% ǩ with the caron beside the ascender (patched fonts)
+\newcommand{\nestedcaron}[1]{{\addfontfeatures{CharacterVariant=1}#1}}
 % a mark set apart from its base: move right #1, raise #2, set #3 (a combining mark, shaped alone), move back
 % (see "Moving a mark by hand")
 \newcommand{\markat}[3]{\kern#1\raisebox{#2}{#3}\kern-#1}
@@ -1281,6 +1283,39 @@ Before a literal combining mark write \verb|\rfishdesc{}|, since XeTeX reads a c
 \end{itemize}
 A Private Use code point has no meaning outside the font: in any other font U+E27F shows as a missing glyph, and searching, sorting, spell-checking and copied text see U+E27F, not U+027F.
 Use it for display where the descending form is wanted, and keep U+027F wherever the text must be interchanged or searched.
+
+\subsection*{ǩ with a nested caron}\label{sec:nested-k-caron}
+
+U+01E9 \textsc{latin small letter k with caron} ǩ is a letter of Skolt Sami.
+The patch sets its caron above the ascender, as Gentium Plus, Noto Serif, Junicode and Brill do.
+Skolt Sami is also said to use a caron nested beside the ascender, so the patched fonts have that form as an alternate, in all four styles.
+It is off by default, and is reached by the OpenType character variant \texttt{cv01}.
+
+\medskip
+\begin{tabular}{@{}ll@{}}
+Default & {\LibertinusSerifPatch \ribbiline{tuʹǩǩeed čǩš}}\\[4pt]
+With \texttt{cv01} & {\LibertinusSerifPatch\addfontfeatures{CharacterVariant=1}\ribbiline{tuʹǩǩeed čǩš}}\\
+\end{tabular}
+
+\subsubsection*{How to use the nested caron}
+\begin{itemize}
+\item In XeLaTeX or LuaLaTeX with the patched fonts, for a word or a passage, define a command:
+\begin{verbatim}
+\newcommand{\nestedcaron}[1]{{\addfontfeatures{CharacterVariant=1}#1}}
+\end{verbatim}
+\verb|\nestedcaron{tu\char"02B9\char"01E9\char"01E9 eed}| gives {\LibertinusSerifPatch\nestedcaron{tu\char"02B9\char"01E9\char"01E9 eed}}; the letters can also be typed directly.
+\item For a whole document, add the option where the font is loaded:
+\begin{verbatim}
+\setmainfont{LibertinusSerif-Regular-patch.otf}[
+  CharacterVariant = 1,
+  ItalicFont     = LibertinusSerif-Italic-patch.otf,
+  BoldFont       = LibertinusSerif-Semibold-patch.otf,
+  BoldItalicFont = LibertinusSerif-SemiboldItalic-patch.otf]
+\end{verbatim}
+\item On a web page, use the CSS declaration \verb|font-feature-settings: "cv01"|. In LibreOffice, add the feature to the font name: \verb|Libertinus Serif Patch:cv01|.
+\end{itemize}
+Write ǩ as usual, as U+01E9 or as k with U+030C. The text stays the same, so searching and copying are not affected, and in another font the letter has that font's own form.
+No other letter changes. The feature has no effect on small capitals, or on ǩ with a mark below (ḳ\char"030C).
 
 \subsection*{Dots above and below}\label{sec:dots}
 

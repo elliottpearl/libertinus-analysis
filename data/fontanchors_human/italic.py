@@ -3,6 +3,12 @@
 
 anchors = {
     "bases": {
+        0x00E6: {  # æ
+            0: (493, 645),  # above: over the middle of the letter's top quarter, as regular's designer anchor and nearly the comparison fonts (tex/accent_final_test_sheet.pdf, 2026-12-30)
+        },
+        0x0053: {  # S
+            0: (390, 850),  # above: over the middle of the letter's upper half, 13 left of the whole letter's, where semibold italic's has it (tex/diaeresis_test_sheet.pdf, 2026-12-30)
+        },
         0x007A: {  # z
             0: (346, 645),  # above: on the middle of the top stroke, as the comparison fonts nearly do; the candidate is the middle of the whole letter (tex/accent_rest_test_sheet.pdf, 2026-12-30)
         },
@@ -239,6 +245,12 @@ anchors = {
         },
     },
     "marks": {
+        0x0306: { # breve
+            0: (-24, 674),  # 2026-12-30: at the height of the designer's ă ĕ ğ ŏ ŭ, which is even in every style (within 3); it stood 7 lower on ă. X on the mark's axis
+        },
+        0x030A: { # ring above
+            0: (-35, 715),  # 2026-12-30: its foot at 500, one height in every style and on å ů ẘ ẙ (tex/ring_height_test_sheet.pdf); X on the mark's axis
+        },
         0x0326: { # comma below
             2: (-255, -97),  # 20 left of the designer's place in every style, where the comparison fonts have the comma of ș ț (tex/accent_last_test_sheet.pdf, 2026-12-30); its top at -54 in every style, as on the letters drawn with a comma (TOP in data/precomposed_redraw.py; tex/accent_heights_test_sheet.pdf, 2026-12-30)
         },

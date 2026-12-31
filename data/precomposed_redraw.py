@@ -145,6 +145,60 @@ SHIFT = [
     ("ṲḀȘșȚ", ALL, "below", OFF_ANCHOR),
     ("Ḓ", ("italic",), "below", OFF_ANCHOR),
     ("ḼḚ", ("regular", "italic", "semibold"), "below", OFF_ANCHOR),
+    ("Ǣ", ("semibold", "semibold_italic"), "above", OFF_ANCHOR),   # approved 2026-12-30: 15 and 18 right of the anchor; italic is rebuilt in stage 2b
+    # approved 2026-12-30 (tex/accent_common_test_sheet.pdf): common letters, 5 to 19 off an anchor with a geometric rule. Not è, as ò
+    ("šćěēĕǒŏȏ", ALL, "above", OFF_ANCHOR),
+    ("ÖÔǑŎȎ", ALL, "above", OFF_ANCHOR),
+    ("ỐỒỔỖỘ", ALL, "above", "accents to stand as those of Ô"),
+    ("ň", ("italic", "semibold", "semibold_italic"), "above", OFF_ANCHOR),
+    ("ž", ("regular",), "above", OFF_ANCHOR),
+    ("ẹệṇ", ALL, "below", OFF_ANCHOR),
+    ("ḥ", ROMANS, "below", OFF_ANCHOR),
+    # approved 2026-12-30 (tex/comma_test_sheet.pdf): the comma that Unicode calls a cedilla
+    ("ĢĶķĻļŅņŖŗḐḑ", ALL, "below", OFF_ANCHOR),
+    # approved 2026-12-30 (tex/a_u_above_test_sheet.pdf): with the anchors above a and u. ȁ ȧ ù ŭ ű ȕ are listed above
+    ("àáâãäåāăǎȃả", ROMANS, "above", OFF_ANCHOR),
+    ("ấầẩẫậắằẳẵặ", ROMANS, "above", "accents to stand as those of â and ă"),
+    ("úûüũūůǔȗủ", ALL, "above", OFF_ANCHOR),
+    ("ǘǚǜ", ALL, "above", "accents to stand as those of ü"),
+    # approved 2026-12-30 (tex/n_above_test_sheet.pdf): with the anchor above n. ǹ ṅ, and ň outside regular, are listed above
+    ("ñń", ALL, "above", OFF_ANCHOR),
+    ("ň", ("regular",), "above", OFF_ANCHOR),
+    # approved 2026-12-30 (tex/s_t_below_test_sheet.pdf): with the anchor below s
+    ("ṣṩṭ", ALL, "below", OFF_ANCHOR),
+    ("Ṭ", ("regular", "italic", "semibold"), "below", OFF_ANCHOR),
+    # approved 2026-12-30 (tex/z_above_test_sheet.pdf). ż, and ž in regular, are listed above
+    ("źẑ", ALL, "above", OFF_ANCHOR),
+    ("ž", ("italic", "semibold", "semibold_italic"), "above", OFF_ANCHOR),
+    ("Š", ALL, "above", OFF_ANCHOR),   # approved 2026-12-30 (tex/diaeresis_test_sheet.pdf)
+    # approved 2026-12-30 (tex/accent_final_test_sheet.pdf): the last ones, all that were 5 or more off
+    ("ĺ", ("regular", "italic", "semibold"), "above", OFF_ANCHOR),   # acute accent
+    ("ǿǼ", ALL, "above", OFF_ANCHOR),   # acute accent
+    ("Ý", ROMANS, "above", OFF_ANCHOR),   # acute accent
+    ("ŵŝĜẐệ", ALL, "above", OFF_ANCHOR),   # circumflex accent
+    ("Ñ", ("regular", "semibold", "semibold_italic"), "above", OFF_ANCHOR),   # tilde
+    ("ṼỸ", ROMANS, "above", OFF_ANCHOR),   # tilde
+    ("ǣḡ", ALL, "above", OFF_ANCHOR),   # macron
+    ("Ȳ", ROMANS, "above", OFF_ANCHOR),   # macron
+    ("ḝ", ALL, "above", OFF_ANCHOR),   # breve
+    ("ÿẅẍ", ALL, "above", OFF_ANCHOR),   # diaeresis
+    ("Ÿ", ROMANS, "above", OFF_ANCHOR),   # diaeresis
+    ("Ỷ", ROMANS, "above", OFF_ANCHOR),   # hook above
+    ("ŤȞ", ALL, "above", OFF_ANCHOR),   # caron
+    ("Ň", ("regular", "semibold", "semibold_italic"), "above", OFF_ANCHOR),   # caron
+    ("ṃḳḤ", ALL, "below", OFF_ANCHOR),   # dot below
+    ("ṚṜ", ("italic", "semibold"), "below", OFF_ANCHOR),   # dot below
+    ("ẒỰỴ", ("regular", "italic", "semibold"), "below", OFF_ANCHOR),   # dot below
+    ("ḥ", ITALICS, "below", OFF_ANCHOR),   # dot below
+    ("ḷịṆḹ", ROMANS, "below", OFF_ANCHOR),   # dot below
+    ("ṱṋḙ", ALL, "below", OFF_ANCHOR),   # circumflex accent below
+    ("ḘṶṰ", ("regular", "italic", "semibold"), "below", OFF_ANCHOR),   # circumflex accent below
+    ("ḽṊ", ROMANS, "below", OFF_ANCHOR),   # circumflex accent below
+    ("ḫḪ", ALL, "below", OFF_ANCHOR),   # breve below
+    ("ḭ", ROMANS, "below", OFF_ANCHOR),   # tilde below
+    ("ḛṴ", ALL, "below", OFF_ANCHOR),   # tilde below
+    ("ṯḵẖḺ", ALL, "below", OFF_ANCHOR),   # macron below
+    ("Ṉ", ROMANS, "below", OFF_ANCHOR),   # macron below
 ]
 
 SHIFT_AS = {"ì": "î", "À": "Â", "Ȁ": "Â"}
@@ -166,6 +220,7 @@ DOTTED = "ȧḃċḋėġḣṁṅȯṗṙṡṩẇẋẏż"
 
 # The hook above of the capitals: 24 above the designer's 666 (semibold italic 698), which left 8 to the O; 690 was the
 # designer's Ỏ. Approved 2026-12-30 (tex/horn_caron_test_sheet.pdf); hookabovecomb.cap, curated, has the same height.
+DIAERESIS_UNEVEN = "diaeresis at uneven heights"
 FOOT = [
     ("ẢẺỈỎỦỶỞỬ", ALL, 690, "hook too close to the letter, and uneven between letters and styles"),
     # The dot above. Capitals at 712; dotaccent.cap, curated in fontanchors_human, has the same height.
@@ -199,6 +254,25 @@ FOOT = [
     ("ḹ", ("italic",), 783, MACRON_ON_L),
     ("ḹ", ("semibold",), 775, MACRON_ON_L),
     ("ḹ", SEMIBOLD_ITALIC, 781, MACRON_ON_L),
+    # approved 2026-12-30 (tex/ring_height_test_sheet.pdf); U+030A, curated in fontanchors_human, has the same height
+    ("åůẘẙ", ALL, 500, "ring at uneven heights"),
+    # approved 2026-12-30 (tex/diaeresis_test_sheet.pdf): the designer's height on ä ö ü and on Ö Ü; U+0308 and dieresis.cap, curated in fontanchors_human, have the same.
+    # Ü is not listed: it stands there already, and Ÿ Ẅ are level with it (LEVEL)
+    ("äëïöüÿẅẍ", ("regular",), 528, DIAERESIS_UNEVEN),
+    ("äëïöüÿẅẍ", ("italic",), 527, DIAERESIS_UNEVEN),
+    ("äëïöüÿẅẍ", ("semibold", "semibold_italic"), 518, DIAERESIS_UNEVEN),
+    ("ÄËÏÖẌḦ", ("regular",), 710, DIAERESIS_UNEVEN),
+    ("ÄËÏÖẌḦ", ("italic",), 696, DIAERESIS_UNEVEN),
+    ("ÄËÏÖẌḦ", ("semibold",), 694, DIAERESIS_UNEVEN),
+    ("ÄËÏÖẌḦ", SEMIBOLD_ITALIC, 695, DIAERESIS_UNEVEN),
+    # approved 2026-12-30 (tex/accent_final_test_sheet.pdf)
+    ("ȀȄȈȌȐȔ", ("regular",), 680, "double grave at uneven heights"),   # Ȅ Ȍ stay
+    ("ȀȄȈȌȐȔ", ("italic", "semibold", "semibold_italic"), 681, "double grave at uneven heights"),
+    ("Â", ("italic",), 696, "circumflex 5 higher than on Ê Î Ô Û"),
+    ("ĺ", ("regular", "semibold"), 733, "acute lower than the combining one over l"),
+    ("ĺ", ("italic",), 737, "acute lower than the combining one over l"),
+    ("ĺ", SEMIBOLD_ITALIC, 738, "acute lower than the combining one over l"),
+    ("ǿ", SEMIBOLD_ITALIC, 504, "acute lower than on ó"),
 ]
 
 # Where the combining marks have it on a baseline letter. Not semibold italic's Ḍ, which PLACE sets there.
@@ -217,6 +291,11 @@ TOP = [
     # approved 2026-12-30 (tex/ring_circumflex_test_sheet.pdf); in semibold italic PLACE has the capitals at the same height
     ("ḒḘḼṊṰṶ", ("regular", "italic", "semibold"), -59, "circumflex at another height than the combining one"),
     ("ḓḙḽṋṱṷ", ALL, -59, "circumflex at another height than the combining one"),
+    # approved 2026-12-30 (tex/accent_final_test_sheet.pdf): the height of the combining tilde below
+    ("ḛḭṵḚḬṴ", ("regular",), -62, "tilde at uneven heights"),
+    ("ḛḭṵḚḬṴ", ("italic",), -66, "tilde at uneven heights"),
+    ("ḛḭṵḚḬṴ", ("semibold",), -56, "tilde at uneven heights"),
+    ("ḛḭṵḚḬṴ", SEMIBOLD_ITALIC, -63, "tilde at uneven heights"),
 ]
 
 DOT_SIZE = "dot too heavy beside the accent, or of another size than in the other letters"
@@ -226,10 +305,21 @@ DOT_AXIS = "dot left of the caron's axis"
 # Approved 2026-12-30 (tex/ring_circumflex_test_sheet.pdf): the ring of å was moved on 2026-12-29 without that of ǻ. 14 as the designer has it in the romans.
 NESTED_ACUTE = {"ǻ": ("å", 14)}
 
+# {style: letters}: the grave beside the circumflex goes where semibold has it (font_patching_gravecircumflex.py).
+# Approved 2026-12-30 (tex/grave_circumflex_test_sheet.pdf): the designer had it on the right in this style only, and the lowercase grave on the capitals.
+GRAVE_BY_SEMIBOLD = {"semibold_italic": "ẦỀỒầềồ"}
+
+# {style: {letter: (plain letter, sister letter, style)}}: two accents that the designer drew as one outline, separated: the
+# plain letter's accent, and the sister's upper accent, as far from it as in the sister, or as in the letter itself in another
+# style (font_patching_joinedaccents.py). Approved 2026-12-30 (tex/joined_accents_test_sheet.pdf).
+JOINED = {"italic": {"Ấ": ("Â", "Ế", "italic"), "ấ": ("â", "ế", "italic"), "Ẳ": ("Ă", "Ẩ", "regular")},
+          "semibold_italic": {"ế": ("ê", "ấ", "semibold_italic")}}
+
 # Differences from the anchors that stay, by decision: (letters, side, axis, reason). Only for the order of
 # tex/precomposed_redraw_sheet.pdf; the patch does not read it.
 LEFT = [
     ("ò", "above", "x", "within 15; stays (2026-12-30)"),
+    ("è", "above", "x", "within 12; stays, as ò: the comparison fonts have the grave left of the middle (2026-12-30)"),
     ("ṤṥṦṧ", "above", "x", "the accent makes room for the dot (2026-12-27)"),
     ("ẪẴỄỖẲ", "above", "y", "the lower accent makes room for the upper (2026-12-26)"),
 ]

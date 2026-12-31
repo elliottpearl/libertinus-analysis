@@ -9,8 +9,21 @@
 # accents stage 9- of the patch redraws (data/precomposed_redraw.py), released
 # against patched -> tex/precomposed_redraw_sheet.tex (PDF: cd tex && xelatex
 # precomposed_redraw_sheet.tex, three runs).
+#
+# --checked ẤẦ [--styles regular italic] [--note "tight on purpose"]: first records
+# that the clearance between the side-by-side accents of these letters was checked
+# by eye, at its present measurements (data/beside_checked.json). Default: all styles.
 
-from libertinus_analysis.precomposed_redraw_report import write_report
+import argparse
+import unicodedata
+
+from libertinus_analysis.precomposed_redraw_report import STYLES, write_report
 
 if __name__ == "__main__":
-    write_report()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--checked", default="", metavar="LETTERS")
+    parser.add_argument("--styles", nargs="+", choices=STYLES, default=STYLES)
+    parser.add_argument("--note", default="")
+    args = parser.parse_args()
+    checked = [c for c in unicodedata.normalize("NFC", args.checked) if not c.isspace()]
+    write_report(checked, args.styles, args.note)

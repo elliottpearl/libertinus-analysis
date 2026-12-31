@@ -315,6 +315,15 @@ anchors = {
     },
 
     "marks": {
+        0x0308: { # diaeresis
+            0: (-210, 643),  # 2026-12-30: at the height of the drawn diaeresis, one per style (tex/diaeresis_test_sheet.pdf); X on the mark's axis
+        },
+        0x0306: { # breve
+            0: (-161, 674),  # 2026-12-30: at the height of the designer's ă ĕ ğ ŏ ŭ, which is even in every style (within 3); it stood 7 lower on ă. X on the mark's axis
+        },
+        0x030A: { # ring above
+            0: (-182, 713),  # 2026-12-30: its foot at 500, one height in every style and on å ů ẘ ẙ (tex/ring_height_test_sheet.pdf); X on the mark's axis
+        },
         0x0326: { # comma below
             2: (-235, -97),  # 20 left of the designer's place in every style, where the comparison fonts have the comma of ș ț (tex/accent_last_test_sheet.pdf, 2026-12-30); its top at -54 in every style, as on the letters drawn with a comma (TOP in data/precomposed_redraw.py; tex/accent_heights_test_sheet.pdf, 2026-12-30)
         },
@@ -377,6 +386,9 @@ anchors = {
     },
 
     "marks_by_name": {
+        "dieresis.cap": { # 2026-12-30: at the height of the drawn diaeresis, one per style (tex/diaeresis_test_sheet.pdf); X on the mark's axis
+            0: (-238, 849),
+        },
         "hookabovecomb.cap": { # 2026-12-30: the hook's foot at 690 on capitals, as on the precomposed ones (tex/horn_caron_test_sheet.pdf): 24 above stage 4's, along the slant
             0: (-166, 792),
         },

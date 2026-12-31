@@ -33,7 +33,7 @@ Left out: the apostrophe carons ď ľ ť Ľ, which take no second above mark in 
 or Slovak, and the letters with two above marks. Test sheet: tex/stacking_anchors_sheet.pdf.
 Where Unicode has the letter with both marks (ǖ ȭ ṓ), the shaper uses that
 glyph, and ccmp splits most of them again (ccmp_split_capitals, ccmp_split_lowercase),
-so that they stack by this rule; in the others (ǘ ǜ ǚ ḯ ǻ ṥ ṧ, Vietnamese) the
+so that they stack by this rule; in the others (ǻ ṥ ṧ, Vietnamese) the
 designer's spacing stands.
 
 Below (2026-12-28; below_letters, set_stacking_below): letters with one mark below,

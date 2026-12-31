@@ -12,7 +12,8 @@ the anchor stages, because the italic anchor candidates use the advance width.
    italic ṏ 40 too far left).
 4. Italic Ǧ Ǩ Ǐ Ǡ Ą Ĵ (rebuild_italic): old drawings of the letter, up to 28 wider or, in Ĵ,
    47 too far left with a shorter tail; rebuilt from the style's own G K I A J, as the
-   designer's Ĝ Î Ȧ are, with the accent or ogonek they had.
+   designer's Ĝ Î Ȧ are, with the accent or ogonek they had. Likewise Ǣ (2026-12-30), whose Æ was 41 wider
+   than the one of Æ and Ǽ.
 5. Semibold italic Ĵ: its J had a flat serif, no crossbar and a deeper tail; rebuilt from the
    style's J with circumflex.cap where the patched font sets it on J (J_CIRCUMFLEX).
 6. Small capitals (SMALL_CAPS). Semibold italic D had italic's width, 551, around a bolder
@@ -52,10 +53,10 @@ TOPBAR_D = (494, 534, 22)  # semibold ƌ: width in the source, new width, shift
 MOVE = {"semibold_italic": ("uni1E5F", "r", -50), "italic": ("uni1E4F", "o", 40)}
 # Italic: {glyph: (base letter, width in the source, shift of the accent contours)}. Caron:
 # centred where the designer's circumflex is on G and I; on K, half of what the letter loses.
-# Ǡ: its dot where Ȧ has it. Ĵ: J moves 47 right, and the accent with it.
+# Ǡ: its dot where Ȧ has it. Ǣ: its macron at the patched anchor of Æ. Ĵ: J moves 47 right, and the accent with it.
 REBUILD = {
     "Gcaron": ("G", 687, -15), "uni01E8": ("K", 660, -7), "uni01CF": ("I", 293, -9),
-    "uni01E0": ("A", 695, 1), "Jcircumflex": ("J", 367, 47),
+    "uni01E0": ("A", 695, 1), "Jcircumflex": ("J", 367, 47), "uni01E2": ("AE", 873, -33),
 }
 # A caron beside the letter, and the horns, need their own width.
 # {style: {glyph: (width in the source, new width, shift)}}

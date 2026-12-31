@@ -258,6 +258,7 @@ def level_accents(ttfont, font_key):
 # ------------------------------------------------------------
 # FOOT
 # ------------------------------------------------------------
+RING_STROKE = 70     # a ring's outer edge is less than this below its counter; an ascender beside a dot is not
 STROKES_LEVEL = 12   # the strokes of one accent have their feet this nearly level
 
 
@@ -266,8 +267,11 @@ def foot_accent(ttfont, font_key, char, y):
     cmap, glyphset = ttfont.getBestCmap(), ttfont.getGlyphSet()
     letter = list(_contours(glyphset, cmap[ord(char)]))
     feet = [_contour_bounds([c])[1] for c in letter]
-    accent = [c for c, foot in zip(letter, feet) if foot > max(feet) - STROKES_LEVEL]   # both strokes of a double grave
-    letter = [c for c, foot in zip(letter, feet) if foot <= max(feet) - STROKES_LEVEL]
+    boxes = [_contour_bounds([c]) for c in letter]
+    top = [b for b in boxes if b[1] > max(feet) - STROKES_LEVEL]   # both strokes of a double grave, the counter of a ring
+    around = lambda b: b[1] > max(feet) - RING_STROKE and any(b[0] <= t[0] and b[1] <= t[1] and b[2] >= t[2] and b[3] >= t[3] for t in top)   # a ring's outer edge
+    accent = [c for c, b in zip(letter, boxes) if around(b)]
+    letter = [c for c, b in zip(letter, boxes) if not around(b)]
     dy = round(y - _contour_bounds(accent)[1])
     dx = round(dy * SLOPE[font_key])
     if dy:

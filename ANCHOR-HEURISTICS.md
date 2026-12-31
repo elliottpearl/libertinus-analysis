@@ -73,7 +73,7 @@ Calculate Y first: in italic styles X depends on the anchor's own height (aspect
 
 One rule for the letters drawn from o's bowl, with a method for each kind, measured across the slant (de-slanted about half the x-height) and carried at the slant; the same in every style, above and below alike (no lean):
 
-- **Closed** (o, b d p q, ɑ ꭤ ɒ, and a above: in the italic styles, where it has one storey, since 2026-12-29, in the romans since 2026-12-30; only on the bowl's side: b d below, p q above): X is the **ink centroid** of the letter cut to o's band (o's bbox bottom to top, overshoots included).
+- **Closed** (o, b d p q, ɑ ꭤ ɒ, and a above: in the italic styles, where it has one storey, since 2026-12-29, in the romans since 2026-12-30; only on the bowl's side: b d below, p q above): X is the **ink centroid** of the letter cut to o's band (o's bbox bottom to top, overshoots included). s below takes its ink centroid too (2026-12-30), though it has no bowl of o's.
 - **Open** (c e ɔ ə ǝ ɘ): the **halfway rule**: X halfway between o's middle (a copy of o set against the letter's bowl side, edge to edge) and the letter's bbox middle, i.e. o's middle moved m = (W_o − W)/4 toward the bowl.
 
 **Two stems** (n and u above, 2026-12-30, same stage): X halfway between the middles of the letter's two stems at half its height, across the slant. The serifs, which lie on opposite sides at the top and the bottom, do not count. In the roman styles v and y take the same rule (2026-12-30), between their two arms at half the height above the baseline: 7 to 14 right of the letter's middle, since the left arm is the heavier. Not w, nor the italics, whose left arm is curved.
@@ -244,7 +244,7 @@ The stages that compute candidates. The outline rules, the inheritance and the s
 - **Patch, stage 6:** `font_patching_heuristicanchors.py` writes `get_anchor_candidate` (rounded) into the patched font for each Latin/IPA base that lacks an above- or below-anchor. Curated anchors overrule it; existing anchors are not moved.
 - **Patch, stage 7b:** after the curated anchors, `font_patching_stemaxis.py` moves the X of the central-stem letters onto the stem's axis (section 3), over designer and curated anchors alike.
 - **Patch, stage 7c:** `font_patching_roundedletters.py`, the rounded letter rule and the peak rule, X only, in the same way.
-- **Fontmetrics tables:** `get_anchor_candidate` in `fontmetrics_helpers.py` gives the candidate (X, Y) for the a? and b? rows: Y from `get_aya` / `get_bya`, X from section 3 at that Y (bbox midpoint in roman, `W/2 + Y tan θ − K` in italic styles). The marks tables use `get_mark_anchor_candidate`: Y is the outline bottom plus (above) or top minus (below) the style's median mark-anchor offset (`MARK_ANCHOR_OFFSET_OPT`), X is `axis_x + Y tan θ − K`, with `axis_x` the de-slanted outline centre stored by the extractor.
+- **Fontmetrics tables:** `get_anchor_candidate` in `fontmetrics_helpers.py` gives the candidate (X, Y) for the a? and b? rows: Y from `get_aya` / `get_bya`, X from section 3 at that Y (bbox midpoint in roman, `W/2 + Y tan θ − K` in italic styles). The marks tables show each mark's anchor in the original and in the patched font, and no candidate.
 
 ## 6. Possible second pass (not implemented)
 

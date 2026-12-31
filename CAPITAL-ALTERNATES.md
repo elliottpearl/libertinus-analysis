@@ -91,17 +91,17 @@ What these notes say of the X of the acute, grave, double acute and double grave
 
 ## Above and below anchors of A–Z
 
-Who set each A–Z anchor in the patched fonts (from `data/anchor_provenance/{style}.json`, 2026-12-29; `LATIN-ANCHORS.md` has the current owner and reason per letter): designer = the designer's anchor, unchanged; normalized = the designer's, with Y snapped to a reference in stage 5; heuristic = the stage 6 candidate (the designer had none, or it was deleted in stage 1); curated = stage 7; stem = the stem-axis rule (stage 7b); peak = the peak rule (stage 7c, owner `rounded`).
+Who set each A–Z anchor in the patched fonts (from `data/anchor_provenance/{style}.json`, 2026-12-31; `LATIN-ANCHORS.md` has the current owner and reason per letter): designer = the designer's anchor, unchanged; normalized = the designer's, with Y snapped to a reference in stage 5; heuristic = the stage 6 candidate (the designer had none, or it was deleted in stage 1); curated = stage 7; stem = the stem-axis rule (stage 7b); peak = the peak rule (stage 7c, owner `rounded`).
 
 | style | side | designer | normalized | heuristic | curated | stem | peak |
 |---|---|---|---|---|---|---|---|
-| regular | above | B D E H J K L M N P R S U V X Y Z | | F W | A | I T | C G O Q |
-| | below | B D E H K L M N S V X Z | | J | A F P R W | I T Y | C G O Q U |
-| italic | above | B E F J K M N R S X Z | | A P W | D H L U V Y | I T | C G O Q |
-| | below | K M V | A B D H R S X Z | J L N W | E F P | I T Y | C G O Q U |
-| semibold | above | | J R V W X Y Z | A D E F H I K M N S U | B L P | T | C G O Q |
+| regular | above | B D E H J L P R S U V X Y Z | | F K M N W | A | I T | C G O Q |
+| | below | B D E H L M N S V X | | J K Z | A F P R W | I T Y | C G O Q U |
+| italic | above | B F J R V | | A E K M N P U W X Y Z | D H L S | I T | C G O Q |
+| | below | K M V | A B D R S X Z | H J L N W | E F P | I T Y | C G O Q U |
+| semibold | above | | J V W X Y Z | A E F H I K M N S | B D L P R U | T | C G O Q |
 | | below | H | R S Z | A B E I J K L M N W X | D F P V | T Y | C G O Q U |
-| semibold italic | above | B D E M R S X Z | | A F H J K N P | L U V W Y | I T | C G O Q |
-| | below | B D E H K M S X Z | | A J L R V W | F N P | I T Y | C G O Q U |
+| semibold italic | above | B D M R S Z | | A E F H J K N P V X Y | L U W | I T | C G O Q |
+| | below | B D E H K M X Z | | A J L R S V W | F N P | I T Y | C G O Q U |
 
 Every capital's above anchor is at the capital reference, 850: stage 5 moves the semibold capitals (the designer's were near 805) and any capital in another style within 795–835 (Ŋ Ƅ Ƣ Ɋ Ћ Ỻ Ⱪ Ⱬ), and semibold's curated capitals are written at 850. The capitals beyond A–Z in the grids get their anchors the same ways, or inherit them: derived capitals (Ð Ø Đ Ħ Ł …) in stage 8 (`DERIVED-LETTERS.md`), precomposed capitals in stage 9.

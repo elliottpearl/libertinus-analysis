@@ -127,6 +127,8 @@ DELETE_BAD_ANCHORS = False
 #   curated      stage 7 (data/fontanchors_human/{style}.py), even where it equals the anchor before it
 #   stem         stage 7b, the stem-axis rule
 #   rounded      stage 7c, the rounded letter rule (X), even where it equals the anchor before it
+#   corner       stage 7d, for U+031A (no audible release)
+#   above_right  stage 7e, for U+0315 and U+0358
 #   derived      stage 8, inherited by a derived letter
 #   precomposed  stage 9, inherited by a precomposed letter
 #   stacking     stage 9a, for a second above mark on a precomposed letter

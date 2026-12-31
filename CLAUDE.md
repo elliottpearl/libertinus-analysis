@@ -32,7 +32,7 @@ LIBERTINUS_SOURCE=otf .venv/bin/python run_patch_font.py   # the same, from the 
 ./run_xelatex_report.sh                               # tex/libertinus-analysis.tex -> PDF
 ```
 
-**`SCRIPTS.md` describes every script**, including the test sheets (`run_*_sheet.py`, one per design decision; most need the patched fonts, and their PDF is built with `cd tex && xelatex <name>.tex`). Read its entry before running or editing one, and add an entry for a new one. After changing a draft glyph recipe, run `run_missing_glyphs_sheet.py`, then the patch.
+**`SCRIPTS.md` describes every script**, including the test sheets (`run_*_sheet.py`, one per design decision; most need the patched fonts, and their PDF is built with `cd tex && xelatex <name>.tex`). Read its entry before running or editing one, and add an entry for a new one. The sheets whose proposal is in the patch are records: their scripts stop unless given `--again` (`record_script.py`); do not run them again, and give a new sheet the same guard once it is approved. After changing a draft glyph recipe, run `run_missing_glyphs_sheet.py`, then the patch.
 
 Everything in `tex/proofreading/` is gitignored except `pdf_combos_*.tex`/`.pdf`: the proofreading PDFs must not be redistributed.
 
@@ -54,7 +54,7 @@ Everything is keyed by style: `regular`, `italic`, `semibold`, `semibold_italic`
 
 1. **Extract** — `fontmetrics_extractor.py` reads the original fonts on demand and returns per-glyph bbox, anchors, width, sidebearings, tags (schema in `data/fontmetrics/SCHEMA.md`). Code gets this through `fontmetrics_loader.py` (`load_fontmetrics`, cached per run, read-only), so anything that needs outlines belongs in the extractor. The `data/fontmetrics/{style}.json` files are an optional dump from `run_build_fontmetrics.py`, for reading by eye; no code reads them, and they can be out of date.
 2. **Derive** — `fontmetrics_helpers.py` holds the per-style reference tables (`VERTICAL_THRESHOLDS_OPT`, `ANCHOR_Y_REF_OPT`, `CLEARANCES_OPT`, `OPTICAL_CORRECTION`) and the candidate functions (`get_aya`, `get_bya`, and `get_anchor_candidate` for (X, Y)); see "Anchor model and candidates" below.
-3. **Report** — `fontmetrics_report.py` builds LaTeX table bodies written to `tex/input/`, which `tex/libertinus-analysis.tex` `\input`s; `combo_matrix.py` + `classifiers.py` produce the base x mark grids. The tables read each base anchor's owner from `data/anchor_provenance/{style}.json`, which every patch run rewrites, so run the patch first. Generated `.tex` fragments and the PDF are committed.
+3. **Report** — `fontmetrics_report.py` builds LaTeX table bodies written to `tex/input/`, which `tex/libertinus-analysis.tex` `\input`s; `run_print_combo_matrix.py`, with `classifiers.py`, produces the base x mark grids. The tables read each base anchor's owner from `data/anchor_provenance/{style}.json`, which every patch run rewrites, so run the patch first. Generated `.tex` fragments and the PDF are committed.
 4. **Patch** — `font_patching.py` orchestrates stages on the GPOS lookup and GSUB (see below).
 
 Character sets (which bases, which marks) come from `data/ipa/ipa_unicode.py` as `unicode_groups[NAME]["items"]`, e.g. `BASE_LATIN`, `BASE_IPA`, `MARK_ABOVE`, `MARK_BELOW`.

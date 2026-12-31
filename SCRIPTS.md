@@ -2,6 +2,8 @@
 
 Every top-level `run_*` script: what it reads, what it writes, and how to build its PDF. Run them from the repo root. `CLAUDE.md` lists only the main ones; describe a new script here.
 
+The sheet scripts marked "do not run it again" or "run again, it would compare the patch with itself" are records. They stop without writing anything unless `--again` is given (`stop_unless_again` in `record_script.py`). When a proposal is approved and in the patch, put the same guard in its script.
+
 ```bash
 # normal environment (everything except FontForge scripts)
 .venv/bin/python run_print_report_fontmetrics_full.py # fontmetrics -> tex/input/fontmetrics_*.tex
@@ -10,7 +12,7 @@ Every top-level `run_*` script: what it reads, what it writes, and how to build 
 .venv/bin/python run_print_combo_matrix.py            # base x mark grids, original vs patched fonts
 .venv/bin/python run_patch_font.py                    # fonts/*.sfd -> fonts/*-patch.otf (the styles in parallel, about 45 s; needs .venv-psautohint), then writes the mark zone figures
 .venv/bin/python run_check_sfd_build.py               # fonts built from the SFDs vs the released OTFs, table by table; writes nothing
-.venv/bin/python run_patch_font.py italic semibold_italic   # only these styles; --check only checks the data files (deletions, curated anchors, accents to move), which every run does first
+.venv/bin/python run_patch_font.py italic semibold_italic   # only these styles; --check only checks the data files (deletions, curated anchors, every accent table of data/precomposed_redraw.py), which every run does first
 LIBERTINUS_SOURCE=otf .venv/bin/python run_patch_font.py   # the patch, reading the released OTFs instead of fonts built from the SFDs (the default)
 .venv/bin/python run_print_mark_zones.py              # patched fonts -> tex/input/mark_zones_{style}.tex, figures of all marks on o, and mark_zones_cap_{style}.tex, the capital alternates on O (run_patch_font.py does this too)
 .venv/bin/python run_mark_snap_sheet.py               # patched fonts -> fonts/*-marksnap.otf (mark anchor X moved to C + Y tan θ + d − K) and tex/input/mark_snap.tex, a test sheet (not \input by the report since 2026-11-06; the snap was rejected as a stage, see `ANCHOR-MODEL-HISTORY.md`, "Rejected: moving every mark anchor to the model")

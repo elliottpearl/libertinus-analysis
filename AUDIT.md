@@ -2,7 +2,7 @@
 
 Report only: no other project file was changed. It covers commit `1deb816`. All rebuilding and experiments were done in a copy outside the repository.
 
-**Status:** findings 1 to 5 and 7 were settled the same day, after this report; their text below describes the state before. On 7 the deletion stays and its reason was corrected: the anchor is regular's ɜ, copied, and coincides with the candidate by accident. Of finding 5, italic Ƣ below stays curated: the anchor that would have replaced it is regular's, copied, and the model gives another place. Finding 8 was settled too, except that `copied_anchors.tex` and `precomposed_existing.tex` stay: live scripts write them. Finding 10 is settled too (`git gc`, test fonts). Of finding 6, each anchor was tested alone and 16 of the 34 were dropped, 18 kept (`tex/curated_trim_test_sheet.pdf`). Finding 9 is open.
+**Status (2026-12-31, after the audit):** everything is settled but finding 9, which is low priority (`TODO.md`, "Repeated code"). The table says what was done; the sections below describe the state the audit found, unless marked as corrected or done.
 
 Four questions: do the docs match the code; are the lists that must stay in step in step; which data entries have no effect; what code is dead or duplicated.
 
@@ -18,18 +18,18 @@ What needs work is around the fonts: a check that misses some tables, scripts th
 
 ## Findings, most important first
 
-| # | Finding | Kind | Suggested action |
+| # | Finding | Kind | Outcome |
 |---|---|---|---|
-| 1 | `run_patch_font.py --check` does not look at the newer accent tables | gap in a check | extend it |
-| 2 | 37 scripts marked "do not run it again" have nothing that stops them | risk of losing a record | add a guard |
-| 3 | Statements in the docs that are no longer true | docs | correct (list below) |
-| 4 | Accent entries fully overridden by later ones | no effect | remove |
-| 5 | 19 curated anchors that the stages reproduce within 2 units | no effect | remove, by your own rule |
-| 6 | 34 more curated anchors reproduced within 3 to 10 units | your decision | review |
-| 7 | One deletion whose reason is wrong (semibold italic ɜ) | data | remove the entry |
-| 8 | Dead code and leftover files | cleanup | remove or keep as record |
-| 9 | Repeated code | cleanup | low priority |
-| 10 | Size of the repository | housekeeping | `git gc` (test fonts: done 2026-12-31) |
+| 1 | `run_patch_font.py --check` does not look at the newer accent tables | gap in a check | done: it reads them |
+| 2 | 37 scripts marked "do not run it again" have nothing that stops them | risk of losing a record | done: they stop unless given `--again` |
+| 3 | Statements in the docs that are no longer true | docs | corrected |
+| 4 | Accent entries fully overridden by later ones | no effect | removed |
+| 5 | 19 curated anchors that the stages reproduce within 2 units | no effect | removed, except italic Ƣ below: the anchor that would replace it is regular's, copied, and the model gives another place |
+| 6 | 34 more curated anchors reproduced within 3 to 10 units | decision | each tested alone; 16 dropped, 18 kept (`tex/curated_trim_test_sheet.pdf`) |
+| 7 | One deletion whose reason is wrong (semibold italic ɜ) | data | deletion kept, reason corrected: regular's ɜ, copied, on the candidate's place by accident |
+| 8 | Dead code and leftover files | cleanup | removed, except `copied_anchors.tex` and `precomposed_existing.tex`, which live scripts write |
+| 9 | Repeated code | cleanup | **open**, low priority |
+| 10 | Size of the repository | housekeeping | done: `git gc`, and the test fonts of closed sheets deleted |
 
 ### 1. The data check misses the newer tables
 
@@ -128,6 +128,8 @@ One entry in regular still has the reason `UNREVIEWED`: c below. The rounded let
 
 ### 9. Repeated code
 
+Checked again on 2026-12-31, after the cleanup: still open.
+
 - `implied_anchors.py` and `implied_cap_marks.py` share three identical functions.
 - `missing_glyphs.py` has four helper functions written out twice.
 - `_moments`, `_rect`, `_recording`, `_sample`, `_signed` and `fam_files` are each copied between two or three modules.
@@ -137,7 +139,7 @@ The four `ccmp.fea` files differ only in comments, order and which comment block
 
 ### 10. Size
 
-- `.git` is 697 MB, of which 667 MB is loose objects; the packed part is 28 MB. `git gc` should shrink it a good deal and changes no history.
+- `.git` was 697 MB, of which 667 MB was loose objects. After `git gc` it is about 350 MB (2026-12-31).
 - Done 2026-12-31: the test fonts of closed sheets are deleted from `fonts/` (79 sets, 294 files, 107 MB; still in git history). Four sets stay, for two sheets still in use: `draft`, `draft-merged`, `patch-cand`, `patch-nocur`. The rule is in `CLAUDE.md`, "Test fonts".
 
 ## 2. Lists checked and found in step

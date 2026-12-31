@@ -15,6 +15,7 @@ Ready to work on:
 - **Curated anchors, A–Z and a–z:** start with m above in the italics, semibold italic's designer anchors far from the candidate, and the small leftovers ("Check the curated anchors").
 - **Langscitinus:** contour tone marks, a few letters, and its anchor and kerning changes to check ("Add/reconcile Langscitinus changes").
 - **Shear of the italic marks:** the asymmetric marks ("Check the consistency of the shear").
+- **Repeated code** in the patch and sheet modules ("Repeated code"); low priority.
 - **SFD references as a check of `fit_base`** ("Read the designer's accent offsets from the SFD references"); low priority.
 
 Deferred:
@@ -76,6 +77,7 @@ Curated anchors were made style by style and at different times, and some disagr
 
 ### Left over from the curated-anchor reviews of 2026-10-29 and 2026-11-07
 
+- [ ] Stem check of the derived letters (`DERIVED-LETTERS.md`, "Stem-midline check"), semibold italic: ɩ below is 44 right of its stem, more than i ı l (26 to 35); l and the letters on it above are 7 to 9 right, because stages 7b and 8 measure the stem differently. Neither has been looked into.
 - [ ] Semibold italic Ƶ U+01B5: above (312, 850) is italic's 462 − 150; the model gives (332, 873), because Ƶ's top is about 23 above the capline. Below (267, −110) matches the old bbox-centre slide; the model gives 299.
 - [ ] Semibold italic below anchors without K below (−12): about 12 off (Y, listed here before, has the stem-axis rule since 2026-12-26). Invisible in practice, but adding 12 would make them consistent.
 
@@ -112,6 +114,10 @@ The marks of the italic styles are not all sheared alike. The shear that makes a
 ## Kerning before a double grave (deferred 2026-12-29)
 
 - [ ] The double grave U+030F on a short letter still touches T V W Y and other tall letters before it in some pairs (Vȉ, Tə̏, Yz̏). Left until they turn up in a real text; f ʃ ʄ are done (archive), and `font_patching_gravekern.py` takes other first letters in `FIRST`.
+
+## Repeated code (`AUDIT.md`, finding 9; low priority)
+
+- [ ] The fonts are not affected. The best candidate is "split a letter into its first and second accent", in three versions, and the loop "raise until the gap is wide enough", written out at least six times. Then the small helpers copied between sheet modules, and perhaps one shared `ccmp.fea` for the four styles (not tested).
 
 ## Read the designer's accent offsets from the SFD references (opened 2026-11-21; low priority since 2026-12-29)
 
@@ -330,7 +336,7 @@ Styles in parentheses are those that lack the character; none means all four.
 - Hard: the palatal-hook letters 𝼒 𝼓 𝼔 𝼕 𝼖 𝼗 𝼘. Libertinus has no palatal hook. Drawing it once also unlocks ᶀ–ᶎ in Phonetic Extensions Supplement.
 
 Totals:
-- Matching regular in every style (counted 2026-12-26 over the blocks of the table, less those approved 2026-12-31): 18 glyphs in italic, 21 in each semibold style. These include the subscript and superscript modifier letters ᴕ ᵅ ᵆ ᵌ ᵎ ᵔ ᵕ ᵙ ᵠ–ᵧ (Phonetic Extensions), which regular has and the others lack (semibold has ᵅ).
+- Matching regular in every style (counted 2026-12-26 over the blocks of the table, less those approved 2026-12-31): 18 glyphs in italic, 21 in each semibold style. These include the subscript and superscript modifier letters ᴕ ᵅ ᵆ ᵌ ᵎ ᵔ ᵕ ᵙ ᵢ–ᵧ (Phonetic Extensions), which regular has and the others lack (semibold has ᵅ).
 - In every style: Latin Extended-C (12), tone (5 + 6 marks), Latin Extended-E (7) and Latin Extended-G (31).
 
 ### Later, beyond these blocks

@@ -51,19 +51,8 @@ from .fontmetrics_helpers import ANCHOR_Y_REF_OPT, SHIFT_K, SLOPE, VERTICAL_THRE
 from .fontmetrics_loader import load_fontmetrics
 from .font_patching_stemaxis import CURL_FOOT, ITALIC_STYLES, foot_centre_x
 from .font_patching_inherit import (
-    GRID_STEP,
-    MIN_FIT,
-    SegmentPen,
-    ensure_base_record_for_glyph,
-    find_mark_to_base_subtables,
-    fit_base,
-    fit_intervals,
-    get_anchor_from_baserec,
-    get_base_record_for_glyph,
-    glyph_points,
-    glyph_segments,
-    intervals,
-    set_anchor_in_baserec,
+    GRID_STEP, MIN_FIT, ensure_base_record_for_glyph, find_mark_to_base_subtables, fit_base, fit_intervals,
+    get_anchor_from_baserec, get_base_record_for_glyph, glyph_points, glyph_segments, intervals, set_anchor_in_baserec,
 )
 
 MIN_MATCH = 0.70  # share of the base's outline found in the derived letter

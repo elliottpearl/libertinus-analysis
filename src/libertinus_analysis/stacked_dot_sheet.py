@@ -33,7 +33,7 @@ from .font_naming import save_renamed
 from .font_patching_accents import _contour_bounds
 from .font_patching_dotoutlines import _contours, _replay, _write
 from .kerning_sheet import patched
-from .precomposed_redraw_report import CGJ, SLOPE, STYLES, STYLE_LABEL, STYLE_TEX, Style
+from .precomposed_redraw_report import CGJ, STYLES, STYLE_LABEL, STYLE_TEX, Style
 
 TEX_PATH = TEX_DIR / "stacked_dot_test_sheet.tex"
 SIZES = (100, 90, 85)

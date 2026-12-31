@@ -1,7 +1,6 @@
 # implied_cap_marks.py
 # Compute implied anchors for .cap marks using glyph-name-only precomposed lists.
 
-import fontforge
 import unicodedata
 
 # --------------------------------------------------------------------

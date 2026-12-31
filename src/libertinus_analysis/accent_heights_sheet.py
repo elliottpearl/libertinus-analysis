@@ -18,7 +18,7 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 
 from .accent_proposal import BELOW, FONTS, PATCH, REST, Proposal, _comparison_paths, _sample, _signed, path
-from .cap_anchors_sheet import CGJ, Letters, _head
+from .cap_anchors_sheet import Letters, _head
 from .config import TEX_DIR
 from .kerning_sheet import patched
 from .precomposed_redraw_report import ALL, SLOPE, STYLE_LABEL, STYLES

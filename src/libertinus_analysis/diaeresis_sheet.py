@@ -12,7 +12,7 @@ Test sheet: ë Ä Š. Built and drawn by accent_proposal.py.
 """
 
 from .accent_heights_sheet import Heights, _table
-from .accent_proposal import ABOVE, FONTS, Proposal, _comparison_paths, _signed, path
+from .accent_proposal import ABOVE, FONTS, Proposal, _comparison_paths, path
 from .kerning_sheet import patched
 from .precomposed_redraw_report import ALL, SLOPE, STYLES
 

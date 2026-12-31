@@ -1,10 +1,6 @@
 # fontmetrics_helpers.py
 from __future__ import annotations
 
-from .fontmetrics_loader import (
-    get_bbox,
-    get_anchor,
-)
 
 import math
 import unicodedata
@@ -141,36 +137,6 @@ def get_ideal_below_aspect(style_key: str, ymin: int) -> str:
     return f"{code}{sign}{abs(delta)}"
 
 # ----------------------------------------------------------------------
-# BBox-derived metrics
-# ----------------------------------------------------------------------
-
-def get_outline_center_and_width(style_metrics: dict, cp: int):
-    """
-    Return (center_x, width) of the glyph outline from its bbox.
-    center_x = (xmin + xmax) / 2
-    width    = xmax - xmin
-    """
-    bbox = get_bbox(style_metrics, cp)
-    if not bbox:
-        return None, None
-
-    xmin, ymin, xmax, ymax = bbox
-    center = (xmin + xmax) / 2
-    width = xmax - xmin
-    return center, width
-
-def get_bbox_mid_x(style_metrics: dict, cp: int):
-    """
-    Legacy helper: midpoint of the bbox in x-direction (upright only).
-    """
-    bbox = get_bbox(style_metrics, cp)
-    if not bbox:
-        return None
-
-    xmin, ymin, xmax, ymax = bbox
-    return (xmin + xmax) // 2
-
-# ----------------------------------------------------------------------
 # Anchor candidates: aya, bya, and X by the anchor model
 # ----------------------------------------------------------------------
 
@@ -290,36 +256,3 @@ def get_anchor_candidate(style_key: str, style_metrics: dict, cp: int, anchor_id
         centre = entry["axis_x"] if lane == "ink" else entry["width"] / 2.0
         x = centre + y * slope - k
     return x, y, ideal
-
-# Mark anchor height relative to the mark's own outline, per anchor class:
-# above ("0", semibold also "1") is this far above the outline's bottom, below
-# ("2") this far below its top. Medians of each style's MARK_ABOVE / MARK_BELOW.
-# Semibold's class 1 (dot, diaeresis, ring, hook, comma above) pairs with lower
-# base anchors (n: 550 vs 646), so its marks sit equally far above the base.
-MARK_ANCHOR_OFFSET_OPT = {
-    "regular":        {"0": 143, "2": 46},
-    "italic":         {"0": 142, "2": 48},
-    "semibold":       {"0": 157, "1": 60, "2": 54},
-    "semibold_italic":{"0": 147, "2": 54},
-}
-
-def get_mark_anchor_candidate(style_key: str, style_metrics: dict, cp: int, anchor_id: str):
-    """
-    Candidate (x, y) for a mark's anchor in class anchor_id.
-
-    y: above-marks → bbox ymin + offset; below-marks → bbox ymax - offset
-    (MARK_ANCHOR_OFFSET_OPT), so every mark keeps the same gap to the base.
-    x: on the mark's own axis at that height, axis_x + y tan(theta) - K.
-
-    Returns None if the glyph is missing or the class has no offset.
-    """
-    entry = style_metrics["codepoint"].get(cp)
-    offset = MARK_ANCHOR_OFFSET_OPT[style_key].get(anchor_id)
-    if not entry or not entry.get("bbox") or offset is None:
-        return None
-
-    xmin, ymin, xmax, ymax = entry["bbox"]
-    y = ymax - offset if anchor_id == "2" else ymin + offset
-    k = SHIFT_K.get(style_key, {}).get(anchor_id, 0)
-    x = entry["axis_x"] + y * SLOPE[style_key] - k
-    return x, y

@@ -12,7 +12,7 @@ designer draws beside a circumflex, lower than grave.cap. The lowercase letters 
 from data.precomposed_redraw import GRAVE_BY_SEMIBOLD
 
 from .font_patching_accents import SLOPE, _contour_bounds, _middle, _shifted, split_accent
-from .font_patching_capaccents import MIN_GAP, RAISE, WIDE, _flat, _gap
+from .font_patching_capaccents import MIN_GAP, RAISE, WIDE, _gap
 from .font_patching_dotoutlines import _replay, _write
 from .font_source import open_original
 

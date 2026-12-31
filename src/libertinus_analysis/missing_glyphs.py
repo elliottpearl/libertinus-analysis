@@ -14,9 +14,8 @@ How the drafts are built (rebuilt 2026-11-13): see "Constructions" below.
 Every draft is the base letter's own contours plus a part (a glyph of the
 font, such as a stroke overlay mark, or one simple contour taken from the
 designer's glyph), or a splice of two contours (glyph_construction.py); no
-boolean operations, and the components overlap. The earlier recipes
-(`stroke`, `graft`, `copied` + unions) remain only where a candidate kept for
-comparison uses them.
+boolean operations, and the components overlap. The earlier recipes and the
+rejected candidates were removed on 2026-12-31; git history has them.
 
 The recipes that take parts from other letters are run in regular too, and
 compared with the designer's glyph (PUA U+F600 and up in the regular draft
@@ -29,17 +28,17 @@ from pathlib import Path
 import statistics
 
 import pathops
-from fontTools.pens.recordingPen import RecordingPen
+from fontTools.pens.recordingPen import DecomposingRecordingPen, RecordingPen
 from fontTools.pens.t2CharStringPen import T2CharStringPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.removeOverlaps import removeOverlaps
 
 from . import glyph_construction as gc
-from . import pen_stroke
 from .config import FONTS_DIR, TEX_DIR
 from .font_patching_addmarks import EMBOLDEN, embolden, stroke_thickness
 from .font_patching_inherit import SegmentPen, intervals
+from .font_patching_redraw import _replace_outline
 from .fontmetrics_helpers import SLOPE
 from .font_naming import save_renamed
 
@@ -52,7 +51,6 @@ STYLES = {
 ORDER = ["regular", "italic", "semibold", "semibold_italic"]
 
 MIN_PIECE = 60       # units²: smaller pieces of a difference are slivers
-PUSH = 2.0           # units: a piece's points on the base's edges go this far into its ink
 
 # ------------------------------------------------------------
 # Paths
@@ -85,21 +83,6 @@ def _diff(a, b):
     return _op(a, b, pathops.PathOp.DIFFERENCE)
 
 
-def _inter(a, b):
-    return _op(a, b, pathops.PathOp.INTERSECTION)
-
-
-def _sbox(x0, y0, x1, y1, slope=0.0):
-    """A box in sheared coordinates: x0, x1 are x - y tan at each height."""
-    p = pathops.Path()
-    p.moveTo(x0 + y0 * slope, y0)
-    p.lineTo(x1 + y0 * slope, y0)
-    p.lineTo(x1 + y1 * slope, y1)
-    p.lineTo(x0 + y1 * slope, y1)
-    p.close()
-    return p
-
-
 def _recording(path):
     pen = RecordingPen()
     path.draw(pen)
@@ -124,11 +107,6 @@ def _segs(path):
     return pen.segs
 
 
-def _edges(path, y, slope):
-    """Sorted ink edges of the outline at height y, in sheared coordinates."""
-    return [x for pair in intervals(_segs(path), slope, y) for x in pair]
-
-
 def _interval(path, y, slope, index):
     pairs = intervals(_segs(path), slope, y)
     return pairs[index]
@@ -137,16 +115,6 @@ def _interval(path, y, slope, index):
 def _xor_ratio(a, b):
     """Ink of a XOR b over the ink of b."""
     return abs(_op(a, b, pathops.PathOp.XOR).area) / abs(b.area)
-
-
-def _fit_dx(derived, base_of, search=range(-200, 201)):
-    """The shift of the base that leaves the least of its ink outside the derived glyph."""
-    best = None
-    for dx in search:
-        miss = abs(_diff(base_of(dx), derived).area)
-        if best is None or miss < best[0]:
-            best = (miss, dx)
-    return best[1]
 
 
 def _shape(path):
@@ -178,7 +146,8 @@ class Style:
         self.cmap = self.font.getBestCmap()
         # Coverage of the original font: the patch adds the approved drafts
         # (font_patching_drafts.py), which are still drafted, not the designer's.
-        self.original = TTFont(FONTS_DIR / f"{STYLES[key]}.otf").getBestCmap()
+        self.original_font = TTFont(FONTS_DIR / f"{STYLES[key]}.otf")
+        self.original = self.original_font.getBestCmap()
         self.slope = SLOPE[key]
 
     def name(self, char):
@@ -193,20 +162,6 @@ class Style:
     def has(self, char):
         """The designer drew the letter (in the original font)."""
         return ord(char) in self.original
-
-
-def _run(path, x, y, step=0.5, vertical=True):
-    """Length of the ink run through (x, y), vertical or horizontal."""
-    def inside(t):
-        return path.contains((x, y + t) if vertical else (x + t, y))
-    if not inside(0):
-        return 0.0
-    up = down = 0.0
-    while inside(up + step):
-        up += step
-    while inside(-(down + step)):
-        down += step
-    return up + down
 
 
 def _free(intervals_d, intervals_b, longest):
@@ -266,89 +221,6 @@ def _ref_thickness(style, ref):
 # Recipes
 # ------------------------------------------------------------
 
-def _map_point(x, y, src_base, src_slope, dst_base, dst_slope, fallback):
-    """Carry a point from the source base to the target base (see `stroke`)."""
-    xs = x - y * src_slope
-    es = _edges(src_base, y, src_slope)
-    ed = _edges(dst_base, y, dst_slope)
-    own_edges = bool(es) and len(es) == len(ed)
-    if not own_edges:
-        es, ed = fallback
-    if own_edges:
-        # A point on an edge of the base goes PUSH into the base's ink, so that
-        # the piece overlaps the base rather than touching it.
-        for i, e in enumerate(es):
-            if abs(xs - e) < 0.5:
-                return ed[i] + (PUSH if i % 2 == 0 else -PUSH) + y * dst_slope
-    if xs <= es[0]:
-        xd = ed[0] + (xs - es[0])
-    elif xs >= es[-1]:
-        xd = ed[-1] + (xs - es[-1])
-    else:
-        for i in range(len(es) - 1):
-            if es[i] <= xs <= es[i + 1]:
-                span = es[i + 1] - es[i]
-                u = (xs - es[i]) / span if span else 0.0
-                xd = ed[i] + u * (ed[i + 1] - ed[i])
-                break
-    return xd + y * dst_slope
-
-
-def stroke(dst, src, char, base, ref, base_dx=None, base_dst=None, dy=0):
-    """
-    `char` in style dst: the pieces that src's `char` adds to src's base,
-    carried to dst's base and thickened as dst's `ref` stroke is.
-
-    base: a letter, or a list of (letter, dx) for a base of several letters
-    (ỻ). ref: (derived, base) of the analogous stroke, e.g. ("Đ", "D").
-    dy: move the pieces up by this much before carrying them (Ɉ in the
-    italics).
-    Returns (path, advance, note).
-    """
-    derived = src.path(char)
-    if isinstance(base, str):
-        if base_dx is None:
-            base_dx = _fit_dx(derived, lambda x: src.path(base, x))
-        src_base = src.path(base, base_dx)
-        dst_base = dst.path(base, base_dx)
-        added_advance = src.advance(char) - src.advance(base)
-        advance = dst.advance(base) + added_advance
-        base_label = f"{base} at {base_dx:+d}" if base_dx else base
-    else:
-        src_base = _union(*(src.path(b, dx) for b, dx in base))
-        dst_base = _union(*(dst.path(b, dx) for b, dx in base_dst))
-        advance = dst.advance(char) if dst.has(char) else (
-            src.advance(char) + sum(dst.advance(b) - src.advance(b) for b, _ in base))
-        base_label = " + ".join(f"{b} at {dx:+d}" for b, dx in base_dst)
-
-    t_src = _ref_thickness(src, ref)
-    t_dst = _ref_thickness(dst, ref)
-    ratio = t_dst / t_src
-
-    pieces = [c for c in _contours(_diff(derived, src_base)) if abs(c.area) > MIN_PIECE]
-    if dy:
-        pieces = [_moved(c, (1, 0, 0, 1, 0, dy)) for c in pieces]
-    moved = []
-    for piece in pieces:
-        _, _, thickness = _shape(piece)
-        y_mid = (piece.bounds[1] + piece.bounds[3]) / 2
-        fallback = (_edges(src_base, y_mid, src.slope), _edges(dst_base, y_mid, dst.slope))
-        if not fallback[0] or len(fallback[0]) != len(fallback[1]):
-            fallback = ([src_base.bounds[0], src_base.bounds[2]], [dst_base.bounds[0], dst_base.bounds[2]])
-        rec = [
-            (op, tuple(
-                (_map_point(x, y, src_base, src.slope, dst_base, dst.slope, fallback), y)
-                for x, y in operands))
-            for op, operands in _recording(piece)
-        ]
-        grow = (ratio - 1) * thickness / 2
-        moved.append(_from_recording(embolden(rec, grow)) if abs(grow) > 0.25 else _from_recording(rec))
-    note = (f"{dst.key}'s {base_label} + {len(pieces)} piece(s) of {src.key}'s {char}"
-            + (f" moved up {dy}" if dy else "")
-            + f"; thickness × {ratio:.2f} (own {ref[0]}: {t_dst:.1f} vs {t_src:.1f})")
-    return _union(dst_base, *moved), advance, note
-
-
 def _segments(path):
     """The outline's segments: ("l", [p0, p1]) or ("c", [p0, p1, p2, p3])."""
     out, cur, start = [], None, None
@@ -402,120 +274,6 @@ def _straight_end(path, y, x, down):
     return max(ys) if down else min(ys)
 
 
-def _merge_straight(path, y_join, tolerance=2.5):
-    """
-    Drop the on-curve points at the join (within 1.5 of y_join) that lie
-    between two lines and within `tolerance` of the line joining their
-    neighbours, so that a stem runs straight through the join, as in
-    regular Ɱ (M's leg lines run on into J's hook).
-    """
-    out = []
-    contour = []
-
-    def flush():
-        pts = [(op, a) for op, a in contour if op in ("lineTo", "moveTo", "curveTo")]
-        changed = True
-        while changed and len(pts) > 3:
-            changed = False
-            n = len(pts)
-            for i in range(n):
-                op, a = pts[i]
-                nop, na = pts[(i + 1) % n]
-                # A line ending within a unit of the next point is a sliver of the cut.
-                if op == "lineTo" and abs(a[0][1] - y_join) <= 1.5 and math.dist(a[0], na[-1]) < 1.0:
-                    del pts[i]
-                    changed = True
-                    break
-                if op not in ("lineTo", "moveTo") or nop != "lineTo":
-                    continue
-                if op == "moveTo" and pts[i - 1][0] != "lineTo":
-                    continue
-                if i == 0 and pts[-1][0] != "lineTo":
-                    continue
-                prev = pts[i - 1][1][-1]
-                here, nxt = a[0], na[0]
-                if abs(here[1] - y_join) > 1.5:
-                    continue
-                dx, dy = nxt[0] - prev[0], nxt[1] - prev[1]
-                dist = abs(dy * (here[0] - prev[0]) - dx * (here[1] - prev[1])) / math.hypot(dx, dy)
-                if dist < tolerance:
-                    if op == "moveTo":
-                        pts[(i + 1) % n] = ("moveTo", na)
-                    del pts[i]
-                    changed = True
-                    break
-        out.extend(pts)
-        out.append(("closePath", ()))
-
-    for op, a in _recording(path):
-        if op == "moveTo" and contour:
-            flush()
-            contour = []
-        if op in ("closePath", "endPath"):
-            flush()
-            contour = []
-            continue
-        contour.append((op, a))
-    if contour:
-        flush()
-    return _from_recording(out)
-
-
-_LAST_DONOR = [None]   # the donor glyph as placed by the last graft (for OVERLAYS)
-
-
-def graft(style, base, donor, y_join, cut, donor_keep, base_index, donor_index, base_path=None,
-          down=True, adjust=None):
-    """
-    `base` with the region `cut(style, base path, y_join)` replaced by
-    `donor` ∩ `donor_keep(style, donor path, y_join)`.
-
-    y_join None: the join is where the straight edges end. For each stem edge
-    (left, right), the base's stem line ends at some height (where its foot
-    serif's bracket begins) and the donor's at another (where its hook's
-    curve begins); the join is the higher of these over both edges (the
-    lower, going up), so that both stems are straight there. The donor is
-    moved so that its stem's centre line lies on the base's, at the join and
-    100 above (below, going up), and scaled across to the base's width at the
-    join; then the points left at the join on a straight edge are dropped,
-    and each edge runs straight from the base's line into the donor's.
-    Returns (path, y_join, note).
-    """
-    b = base_path if base_path is not None else style.path(base)
-    d = j_without_crossbar(style) if donor == "J" else style.path(donor)
-    probe = 250.5 if down else 150.5
-    if y_join is None:
-        ends = []
-        for path, index in ((b, base_index), (d, donor_index)):
-            x0, x1 = intervals(_segs(path), 0.0, probe)[index]
-            ends += [_straight_end(path, probe, x0, down), _straight_end(path, probe, x1, down)]
-        y_join = math.ceil(max(ends)) if down else math.floor(min(ends))
-    h2 = y_join + (100.5 if down else -100.5)
-    h1 = y_join + (2.5 if down else -2.5)  # just inside the straight part, off the end points
-    (b0, b1), (d0, d1) = _interval(b, h1, 0.0, base_index), _interval(d, h1, 0.0, donor_index)
-    (B0, B1), (D0, D1) = _interval(b, h2, 0.0, base_index), _interval(d, h2, 0.0, donor_index)
-    k = (b1 - b0) / (d1 - d0)
-    # x' = k x + C(y), C linear: the centre lines coincide at y_join and h2.
-    c1 = (b0 + b1) / 2 - k * (d0 + d1) / 2
-    c2 = (B0 + B1) / 2 - k * (D0 + D1) / 2
-    cy = (c2 - c1) / (h2 - h1)
-    part = _inter(d, donor_keep(style, d, y_join))
-    part = _moved(part, (k, 0, cy, 1, c1 - cy * h1, 0))
-    _LAST_DONOR[0] = _moved(d, (k, 0, cy, 1, c1 - cy * h1, 0))
-    seams = [y_join]
-    if adjust is not None:
-        part, extra = adjust(style, part, y_join)
-        seams += extra
-    result = _union(_diff(b, cut(style, b, y_join)), part)
-    before = sum(1 for op, _ in _recording(result) if op in ("lineTo", "curveTo"))
-    for seam in seams:
-        result = _merge_straight(result, seam)
-    dropped = before - sum(1 for op, _ in _recording(result) if op in ("lineTo", "curveTo"))
-    note = (f"{style.key}'s {base} with {donor}'s part, joined at y {y_join}; stem {d1 - d0:.0f} → {b1 - b0:.0f}"
-            f" (× {k:.2f}); {dropped} point(s) at the join dropped as straight")
-    return result, y_join, note
-
-
 def _stem_width(style, char="I", y=300):
     x0, x1 = _interval(style.path(char), y, style.slope, 0)
     return x1 - x0
@@ -561,141 +319,11 @@ def turned(style, letter):
 # The letters
 # ------------------------------------------------------------
 
-def _right_of_v(style, b, y_join):  # noqa
-    """Ɱ: cut everything below y_join right of the V (the last-but-one ink interval)."""
-    s = style.slope
-    pairs = intervals(_segs(b), s, y_join + 2.5)   # off the vertex heights
-    x = pairs[-2][1] + 10
-    return _sbox(x, -400, 2000, y_join, s)
-
-
-def _q_tail_cut():
-    def cut(style, b, y_join):
-        s = style.slope
-        x0, _ = _interval(b, y_join + 2.5, s, -1)
-        # From 3 units inside the stem, so that the base's ink overlaps the
-        # donor's stem rather than touching it (touching left a 1-unit channel).
-        return _union(_sbox(x0 + 3, -400, 2000, y_join, s), _sbox(-1000, -400, 2000, -20, s))
-    return cut
-
-
-def _below(style, d, y):
-    return _sbox(-1000, -400, 2000, y, style.slope)
-
-
-def _above(style, d, y):
-    return _sbox(-1000, y, 2000, 1000, style.slope)
-
-
-def _left_stem_top():
-    def cut(style, b, y_join):
-        s = style.slope
-        (a0, a1), (c0, _) = intervals(_segs(b), s, y_join - 2.5)[:2]
-        return _sbox(-1000, y_join, (a1 + c0) / 2, 1000, s)
-    return cut
-
-
-def draft_M_hook(style):
-    path, y_join, note = graft(style, "M", "J", None, _right_of_v, _below, -1, 0)
-    JOINS[("Ɱ", style.key)] = y_join
-    return path, style.advance("M"), note
-
-
-Q_JOIN = 200   # where q's (Ɋ's) stem and ɖ's are straight and apart from the bowl
 JOINS = {}     # (char, style) -> joining height of the grafts, for the sheet's figures
 OVERLAYS = {}  # (char, style) -> the donor glyph as placed by its graft, drawn under the figure
 
 
-def _deepen(style, part, y_join):
-    """
-    Run a hook tail down to the descender: the straight stem below the join is
-    lengthened and the hook below it moved down unchanged, along the stem,
-    until its lowest point is at g's (the style's round descender, -238; the
-    descender line is -232). Ɋ and ɋ have a descender-deep tail in Gentium
-    Plus and Noto Serif and in the 1965 Kâte Bible (Priest 2004, figures
-    31-32); Libertinus regular's (ɖ's hook) stops at -188.
-    Returns (part, the heights of its new seams).
-    """
-    target = style.path("g").bounds[1]
-    delta = part.bounds[1] - target
-    if delta <= 0.5:
-        return part, []
-    # Where the stem's two edges are still straight: the higher of their line ends.
-    probe = y_join - 2.5
-    x0, x1 = intervals(_segs(part), 0.0, probe)[-1]
-    split = math.ceil(max(_straight_end(part, probe, x0, True), _straight_end(part, probe, x1, True))) + 2
-    high = min(split + 40.5, y_join - 1.5)
-    (a0, a1), (b0, b1) = intervals(_segs(part), 0.0, split + 0.5)[-1], intervals(_segs(part), 0.0, high)[-1]
-    ml, mr = (b0 - a0) / (high - split - 0.5), (b1 - a1) / (high - split - 0.5)   # dx/dy of the two edges
-    upper = _inter(part, _sbox(-1000, split, 2000, 1000))
-    lower = _inter(part, _sbox(-1000, -1000, 2000, split))
-    m = (ml + mr) / 2
-    lower = _moved(lower, (1, 0, 0, 1, -delta * m, -delta))
-    band = _poly([(a0, split), (a1, split), (a1 - delta * mr, split - delta), (a0 - delta * ml, split - delta)], 0.0)
-    return _union(upper, band, lower), [split, split - delta]
-
-
-def draft_q_hook(style, base="q", base_path=None, deep=False):
-    path, y_join, note = graft(style, base, "ɖ", Q_JOIN, _q_tail_cut(), _q_tail_cut(), -1, -1, base_path,
-                               adjust=_deepen if deep else None)
-    if deep:
-        note += f"; tail run down to {path.bounds[1]:.0f} (g's depth)"
-        OVERLAYS[(("q" if base_path is None else "Ɋ") + " rev", style.key)] = _LAST_DONOR[0]
-        JOINS[(("q" if base_path is None else "Ɋ") + " rev", style.key)] = y_join
-    else:
-        JOINS[("ɋ" if base_path is None else "Ɋ", style.key)] = y_join
-        OVERLAYS[("ɋ" if base_path is None else "Ɋ", style.key)] = _LAST_DONOR[0]
-    d = style.path("ɖ")
-    hook_rsb = style.advance("ɖ") - d.bounds[2]
-    advance = max(style.advance(base) if base_path is None else 0, path.bounds[2] + hook_rsb)
-    return path, round(advance), note
-
-
-def draft_u_hook(style):
-    path, y_join, note = graft(style, "u", "ɿ", 200, _left_stem_top(), _above, 0, 0, down=False)
-    JOINS[("ꭒ", style.key)] = y_join
-    # The hook is the leftmost ink: regular's ꭒ has ɿ's left sidebearing + 10 (25 vs 15).
-    shift = style.path("ɿ").bounds[0] + U_HOOK_LSB - path.bounds[0]
-    path = _moved(path, (1, 0, 0, 1, shift, 0))
-    return path, round(style.advance("u") + shift), (
-        note + f"; moved {shift:+.0f} for ɿ's left sidebearing + {U_HOOK_LSB}")
-
-
 U_HOOK_LSB = 10
-
-
-def _straighten(path, tolerance=5.0):
-    """Curves whose control points lie within `tolerance` of their chord become lines."""
-    out, cur = [], None
-    for op, pts in _recording(path):
-        if op == "curveTo":
-            (ax, ay), (bx, by), (cx, cy) = pts
-            dx, dy = cx - cur[0], cy - cur[1]
-            n = math.hypot(dx, dy)
-            if n > 0 and all(abs(dy * (px - cur[0]) - dx * (py - cur[1])) / n < tolerance
-                             for px, py in ((ax, ay), (bx, by))):
-                op, pts = "lineTo", (pts[-1],)
-        out.append((op, pts))
-        if pts:
-            cur = pts[-1]
-    return _from_recording(out)
-
-
-def _right_edge(path, y):
-    return intervals(_segs(path), 0.0, y)[-1][1]
-
-
-def _right_arm(style, char):
-    """Thickness and dx/dy of y's right arm (the stroke that runs on into the tail), at y 250."""
-    p = style.path(char)
-    a, b = intervals(_segs(p), 0.0, 250.5)[-1]
-    a2, b2 = intervals(_segs(p), 0.0, 310.5)[-1]
-    slope = ((a2 + b2) - (a + b)) / 2 / 60
-    return (b - a) * math.cos(math.atan(slope)), slope
-
-
-Y_LOOP_JOIN = -10    # above regular ỿ's loop (it begins at -31), on the plain tail
-Y_LOOP_TAPER = 60    # how far below the join the taper reaches into the loop
 
 
 def _hull(points):
@@ -718,93 +346,6 @@ def _hull(points):
     return lower[:-1] + upper[:-1]
 
 
-def draft_y_loop(dst, src):
-    """
-    ỿ: dst's y above Y_LOOP_JOIN, src's ỿ below, so that the right edge runs
-    straight from y's right arm into the loop's stem, as in regular ỿ (its
-    right edge is a line in practice: a curve within 2-4 units of its chord,
-    then a line). The loop is slanted to the right arm's own slant, as thick
-    relative to the right arm as regular's (about 0.78: loop 28-34, arm 40),
-    and placed so that the right edges meet; curves within 5 units of a line
-    are straightened, and points left on the straight edge at the join dropped.
-    """
-    y_join = Y_LOOP_JOIN
-    b = dst.path("y")
-    t_dst, _ = _right_arm(dst, "y")
-    t_src, _ = _right_arm(src, "ỿ")
-    # The loop continues the right stroke: its slant is the right edge's just
-    # below the join (italic y's right stroke curves, from dx/dy 0.38 at y 250
-    # to 0.66 below the baseline), y's and the loop's alike.
-    def edge_slope(path, y0, y1):
-        return (_right_edge(path, y1) - _right_edge(path, y0)) / (y1 - y0)
-    m_dst = edge_slope(dst.path("y"), y_join - 40.5, y_join - 2.5)
-    m_src = edge_slope(src.path("ỿ"), y_join - 40.5, y_join - 2.5)
-    loop = _inter(src.path("ỿ"), _sbox(-1000, -400, 2000, y_join))
-    # Slant: the loop's stem follows the arm's slant.
-    loop = _moved(loop, (1, 0, m_dst - m_src, 1, -y_join * (m_dst - m_src), 0))
-    ratio = t_dst / t_src
-    grow = (ratio - 1) * 31 / 2          # 31: regular ỿ's loop thickness (28 at the bottom, 34 at the side)
-    if abs(grow) > 0.25:
-        loop = _from_recording(embolden(_recording(loop), grow))
-    probe = y_join - 2.5
-    loop = _moved(loop, (1, 0, 0, 1, _right_edge(b, probe) - _right_edge(loop, probe), 0))
-    l_b = intervals(_segs(b), 0.0, probe)[-1]
-    l_l = intervals(_segs(loop), 0.0, probe)[-1]
-    # Where y's stroke is wider than the loop's stem at the join, a taper (the
-    # convex hull of y's stroke just above the join and the top of the loop
-    # just below it) replaces the shelf.
-    upper = _inter(b, _sbox(l_b[0] - 5, y_join, l_b[1] + 5, y_join + 12))
-    # The loop's points: on its outer contour only, so that nothing touches the counter.
-    outer = max(_contours(loop), key=lambda c: abs(c.area))
-    outer_path = pathops.Path()
-    outer.draw(outer_path.getPen())
-    up = {(round(x, 3), round(y, 3)) for seg in _segs(upper) for x, y in seg}
-    pts = list(up) + [pt for seg in _segs(outer_path) for pt in seg
-                      if y_join - Y_LOOP_TAPER <= pt[1] <= y_join]
-    hull = _hull(pts)
-    # Keep y's points and the two tangent points on the loop: the rest of the
-    # loop's side would be a polyline, inside the loop's own curve anyway.
-    n = len(hull)
-    keep = [hull[i] for i in range(n)
-            if hull[i] in up or hull[i - 1] in up or hull[(i + 1) % n] in up]
-    taper = _poly(keep, 0.0)
-    # The loop's counter stays whole: the taper must not cut its tip.
-    for c in _contours(loop):
-        if c.clockwise != max(_contours(loop), key=lambda q: abs(q.area)).clockwise:
-            hole = pathops.Path()
-            c.draw(hole.getPen())
-            taper = _diff(taper, _from_recording(_recording(hole)))
-    path = _union(_diff(b, _sbox(-1000, -400, 2000, y_join)), loop, taper)
-    path = _merge_straight(_straighten(path), y_join)
-    return path, dst.advance("y"), (
-        f"{dst.key}'s y above {y_join}, {src.key}'s ỿ below, slanted to y's right edge below the join (dx/dy {m_dst:.3f}"
-        f" vs {m_src:.3f}), loop × {ratio:.2f} (right arm {t_dst:.0f} vs {t_src:.0f}), right edges joined;"
-        f" stroke at the join {l_b[1] - l_b[0]:.0f} (y) vs {l_l[1] - l_l[0]:.0f} (loop)")
-
-
-def draft_y_loop_v1(dst, src):
-    """dst's y with src's ỿ loop below y_join, matched on the tail at y_join."""
-    y_join = -10                # above the loop (regular's starts at -31), on the plain tail
-    probe = y_join - 3          # just below the cut, where both tails have ink
-    s_src, s_dst = src.slope, dst.slope
-    loop = _inter(src.path("ỿ"), _sbox(-1000, -400, 2000, y_join, s_src))
-    loop = _moved(loop, (1, 0, s_dst - s_src, 1, -y_join * (s_dst - s_src), 0))
-    grow = (_stem_width(dst) - _stem_width(src)) / 2
-    if abs(grow) > 0.5:
-        loop = _from_recording(embolden(_recording(loop), grow))
-    b = dst.path("y")
-    b0, b1 = _interval(b, probe, 0.0, -1)
-    l0, l1 = _interval(loop, probe, 0.0, -1)
-    loop = _moved(loop, (1, 0, 0, 1, (b0 + b1) / 2 - (l0 + l1) / 2, 0))
-    path = _union(_diff(b, _sbox(-1000, -400, 2000, y_join, s_dst)), loop)
-    return path, dst.advance("y"), (
-        f"{dst.key}'s y above {y_join}, {src.key}'s ỿ below"
-        + (f" slanted (tan {s_dst - s_src:.3f})" if s_dst != s_src else "")
-        + f", pushed outward by {grow:.1f} (half the difference of the stems of I),"
-        f" tail centres matched at {probe}; tails there {b1 - b0:.0f} ({dst.key}'s y)"
-        f" vs {l1 - l0:.0f} (the loop)")
-
-
 def _line_through(path, y1, y2, index, side):
     """The straight edge (side 0 left, 1 right) of interval `index`, through y1 and y2: x(y)."""
     a = intervals(_segs(path), 0.0, y1)[index][side]
@@ -812,203 +353,7 @@ def _line_through(path, y1, y2, index, side):
     return lambda y: a + (b - a) * (y - y1) / (y2 - y1)
 
 
-def _beside(edge, left, y0=-400, y1=1000, pad=0.0):
-    """The region left (or right) of a straight edge x(y), between y0 and y1."""
-    if left:
-        return _poly([(-1000, y0), (edge(y0) + pad, y0), (edge(y1) + pad, y1), (-1000, y1)], 0.0)
-    return _poly([(edge(y0) - pad, y0), (2000, y0), (2000, y1), (edge(y1) - pad, y1)], 0.0)
-
-
-def _q_notch(style):
-    """
-    The style's q: its stem's edges (x(y) lines) and its notch, the lowest
-    on-curve point of the outline in the stem column near the top, where the
-    bowl's arc meets the stem below the spur.
-    """
-    q = style.path("q")
-    e_l = _line_through(q, 200.5, 300.5, -1, 0)
-    e_r = _line_through(q, 200.5, 300.5, -1, 1)
-    xh = q.bounds[3]
-    outer = pathops.Path()
-    max(_contours(q), key=lambda c: abs(c.area)).draw(outer.getPen())
-    cands = [pts[-1] for op, pts in _recording(outer) if pts
-             and xh - 120 < pts[-1][1] < xh - 2 and e_l(pts[-1][1]) - 5 < pts[-1][0] < e_r(pts[-1][1])]
-    return q, e_l, e_r, min(cands, key=lambda p: p[1])
-
-
-def _o_body(style, path):
-    """
-    Ɋ's body in the other styles, from the style's own letters:
-
-      bowl      the style's O (regular Ɋ's bowl is O's to within 7%, at -3),
-                placed so that its leftmost point is the bowl's; right of its
-                highest point, its arcs dip smoothly (a quadratic, level at
-                the highest point) down into the notch, as regular Ɋ's do
-                (its notch is 35 below its top, like q's 32);
-      notch     the style's q's stem top from its notch rightwards (the notch,
-                spur and rounded corner), moved onto Ɋ's stem, scaled across
-                to its width, with its notch as far below O's top as q's is
-                below q's top;
-      stem      the copy's (regular's Ɋ, slanted and emboldened) below.
-    """
-    sl = style.slope
-    edge = _line_through(path, 300.5, 450.5, -1, 0)
-    edge_r = _line_through(path, 300.5, 450.5, -1, 1)
-    o = style.path("O")
-    o = _moved(o, (1, 0, 0, 1, path.bounds[0] - o.bounds[0], 0))
-    o_top = o.bounds[3]
-
-    q, q_l, q_r, (nx, ny) = _q_notch(style)
-    h1, h2 = ny - 30.5, ny - 130.5
-    k = (edge_r(h1) - edge(h1)) / (q_r(h1) - q_l(h1))
-    c1 = (edge(h1) + edge_r(h1)) / 2 - k * (q_l(h1) + q_r(h1)) / 2
-    c2 = (edge(h2) + edge_r(h2)) / 2 - k * (q_l(h2) + q_r(h2)) / 2
-    cy = (c2 - c1) / (h2 - h1)
-    target = o_top - (q.bounds[3] - ny)                  # the notch's height in Ɋ
-    dy = target - ny
-    # q's notch and what is right of it, across onto Ɋ's stem, up to `target`.
-    notch_line = lambda y: nx + (y - ny) * sl
-    piece = _inter(q, _inter(_beside(notch_line, False), _sbox(-1000, ny - 40, 2000, 1000)))
-    piece = _moved(piece, (k, 0, cy, 1, c1 - cy * h1, 0))
-    nx2 = k * nx + c1 + cy * (ny - h1)
-    piece = _moved(piece, (1, 0, 0, 1, dy * sl, dy))
-    nx2 += dy * sl
-
-    # O's arcs dip from the highest point down into the notch.
-    pts = [pt for seg in _segs(o) for pt in seg]
-    x_top = max(pts, key=lambda p: p[1])[0]
-    arc = max(y for y in range(int(o_top) - 200, int(o_top) + 2)
-              if o.contains((nx2, y + 0.5)))
-    dip = arc - target
-    mid = (o.bounds[1] + o_top) / 2
-
-    def bend(x, y):
-        if y <= mid or x <= x_top:
-            return y
-        u = min(1.0, (x - x_top) / (nx2 - x_top))
-        return y - dip * u * u * (y - mid) / (o_top - mid)
-    o = _from_recording([(op, tuple((x, bend(x, y)) for x, y in pts)) for op, pts in _recording(o)])
-
-    top_band = _sbox(-1000, target - 15, 2000, 1000)
-    notch_in_q = lambda y: nx2 + (y - target) * sl     # the notch's vertical (slanted) in Ɋ
-    # At the bottom the ring runs a little into the stem column, so that it
-    # meets the hook's curve (as at regular's cusp) rather than ending flat.
-    bottom_band = _sbox(-1000, -400, 2000, 40)
-    o_part = _inter(o, _union(_beside(edge, True, pad=2),
-                              _inter(top_band, _beside(notch_in_q, True, pad=1)),
-                              _inter(bottom_band, _beside(edge, True, pad=30))))
-    # The copy's stem, above the bowl's bottom only: below, the tail's own
-    # stem takes over (`hook_tail` continues it straight; `graft` replaces it).
-    stem = _inter(path, _inter(_beside(edge, False, pad=2), _sbox(-1000, 40, 2000, target - 20)))
-    body = _union(o_part, stem, piece)
-    for seam in (target - 20, target - 40, target - 15):
-        body = _merge_straight(body, seam)
-    return body
-
-
 HOOK_DONORS = ("ʈ", "ɽ")   # the hooks whose stem runs straight closest to their bottom
-
-
-def hook_tail(style, base_path, stem_y, straight_top, base_name, donors=None, deep=True, key=None,
-              cut=True):
-    """
-    A hook tail down to the descender (g's depth), grafted on a straight stem.
-
-    The base's stem edges are the lines through stem_y (two heights where the
-    stem is straight); the stem is continued along them as far as needed. The
-    donor is the first of HOOK_DONORS whose hook, moved down to g's depth,
-    stays straight down to at most `straight_top` (where the base's own
-    straight descender begins), so that both edges run straight into the
-    hook's curves (ɖ's hook curves from 73-94 down, too high for that).
-    donors: the hooks to try (default HOOK_DONORS); deep False keeps the
-    donor's own depth. key: the figure key for JOINS and OVERLAYS. cut False:
-    the base has no stem below its bowl to remove (Ɋ's body).
-    Returns (path, note).
-    """
-    target = style.path("g").bounds[1]
-    e_l = _line_through(base_path, *stem_y, -1, 0)
-    e_r = _line_through(base_path, *stem_y, -1, 1)
-    for donor in donors or HOOK_DONORS:
-        d = style.path(donor)
-        dy = target - d.bounds[1] if deep else 0.0
-        d = _moved(d, (1, 0, 0, 1, 0, dy))
-        idx = 0 if donor in ("ʈ", "ɽ") else -1
-        probe = 150.5 + dy
-        x0, x1 = intervals(_segs(d), 0.0, probe)[idx]
-        y_j = max(_straight_end(d, probe, x0, True), _straight_end(d, probe, x1, True))
-        if y_j <= straight_top:
-            break
-    y_j = math.ceil(y_j)
-    # Align the donor's stem (lines through y_j + 2.5 and y_j + 40.5) on the base's.
-    h1, h2 = y_j + 2.5, y_j + 40.5
-    (d0, d1), (D0, D1) = intervals(_segs(d), 0.0, h1)[idx], intervals(_segs(d), 0.0, h2)[idx]
-    b0, b1, B0, B1 = e_l(h1), e_r(h1), e_l(h2), e_r(h2)
-    k = (b1 - b0) / (d1 - d0)
-    c1 = (b0 + b1) / 2 - k * (d0 + d1) / 2
-    c2 = (B0 + B1) / 2 - k * (D0 + D1) / 2
-    cy = (c2 - c1) / (h2 - h1)
-    # The hook only (the hooks all turn right): right of the donor's stem's
-    # left edge, so that ɖ brings no part of d's bowl.
-    d_l = lambda y: d0 + (D0 - d0) * (y - h1) / (h2 - h1)
-    part = _inter(d, _inter(_sbox(-1000, -400, 2000, y_j + 20), _beside(d_l, False, pad=2)))
-    matrix = (k, 0, cy, 1, c1 - cy * h1, 0)
-    part = _moved(part, matrix)
-    # The base: its old tail goes (below y_j, and all of the stem column below
-    # the stem's top); the stem runs on straight, from above the bowl's bottom
-    # down to the hook.
-    top = max(70, y_j + 10)
-    cut_region = _union(_sbox(-1000, -400, 2000, min(y_j, -14)),
-                        _inter(_beside(e_l, False, pad=-2), _sbox(-1000, -400, 2000, top - 10)))
-    band = _poly([(e_l(top), top), (e_r(top), top), (e_r(y_j - 1), y_j - 1), (e_l(y_j - 1), y_j - 1)], 0.0)
-    path = _union(_diff(base_path, cut_region) if cut else base_path, band, part)
-    for seam in (y_j, y_j - 1, top, top - 10, -14):
-        path = _merge_straight(path, seam)
-    key = key or base_name + " rev"
-    JOINS[(key, style.key)] = y_j
-    OVERLAYS[(key, style.key)] = _moved(d, matrix)
-    return path, (f"tail: {style.key}'s {donor} hook, moved down {-dy:.0f} to g's depth ({target:.0f}),"
-                  f" on {base_name}'s stem continued straight down to y {y_j} (× {k:.2f} across)")
-
-
-def draft_q_tail(style):
-    """ɋ revision: the style's q with its own straight descender run into a hook at g's depth."""
-    q = style.path("q")
-    a, _ = intervals(_segs(q), 0.0, -50.5)[-1]
-    top = _straight_end(q, -50.5, a, False)
-    path, note = hook_tail(style, q, (-40.5, -90.5), top, "q")
-    d = style.path("ɖ")
-    advance = max(style.advance("q"), path.bounds[2] + style.advance("ɖ") - d.bounds[2])
-    return path, round(advance), f"{style.key}'s q, own descender; " + note
-
-
-def draft_Q_tail(style, src):
-    """Ɋ revision: the Ɋ body (designer's in regular, else O's bowl + regular's stem) with a hook tail."""
-    if style.has("Ɋ"):
-        # Regular: the version reviewed as good on 2026-11-13, the designer's Ɋ
-        # with ɖ's hook lengthened to g's depth.
-        path, advance, note = draft_q_hook(style, base="Ɋ", base_path=style.path("Ɋ"), deep=True)
-        return path, style.advance("Ɋ"), f"{style.key}'s Ɋ; " + note
-    # The other styles: only the stem lengthens; the hook and its ball are ɖ's.
-    path, advance, note = draft_Q_hook(style, src, deep=True)
-    return path, advance, note
-
-
-def draft_Q_hook(dst, src, deep=False):
-    """
-    Ɋ: src's Ɋ (copied to dst), its bowl and notch from dst's O and q, with
-    dst's ɖ hook as tail on the stem continued straight (`hook_tail`): at ɖ's
-    own depth, or (deep) moved down to g's, only the stem lengthening.
-    """
-    body, advance, note = copied(dst, src, "Ɋ")
-    body = _o_body(dst, body)
-    note += "; bowl and notch from own O and q"
-    if deep:
-        path, note2 = hook_tail(dst, body, (300.5, 450.5), 1e9, "Ɋ", donors=("ɖ",), key="Ɋ rev", cut=False)
-        d = dst.path("ɖ")
-        advance2 = path.bounds[2] + dst.advance("ɖ") - d.bounds[2]
-    else:
-        path, advance2, note2 = draft_q_hook(dst, base="Ɋ", base_path=body)
-    return path, max(advance, advance2), note + "; " + note2
 
 
 def _crossbar_band(style, glyph="J"):
@@ -1026,80 +371,6 @@ def _crossbar_band(style, glyph="J"):
     stem = statistics.median(w for _, w in rows)
     wide = [y for y, w in rows if w > stem + 4]
     return (min(wide) - 2, max(wide) + 2) if wide else None
-
-
-def _poly(points, slope):
-    """A polygon from points in sheared coordinates."""
-    p = pathops.Path()
-    (x, y), rest = points[0], points[1:]
-    p.moveTo(x + y * slope, y)
-    for x, y in rest:
-        p.lineTo(x + y * slope, y)
-    p.close()
-    return p
-
-
-def j_without_crossbar(style):
-    """
-    The style's J with the crossbar across its stem cut away (italic and
-    semibold italic J have one, about 28 units thick, below the middle; the
-    tilde-like stroke at the top stays). The cut follows the stem's edges,
-    taken as straight from just below the bar to just above it; points left
-    on a straight edge are dropped.
-    """
-    j, sl = style.path("J"), style.slope
-    band = _crossbar_band(style)
-    if band is None:
-        return j
-    y0, y1 = band
-    (l0, r0), (l1, r1) = intervals(_segs(j), sl, y0 - 4)[0], intervals(_segs(j), sl, y1 + 4)[0]
-
-    def edge(a, b, y):    # the stem edge at y, straight from (a, y0 - 4) to (b, y1 + 4)
-        return a + (b - a) * (y - (y0 - 4)) / ((y1 + 4) - (y0 - 4))
-
-    left = _poly([(-1000, y0), (edge(l0, l1, y0), y0), (edge(l0, l1, y1), y1), (-1000, y1)], sl)
-    right = _poly([(edge(r0, r1, y0), y0), (2000, y0), (2000, y1), (edge(r0, r1, y1), y1)], sl)
-    out = _diff(j, _union(left, right))
-    return _merge_straight(_merge_straight(out, y0), y1)
-
-
-def draft_J_bar(style):
-    """
-    Ɉ in the italics: the style's J without its own crossbar (the tilde-like
-    top stroke stays), with a capital bar where the crossbar was.
-    """
-    s = style.slope
-    y0, y1 = _crossbar_band(style)
-    yc = (y0 + y1) / 2
-    j = j_without_crossbar(style)
-    t = _bar_thickness(style, "Đ", "D")
-    s0, s1 = _interval(j, yc, s, 0)
-    bar = _sbox(s0 - J_BAR_OVERHANG[0], yc - t / 2, s1 + J_BAR_OVERHANG[1], yc + t / 2, s)
-    path = _union(j, bar)
-    jj = style.path("J")
-    advance = style.advance("J") + max(0, path.bounds[2] - jj.bounds[2])
-    return path, advance, (
-        f"{style.key}'s J without its own crossbar ({y0:.0f}-{y1:.0f}, cut along the stem), with a bar"
-        f" {t:.0f} thick (own Đ) at its centre, y {yc:.0f}, overhanging the stem {J_BAR_OVERHANG[0]}"
-        f" left and {J_BAR_OVERHANG[1]} right (regular Ɉ's)")
-
-
-def draft_J_bar_ij(style):
-    """Ɉ, second rejected candidate: the J of the style's Ĳ (no flag) with a capital bar."""
-    s = style.slope
-    ij = style.path("Ĳ")
-    (_, i1), (j0, _) = intervals(_segs(ij), s, 620)[:2]
-    split = (i1 + j0) / 2
-    j = _inter(ij, _union(_sbox(split, -5, 2000, 1000, s), _sbox(-1000, -400, 2000, -5, s)))
-    a0, a1 = _interval(j, 310, s, 0)
-    b0, b1 = _interval(style.path("J"), 310, s, 0)
-    j = _moved(j, (1, 0, 0, 1, (b0 + b1 - a0 - a1) / 2, 0))
-    t = _bar_thickness(style, "Đ", "D")
-    s0, s1 = _interval(j, J_BAR_Y, s, 0)
-    bar = _sbox(s0 - J_BAR_OVERHANG[0], J_BAR_Y - t / 2, s1 + J_BAR_OVERHANG[1], J_BAR_Y + t / 2, s)
-    path = _union(j, bar)
-    advance = style.advance("J") + max(0, path.bounds[2] - style.path("J").bounds[2])
-    return path, advance, "the J of Ĳ with a capital bar at the middle"
 
 
 # Regular Ɇ is regular E with the combining long solidus overlay U+0338 over
@@ -1140,71 +411,6 @@ def _placed_solidus(style, styles):
     a, b = intervals(_segs(sol), 0.0, ym)[0]
     dx = _de_slanted_centre(e, style.slope, ym) + SOLIDUS_OFFSET - (a + b) / 2
     return _moved(sol, (1, 0, 0, 1, dx, 0)), src
-
-
-def draft_E_solidus(style, styles):
-    """Ɇ: the style's E with the long solidus U+0338 over it, as regular's Ɇ is built."""
-    sol, src = _placed_solidus(style, styles)
-    path = _union(style.path("E"), sol)
-    t = _shape(sol)[2]
-    return path, style.advance("E"), (
-        f"{style.key}'s E + {src} (long solidus overlay, {t:.0f} thick), crossing half E's height"
-        f" {-SOLIDUS_OFFSET:.0f} left of E's de-slanted centre, as in regular Ɇ")
-
-
-def _solidus_axis(sol):
-    """Centre, unit direction (up the stroke), length and thickness of a straight stroke."""
-    pts = [pt for _, operands in _recording(sol) for pt in operands]
-    cx = sum(x for x, _ in pts) / len(pts)
-    cy = sum(y for _, y in pts) / len(pts)
-    area, length, thick = _shape(sol)
-    x0, y0, x1, y1 = sol.bounds
-    ux, uy = (x1 - x0), (y1 - y0)
-    n = math.hypot(ux, uy)
-    return (cx, cy), (ux / n, uy / n), length, thick
-
-
-def draft_E_rectangle(style, styles, sheared=False):
-    """
-    Ɇ variants on the solidus's centreline and thickness: a plain rectangle
-    (ends square to the stroke), or (sheared) a parallelogram with level ends,
-    as Ⱥ's stroke has, from the solidus's lowest to its highest point.
-    """
-    sol, src = _placed_solidus(style, styles)
-    (cx, cy), (ux, uy), length, t = _solidus_axis(sol)
-    if sheared:
-        y0, y1 = sol.bounds[1], sol.bounds[3]
-        w = t / uy                                       # horizontal width of the stroke
-        xb = cx + (y0 - cy) * ux / uy
-        xt = cx + (y1 - cy) * ux / uy
-        quad = [(xb - w / 2, y0), (xb + w / 2, y0), (xt + w / 2, y1), (xt - w / 2, y1)]
-    else:
-        nx, ny = -uy, ux
-        hl, ht = length / 2, t / 2
-        quad = [(cx - ux * hl - nx * ht, cy - uy * hl - ny * ht), (cx - ux * hl + nx * ht, cy - uy * hl + ny * ht),
-                (cx + ux * hl + nx * ht, cy + uy * hl + ny * ht), (cx + ux * hl - nx * ht, cy + uy * hl - ny * ht)]
-    stroke_contour = [(quad[i], quad[(i + 1) % 4]) for i in range(4)]
-    if gc.signed_area(stroke_contour) < 0:
-        stroke_contour = gc.reverse(stroke_contour)
-    return _cs(style, "E") + [stroke_contour], style.advance("E"), "variant"
-
-
-def draft_LL(dst, src):
-    """Ỻ: dst's I and L with a baseline bar joining their stems."""
-    dx_src = _fit_dx(src.path("Ỻ"), lambda x: _union(src.path("I"), src.path("L", x)), range(200, 300))
-    dx = round(dx_src * dst.advance("I") / src.advance("I"))
-    i, l = dst.path("I"), dst.path("L", dx)
-    s = dst.slope
-    # The foot's thickness: L's arm, measured upward at the middle of the arm.
-    x_arm = (_interval(l, 300, s, 0)[1] + 300 * s + l.bounds[2]) / 2
-    t = next(y for y in range(5, 200) if not l.contains((x_arm, y)))
-    xa = sum(_interval(i, t / 2, s, 0)) / 2 + t / 2 * s
-    xb = sum(_interval(l, t / 2, s, 0)) / 2 + t / 2 * s
-    bar = _sbox(xa, 0, xb, t, 0)
-    advance = dx + dst.advance("L") + (src.advance("Ỻ") - dx_src - src.advance("L"))
-    return _union(i, l, bar), advance, (
-        f"{dst.key}'s I + L at {dx:+d} ({src.key}'s at {dx_src:+d}, × I's advance), "
-        f"bar along the baseline {t} thick (L's foot) from stem to stem")
 
 
 # ============================================================
@@ -1356,7 +562,9 @@ def draft_bar(style, styles, char, src_key="regular", base_contours=None, base_p
     x = _ref_x(style, base_path, ref, cy) + offset
     k_x, k_y = width / w, thick / h
     bar = _cs(style, mark, (k_x, 0, 0, k_y, x - k_x * mcx, cy - k_y * mcy))
-    if style.has(char):
+    # The designer's semibold Ɉ has J's advance width (380) without the shift of J in BAR_SPECS: the
+    # revision has the shift, so it takes the rule's advance width, J's + 82 as in the other styles (2026-12-31).
+    if style.has(char) and char != "Ɉ":
         advance = style.advance(char)
     else:
         advance = src.advance(char) + sum(style.advance(l) - src.advance(l) for l, _ in bases)
@@ -2224,40 +1432,6 @@ def draft_Q_tail_c(style, styles):
     return out, advance, note + f"; tail lengthened by {delta:.0f} below y {y:.0f} (stem only)"
 
 
-def draft_y_loop_c(dst, src):
-    """
-    ỿ: y spliced at Y_LOOP_JOIN with src's ỿ below, slanted to y's right
-    edge just below the join and weighted by the right arm (as draft_y_loop),
-    right edges meeting; on the left the donor is cut 30 lower, so that the
-    join is a taper rather than a shelf.
-    """
-    y_join = Y_LOOP_JOIN
-    t_dst, _ = _right_arm(dst, "y")
-    t_src, _ = _right_arm(src, "ỿ")
-
-    def edge_slope(path, y0, y1):
-        return (_right_edge(path, y1) - _right_edge(path, y0)) / (y1 - y0)
-    m_dst = edge_slope(dst.path("y"), y_join - 40.5, y_join - 2.5)
-    m_src = edge_slope(src.path("ỿ"), y_join - 40.5, y_join - 2.5)
-    loop = _cs(src, "ỿ", (1, 0, m_dst - m_src, 1, -y_join * (m_dst - m_src), 0))
-    grow = (t_dst / t_src - 1) * 31 / 2
-    if abs(grow) > 0.25:
-        rec = []
-        for c in loop:
-            sub = []
-            gc.draw([c], _ListPen(sub))
-            rec += embolden(sub, grow)
-        loop = gc._from_recording(rec)
-    probe = y_join - 2.5
-    shift = _right_edge(dst.path("y"), probe) - _right_edge(_as_path(loop), probe)
-    loop = gc.transform(loop, (1, 0, 0, 1, shift, 0))
-    out = _splice_at(_cs(dst, "y"), loop, y_join, -1, -1, True)
-    JOINS[("ỿ", dst.key)] = y_join
-    return out, dst.advance("y"), (
-        f"{dst.key}'s y spliced at y {y_join} with {src.key}'s ỿ below, slanted to y's right edge"
-        f" (dx/dy {m_dst:.3f} vs {m_src:.3f}), loop × {t_dst / t_src:.2f} (right arm)")
-
-
 J_SMOOTH_REACH = (170, 210)   # how far below and above the bar the refitted edge reaches at most
 
 
@@ -2267,172 +1441,6 @@ def _split_at_y(seg, y):
     if not c:
         return None
     return gc.split(seg, c[0][1])
-
-
-def pen_of(style):
-    """
-    The style's broad nib, from its o: the ring's thickest (W) and thinnest
-    (h) along rays from the centre, and the nib's angle phi: the direction in
-    which the ring is thinnest (the tangent where the thinnest ray meets it).
-    Regular: W 88, h 34, phi 10°; italic: 92, 37, -10°; semibold 124, 43,
-    10°; semibold italic 132, 43, -10°.
-    """
-    o = style.path("o")
-    x0, y0, x1, y1 = o.bounds
-    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-    rows = []
-    for adeg in range(0, 180, 5):
-        a = math.radians(adeg)
-        ux, uy = math.cos(a), math.sin(a)
-        best = 0.0
-        for sign in (1, -1):
-            inside, start = False, 0.0
-            for r5 in range(0, 2000):
-                r = r5 / 5
-                c = o.contains((cx + sign * ux * r, cy + sign * uy * r))
-                if c and not inside:
-                    start, inside = r, True
-                if inside and not c:
-                    best = max(best, r - start)
-                    break
-        rows.append((adeg, best))
-    W = max(t for _, t in rows)
-    a_min, h = min(rows, key=lambda r: r[1])
-    return W, h, math.radians(a_min - 90)
-
-
-Y_PEN_JOIN = -10
-Y_PEN_TIP = -57        # regular ỿ's counter: its tip, on the descender's left edge
-
-
-def _ring(segs, step=2.0):
-    """A contour as a closed polyline (sampled every `step` or so)."""
-    pts = []
-    for seg in segs:
-        n = 1 if len(seg) == 2 else max(4, int(math.dist(seg[0], seg[-1]) / step))
-        pts += [gc._point(seg, k / n) for k in range(n)]
-    return pts
-
-
-def draft_y_pen(style, styles):
-    """
-    ỿ: y with its tail replaced by a loop drawn as a broad-nib pen stroke.
-
-    The counter is regular ỿ's teardrop, turned so that its straight side
-    lies along the style's descender, its tip on the descender's left edge at
-    regular's height. The pen's centreline runs down the descender from above
-    the join, then round the counter at half the pen's width (for each
-    direction of travel) outside it, and back up to the tip: the counter
-    stays regular's, the stroke grows outward, thick where the pen moves
-    across its edge, thin where along it. The nib is the style's own (from
-    o: angle and hairline), its width set so that the stroke is as wide as
-    the y's descender where they join. The swept outline is fitted with
-    cubic curves (on-curve points at corners and extremes) and spliced with
-    the y at Y_PEN_JOIN.
-    """
-    reg = styles["regular"]
-    W_o, h, phi = pen_of(style)
-    y_path = style.path("y")
-    # The descender: its edges below the join, as lines.
-    e_l = _line_through(y_path, Y_PEN_JOIN - 5.5, Y_PEN_JOIN - 35.5, -1, 0)
-    e_r = _line_through(y_path, Y_PEN_JOIN - 5.5, Y_PEN_JOIN - 35.5, -1, 1)
-    c0 = ((e_l(Y_PEN_JOIN) + e_r(Y_PEN_JOIN)) / 2, Y_PEN_JOIN)
-    c1 = ((e_l(Y_PEN_JOIN - 100) + e_r(Y_PEN_JOIN - 100)) / 2, Y_PEN_JOIN - 100)
-    d = (c1[0] - c0[0], c1[1] - c0[1])
-    theta = math.atan2(d[1], d[0])
-    dxdy = d[0] / d[1]
-    w_join = (e_r(Y_PEN_JOIN) - e_l(Y_PEN_JOIN)) * abs(math.cos(math.atan(dxdy)))
-    # The nib: o's width and hairline; its angle such that the stroke is as
-    # wide as the descender where they join (a thin descender can only
-    # continue a broad nib held close to its own direction), the solution
-    # nearer o's stress.
-    W = W_o
-    a = 0.0
-    for k in range(0, 9001):
-        a = math.radians(k / 100)
-        if pen_stroke.thickness(a, W, h, 0.0) >= w_join:
-            break
-    candidates = [theta - a, theta + a, theta - a + math.pi, theta + a - math.pi]
-    phi_o = phi
-
-    def gap(x):
-        return abs((x - phi_o + math.pi / 2) % math.pi - math.pi / 2)
-    phi = min(candidates, key=gap)
-
-    # Regular's counter, turned onto the style's descender.
-    ry = reg.path("ỿ")
-    r_cs = _cs(reg, "ỿ")
-    counter = min(r_cs, key=lambda c: abs(gc.signed_area(c)))
-    pts = _ring(counter)
-    tip_r = max(pts, key=lambda p: p[1])
-    # Regular's descender edge along the counter's straight side.
-    r_side = [p for p in pts if p[0] > tip_r[0] - 60 and p[1] < tip_r[1] - 20 and p[1] > tip_r[1] - 100]
-    far = min(r_side, key=lambda p: p[1])
-    ang_r = math.atan2(far[1] - tip_r[1], far[0] - tip_r[0])
-    tip_s = (e_l(tip_r[1]), tip_r[1])
-    ang_s = math.atan2(-100.0, e_l(tip_r[1] - 100) - e_l(tip_r[1]))
-    rot = ang_s - ang_r
-    cr, sr = math.cos(rot), math.sin(rot)
-
-    def place(p):
-        x, y = p[0] - tip_r[0], p[1] - tip_r[1]
-        return (tip_s[0] + x * cr - y * sr, tip_s[1] + x * sr + y * cr)
-
-    def unplace(p):
-        x, y = p[0] - tip_s[0], p[1] - tip_s[1]
-        return (tip_r[0] + x * cr + y * sr, tip_r[1] - x * sr + y * cr)
-    pts = [place(p) for p in pts]
-    # Clockwise, from the tip down the side along the descender.
-    area = sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]))
-    if area > 0:
-        pts.reverse()
-    i_tip = max(range(len(pts)), key=lambda i: pts[i][1])
-    pts = pts[i_tip:] + pts[:i_tip]
-    n = len(pts)
-    # The centreline: the middle of regular's loop (midway between its counter
-    # and its outer edge, along the counter's outward normal), placed with the
-    # counter. The pen then thickens and thins about regular's own path.
-    ry_ink = ry
-    centre = []
-    for i in range(n):
-        p, q = pts[i - 1], pts[(i + 1) % n]
-        t = (q[0] - p[0], q[1] - p[1])
-        L = math.hypot(*t)
-        t = (t[0] / L, t[1] / L)
-        normal = (-t[1], t[0])                        # outward from a clockwise counter
-        # The loop's thickness in regular here (measured on regular's glyph, in its own frame).
-        rx, ry_ = unplace(pts[i])
-        rn = (normal[0] * cr + normal[1] * sr, -normal[0] * sr + normal[1] * cr)
-        k = 1.0
-        while k < 200 and ry_ink.contains((rx + rn[0] * (k + 0.5), ry_ + rn[1] * (k + 0.5))):
-            k += 1.0
-        centre.append((pts[i][0] + normal[0] * k / 2, pts[i][1] + normal[1] * k / 2))
-    # Down the descender from above the join to the counter's tip.
-    start = ((e_l(Y_PEN_JOIN + 40) + e_r(Y_PEN_JOIN + 40)) / 2, Y_PEN_JOIN + 40)
-    lead = [(start[0] + (centre[0][0] - start[0]) * k / 30, start[1] + (centre[0][1] - start[1]) * k / 30)
-            for k in range(30)]
-    # Back into the descender at the end, past the tip.
-    end = centre[-1]
-    tail = [(end[0] + (centre[0][0] - end[0]) * k / 10, end[1] + (centre[0][1] - end[1]) * k / 10)
-            for k in range(1, 11)]
-    swept = pen_stroke.sweep(lead + centre + tail, W, h, phi)
-    loops = []
-    for c in swept.contours:
-        poly = [pt for op, pt in [(op, pts_[-1]) for op, pts_ in _recording(c) if pts_]]
-        loops.append(pen_stroke.fit_closed(poly, tol=1.5))
-    loops.sort(key=lambda c: -abs(gc.signed_area(c)))
-    outline = loops[0]
-    if gc.signed_area(outline) < 0:
-        outline = gc.reverse(outline)
-    counters = [gc.reverse(c) if gc.signed_area(c) > 0 else c for c in loops[1:]
-                if abs(gc.signed_area(c)) > MIN_CONTOUR]
-    out = _splice_at(_cs(style, "y"), [outline], Y_PEN_JOIN, -1, -1, True)
-    JOINS[("ỿ", style.key)] = Y_PEN_JOIN
-    return out + counters, style.advance("y"), (
-        f"{style.key}'s y with a broad-nib loop: nib {W:.0f} wide, hairline {h:.0f} (o's), held at"
-        f" {math.degrees(phi):.0f}° (o's stress {math.degrees(phi_o):.0f}°) so that the stroke is {w_join:.0f}, the"
-        f" descender's width at the join; round regular's counter turned onto the descender"
-        f" ({math.degrees(rot):+.1f}°)")
 
 
 def draft_J_nobar(style):
@@ -2508,29 +1516,7 @@ def draft_J_bar_c(style, styles):
     return contours, advance, "J without its own crossbar (spliced out); " + note
 
 
-# Each entry: char, label, the styles to draft (None: those that lack it),
-# and a function (dst style, styles dict) -> (path, advance, note).
-def _src(styles, dst, italic_source=None):
-    return styles["italic"] if italic_source and dst.key == "semibold_italic" else styles["regular"]
-
-
-CAP_BAR = ("Đ", "D")
-CAP_BAR_L = ("Ƚ", "L")      # regular Ɏ's bar is Ƚ's thickness (44), Đ's is 40
-LC_BAR = ("đ", "d")
-DIAGONAL = ("ɇ", "e")
-CAP_DIAGONAL = ("Ø", "O")   # regular Ɇ's stroke is Ø's (47 and 48 at 51°); ɇ's is 39
 DIAGONALS = {"ɇ", "Ø"}
-
-# Ɉ in the italics. Libertinus italic J has a calligraphic flag at its top (an
-# arm running left from the stem and turning down, like italic T's arms), so a
-# bar through it reads as a second stroke. The italic Ĳ has the designer's own
-# J without the flag (I-like serifs at the top): Ɉ is that J with a capital
-# bar, as thick as the style's Đ bar, overhanging the stem as much as regular
-# Ɉ's (118 left, 113 right), at the middle of the capital height, where Gentium
-# Plus (roman, italic and bold italic: 300-344 of 615) and Noto Serif italic
-# put it; regular's is at 0.39 (230-274).
-J_BAR_Y = 0.52 * 647
-J_BAR_OVERHANG = (118, 113)
 
 # ---------- phase 2 (2026-11-14) ----------
 
@@ -2692,11 +1678,6 @@ EXTRAS = [
     ("ᵜ", "copy", lambda d, S: draft_from_regular(d, S, "ᵜ")),
 ] + [(c, "reduced", (lambda c: lambda d, S: draft_reduced(d, S, c))(c)) for c in "ᵝᵞᵟ"]
 
-# The reviewer's decisions on the drafts (2026-11-13), shown on the sheet.
-# The reviewer's decisions on the drafts, shown on the sheet: (state, note).
-# States: approved; changed (approved, but the draft changed since); pending
-# (tentative, or revised and not yet reviewed); rejected.
-REBUILT = "rebuilt 2026-11-13 from components (references, overlapping contours, splices)"
 DECISIONS = {
     "Ɇ": ("approved", "2026-11-14 (E + U+0338; semibold italic shifted 7)"),
     "Ɍ": ("approved", "2026-11-14 (R + the left half of U+0335)"),
@@ -2723,16 +1704,16 @@ DECISIONS = {
     # Slanted in semibold italic because italic's are: Libertinus italic slants all its spacing
     # modifiers (tan 11.5°). Gentium Plus italic keeps ˹ ˺ ˻ ˼ ˿ upright (and slants ˽ ˾), Noto Serif
     # italic all of them, Junicode italic slants them.
-    **{c: ("pending", "2026-11-14 (the lighter style's, emboldened as stage 3's copied marks); semibold italic:"
+    **{c: ("approved", "2026-12-31 (the lighter style's, emboldened as stage 3's copied marks; semibold italic:"
                       " slanted as italic's, which the designer slanted; upright in Gentium Plus italic (˽ ˾ slanted)"
-                      " and Noto Serif italic") for c in "˹˺˻˼˽˾˿"},
+                      " and Noto Serif italic)") for c in "˹˺˻˼˽˾˿"},
     "Ʉ": ("approved", "2026-11-14 (U + U+0336 across both stems, placed as in regular's Ʉ)"),
-    "ᵜ": ("pending", "2026-11-22 (regular's, slanted as italic ᵛ is regular's; pushed outward in the semibold styles)"),
-    **{c: ("pending", "2026-11-22 (the style's own letter reduced as regular's; second row: regular's modifier"
-                      " slanted or pushed outward, as for ᵜ)") for c in "ᵝᵞᵟ"},
+    "ᵜ": ("approved", "2026-12-31 (regular's, slanted as italic ᵛ is regular's; pushed outward in the semibold styles)"),
+    **{c: ("approved", "2026-12-31 (the style's own letter reduced as regular's; not chosen, second row: regular's"
+                      " modifier slanted or pushed outward, as for ᵜ)") for c in "ᵝᵞᵟ"},
 }
 SECTIONS = [
-    ("approved", "Approved", "Approved on 2026-11-13 and 2026-11-14."),
+    ("approved", "Approved", "Approved on 2026-11-13, 2026-11-14 and 2026-12-31 (the date follows each letter)."),
     ("changed", "Approved, but rebuilt since", "Rebuilt from components; to check again (FontForge)."),
     ("pending", "Pending", "Tentative, or redrafted after a comment."),
     ("rejected", "Rejected", ""),
@@ -2760,6 +1741,27 @@ REVISIONS["ẝ"] = ("revision: blunt bar with regular's overhangs (the designer'
                    lambda d, S: draft_s_bar(d, S))
 REVISION_PUA = {"ɋ": 0xF630, "Ɋ": 0xF631, "Ɉ": 0xF632, "ẝ": 0xF633}
 REVISION_STYLES = {"Ɉ": {"semibold"}, "ẝ": {"italic"}}   # default: wherever the designer's glyph exists
+REVISIONS_APPROVED = "2026-12-31 (replaces the designer's glyph)"   # all four
+
+
+def _revised(char, key, style):
+    """Is the designer's glyph for char revised in this style?"""
+    return char in REVISIONS and style.has(char) and key in REVISION_STYLES.get(char, {key})
+
+
+def _restore_designer(ttfont, style):
+    """
+    Put the designer's outline and advance back for the letters whose revision the patch
+    has taken: the recipes read it, and the sheet shows it beside the revision.
+    """
+    designer = style.original_font
+    for char in REVISIONS:
+        if _revised(char, style.key, style):
+            name = ttfont.getBestCmap()[ord(char)]
+            pen = DecomposingRecordingPen(designer.getGlyphSet())
+            source = designer.getBestCmap()[ord(char)]
+            designer.getGlyphSet()[source].draw(pen)
+            _replace_outline(ttfont, name, pen.value, designer["hmtx"][source][0])
 
 # Recipes checked in regular against the designer's glyph.
 CHECKS = [
@@ -2881,7 +1883,7 @@ def _add_glyph(ttfont, glyph_name, codepoint, path, advance):
             table.cmap[codepoint] = glyph_name
 
 
-def build_drafts():
+def build_drafts(accept=()):
     """
     Draft every missing letter, write fonts/*-draft.otf, and return the
     notes: {char: {style: note}}, the checks [(char, xor ratio, note)], and
@@ -2890,6 +1892,10 @@ def build_drafts():
     styles = {key: Style(key) for key in ORDER}
     # The recipes read the unmodified patched fonts; drafts go into copies.
     out = {key: TTFont(FONTS_DIR / f"{STYLES[key]}-patch.otf") for key in ORDER}
+    for key in ORDER:
+        _restore_designer(styles[key].font, styles[key])
+        styles[key].glyphs = styles[key].font.getGlyphSet()
+        _restore_designer(out[key], styles[key])
     notes, status = {}, {}
     for char, kind, recipe in LETTERS + EXTRAS:
         notes[char], status[char] = {}, {}
@@ -2911,7 +1917,7 @@ def build_drafts():
     # Revisions of the designer's own glyphs.
     for char, (label, recipe) in REVISIONS.items():
         for key in ORDER:
-            if status[char][key] != "designer" or key not in REVISION_STYLES.get(char, {key}):
+            if not _revised(char, key, styles[key]):
                 continue
             path, advance, note = recipe(styles[key], styles)
             _add_glyph(out[key], f"uni{ord(char):04X}.rev", REVISION_PUA[char], path, advance)
@@ -2944,7 +1950,7 @@ def build_drafts():
         anchors[key] = _draft_anchors(out[key], key, drafted)
         save_renamed(out[key], FONTS_DIR / f"{STYLES[key]}-draft.otf")
         _save_merged(key)
-        _write_approved(key, status)
+        _write_approved(key, status, accept)
     for char in status:
         for key in ORDER:
             if status[char][key] == "draft":
@@ -2968,6 +1974,11 @@ def _base_anchor_table(ttfont, lookup_index):
     return out
 
 
+# Owners (font_patching.py, PROVENANCE_DIR) that set an anchor after the stages _draft_anchors runs, or, for
+# "rounded", over one that stage 8 would derive.
+LATER_STAGES = {"rounded", "corner", "above_right", "precomposed", "stacking", "attached"}
+
+
 def _draft_anchors(ttfont, key, drafted):
     """
     Give the drafts anchors as the patch would if the designer had drawn
@@ -2975,11 +1986,13 @@ def _draft_anchors(ttfont, key, drafted):
     axis), 8 (derived letters inherit their base letter's anchor), then 10
     (ccmp: the draft capitals join @capitals, as in regular's ccmp.fea, so
     that above marks take their .cap forms) and 11 (coverage sorted). The
-    stages run on the whole font; they only fill gaps or reproduce what they
-    set in the patch, and the function checks that no other anchor moved.
+    stages run on the whole font. An anchor outside the drafts that a later
+    stage of the patch had set (LATER_STAGES, by data/anchor_provenance) is put
+    back; the function checks that no other anchor moved.
     Returns {glyph: {class: (x, y, stage)}} for the drafts.
     """
     from .font_context import FONTS
+    from .font_patching import PROVENANCE_DIR
     from .font_patching_anchors import patch_anchors_human
     from .font_patching_derivedanchors import patch_derived_anchors
     from .font_patching_heuristicanchors import patch_anchors_heuristic
@@ -3019,8 +2032,19 @@ def _draft_anchors(ttfont, key, drafted):
     # The sheet's letters themselves may change in every style (regular's
     # designer ɋ Ɐ Ʌ: data/derived_letters.py and BASE_LATIN since
     # 2026-11-14, which the patch applies on its next run).
-    moved = sorted(g for g in set(before) | set(after)
-                   if g not in drafted | own and before.get(g) != after.get(g))
+    owners = json.loads((PROVENANCE_DIR / f"{key}.json").read_text(encoding="utf-8"))
+    changed = {(g, cls) for g in set(before) | set(after) if g not in drafted | own
+               for cls in (0, 2) if before.get(g, {}).get(cls) != after.get(g, {}).get(cls)}
+    back = {(g, cls) for g, cls in changed
+            if cls in before.get(g, {}) and owners.get(g, {}).get(str(cls)) in LATER_STAGES}
+    for sub in lookup.SubTable:
+        sub = getattr(sub, "ExtSubTable", sub)
+        for glyph, record in zip(sub.BaseCoverage.glyphs, sub.BaseArray.BaseRecord):
+            for cls in (0, 2):
+                if (glyph, cls) in back:
+                    anchor = record.BaseAnchor[cls]
+                    anchor.XCoordinate, anchor.YCoordinate = before[glyph][cls]
+    moved = sorted({g for g, _ in changed - back})
     if moved:
         raise RuntimeError(f"{key}: the anchor stages moved anchors outside the drafts: {moved[:10]}")
     result = {}
@@ -3068,26 +2092,39 @@ def io_fea(text, path):
 APPROVED_DIR = Path("data/draft_glyphs")
 
 
-def _write_approved(key, status):
+def _write_approved(key, status, accept=()):
     """
     data/draft_glyphs/{style}.json: the approved drafts' outlines (merged, from
     fonts/*-draft-merged.otf) and advances, which stage 2 of the patch adds
-    (font_patching_drafts.py).
+    (font_patching_drafts.py). A recipe reads the patched font, so its result
+    can change without the recipe (Ɍ and ⱻ, 2026-12-31): an approved outline
+    already in the file is kept, and the difference printed, unless the letter
+    is in accept.
     """
     font = TTFont(FONTS_DIR / f"{STYLES[key]}-draft-merged.otf")
     gs = font.getGlyphSet()
     # Drawn by hand elsewhere and not rebuilt here (ỿ, y_loop_sheet.py): kept as they are.
     old = APPROVED_DIR / f"{key}.json"
-    out = {n: e for n, e in json.loads(old.read_text(encoding="utf-8")).items() if e.get("hand")} if old.exists() else {}
+    held = json.loads(old.read_text(encoding="utf-8")) if old.exists() else {}
+    out = {n: e for n, e in held.items() if e.get("hand")}
     for char, _, _ in LETTERS + EXTRAS:
-        if status[char][key] != "draft" or DECISIONS[char][0] != "approved":
-            continue
         name = f"uni{ord(char):04X}"
+        revision = f"{name}.rev" in gs
+        if not revision and (status[char][key] != "draft" or DECISIONS[char][0] != "approved"):
+            continue
+        source = f"{name}.rev" if revision else name
         pen = RecordingPen()
-        gs[name].draw(pen)
-        out[name] = {"unicode": ord(char), "char": char, "advance": font["hmtx"][name][0],
-                     "decision": DECISIONS[char][1],
+        gs[source].draw(pen)
+        out[name] = {"unicode": ord(char), "char": char, "advance": font["hmtx"][source][0],
+                     **({"replaces": True} if revision else {}),
+                     "decision": REVISIONS_APPROVED if revision else DECISIONS[char][1],
                      "outline": [[op, [[round(v, 2) for v in p] for p in pts]] for op, pts in pen.value]}
+        kept = held.get(name)
+        if kept and char not in accept and any(kept[k] != out[name][k] for k in ("advance", "outline")):
+            print(f"{key} {char}: the recipe now gives another outline (advance {out[name]['advance']}, approved"
+                  f" {kept['advance']}); the approved one is kept. To replace it: --accept {char}")
+            out[name] = {**out[name], "advance": kept["advance"], "outline": kept["outline"]}
+    out = {n: out[n] for n in [n for n in held if n in out] + [n for n in out if n not in held]}   # the file's order
     APPROVED_DIR.mkdir(exist_ok=True)
     lines = [f"  {json.dumps(n)}: {json.dumps(e, ensure_ascii=False)}" for n, e in out.items()]
     (APPROVED_DIR / f"{key}.json").write_text("{\n" + ",\n".join(lines) + "\n}\n", encoding="utf-8")
@@ -3115,43 +2152,6 @@ def _save_merged(key):
     removeOverlaps(font, [n for n in font.getGlyphOrder()
                           if n not in patched or outline(patched, n) != outline(drafts, n)])
     save_renamed(font, FONTS_DIR / f"{STYLES[key]}-draft-merged.otf")
-
-
-# ------------------------------------------------------------
-# Turned letters: turned or redrawn?
-# ------------------------------------------------------------
-
-TURNED_PAIRS = [("a", "ɐ"), ("e", "ǝ"), ("h", "ɥ"), ("k", "ʞ"), ("m", "ɯ"), ("r", "ɹ"),
-                ("t", "ʇ"), ("v", "ʌ"), ("w", "ʍ"), ("y", "ʎ"), ("F", "Ⅎ"), ("A", "Ɐ"), ("V", "Ʌ")]
-TURNED_EXACT = 0.02   # ink XOR over ink: below this the letter is its base turned
-
-
-def turn_fit(ttfont, base, turned_char):
-    """
-    Ink XOR over ink of the turned letter against its base letter turned 180°,
-    centred across and aligned at the top, middle or bottom, whichever fits
-    best (a turned h or k may have a shorter stem); None if the font lacks
-    either. Close to 0: the designer turned the base letter; well above:
-    redrew it.
-    """
-    cmap = ttfont.getBestCmap()
-    if ord(base) not in cmap or ord(turned_char) not in cmap:
-        return None
-    gs = ttfont.getGlyphSet()
-    t = _path(gs, cmap[ord(turned_char)])
-    b = _path(gs, cmap[ord(base)], (-1, 0, 0, -1, 0, 0))
-    tb, bb = t.bounds, b.bounds
-    dx = (tb[0] + tb[2] - bb[0] - bb[2]) / 2
-    return min(
-        _xor_ratio(_moved(b, (1, 0, 0, 1, dx, dy)), t)
-        for dy in (tb[1] - bb[1], (tb[1] + tb[3] - bb[1] - bb[3]) / 2, tb[3] - bb[3])
-    )
-
-
-def _verdict(ratio):
-    if ratio < TURNED_EXACT:
-        return r"\textbf{t}"
-    return f"{min(100 * ratio, 99):.0f}\\,\\%" if ratio < 1 else r"$>$99\,\%"
 
 
 # ------------------------------------------------------------
@@ -3331,6 +2331,10 @@ def write_sheet(notes, checks, status):
           f" BoldFont = {files[2]}, BoldItalicFont = {files[3]}]{{{label}}}")
     w(r"\begin{document}")
     w(r"\section*{Test sheet: drafts of the letters missing in the non-regular styles}")
+    w(r"\textbf{Decided 2026-12-31: everything on this sheet is approved and goes into the patch.} ˹--˿ in the"
+      r" semibold styles are slanted in semibold italic, as italic's; ᵝ ᵞ ᵟ are the style's own letters reduced (the"
+      r" main row, not regular's slanted); the revisions of regular ɋ Ɋ, semibold Ɉ and italic ẝ replace the"
+      r" designer's glyphs. The advance width of semibold Ɉ is 462, not 380 (J's + 82, as in the other styles; same outline).\par\medskip")
     w(r"To-do item: ``Create the glyphs that are missing in the non-regular styles because the base groups"
       r" now reach further than the designer's coverage (Ɇ Ɍ Ɏ ɏ ꝥ ꞓ Ɱ ꭒ ỿ exist only in regular,"
       r" Ɉ ẜ ẝ not in every style, and Ɋ Ỻ Ⅎ before them), as stage 2 already does for a few.''"
@@ -3385,8 +2389,8 @@ def write_sheet(notes, checks, status):
       r" (control points of the grafts, recipe checks, turned letters), and the pending and rejected"
       r" letters last. After ``revised:'', the designer's glyphs revised because of problems found while"
       r" drafting: the base letter, the designer's glyph (black), and the revision (\textcolor{draft}{blue}),"
-      r" in the styles where the designer's glyph exists; the revisions are only in the draft fonts (PUA U+F630--F633),"
-      r" not in the patch.\par\smallskip")
+      r" in the styles where the designer's glyph exists; the revisions (PUA U+F630--F633 in the draft fonts) replace"
+      r" the designer's glyphs in the patch since 2026-12-31.\par\smallskip")
     for key in ORDER:
         def pairs(entries):
             return r"\ ".join(

@@ -10,6 +10,7 @@ sys.path.insert(0, "src")
 sys.path.insert(0, ".")
 from libertinus_analysis.font_patching_rings import RING_FACTOR  # noqa: E402
 from libertinus_analysis.ring_drafts import FACTORS, designer_rings_font, draft_rings, light_stroke  # noqa: E402
+from libertinus_analysis.record_script import stop_unless_again  # noqa: E402
 
 FILE = {"semibold": "Semibold", "semibold_italic": "SemiboldItalic"}
 LIGHT_FILE = {"semibold": "Regular", "semibold_italic": "Italic"}
@@ -219,4 +220,5 @@ The designer's own above marks with a stroke (grave, acute, circumflex, tilde, m
 
 
 if __name__ == "__main__":
+    stop_unless_again()
     main()

@@ -4,7 +4,6 @@ Wrapper script to generate all LaTeX fontmetrics reports.
 """
 
 import math
-from pathlib import Path
 
 from libertinus_analysis.fontmetrics_report import (
     make_fontmetrics_table,

@@ -39,7 +39,6 @@ from .kerning_sheet import patched
 from .precomposed_redraw_report import SLOPE, STYLE_LABEL, STYLE_TEX
 
 STYLES = ("regular", "italic", "semibold", "semibold_italic")
-SI = "semibold_italic"
 CLASS = {"above": 0, "below": 2}
 MARKS = {"above": ("\u0307", "\u0304"), "below": (DOT, MACRON)}
 BEFORE = "6483b8a"   # the last commit with the anchors as they were

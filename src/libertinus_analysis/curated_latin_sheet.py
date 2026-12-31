@@ -21,7 +21,6 @@ The stem-axis rule (7b) still runs in both, so i j l m I T keep their stem X.
 
 import contextlib
 import copy
-import importlib
 import io
 import json
 import re

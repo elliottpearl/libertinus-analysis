@@ -19,14 +19,12 @@ Two variant fonts per style are written to fonts/:
                     the vertical lines in it too.
 """
 
-import copy
 import unicodedata as ud
 from pathlib import Path
 
 from fontTools.ttLib import TTFont
 
 from .font_context import FONTS
-from .fontmetrics_helpers import ANCHOR_Y_REF_OPT
 from . import font_patching_dotanchors as D
 from .font_naming import save_renamed
 
@@ -108,11 +106,6 @@ def _variant_fonts(style, letters):
 
 def _tex_char(cp):
     return f'\\char"{cp:04X}'
-
-
-def _sample(fam, style, cp, marks):
-    s = r"\,\,".join(f"{_tex_char(cp)}\\cgj{_tex_char(m)}" for m in marks)
-    return f"{{{fam}{SHAPE[style]}\\fontsize{{24}}{{30}}\\selectfont {s}}}"
 
 
 TOL = 6   # a dot within this of MIN_GAP passes

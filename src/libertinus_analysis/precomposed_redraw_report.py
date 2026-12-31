@@ -590,11 +590,6 @@ def _tex_escape(text):
     return text.replace("_", r"\_").replace("&", r"\&").replace("#", r"\#")
 
 
-def _tex_number(value):
-    text = f"{value:+d}".replace("-", "$-$")
-    return f"\\textcolor{{big}}{{{text}}}" if abs(value) >= THRESHOLD else text
-
-
 def _tex_delta(value, decided):
     text = f"{value:+d}".replace("-", "$-$")
     return f"\\textcolor{{dim}}{{{text}}}" if decided else f"\\textcolor{{big}}{{{text}}}" if abs(value) >= OPEN_REACH else text

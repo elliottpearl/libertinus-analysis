@@ -11,7 +11,7 @@ whose own anchor is still to be settled (a and u above; regular n above, so regu
 h below in the italic styles).
 """
 
-from .accent_proposal import PATCH, REST, Proposal
+from .accent_proposal import Proposal
 from .precomposed_redraw_report import STYLES
 
 ROMANS = ("regular", "semibold")

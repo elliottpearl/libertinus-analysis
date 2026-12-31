@@ -6,7 +6,7 @@ Test sheet: the grave of semibold italic Ầ Ề Ồ ầ ề ồ on the left of 
 other three styles (font_patching_gravecircumflex.py). The test font is built by accent_proposal's _build().
 """
 
-from .accent_proposal import FONTS, PATCH, REST, Proposal, _sample, path
+from .accent_proposal import FONTS, PATCH, REST, Proposal, _sample
 from .cap_anchors_sheet import _head
 from .config import TEX_DIR
 from .precomposed_redraw_report import STYLE_LABEL, STYLES

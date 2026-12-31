@@ -34,7 +34,7 @@ from .font_patching_dotoutlines import _contours, _replay, _write
 from .font_patching_inherit import find_mark_to_base_subtables
 from .font_patching_stacking import patch_stacking_anchors
 from .kerning_sheet import patched
-from .precomposed_redraw_report import CGJ, SLOPE, STYLES, STYLE_LABEL, STYLE_TEX, Style
+from .precomposed_redraw_report import CGJ, SLOPE, STYLES, STYLE_LABEL, Style
 
 TEX_PATH = TEX_DIR / "dot_reconcile_test_sheet.tex"
 SMALL = "ȧḃċḋėḟġḣṁṅȯṗṙṡṫẇẋẏżẛ"

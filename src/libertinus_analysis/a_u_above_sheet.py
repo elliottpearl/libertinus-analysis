@@ -12,7 +12,7 @@ accents moved to them. Built and drawn by accent_proposal.py.
             at the bottom right, do not count.
 """
 
-from .accent_proposal import ABOVE, PATCH, REST, Proposal
+from .accent_proposal import ABOVE, Proposal
 from .precomposed_redraw_report import STYLES
 
 ROMANS = ("regular", "semibold")

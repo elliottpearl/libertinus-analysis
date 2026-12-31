@@ -3,12 +3,7 @@ from __future__ import annotations
 
 from functools import lru_cache
 
-from .fontmetrics_loader import (
-    load_all_fontmetrics,
-    load_fontmetrics,
-    get_anchor,
-    get_bbox,
-)
+from .fontmetrics_loader import load_all_fontmetrics, load_fontmetrics, get_anchor
 from .fontmetrics_helpers import (
     get_anchor_candidate,
     get_unicode_category,
@@ -46,20 +41,6 @@ def build_header_rows(cps):
         ["hex"] + [f"{cp:04X}" for cp in cps],
         ["cat"] + [get_unicode_category(cp) for cp in cps],
     ]
-
-
-def extract_anchor_xy(style_metrics, cps, anchor_id):
-    """Shared anchor extraction logic."""
-    xs, ys = [], []
-    for cp in cps:
-        anchor = get_anchor(style_metrics, cp, anchor_id)
-        if anchor:
-            xs.append(str(int(anchor[0])))
-            ys.append(str(int(anchor[1])))
-        else:
-            xs.append("")
-            ys.append("")
-    return xs, ys
 
 
 def apply_style(style_key, raw):

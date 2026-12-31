@@ -29,7 +29,7 @@ What needs work is around the fonts: a check that misses some tables, scripts th
 | 7 | One deletion whose reason is wrong (semibold italic ɜ) | data | remove the entry |
 | 8 | Dead code and leftover files | cleanup | remove or keep as record |
 | 9 | Repeated code | cleanup | low priority |
-| 10 | Size of the repository | housekeeping | `git gc`; decide on test fonts |
+| 10 | Size of the repository | housekeeping | `git gc` (test fonts: done 2026-12-31) |
 
 ### 1. The data check misses the newer tables
 
@@ -54,7 +54,7 @@ The order of `BESIDE_AS` matters too (a letter used as a model must come before 
 | `PATCH-PIPELINE.md`, stage 3c | `TOUCHING` raises regular Ẳ Ẵ, italic Ẩ Ố, semibold italic ố | only regular Ẳ still shows it (finding 4) |
 | `PATCH-PIPELINE.md`, stage 12 | 32, 67, 176 and 405 glyphs hinted | 451, 540, 629 and 695 |
 | `PATCH-PIPELINE.md`, "Report tables" | list of provenance owners | `attached` is missing. The comment in `font_patching.py` lacks `corner` and `above_right` |
-| `PATCH-PIPELINE.md`, "Report tables", and `CLAUDE.md`, "Data flow" | `combo_matrix.py` produces the base x mark grids | `run_print_combo_matrix.py` does, with `classifiers.py`; `combo_matrix.py` is unused |
+| `PATCH-PIPELINE.md`, "Report tables", and `CLAUDE.md`, "Data flow" | `combo_matrix.py` produces the base x mark grids | `run_print_combo_matrix.py` does, with both modules (corrected: this row first said that `combo_matrix.py` is unused) |
 | `ANCHOR-HEURISTICS.md`, section 5 | the marks tables use `get_mark_anchor_candidate` | nothing calls it; the tables show no mark candidate |
 | `ANCHOR-HEURISTICS.md`, "Rounded letters" | list of closed letters | s below is missing |
 | `CAPITAL-ALTERNATES.md`, table of who set each A–Z anchor | dated 2026-12-29 | 24 entries differ, e.g. regular K M N above are now candidates. `LATIN-ANCHORS.md` is generated and current; a pointer to it could replace the table |
@@ -108,7 +108,7 @@ One entry in regular still has the reason `UNREVIEWED`: c below. The rounded let
 
 ### 8. Dead code and leftover files
 
-- **Modules nothing uses:** `font_patching_legacy.py`, `legacy-geometry.py`, `implied_cap_marks_fontforge.py`, and `combo_matrix.py` (only `__init__.py` imports it).
+- **Modules nothing uses:** `font_patching_legacy.py`, `legacy-geometry.py`, `implied_cap_marks_fontforge.py`. (Corrected: `combo_matrix.py` was listed here by mistake; `run_print_combo_matrix.py` uses it.)
 - **Data nothing uses:** `data/vertical_data.py`, `data/legacy-fontdata/`, `data/fontsemantics/`.
 - **Functions nothing calls:**
   - `fontmetrics_helpers.py`: `get_outline_center_and_width`, `get_bbox_mid_x`, `get_mark_anchor_candidate`
@@ -138,7 +138,7 @@ The four `ccmp.fea` files differ only in comments, order and which comment block
 ### 10. Size
 
 - `.git` is 697 MB, of which 667 MB is loose objects; the packed part is 28 MB. `git gc` should shrink it a good deal and changes no history.
-- `fonts/` has 108 MB of test fonts beside the originals and the patched fonts. Each set belongs to a test sheet, nearly all of them decided. They are needed only to rebuild that sheet's PDF.
+- Done 2026-12-31: the test fonts of closed sheets are deleted from `fonts/` (79 sets, 294 files, 107 MB; still in git history). Four sets stay, for two sheets still in use: `draft`, `draft-merged`, `patch-cand`, `patch-nocur`. The rule is in `CLAUDE.md`, "Test fonts".
 
 ## 2. Lists checked and found in step
 

@@ -34,7 +34,6 @@ Semibold italic adds 12 (K below = -12). Fonts: fonts/*-patch-fb{stem,counter,up
 with only f's below anchor changed.
 """
 
-import unicodedata as ud
 from pathlib import Path
 
 from fontTools.pens.boundsPen import BoundsPen

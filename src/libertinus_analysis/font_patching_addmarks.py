@@ -58,7 +58,6 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.recordingPen import RecordingPen
 from fontTools.pens.t2CharStringPen import T2CharStringPen
 from fontTools.pens.transformPen import TransformPen
-from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables.otTables import Anchor, GlyphClassDef, MarkRecord
 
 from .font_context import FONTS

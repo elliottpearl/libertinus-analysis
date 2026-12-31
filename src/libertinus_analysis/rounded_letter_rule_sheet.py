@@ -28,9 +28,10 @@ from pathops import Path as SkPath, PathOp, op, simplify
 
 from .font_context import FONTS
 from .font_patching_roundedletters import rule_targets
-from .round_rule_sheet import (LABEL, LEAN, PROBE, STYLES, _accent, _anchor_x, _area, _attachment, _bowl_side,
-                               _composite, _counter_axis, _cut, _geo, _landing, _now, _off, _owners, _path,
-                               _round_target, _tikz_outline)
+from .round_rule_sheet import (
+    LABEL, LEAN, PROBE, STYLES, _accent, _area, _attachment, _bowl_side, _composite, _counter_axis, _cut, _geo, _landing,
+    _now, _off, _owners, _path, _round_target, _tikz_outline,
+)
 
 OUT = Path("tex/rounded_letter_rule_test_sheet.tex")
 COMPARE = [("Gentium Plus", "fonts/GentiumPlus-%s.ttf", "Regular", "Italic"),

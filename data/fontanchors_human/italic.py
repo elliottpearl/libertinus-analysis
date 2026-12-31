@@ -106,9 +106,6 @@ anchors = {
             0: (507, 645),
             2: (351, -110),  # under the same stroke (de-slanted 374), not the candidate's midpoint (329) (2026-12-25)
         },
-        0x016B: { # u with macron
-            0: (396, 785),  # translated from o with macron
-        },
         0x0192: { # f with hook (florin); no designer anchors, stem ~19 deg
             0: (525, 890),  # mark axis 10 left of the apex centre (494) at the apex
             2: (14, -257),  # below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, as f; Y: its own, where its shallower hook ends; was (35, -257) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)

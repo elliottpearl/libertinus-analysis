@@ -2,7 +2,7 @@
 ỿ (U+1EFF, y with loop) in italic, semibold and semibold italic (2026-12-26): approved the same day and in the patch.
 write_approved() puts the outlines in data/draft_glyphs/{style}.json, which stage 2 of the patch reads.
 
-Drawn by hand, not computed. The drafts of 2026-11-14 (missing_glyphs.py: draft_y_loop, draft_y_loop_c, draft_y_pen)
+Drawn by hand, not computed. The drafts of 2026-11-14 (removed from missing_glyphs.py on 2026-12-31)
 took regular's loop, slanted and emboldened, or swept a nib of fixed angle round regular's counter; no fixed angle fits,
 because Libertinus's y has a thin descender. Here the style's own y is kept, point by point, down to the foot of its
 left arm and up from the lower end of its right edge; only the tail between them is replaced. The loop has regular's

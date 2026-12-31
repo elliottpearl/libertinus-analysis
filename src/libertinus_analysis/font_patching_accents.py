@@ -49,7 +49,6 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
 from data.precomposed_redraw import BREVE_BELOW, CIRCUMFLEX_BELOW, COMMA_BELOW, FOOT, HORNED_DRAWING, LEVEL, NESTED_ACUTE, NESTED_DOT, NESTED_GAP, PLACE, ROMANS, SHIFT, SHIFT_AS, SHIFT_UNFOUND, TOP
-from .font_context import FONTS
 from .font_patching_capmarks import _contours as _points
 from .font_patching_dotless import DOTLESS
 from .font_patching_dotoutlines import _contours, _replay, _write
@@ -57,7 +56,7 @@ from .font_patching_gsub import patch_gsub_ccmp
 from .font_patching_horns import ACCENTED, horned_accents
 from .font_patching_sortcoverage import sort_mark_to_base_coverage
 from .font_patching_stacking import ascender_letters, capital_letters, lowercase_letters
-from .precomposed_redraw_report import CGJ, SLOPE, STYLES, Style, _find_all, decompose
+from .precomposed_redraw_report import CGJ, SLOPE, Style, _find_all, decompose
 
 TOLERANCE = 1   # units, from rounding
 
@@ -151,22 +150,6 @@ def place_accent(style, cp):
 
 def _placed(font_key):
     return [cp for cp, (styles, _) in PLACE.items() if font_key in styles]
-
-
-def changes_from_released():
-    """{style: [place_accent of each letter in PLACE]}, with the accents of the released fonts as the old ones."""
-    changes = {}
-    for style_key in STYLES:
-        released = TTFont(FONTS[style_key]["path"])
-        cmap, glyphset = released.getBestCmap(), released.getGlyphSet()
-        style = Style(style_key)
-        changes[style_key] = [place_accent(style, cp) for cp in _placed(style_key)]
-        for c in changes[style_key]:
-            if _apart(c):
-                raise ValueError(f"{style_key} {c['glyph']}: not redrawn in the patched font; run run_patch_font.py")
-            letter = cmap[ord(decompose(c["cp"])[0])]
-            c["old"] = _contour_bounds(_split(glyphset, cmap[c["cp"]], letter)[1])
-    return changes
 
 
 def _apart(change):

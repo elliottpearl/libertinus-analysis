@@ -15,6 +15,7 @@
 \newfontfamily\Junicode[Path = ../fonts/, UprightFont = JunicodeTwoBeta-Regular.otf, ItalicFont = JunicodeTwoBeta-Italic.otf, BoldFont = JunicodeTwoBeta-Bold.otf, BoldItalicFont = JunicodeTwoBeta-BoldItalic.otf]{Junicode Two Beta}
 \begin{document}
 \section*{Test sheet: drafts of the letters missing in the non-regular styles}
+\textbf{Decided 2026-12-31: everything on this sheet is approved and goes into the patch.} ˹--˿ in the semibold styles are slanted in semibold italic, as italic's; ᵝ ᵞ ᵟ are the style's own letters reduced (the main row, not regular's slanted); the revisions of regular ɋ Ɋ, semibold Ɉ and italic ẝ replace the designer's glyphs. The advance width of semibold Ɉ is 462, not 380 (J's + 82, as in the other styles; same outline).\par\medskip
 To-do item: ``Create the glyphs that are missing in the non-regular styles because the base groups now reach further than the designer's coverage (Ɇ Ɍ Ɏ ɏ ꝥ ꞓ Ɱ ꭒ ỿ exist only in regular, Ɉ ẜ ẝ not in every style, and Ɋ Ỻ Ⅎ before them), as stage 2 already does for a few.'' BASE\_IPA has no gaps; these 15 letters of BASE\_LATIN are all.
 
 \smallskip Drafts are in \textcolor{draft}{blue}; black is the designer's glyph. The drafts are in \verb|fonts/*-draft.otf| (the patched fonts plus the drafts, with the anchors the patch's stages give them; contours unmerged, as built) and \verb|fonts/*-draft-merged.otf| (overlaps merged, as font generation does; the text of this sheet is set in it), written by \verb|run_missing_glyphs_sheet.py|; the recipes are in \verb|missing_glyphs.py|. Each letter is drafted from the style's own letters where the regular glyph shows how the designer built it:
@@ -29,7 +30,7 @@ To-do item: ``Create the glyphs that are missing in the non-regular styles becau
 \end{description}
 Each cell shows the base letter, the letter, and a letter of the same style with the analogous part. Comparison rows: Gentium Plus, Noto Serif and Junicode (the medievalist font, for ẜ ẝ ꝥ ỿ Ỻ ỻ Ⅎ); Langscitinus is left out because it has exactly Libertinus's gaps. A dash: the font lacks the letter.
 \subsection*{All drafts in context}
-Each letter after its base letter; the last four are not in the to-do item (ɋ is outside the base groups; Ɐ Ʌ ỻ have been in BASE\_LATIN since 2026-11-14, for their anchors). The letters follow by decision: approved, approved but changed since, then the general sections (control points of the grafts, recipe checks, turned letters), and the pending and rejected letters last. After ``revised:'', the designer's glyphs revised because of problems found while drafting: the base letter, the designer's glyph (black), and the revision (\textcolor{draft}{blue}), in the styles where the designer's glyph exists; the revisions are only in the draft fonts (PUA U+F630--F633), not in the patch.\par\smallskip
+Each letter after its base letter; the last four are not in the to-do item (ɋ is outside the base groups; Ɐ Ʌ ỻ have been in BASE\_LATIN since 2026-11-14, for their anchors). The letters follow by decision: approved, approved but changed since, then the general sections (control points of the grafts, recipe checks, turned letters), and the pending and rejected letters last. After ``revised:'', the designer's glyphs revised because of problems found while drafting: the base letter, the designer's glyph (black), and the revision (\textcolor{draft}{blue}), in the styles where the designer's glyph exists; the revisions (PUA U+F630--F633 in the draft fonts) replace the designer's glyphs in the patch since 2026-12-31.\par\smallskip
 {\small Regular}\par\nopagebreak{\LibDraft\upshape\mdseries\fontsize{18}{24}\selectfont \char"0045\char"0246\ \char"0052\char"024C\ \char"0059\char"024E\ \char"0079\char"024F\ \char"004A\char"0248\ \char"017F\char"1E9C\ \char"017F\char"1E9D\ \char"00FE\char"A765\ \char"0063\char"A793\ \char"004D\char"2C6E\ \char"0075\char"AB52\ \char"0051\char"024A\ \char"004C\char"1EFA\ \char"0046\char"2132\ \char"0055\char"0244\quad \char"0071\char"024B\ \char"006C\char"1EFB\ \char"0041\char"2C6F\ \char"0056\char"0245\ \char"0251\textcolor{draft}{\char"AB64}\ \char"026A\textcolor{draft}{\char"2C7B}\ \char"0061\char"02EA\ \char"0061\char"02EB\ \char"0061\char"02EF\ \char"0061\char"02F0\ \char"0061\char"02F1\ \char"0061\char"02F2\ \char"0061\char"02F3\ \char"0061\char"02F4\ \char"0061\char"02F5\ \char"0061\char"02F6\ \char"0061\char"02F7\ \char"0061\char"02F8\ \char"0061\char"02F9\ \char"0061\char"02FA\ \char"0061\char"02FB\ \char"0061\char"02FC\ \char"0061\char"02FD\ \char"0061\char"02FE\ \char"0061\char"02FF\ \char"0295\char"1D5C\ \char"03B2\char"1D5D\ \char"03B3\char"1D5E\ \char"03B4\char"1D5F\par\nopagebreak{\normalsize\color{gray}Regular, revised:}\ \char"0071\char"024B\textcolor{draft}{\char"F630}\ \char"0051\char"024A\textcolor{draft}{\char"F631}}\par\smallskip
 {\small Italic}\par\nopagebreak{\LibDraft\itshape\mdseries\fontsize{18}{24}\selectfont \char"0045\textcolor{draft}{\char"0246}\ \char"0052\textcolor{draft}{\char"024C}\ \char"0059\textcolor{draft}{\char"024E}\ \char"0079\textcolor{draft}{\char"024F}\ \char"004A\textcolor{draft}{\char"0248}\ \char"017F\char"1E9C\ \char"017F\char"1E9D\ \char"00FE\textcolor{draft}{\char"A765}\ \char"0063\textcolor{draft}{\char"A793}\ \char"004D\textcolor{draft}{\char"2C6E}\ \char"0075\textcolor{draft}{\char"AB52}\ \char"0051\textcolor{draft}{\char"024A}\ \char"004C\textcolor{draft}{\char"1EFA}\ \char"0046\textcolor{draft}{\char"2132}\ \char"0055\textcolor{draft}{\char"0244}\quad \char"0071\textcolor{draft}{\char"024B}\ \char"006C\textcolor{draft}{\char"1EFB}\ \char"0041\textcolor{draft}{\char"2C6F}\ \char"0056\textcolor{draft}{\char"0245}\ \char"0251\textcolor{draft}{\char"AB64}\ \char"026A\textcolor{draft}{\char"2C7B}\ \char"0061\char"02EA\ \char"0061\char"02EB\ \char"0061\char"02EF\ \char"0061\char"02F0\ \char"0061\char"02F1\ \char"0061\char"02F2\ \char"0061\char"02F3\ \char"0061\char"02F4\ \char"0061\char"02F5\ \char"0061\char"02F6\ \char"0061\char"02F7\ \char"0061\char"02F8\ \char"0061\char"02F9\ \char"0061\char"02FA\ \char"0061\char"02FB\ \char"0061\char"02FC\ \char"0061\char"02FD\ \char"0061\char"02FE\ \char"0061\char"02FF\ \char"0295\textcolor{draft}{\char"1D5C}\ \char"03B2\textcolor{draft}{\char"1D5D}\ \char"03B3\textcolor{draft}{\char"1D5E}\ \char"03B4\textcolor{draft}{\char"1D5F}\par\nopagebreak{\normalsize\color{gray}Italic, revised:}\ \char"017F\char"1E9D\textcolor{draft}{\char"F633}}\par\smallskip
 {\small Semibold}\par\nopagebreak{\LibDraft\upshape\bfseries\fontsize{18}{24}\selectfont \char"0045\textcolor{draft}{\char"0246}\ \char"0052\textcolor{draft}{\char"024C}\ \char"0059\textcolor{draft}{\char"024E}\ \char"0079\textcolor{draft}{\char"024F}\ \char"004A\char"0248\ \char"017F\textcolor{draft}{\char"1E9C}\ \char"017F\textcolor{draft}{\char"1E9D}\ \char"00FE\textcolor{draft}{\char"A765}\ \char"0063\textcolor{draft}{\char"A793}\ \char"004D\textcolor{draft}{\char"2C6E}\ \char"0075\textcolor{draft}{\char"AB52}\ \char"0051\textcolor{draft}{\char"024A}\ \char"004C\textcolor{draft}{\char"1EFA}\ \char"0046\textcolor{draft}{\char"2132}\ \char"0055\textcolor{draft}{\char"0244}\quad \char"0071\textcolor{draft}{\char"024B}\ \char"006C\textcolor{draft}{\char"1EFB}\ \char"0041\textcolor{draft}{\char"2C6F}\ \char"0056\textcolor{draft}{\char"0245}\ \char"0251\textcolor{draft}{\char"AB64}\ \char"026A\textcolor{draft}{\char"2C7B}\ \char"0061\textcolor{draft}{\char"02EA}\ \char"0061\textcolor{draft}{\char"02EB}\ \char"0061\textcolor{draft}{\char"02EF}\ \char"0061\textcolor{draft}{\char"02F0}\ \char"0061\textcolor{draft}{\char"02F1}\ \char"0061\textcolor{draft}{\char"02F2}\ \char"0061\textcolor{draft}{\char"02F3}\ \char"0061\textcolor{draft}{\char"02F4}\ \char"0061\textcolor{draft}{\char"02F5}\ \char"0061\textcolor{draft}{\char"02F6}\ \char"0061\textcolor{draft}{\char"02F7}\ \char"0061\textcolor{draft}{\char"02F8}\ \char"0061\textcolor{draft}{\char"02F9}\ \char"0061\textcolor{draft}{\char"02FA}\ \char"0061\textcolor{draft}{\char"02FB}\ \char"0061\textcolor{draft}{\char"02FC}\ \char"0061\textcolor{draft}{\char"02FD}\ \char"0061\textcolor{draft}{\char"02FE}\ \char"0061\textcolor{draft}{\char"02FF}\ \char"0295\textcolor{draft}{\char"1D5C}\ \char"03B2\textcolor{draft}{\char"1D5D}\ \char"03B3\textcolor{draft}{\char"1D5E}\ \char"03B4\textcolor{draft}{\char"1D5F}\par\nopagebreak{\normalsize\color{gray}Semibold, revised:}\ \char"004A\char"0248\textcolor{draft}{\char"F632}}\par\smallskip
@@ -45,7 +46,7 @@ Each letter after its base letter; the last four are not in the to-do item (ɋ i
 {\small Semibold italic, patched}\par\nopagebreak{\LibDraft\itshape\bfseries\fontsize{19}{30}\selectfont \char"0045\char"034F\char"0303\char"0330\textcolor{draft}{\char"0246\char"034F\char"0303\char"0330}\ \char"0052\char"034F\char"0303\char"0330\textcolor{draft}{\char"024C\char"034F\char"0303\char"0330}\ \char"0059\char"034F\char"0303\char"0330\textcolor{draft}{\char"024E\char"034F\char"0303\char"0330}\ \char"0079\char"034F\char"0303\char"0330\textcolor{draft}{\char"024F\char"034F\char"0303\char"0330}\ \char"004A\char"034F\char"0303\char"0330\textcolor{draft}{\char"0248\char"034F\char"0303\char"0330}\ \char"017F\char"034F\char"0303\char"0330\textcolor{draft}{\char"1E9C\char"034F\char"0303\char"0330}\ \char"017F\char"034F\char"0303\char"0330\textcolor{draft}{\char"1E9D\char"034F\char"0303\char"0330}\ \char"00FE\char"034F\char"0303\char"0330\textcolor{draft}{\char"A765\char"034F\char"0303\char"0330}\ \char"0063\char"034F\char"0303\char"0330\textcolor{draft}{\char"A793\char"034F\char"0303\char"0330}\ \char"004D\char"034F\char"0303\char"0330\textcolor{draft}{\char"2C6E\char"034F\char"0303\char"0330}\ \char"0075\char"034F\char"0303\char"0330\textcolor{draft}{\char"AB52\char"034F\char"0303\char"0330}\ \char"0051\char"034F\char"0303\char"0330\textcolor{draft}{\char"024A\char"034F\char"0303\char"0330}\ \char"004C\char"034F\char"0303\char"0330\textcolor{draft}{\char"1EFA\char"034F\char"0303\char"0330}\ \char"0046\char"034F\char"0303\char"0330\textcolor{draft}{\char"2132\char"034F\char"0303\char"0330}\ \char"0055\char"034F\char"0303\char"0330\textcolor{draft}{\char"0244\char"034F\char"0303\char"0330}\quad \char"0071\char"034F\char"0303\char"0330\textcolor{draft}{\char"024B\char"034F\char"0303\char"0330}\ \char"006C\char"034F\char"0303\char"0330\textcolor{draft}{\char"1EFB\char"034F\char"0303\char"0330}\ \char"0041\char"034F\char"0303\char"0330\textcolor{draft}{\char"2C6F\char"034F\char"0303\char"0330}\ \char"0056\char"034F\char"0303\char"0330\textcolor{draft}{\char"0245\char"034F\char"0303\char"0330}\ \char"0251\char"034F\char"0303\char"0330\textcolor{draft}{\char"AB64\char"034F\char"0303\char"0330}\ \char"026A\char"034F\char"0303\char"0330\textcolor{draft}{\char"2C7B\char"034F\char"0303\char"0330}}\par\medskip
 \end{minipage}\par\medskip
 \section*{Approved}
-Approved on 2026-11-13 and 2026-11-14.\par\medskip
+Approved on 2026-11-13, 2026-11-14 and 2026-12-31 (the date follows each letter).\par\medskip
 \begin{minipage}{\linewidth}
 \subsection*{{\LibDraft \char"0246}\ U+0246 Latin Capital Letter E With Stroke (reference){\normalfont\small\quad 2026-11-14 (E + U+0338; semibold italic shifted 7)}}
 {\renewcommand{\arraystretch}{1.5}\begin{tabular}{@{}lcccc@{}}
@@ -57,7 +58,7 @@ Approved on 2026-11-13 and 2026-11-14.\par\medskip
 \end{tabular}}\par\smallskip
 {\footnotesize
 \textit{Italic}: [reference] italic's E + italic's U+0338 (long solidus overlay), crossing half E's height 23 left of E's de-slanted centre, as in regular Ɇ; advance 526; anchors: above (444, 850) candidate, below (245, -110) candidate.\par
-\textit{Semibold}: [reference] semibold's E + U+0338 redrawn from regular's (long solidus overlay), crossing half E's height 23 left of E's de-slanted centre, as in regular Ɇ; advance 562; anchors: above (262, 850) candidate, below (262, -121) candidate.\par
+\textit{Semibold}: [reference] semibold's E + U+0338 redrawn from regular's (long solidus overlay), crossing half E's height 23 left of E's de-slanted centre, as in regular Ɇ; advance 562; anchors: above (262, 850) candidate, below (262, -110) candidate.\par
 \textit{Semibold italic}: [reference] semibold\_italic's E + U+0338 redrawn from italic's (long solidus overlay), crossing half E's height 23 left of E's de-slanted centre, as in regular Ɇ; shifted right 7, the lower-left counter as large as regular's (1523 units²): small counters 34, 371, 1523 units²; advance 538; anchors: above (292, 850) candidate, below (277, -110) candidate.\par
 }
 \end{minipage}\par\bigskip
@@ -72,7 +73,7 @@ Approved on 2026-11-13 and 2026-11-14.\par\medskip
 \end{tabular}}\par\smallskip
 {\footnotesize
 \textit{Italic}: [overlay] R + the left half of U+0335 (the style's own, cut along the stem's centre line and closed there): from 86 left of the stem to the stem's middle, lower edge on R's middle bar (291), 40 thick (own Đ); 5 points; advance 555; anchors: above (420, 850) inherited, below (248, -110) candidate.\par
-\textit{Semibold}: [overlay] R + the left half of U+0335 (the style's own, cut along the stem's centre line and closed there): from 86 left of the stem to the stem's middle, lower edge on R's middle bar (276), 46 thick (own Đ); 5 points; advance 609; anchors: above (306, 850) inherited, below (292, -110) candidate.\par
+\textit{Semibold}: [overlay] R + the left half of U+0335 (the style's own, cut along the stem's centre line and closed there): from 86 left of the stem to the stem's middle, lower edge on R's middle bar (276), 46 thick (own Đ); 5 points; advance 609; anchors: above (290, 850) inherited, below (292, -110) candidate.\par
 \textit{Semibold italic}: [overlay] R + the left half of U+0335 (the style's own, cut along the stem's centre line and closed there): from 86 left of the stem to the stem's middle, lower edge on R's middle bar (276), 44 thick (own Đ); 5 points; advance 584; anchors: above (270, 850) inherited, below (282, -110) candidate.\par
 }
 \end{minipage}\par\bigskip
@@ -86,9 +87,9 @@ Approved on 2026-11-13 and 2026-11-14.\par\medskip
 \small Junicode Two Beta & {\Junicode\upshape\mdseries \char"0059\,{\normalsize\color{gray}--}} & {\Junicode\itshape\mdseries \char"0059\,{\normalsize\color{gray}--}} & {\Junicode\upshape\bfseries \char"0059\,{\normalsize\color{gray}--}} & {\Junicode\itshape\bfseries \char"0059\,{\normalsize\color{gray}--}}\\
 \end{tabular}}\par\smallskip
 {\footnotesize
-\textit{Italic}: [overlay] Y + U+0336 (the style's own), placed as in regular's Ɏ (fit 0.1\%): centre at y 503, -1 across from the de-slanted centre, 446 long, 44 thick (own Ƚ); advance 552; anchors: above (441, 850) candidate, below (270, -110) candidate.\par
-\textit{Semibold}: [overlay] Y + U+0336 (the style's own), placed as in regular's Ɏ (fit 0.1\%): centre at y 503, -1 across from the de-slanted centre, 446 long, 46 thick (own Ƚ); advance 617; anchors: above (316, 850) candidate, below (316, -110) candidate.\par
-\textit{Semibold italic}: [overlay] Y + U+0336 (the style's own), placed as in regular's Ɏ (fit 0.1\%): centre at y 503, -1 across from the de-slanted centre, 446 long, 44 thick (own Ƚ); advance 592; anchors: above (291, 850) candidate, below (277, -110) candidate.\par
+\textit{Italic}: [overlay] Y + U+0336 (the style's own), placed as in regular's Ɏ (fit 0.1\%): centre at y 503, -1 across from the de-slanted centre, 446 long, 44 thick (own Ƚ); advance 552; anchors: above (457, 850) candidate, below (258, -110) candidate.\par
+\textit{Semibold}: [overlay] Y + U+0336 (the style's own), placed as in regular's Ɏ (fit 0.1\%): centre at y 503, -1 across from the de-slanted centre, 446 long, 46 thick (own Ƚ); advance 617; anchors: above (316, 850) candidate, below (315, -110) candidate.\par
+\textit{Semibold italic}: [overlay] Y + U+0336 (the style's own), placed as in regular's Ɏ (fit 0.1\%): centre at y 503, -1 across from the de-slanted centre, 446 long, 44 thick (own Ƚ); advance 592; anchors: above (319, 850) candidate, below (290, -110) candidate.\par
 }
 \end{minipage}\par\bigskip
 \begin{minipage}{\linewidth}
@@ -101,8 +102,8 @@ Approved on 2026-11-13 and 2026-11-14.\par\medskip
 \small Junicode Two Beta & {\Junicode\upshape\mdseries \char"0079\char"0111\,{\normalsize\color{gray}--}} & {\Junicode\itshape\mdseries \char"0079\char"0111\,{\normalsize\color{gray}--}} & {\Junicode\upshape\bfseries \char"0079\char"0111\,{\normalsize\color{gray}--}} & {\Junicode\itshape\bfseries \char"0079\char"0111\,{\normalsize\color{gray}--}}\\
 \end{tabular}}\par\smallskip
 {\footnotesize
-\textit{Italic}: [overlay] y + U+0336 (the style's own), placed as in regular's ɏ (fit 0.3\%): centre at y 250, -1 across from the outer edges, 454 long, 38 thick (own đ); advance 503; anchors: above (367, 645) candidate, below (240, -319) candidate.\par
-\textit{Semibold}: [overlay] y + U+0336 (the style's own), placed as in regular's ɏ (fit 0.3\%): centre at y 250, -1 across from the outer edges, 454 long, 38 thick (own đ); advance 533; anchors: above (264, 645) candidate, below (264, -319) candidate.\par
+\textit{Italic}: [overlay] y + U+0336 (the style's own), placed as in regular's ɏ (fit 0.3\%): centre at y 250, -1 across from the outer edges, 454 long, 38 thick (own đ); advance 503; anchors: above (389, 645) candidate, below (240, -319) candidate.\par
+\textit{Semibold}: [overlay] y + U+0336 (the style's own), placed as in regular's ɏ (fit 0.3\%): centre at y 250, -1 across from the outer edges, 454 long, 38 thick (own đ); advance 533; anchors: above (277, 645) candidate, below (264, -319) candidate.\par
 \textit{Semibold italic}: [overlay] y + U+0336 (the style's own), placed as in regular's ɏ (fit 0.3\%): centre at y 250, -1 across from the outer edges, 454 long, 43 thick (own đ); advance 510; anchors: above (236, 645) candidate, below (242, -319) candidate.\par
 }
 \end{minipage}\par\bigskip
@@ -119,7 +120,7 @@ Approved on 2026-11-13 and 2026-11-14.\par\medskip
 {\footnotesize
 \textit{Italic}: [splice + overlay] J without its own crossbar (spliced out); J + U+0336 (the style's own), placed as in regular's Ɉ (fit 0.1\%): centre at y 252, -2 across from the stem, 314 long, 44 thick (own Đ); advance 496; anchors: above (441, 850) candidate, below (196, -285) candidate.\par
 \textit{Semibold italic}: [splice + overlay] J without its own crossbar (spliced out); J + U+0336 (the style's own), placed as in regular's Ɉ (fit 0.1\%): centre at y 252, -2 across from the stem, 314 long, 48 thick (own Đ); advance 534; anchors: above (299, 850) candidate, below (237, -249) candidate.\par
-\textit{Semibold, revision}: [revision] J + U+0336 (the style's own), placed as in regular's Ɉ (fit 0.1\%): centre at y 252, -2 across from the stem, 314 long, 51 thick (own Đ); advance 380.\par
+\textit{Semibold, revision}: [revision] J + U+0336 (the style's own), placed as in regular's Ɉ (fit 0.1\%): centre at y 252, -2 across from the stem, 314 long, 51 thick (own Đ); advance 462.\par
 }
 \end{minipage}\par\bigskip
 \begin{minipage}{\linewidth}
@@ -133,7 +134,7 @@ Approved on 2026-11-13 and 2026-11-14.\par\medskip
 \end{tabular}}\par\smallskip
 {\footnotesize
 \textit{Semibold}: [part] semibold's ſ + regular's ẜ stroke as one contour (4 points), +0 across from the stem at y 354, × 1.25 thick (own ɇ); advance 334; anchors: above (217, 885) candidate, below (217, -110) candidate.\par
-\textit{Semibold italic}: [part] semibold\_italic's ſ + regular's ẜ stroke as one contour (4 points), +0 across from the stem at y 354, slanted (tan 0.203), × 1.01 thick (own ɇ); advance 350; anchors: above (209, 903) candidate, below (121, -326) candidate.\par
+\textit{Semibold italic}: [part] semibold\_italic's ſ + regular's ẜ stroke as one contour (4 points), +0 across from the stem at y 354, slanted (tan 0.203), × 1.01 thick (own ɇ); advance 350; anchors: above (209, 903) candidate, below (18, -319) candidate.\par
 }
 \end{minipage}\par\bigskip
 \begin{minipage}{\linewidth}
@@ -148,7 +149,7 @@ Approved on 2026-11-13 and 2026-11-14.\par\medskip
 \end{tabular}}\par\smallskip
 {\footnotesize
 \textit{Semibold}: [part] ſ + a blunt bar as one contour: 269 long (overhanging the stem 77 left and 92 right, as regular's), 38 thick (own đ), centre at y 552; advance 334; anchors: above (217, 885) candidate, below (217, -110) candidate.\par
-\textit{Semibold italic}: [part] ſ + a blunt bar as one contour: 281 long (overhanging the stem 77 left and 92 right, as regular's), 42 thick (own đ), centre at y 552; advance 350; anchors: above (209, 903) candidate, below (121, -326) candidate.\par
+\textit{Semibold italic}: [part] ſ + a blunt bar as one contour: 281 long (overhanging the stem 77 left and 92 right, as regular's), 42 thick (own đ), centre at y 552; advance 350; anchors: above (209, 903) candidate, below (18, -319) candidate.\par
 \textit{Italic, revision}: [revision] ſ + a blunt bar as one contour: 240 long (overhanging the stem 77 left and 92 right, as regular's), 38 thick (own đ), centre at y 552; advance 299.\par
 }
 \end{minipage}\par\bigskip
@@ -177,9 +178,9 @@ Approved on 2026-11-13 and 2026-11-14.\par\medskip
 \small Junicode Two Beta & {\Junicode\upshape\mdseries \char"0063\char"0111\,{\normalsize\color{gray}--}} & {\Junicode\itshape\mdseries \char"0063\char"0111\,{\normalsize\color{gray}--}} & {\Junicode\upshape\bfseries \char"0063\char"0111\,{\normalsize\color{gray}--}} & {\Junicode\itshape\bfseries \char"0063\char"0111\,{\normalsize\color{gray}--}}\\
 \end{tabular}}\par\smallskip
 {\footnotesize
-\textit{Italic}: [overlay] c + U+0335 (the style's own), placed as in regular's ꞓ (fit 1.0\%): centre at y 217, -125 across from the de-slanted centre, 282 long, 38 thick (own đ); advance 474; anchors: above (428, 645) candidate, below (248, -110) candidate.\par
-\textit{Semibold}: [overlay] c + U+0335 (the style's own), placed as in regular's ꞓ (fit 1.0\%): centre at y 217, -125 across from the de-slanted centre, 282 long, 38 thick (own đ); advance 520; anchors: above (309, 645) candidate, below (309, -110) candidate.\par
-\textit{Semibold italic}: [overlay] c + U+0335 (the style's own), placed as in regular's ꞓ (fit 1.0\%): centre at y 217, -125 across from the de-slanted centre, 282 long, 43 thick (own đ); advance 529; anchors: above (327, 645) candidate, below (321, -110) candidate.\par
+\textit{Italic}: [overlay] c + U+0335 (the style's own), placed as in regular's ꞓ (fit 1.0\%): centre at y 217, -125 across from the de-slanted centre, 282 long, 38 thick (own đ); advance 474; anchors: above (441, 645) candidate, below (281, -110) candidate.\par
+\textit{Semibold}: [overlay] c + U+0335 (the style's own), placed as in regular's ꞓ (fit 1.0\%): centre at y 217, -125 across from the de-slanted centre, 282 long, 38 thick (own đ); advance 520; anchors: above (328, 645) candidate, below (328, -110) candidate.\par
+\textit{Semibold italic}: [overlay] c + U+0335 (the style's own), placed as in regular's ꞓ (fit 1.0\%): centre at y 217, -125 across from the de-slanted centre, 282 long, 43 thick (own đ); advance 529; anchors: above (304, 645) candidate, below (312, -110) candidate.\par
 }
 \end{minipage}\par\bigskip
 \begin{minipage}{\linewidth}
@@ -192,7 +193,7 @@ Approved on 2026-11-13 and 2026-11-14.\par\medskip
 \small Junicode Two Beta & {\Junicode\upshape\mdseries \char"004D\char"004A\,{\normalsize\color{gray}--}} & {\Junicode\itshape\mdseries \char"004D\char"004A\,{\normalsize\color{gray}--}} & {\Junicode\upshape\bfseries \char"004D\char"004A\,{\normalsize\color{gray}--}} & {\Junicode\itshape\bfseries \char"004D\char"004A\,{\normalsize\color{gray}--}}\\
 \end{tabular}}\par\smallskip
 {\footnotesize
-\textit{Italic}: [splice] italic's M spliced with J's hook at y 128, stem × 0.90 across; advance 804; anchors: above (557, 850) candidate, below (326, -285) candidate.\par
+\textit{Italic}: [splice] italic's M spliced with J's hook at y 128, stem × 0.90 across; advance 804; anchors: above (583, 850) candidate, below (326, -285) candidate.\par
 \textit{Semibold}: [splice] semibold's M spliced with J's hook at y 103, stem × 0.91 across; advance 853; anchors: above (428, 850) candidate, below (428, -267) candidate.\par
 \textit{Semibold italic}: [splice] semibold\_italic's M spliced with J's hook at y 190, stem × 0.96 across; advance 837; anchors: above (431, 850) candidate, below (365, -249) candidate.\par
 }
@@ -207,8 +208,8 @@ Approved on 2026-11-13 and 2026-11-14.\par\medskip
 \small Junicode Two Beta & {\Junicode\upshape\mdseries \char"0075\char"027F\,{\normalsize\color{gray}--}} & {\Junicode\itshape\mdseries \char"0075\char"027F\,{\normalsize\color{gray}--}} & {\Junicode\upshape\bfseries \char"0075\char"027F\,{\normalsize\color{gray}--}} & {\Junicode\itshape\bfseries \char"0075\char"027F\,{\normalsize\color{gray}--}}\\
 \end{tabular}}\par\smallskip
 {\footnotesize
-\textit{Italic}: [splice] italic's u spliced with ɿ's fishhook at y 200, stem × 1.00; moved +93 for ɿ's left sidebearing + 10; advance 614; anchors: above (444, 645) candidate, below (319, -110) candidate.\par
-\textit{Semibold}: [splice] semibold's u spliced with ɿ's fishhook at y 200, stem × 0.93; moved +90 for ɿ's left sidebearing + 10; advance 640; anchors: above (351, 645) candidate, below (338, -110) candidate.\par
+\textit{Italic}: [splice] italic's u spliced with ɿ's fishhook at y 200, stem × 1.00; moved +93 for ɿ's left sidebearing + 10; advance 614; anchors: above (444, 645) candidate, below (330, -110) candidate.\par
+\textit{Semibold}: [splice] semibold's u spliced with ɿ's fishhook at y 200, stem × 0.93; moved +90 for ɿ's left sidebearing + 10; advance 640; anchors: above (361, 645) candidate, below (366, -110) candidate.\par
 \textit{Semibold italic}: [splice] semibold\_italic's u spliced with ɿ's fishhook at y 200, stem × 0.99; moved +94 for ɿ's left sidebearing + 10; advance 655; anchors: above (309, 645) candidate, below (364, -110) candidate.\par
 }
 \end{minipage}\par\bigskip
@@ -269,9 +270,9 @@ Approved on 2026-11-13 and 2026-11-14.\par\medskip
 \small Junicode Two Beta & {\Junicode\upshape\mdseries \char"0055\char"0110\,{\normalsize\color{gray}--}} & {\Junicode\itshape\mdseries \char"0055\char"0110\,{\normalsize\color{gray}--}} & {\Junicode\upshape\bfseries \char"0055\char"0110\,{\normalsize\color{gray}--}} & {\Junicode\itshape\bfseries \char"0055\char"0110\,{\normalsize\color{gray}--}}\\
 \end{tabular}}\par\smallskip
 {\footnotesize
-\textit{Italic}: [overlay] U + U+0336 (the style's own), placed as in regular's Ʉ (fit 0.2\%): centre at y 344, -9 across from the stems, 639 long, 44 thick (own Đ); advance 634; anchors: above (508, 850) candidate, below (308, -110) candidate.\par
-\textit{Semibold}: [overlay] U + U+0336 (the style's own), placed as in regular's Ʉ (fit 0.2\%): centre at y 344, -9 across from the stems, 639 long, 51 thick (own Đ); advance 678; anchors: above (339, 850) candidate, below (339, -110) candidate.\par
-\textit{Semibold italic}: [overlay] U + U+0336 (the style's own), placed as in regular's Ʉ (fit 0.2\%): centre at y 344, -9 across from the stems, 639 long, 48 thick (own Đ); advance 683; anchors: above (376, 850) candidate, below (328, -110) candidate.\par
+\textit{Italic}: [overlay] U + U+0336 (the style's own), placed as in regular's Ʉ (fit 0.2\%): centre at y 344, -9 across from the stems, 639 long, 44 thick (own Đ); advance 634; anchors: above (498, 850) candidate, below (284, -110) candidate.\par
+\textit{Semibold}: [overlay] U + U+0336 (the style's own), placed as in regular's Ʉ (fit 0.2\%): centre at y 344, -9 across from the stems, 639 long, 51 thick (own Đ); advance 678; anchors: above (351, 850) candidate, below (336, -110) candidate.\par
+\textit{Semibold italic}: [overlay] U + U+0336 (the style's own), placed as in regular's Ʉ (fit 0.2\%): centre at y 344, -9 across from the stems, 639 long, 48 thick (own Đ); advance 683; anchors: above (376, 850) candidate, below (336, -110) candidate.\par
 }
 \end{minipage}\par\bigskip
 \begin{minipage}{\linewidth}
@@ -285,9 +286,9 @@ Approved on 2026-11-13 and 2026-11-14.\par\medskip
 \parbox{2.6cm}{\footnotesize revision: tail to the descender (g's depth), straight descender} & {\LibDraft\upshape\mdseries \char"0071\textcolor{draft}{\char"F630}\char"0256} &  &  & \\
 \end{tabular}}\par\smallskip
 {\footnotesize
-\textit{Italic}: [splice] italic's q spliced at y -18 (its own straight descender) with ʈ's hook moved down 12 to g's depth (-238), stem × 0.97; advance 499; anchors: above (369, 645) candidate, below (300, -319) candidate.\par
-\textit{Semibold}: [splice] semibold's q spliced at y -17 (its own straight descender) with ʈ's hook moved down 15 to g's depth (-238), stem × 0.94; advance 526; anchors: above (273, 645) candidate, below (390, -319) candidate.\par
-\textit{Semibold italic}: [splice] semibold\_italic's q spliced at y -17 (its own straight descender) with ʈ's hook moved down 15 to g's depth (-238), stem × 1.00; advance 580; anchors: above (238, 645) candidate, below (337, -319) candidate.\par
+\textit{Italic}: [splice] italic's q spliced at y -18 (its own straight descender) with ʈ's hook moved down 12 to g's depth (-238), stem × 0.97; advance 499; anchors: above (384, 645) candidate, below (300, -319) candidate.\par
+\textit{Semibold}: [splice] semibold's q spliced at y -17 (its own straight descender) with ʈ's hook moved down 15 to g's depth (-238), stem × 0.94; advance 526; anchors: above (261, 645) candidate, below (390, -319) candidate.\par
+\textit{Semibold italic}: [splice] semibold\_italic's q spliced at y -17 (its own straight descender) with ʈ's hook moved down 15 to g's depth (-238), stem × 1.00; advance 580; anchors: above (255, 645) candidate, below (337, -319) candidate.\par
 \textit{Regular, revision}: [revision] regular's q spliced at y -2 (its own straight descender) with ɽ's hook moved down 6 to g's depth (-238), stem × 1.06; advance 511.\par
 }
 \end{minipage}\par\bigskip
@@ -346,10 +347,10 @@ Approved on 2026-11-13 and 2026-11-14.\par\medskip
 \small Junicode Two Beta & {\Junicode\upshape\mdseries \char"0251\char"0281\,{\normalsize\color{gray}--}} & {\Junicode\itshape\mdseries \char"0251\char"0281\,{\normalsize\color{gray}--}} & {\Junicode\upshape\bfseries \char"0251\char"0281\,{\normalsize\color{gray}--}} & {\Junicode\itshape\bfseries \char"0251\char"0281\,{\normalsize\color{gray}--}}\\
 \end{tabular}}\par\smallskip
 {\footnotesize
-\textit{Regular}: [flip] regular's ɑ flipped top to bottom about y 216; advance 511; anchors: above (272, 645) candidate, below (272, -110) candidate.\par
-\textit{Italic}: [flip] italic's ɑ flipped top to bottom about y 215 (de-slanted); advance 486; anchors: above (380, 645) candidate, below (220, -110) candidate.\par
-\textit{Semibold}: [flip] semibold's ɑ flipped top to bottom about y 216; advance 532; anchors: above (276, 645) candidate, below (276, -110) candidate.\par
-\textit{Semibold italic}: [flip] semibold\_italic's ɑ flipped top to bottom about y 216 (de-slanted); advance 532; anchors: above (247, 645) candidate, below (256, -110) candidate.\par
+\textit{Regular}: [flip] regular's ɑ flipped top to bottom about y 216; advance 511; anchors: above (259, 645) candidate, below (259, -110) candidate.\par
+\textit{Italic}: [flip] italic's ɑ flipped top to bottom about y 215 (de-slanted); advance 486; anchors: above (398, 645) candidate, below (239, -110) candidate.\par
+\textit{Semibold}: [flip] semibold's ɑ flipped top to bottom about y 216; advance 532; anchors: above (273, 645) candidate, below (273, -110) candidate.\par
+\textit{Semibold italic}: [flip] semibold\_italic's ɑ flipped top to bottom about y 216 (de-slanted); advance 532; anchors: above (260, 645) candidate, below (268, -110) candidate.\par
 }
 \end{minipage}\par\bigskip
 \begin{minipage}{\linewidth}
@@ -364,8 +365,8 @@ Approved on 2026-11-13 and 2026-11-14.\par\medskip
 {\footnotesize
 \textit{Regular}: [turn] regular's e.sc turned about (238, 231.0); advance 477; anchors: above (238, 678) candidate, below (238, -110) candidate.\par
 \textit{Italic}: [turn] italic's e.sc turned about (277, 230.0); advance 457; anchors: above (372, 675) candidate, below (205, -110) candidate.\par
-\textit{Semibold}: [turn] semibold's e.sc turned about (282, 231.0); advance 564; anchors: above (293, 673) candidate, below (293, -110) candidate.\par
-\textit{Semibold italic}: [turn] semibold\_italic's e.sc turned about (317, 231.5); advance 539; anchors: above (257, 674) candidate, below (259, -110) candidate.\par
+\textit{Semibold}: [turn] semibold's e.sc turned about (272, 231.0); advance 544; anchors: above (273, 673) candidate, below (273, -110) candidate.\par
+\textit{Semibold italic}: [turn] semibold\_italic's e.sc turned about (307, 231.5); advance 519; anchors: above (247, 674) candidate, below (249, -110) candidate.\par
 }
 \end{minipage}\par\bigskip
 \begin{minipage}{\linewidth}
@@ -534,6 +535,167 @@ Approved on 2026-11-13 and 2026-11-14.\par\medskip
 {\footnotesize
 \textit{Semibold}: [copy] regular's ˸ pushed outward by 4.0 (stage 3's rule); advance 237; anchors: none.\par
 \textit{Semibold italic}: [copy] italic's ˸ pushed outward by 3.9 (stage 3's rule); advance 237; anchors: none.\par
+}
+\end{minipage}\par\bigskip
+\begin{minipage}{\linewidth}
+\subsection*{{\LibDraft \char"02F9}\ U+02F9 Modifier Letter Begin High Tone (copy) (outside the base groups){\normalfont\small\quad 2026-12-31 (the lighter style's, emboldened as stage 3's copied marks; semibold italic: slanted as italic's, which the designer slanted; upright in Gentium Plus italic (˽ ˾ slanted) and Noto Serif italic)}}
+{\renewcommand{\arraystretch}{1.5}\begin{tabular}{@{}lcccc@{}}
+ & \small Regular & \small Italic & \small Semibold & \small Semibold italic\\\hline
+\small Libertinus & {\LibDraft\upshape\mdseries \char"0061\char"02F9\char"02C8} & {\LibDraft\itshape\mdseries \char"0061\char"02F9\char"02C8} & {\LibDraft\upshape\bfseries \char"0061\textcolor{draft}{\char"02F9}\char"02C8} & {\LibDraft\itshape\bfseries \char"0061\textcolor{draft}{\char"02F9}\char"02C8}\\
+\small Gentium Plus & {\Gentium\upshape\mdseries \char"0061\char"02F9\char"02C8} & {\Gentium\itshape\mdseries \char"0061\char"02F9\char"02C8} & {\Gentium\upshape\bfseries \char"0061\char"02F9\char"02C8} & {\Gentium\itshape\bfseries \char"0061\char"02F9\char"02C8}\\
+\small Noto Serif & {\Noto\upshape\mdseries \char"0061\char"02F9\char"02C8} & {\Noto\itshape\mdseries \char"0061\char"02F9\char"02C8} & {\Noto\upshape\bfseries \char"0061\char"02F9\char"02C8} & {\Noto\itshape\bfseries \char"0061\char"02F9\char"02C8}\\
+\small Junicode Two Beta & {\Junicode\upshape\mdseries \char"0061\char"02F9\char"02C8} & {\Junicode\itshape\mdseries \char"0061\char"02F9\char"02C8} & {\Junicode\upshape\bfseries \char"0061\char"02F9\char"02C8} & {\Junicode\itshape\bfseries \char"0061\char"02F9\char"02C8}\\
+\end{tabular}}\par\smallskip
+{\footnotesize
+\textit{Semibold}: [copy] regular's ˹ pushed outward by 2.9 (stage 3's rule); advance 216; anchors: none.\par
+\textit{Semibold italic}: [copy] italic's ˹ pushed outward by 2.8 (stage 3's rule); advance 216; anchors: none.\par
+}
+\end{minipage}\par\bigskip
+\begin{minipage}{\linewidth}
+\subsection*{{\LibDraft \char"02FA}\ U+02FA Modifier Letter End High Tone (copy) (outside the base groups){\normalfont\small\quad 2026-12-31 (the lighter style's, emboldened as stage 3's copied marks; semibold italic: slanted as italic's, which the designer slanted; upright in Gentium Plus italic (˽ ˾ slanted) and Noto Serif italic)}}
+{\renewcommand{\arraystretch}{1.5}\begin{tabular}{@{}lcccc@{}}
+ & \small Regular & \small Italic & \small Semibold & \small Semibold italic\\\hline
+\small Libertinus & {\LibDraft\upshape\mdseries \char"0061\char"02FA\char"02C8} & {\LibDraft\itshape\mdseries \char"0061\char"02FA\char"02C8} & {\LibDraft\upshape\bfseries \char"0061\textcolor{draft}{\char"02FA}\char"02C8} & {\LibDraft\itshape\bfseries \char"0061\textcolor{draft}{\char"02FA}\char"02C8}\\
+\small Gentium Plus & {\Gentium\upshape\mdseries \char"0061\char"02FA\char"02C8} & {\Gentium\itshape\mdseries \char"0061\char"02FA\char"02C8} & {\Gentium\upshape\bfseries \char"0061\char"02FA\char"02C8} & {\Gentium\itshape\bfseries \char"0061\char"02FA\char"02C8}\\
+\small Noto Serif & {\Noto\upshape\mdseries \char"0061\char"02FA\char"02C8} & {\Noto\itshape\mdseries \char"0061\char"02FA\char"02C8} & {\Noto\upshape\bfseries \char"0061\char"02FA\char"02C8} & {\Noto\itshape\bfseries \char"0061\char"02FA\char"02C8}\\
+\small Junicode Two Beta & {\Junicode\upshape\mdseries \char"0061\char"02FA\char"02C8} & {\Junicode\itshape\mdseries \char"0061\char"02FA\char"02C8} & {\Junicode\upshape\bfseries \char"0061\char"02FA\char"02C8} & {\Junicode\itshape\bfseries \char"0061\char"02FA\char"02C8}\\
+\end{tabular}}\par\smallskip
+{\footnotesize
+\textit{Semibold}: [copy] regular's ˺ pushed outward by 2.9 (stage 3's rule); advance 216; anchors: none.\par
+\textit{Semibold italic}: [copy] italic's ˺ pushed outward by 2.9 (stage 3's rule); advance 216; anchors: none.\par
+}
+\end{minipage}\par\bigskip
+\begin{minipage}{\linewidth}
+\subsection*{{\LibDraft \char"02FB}\ U+02FB Modifier Letter Begin Low Tone (copy) (outside the base groups){\normalfont\small\quad 2026-12-31 (the lighter style's, emboldened as stage 3's copied marks; semibold italic: slanted as italic's, which the designer slanted; upright in Gentium Plus italic (˽ ˾ slanted) and Noto Serif italic)}}
+{\renewcommand{\arraystretch}{1.5}\begin{tabular}{@{}lcccc@{}}
+ & \small Regular & \small Italic & \small Semibold & \small Semibold italic\\\hline
+\small Libertinus & {\LibDraft\upshape\mdseries \char"0061\char"02FB\char"02CC} & {\LibDraft\itshape\mdseries \char"0061\char"02FB\char"02CC} & {\LibDraft\upshape\bfseries \char"0061\textcolor{draft}{\char"02FB}\char"02CC} & {\LibDraft\itshape\bfseries \char"0061\textcolor{draft}{\char"02FB}\char"02CC}\\
+\small Gentium Plus & {\Gentium\upshape\mdseries \char"0061\char"02FB\char"02CC} & {\Gentium\itshape\mdseries \char"0061\char"02FB\char"02CC} & {\Gentium\upshape\bfseries \char"0061\char"02FB\char"02CC} & {\Gentium\itshape\bfseries \char"0061\char"02FB\char"02CC}\\
+\small Noto Serif & {\Noto\upshape\mdseries \char"0061\char"02FB\char"02CC} & {\Noto\itshape\mdseries \char"0061\char"02FB\char"02CC} & {\Noto\upshape\bfseries \char"0061\char"02FB\char"02CC} & {\Noto\itshape\bfseries \char"0061\char"02FB\char"02CC}\\
+\small Junicode Two Beta & {\Junicode\upshape\mdseries \char"0061\char"02FB\char"02CC} & {\Junicode\itshape\mdseries \char"0061\char"02FB\char"02CC} & {\Junicode\upshape\bfseries \char"0061\char"02FB\char"02CC} & {\Junicode\itshape\bfseries \char"0061\char"02FB\char"02CC}\\
+\end{tabular}}\par\smallskip
+{\footnotesize
+\textit{Semibold}: [copy] regular's ˻ pushed outward by 2.9 (stage 3's rule); advance 216; anchors: none.\par
+\textit{Semibold italic}: [copy] italic's ˻ pushed outward by 2.9 (stage 3's rule); advance 216; anchors: none.\par
+}
+\end{minipage}\par\bigskip
+\begin{minipage}{\linewidth}
+\subsection*{{\LibDraft \char"02FC}\ U+02FC Modifier Letter End Low Tone (copy) (outside the base groups){\normalfont\small\quad 2026-12-31 (the lighter style's, emboldened as stage 3's copied marks; semibold italic: slanted as italic's, which the designer slanted; upright in Gentium Plus italic (˽ ˾ slanted) and Noto Serif italic)}}
+{\renewcommand{\arraystretch}{1.5}\begin{tabular}{@{}lcccc@{}}
+ & \small Regular & \small Italic & \small Semibold & \small Semibold italic\\\hline
+\small Libertinus & {\LibDraft\upshape\mdseries \char"0061\char"02FC\char"02CC} & {\LibDraft\itshape\mdseries \char"0061\char"02FC\char"02CC} & {\LibDraft\upshape\bfseries \char"0061\textcolor{draft}{\char"02FC}\char"02CC} & {\LibDraft\itshape\bfseries \char"0061\textcolor{draft}{\char"02FC}\char"02CC}\\
+\small Gentium Plus & {\Gentium\upshape\mdseries \char"0061\char"02FC\char"02CC} & {\Gentium\itshape\mdseries \char"0061\char"02FC\char"02CC} & {\Gentium\upshape\bfseries \char"0061\char"02FC\char"02CC} & {\Gentium\itshape\bfseries \char"0061\char"02FC\char"02CC}\\
+\small Noto Serif & {\Noto\upshape\mdseries \char"0061\char"02FC\char"02CC} & {\Noto\itshape\mdseries \char"0061\char"02FC\char"02CC} & {\Noto\upshape\bfseries \char"0061\char"02FC\char"02CC} & {\Noto\itshape\bfseries \char"0061\char"02FC\char"02CC}\\
+\small Junicode Two Beta & {\Junicode\upshape\mdseries \char"0061\char"02FC\char"02CC} & {\Junicode\itshape\mdseries \char"0061\char"02FC\char"02CC} & {\Junicode\upshape\bfseries \char"0061\char"02FC\char"02CC} & {\Junicode\itshape\bfseries \char"0061\char"02FC\char"02CC}\\
+\end{tabular}}\par\smallskip
+{\footnotesize
+\textit{Semibold}: [copy] regular's ˼ pushed outward by 2.9 (stage 3's rule); advance 216; anchors: none.\par
+\textit{Semibold italic}: [copy] italic's ˼ pushed outward by 2.8 (stage 3's rule); advance 216; anchors: none.\par
+}
+\end{minipage}\par\bigskip
+\begin{minipage}{\linewidth}
+\subsection*{{\LibDraft \char"02FD}\ U+02FD Modifier Letter Shelf (copy) (outside the base groups){\normalfont\small\quad 2026-12-31 (the lighter style's, emboldened as stage 3's copied marks; semibold italic: slanted as italic's, which the designer slanted; upright in Gentium Plus italic (˽ ˾ slanted) and Noto Serif italic)}}
+{\renewcommand{\arraystretch}{1.5}\begin{tabular}{@{}lcccc@{}}
+ & \small Regular & \small Italic & \small Semibold & \small Semibold italic\\\hline
+\small Libertinus & {\LibDraft\upshape\mdseries \char"0061\char"02FD\char"02CC} & {\LibDraft\itshape\mdseries \char"0061\char"02FD\char"02CC} & {\LibDraft\upshape\bfseries \char"0061\textcolor{draft}{\char"02FD}\char"02CC} & {\LibDraft\itshape\bfseries \char"0061\textcolor{draft}{\char"02FD}\char"02CC}\\
+\small Gentium Plus & {\Gentium\upshape\mdseries \char"0061\char"02FD\char"02CC} & {\Gentium\itshape\mdseries \char"0061\char"02FD\char"02CC} & {\Gentium\upshape\bfseries \char"0061\char"02FD\char"02CC} & {\Gentium\itshape\bfseries \char"0061\char"02FD\char"02CC}\\
+\small Noto Serif & {\Noto\upshape\mdseries \char"0061\char"02FD\char"02CC} & {\Noto\itshape\mdseries \char"0061\char"02FD\char"02CC} & {\Noto\upshape\bfseries \char"0061\char"02FD\char"02CC} & {\Noto\itshape\bfseries \char"0061\char"02FD\char"02CC}\\
+\small Junicode Two Beta & {\Junicode\upshape\mdseries \char"0061\char"02FD\char"02CC} & {\Junicode\itshape\mdseries \char"0061\char"02CC\,{\normalsize\color{gray}--}} & {\Junicode\upshape\bfseries \char"0061\char"02FD\char"02CC} & {\Junicode\itshape\bfseries \char"0061\char"02CC\,{\normalsize\color{gray}--}}\\
+\end{tabular}}\par\smallskip
+{\footnotesize
+\textit{Semibold}: [copy] regular's ˽ pushed outward by 3.1 (stage 3's rule); advance 350; anchors: none.\par
+\textit{Semibold italic}: [copy] italic's ˽ pushed outward by 3.0 (stage 3's rule); advance 350; anchors: none.\par
+}
+\end{minipage}\par\bigskip
+\begin{minipage}{\linewidth}
+\subsection*{{\LibDraft \char"02FE}\ U+02FE Modifier Letter Open Shelf (copy) (outside the base groups){\normalfont\small\quad 2026-12-31 (the lighter style's, emboldened as stage 3's copied marks; semibold italic: slanted as italic's, which the designer slanted; upright in Gentium Plus italic (˽ ˾ slanted) and Noto Serif italic)}}
+{\renewcommand{\arraystretch}{1.5}\begin{tabular}{@{}lcccc@{}}
+ & \small Regular & \small Italic & \small Semibold & \small Semibold italic\\\hline
+\small Libertinus & {\LibDraft\upshape\mdseries \char"0061\char"02FE\char"02CC} & {\LibDraft\itshape\mdseries \char"0061\char"02FE\char"02CC} & {\LibDraft\upshape\bfseries \char"0061\textcolor{draft}{\char"02FE}\char"02CC} & {\LibDraft\itshape\bfseries \char"0061\textcolor{draft}{\char"02FE}\char"02CC}\\
+\small Gentium Plus & {\Gentium\upshape\mdseries \char"0061\char"02FE\char"02CC} & {\Gentium\itshape\mdseries \char"0061\char"02FE\char"02CC} & {\Gentium\upshape\bfseries \char"0061\char"02FE\char"02CC} & {\Gentium\itshape\bfseries \char"0061\char"02FE\char"02CC}\\
+\small Noto Serif & {\Noto\upshape\mdseries \char"0061\char"02FE\char"02CC} & {\Noto\itshape\mdseries \char"0061\char"02FE\char"02CC} & {\Noto\upshape\bfseries \char"0061\char"02FE\char"02CC} & {\Noto\itshape\bfseries \char"0061\char"02FE\char"02CC}\\
+\small Junicode Two Beta & {\Junicode\upshape\mdseries \char"0061\char"02FE\char"02CC} & {\Junicode\itshape\mdseries \char"0061\char"02CC\,{\normalsize\color{gray}--}} & {\Junicode\upshape\bfseries \char"0061\char"02FE\char"02CC} & {\Junicode\itshape\bfseries \char"0061\char"02CC\,{\normalsize\color{gray}--}}\\
+\end{tabular}}\par\smallskip
+{\footnotesize
+\textit{Semibold}: [copy] regular's ˾ pushed outward by 3.1 (stage 3's rule); advance 320; anchors: none.\par
+\textit{Semibold italic}: [copy] italic's ˾ pushed outward by 3.1 (stage 3's rule); advance 320; anchors: none.\par
+}
+\end{minipage}\par\bigskip
+\begin{minipage}{\linewidth}
+\subsection*{{\LibDraft \char"02FF}\ U+02FF Modifier Letter Low Left Arrow (copy) (outside the base groups){\normalfont\small\quad 2026-12-31 (the lighter style's, emboldened as stage 3's copied marks; semibold italic: slanted as italic's, which the designer slanted; upright in Gentium Plus italic (˽ ˾ slanted) and Noto Serif italic)}}
+{\renewcommand{\arraystretch}{1.5}\begin{tabular}{@{}lcccc@{}}
+ & \small Regular & \small Italic & \small Semibold & \small Semibold italic\\\hline
+\small Libertinus & {\LibDraft\upshape\mdseries \char"0061\char"02FF\char"2190} & {\LibDraft\itshape\mdseries \char"0061\char"02FF\char"2190} & {\LibDraft\upshape\bfseries \char"0061\textcolor{draft}{\char"02FF}\char"2190} & {\LibDraft\itshape\bfseries \char"0061\textcolor{draft}{\char"02FF}\char"2190}\\
+\small Gentium Plus & {\Gentium\upshape\mdseries \char"0061\char"02FF\char"2190} & {\Gentium\itshape\mdseries \char"0061\char"02FF\char"2190} & {\Gentium\upshape\bfseries \char"0061\char"02FF\char"2190} & {\Gentium\itshape\bfseries \char"0061\char"02FF\char"2190}\\
+\small Noto Serif & {\Noto\upshape\mdseries \char"0061\char"02FF} & {\Noto\itshape\mdseries \char"0061\char"02FF} & {\Noto\upshape\bfseries \char"0061\char"02FF} & {\Noto\itshape\bfseries \char"0061\char"02FF}\\
+\small Junicode Two Beta & {\Junicode\upshape\mdseries \char"0061\char"02FF\char"2190} & {\Junicode\itshape\mdseries \char"0061\char"02FF\char"2190} & {\Junicode\upshape\bfseries \char"0061\char"02FF\char"2190} & {\Junicode\itshape\bfseries \char"0061\char"02FF\char"2190}\\
+\end{tabular}}\par\smallskip
+{\footnotesize
+\textit{Semibold}: [copy] regular's ˿ pushed outward by 2.3 (stage 3's rule); advance 426; anchors: none.\par
+\textit{Semibold italic}: [copy] italic's ˿ pushed outward by 2.3 (stage 3's rule); advance 426; anchors: none.\par
+}
+\end{minipage}\par\bigskip
+\begin{minipage}{\linewidth}
+\subsection*{{\LibDraft \char"1D5C}\ U+1D5C Modifier Letter Small Ain (copy) (outside the base groups){\normalfont\small\quad 2026-12-31 (regular's, slanted as italic ᵛ is regular's; pushed outward in the semibold styles)}}
+{\renewcommand{\arraystretch}{1.5}\begin{tabular}{@{}lcccc@{}}
+ & \small Regular & \small Italic & \small Semibold & \small Semibold italic\\\hline
+\small Libertinus & {\LibDraft\upshape\mdseries \char"0295\char"1D5C\char"02E4} & {\LibDraft\itshape\mdseries \char"0295\textcolor{draft}{\char"1D5C}\char"02E4} & {\LibDraft\upshape\bfseries \char"0295\textcolor{draft}{\char"1D5C}\char"02E4} & {\LibDraft\itshape\bfseries \char"0295\textcolor{draft}{\char"1D5C}\char"02E4}\\
+\small Gentium Plus & {\Gentium\upshape\mdseries \char"0295\char"1D5C\char"02E4} & {\Gentium\itshape\mdseries \char"0295\char"1D5C\char"02E4} & {\Gentium\upshape\bfseries \char"0295\char"1D5C\char"02E4} & {\Gentium\itshape\bfseries \char"0295\char"1D5C\char"02E4}\\
+\small Noto Serif & {\Noto\upshape\mdseries \char"0295\char"1D5C\char"02E4} & {\Noto\itshape\mdseries \char"0295\char"1D5C\char"02E4} & {\Noto\upshape\bfseries \char"0295\char"1D5C\char"02E4} & {\Noto\itshape\bfseries \char"0295\char"1D5C\char"02E4}\\
+\small Junicode Two Beta & {\Junicode\upshape\mdseries \char"0295\char"1D5C\char"02E4} & {\Junicode\itshape\mdseries \char"0295\char"1D5C} & {\Junicode\upshape\bfseries \char"0295\char"1D5C\char"02E4} & {\Junicode\itshape\bfseries \char"0295\char"1D5C}\\
+\end{tabular}}\par\smallskip
+{\footnotesize
+\textit{Italic}: [copy] regular's ᵜ slanted (tan 0.213); advance 508; anchors: none.\par
+\textit{Semibold}: [copy] regular's ᵜ, pushed outward by 5.4 (stage 3's rule); advance 508; anchors: none.\par
+\textit{Semibold italic}: [copy] regular's ᵜ slanted (tan 0.203), pushed outward by 5.4 (stage 3's rule); advance 508; anchors: none.\par
+}
+\end{minipage}\par\bigskip
+\begin{minipage}{\linewidth}
+\subsection*{{\LibDraft \char"1D5D}\ U+1D5D Modifier Letter Small Beta (reduced) (outside the base groups){\normalfont\small\quad 2026-12-31 (the style's own letter reduced as regular's; not chosen, second row: regular's modifier slanted or pushed outward, as for ᵜ)}}
+{\renewcommand{\arraystretch}{1.5}\begin{tabular}{@{}lcccc@{}}
+ & \small Regular & \small Italic & \small Semibold & \small Semibold italic\\\hline
+\small Libertinus & {\LibDraft\upshape\mdseries \char"03B2\char"1D5D\char"1D5B} & {\LibDraft\itshape\mdseries \char"03B2\textcolor{draft}{\char"1D5D}\char"1D5B} & {\LibDraft\upshape\bfseries \char"03B2\textcolor{draft}{\char"1D5D}\char"1D5B} & {\LibDraft\itshape\bfseries \char"03B2\textcolor{draft}{\char"1D5D}\char"1D5B}\\
+\small Gentium Plus & {\Gentium\upshape\mdseries \char"03B2\char"1D5D\char"1D5B} & {\Gentium\itshape\mdseries \char"03B2\char"1D5D\char"1D5B} & {\Gentium\upshape\bfseries \char"03B2\char"1D5D\char"1D5B} & {\Gentium\itshape\bfseries \char"03B2\char"1D5D\char"1D5B}\\
+\small Noto Serif & {\Noto\upshape\mdseries \char"03B2\char"1D5D\char"1D5B} & {\Noto\itshape\mdseries \char"03B2\char"1D5D\char"1D5B} & {\Noto\upshape\bfseries \char"03B2\char"1D5D\char"1D5B} & {\Noto\itshape\bfseries \char"03B2\char"1D5D\char"1D5B}\\
+\small Junicode Two Beta & {\Junicode\upshape\mdseries \char"03B2\char"1D5D\char"1D5B} & {\Junicode\itshape\mdseries \char"03B2\char"1D5D\char"1D5B} & {\Junicode\upshape\bfseries \char"03B2\char"1D5D\char"1D5B} & {\Junicode\itshape\bfseries \char"03B2\char"1D5D\char"1D5B}\\
+\parbox{2.6cm}{\footnotesize regular's, slanted or pushed outward} &  & {\LibDraft\itshape\mdseries \char"03B2\char"F640\char"1D5B} & {\LibDraft\upshape\bfseries \char"03B2\char"F640\char"1D5B} & {\LibDraft\itshape\bfseries \char"03B2\char"F640\char"1D5B}\\
+\end{tabular}}\par\smallskip
+{\footnotesize
+\textit{Italic}: [reduced] italic's β de-slanted, scaled 0.554 x 0.523 and placed as regular's ᵝ, slanted back, pushed outward by 2.8 to 0.89 times regular's ᵝ's weight (35.6; the style's ᵛ over regular's); advance 287; anchors: none.\par
+\textit{Semibold}: [reduced] semibold's β scaled 0.554 x 0.523 and placed as regular's ᵝ, pushed outward by 0.4 to 1.13 times regular's ᵝ's weight (45.0; the style's ᵛ over regular's); advance 326; anchors: none.\par
+\textit{Semibold italic}: [reduced] semibold\_italic's β de-slanted, scaled 0.554 x 0.523 and placed as regular's ᵝ, slanted back, pushed inward by 0.6 to 1.12 times regular's ᵝ's weight (44.4; the style's ᵛ over regular's); advance 326; anchors: none.\par
+}
+\end{minipage}\par\bigskip
+\begin{minipage}{\linewidth}
+\subsection*{{\LibDraft \char"1D5E}\ U+1D5E Modifier Letter Small Greek Gamma (reduced) (outside the base groups){\normalfont\small\quad 2026-12-31 (the style's own letter reduced as regular's; not chosen, second row: regular's modifier slanted or pushed outward, as for ᵜ)}}
+{\renewcommand{\arraystretch}{1.5}\begin{tabular}{@{}lcccc@{}}
+ & \small Regular & \small Italic & \small Semibold & \small Semibold italic\\\hline
+\small Libertinus & {\LibDraft\upshape\mdseries \char"03B3\char"1D5E\char"1D5B} & {\LibDraft\itshape\mdseries \char"03B3\textcolor{draft}{\char"1D5E}\char"1D5B} & {\LibDraft\upshape\bfseries \char"03B3\textcolor{draft}{\char"1D5E}\char"1D5B} & {\LibDraft\itshape\bfseries \char"03B3\textcolor{draft}{\char"1D5E}\char"1D5B}\\
+\small Gentium Plus & {\Gentium\upshape\mdseries \char"03B3\char"1D5E\char"1D5B} & {\Gentium\itshape\mdseries \char"03B3\char"1D5E\char"1D5B} & {\Gentium\upshape\bfseries \char"03B3\char"1D5E\char"1D5B} & {\Gentium\itshape\bfseries \char"03B3\char"1D5E\char"1D5B}\\
+\small Noto Serif & {\Noto\upshape\mdseries \char"03B3\char"1D5E\char"1D5B} & {\Noto\itshape\mdseries \char"03B3\char"1D5E\char"1D5B} & {\Noto\upshape\bfseries \char"03B3\char"1D5E\char"1D5B} & {\Noto\itshape\bfseries \char"03B3\char"1D5E\char"1D5B}\\
+\small Junicode Two Beta & {\Junicode\upshape\mdseries \char"03B3\char"1D5E\char"1D5B} & {\Junicode\itshape\mdseries \char"03B3\char"1D5E\char"1D5B} & {\Junicode\upshape\bfseries \char"03B3\char"1D5E\char"1D5B} & {\Junicode\itshape\bfseries \char"03B3\char"1D5E\char"1D5B}\\
+\parbox{2.6cm}{\footnotesize regular's, slanted or pushed outward} &  & {\LibDraft\itshape\mdseries \char"03B3\char"F641\char"1D5B} & {\LibDraft\upshape\bfseries \char"03B3\char"F641\char"1D5B} & {\LibDraft\itshape\bfseries \char"03B3\char"F641\char"1D5B}\\
+\end{tabular}}\par\smallskip
+{\footnotesize
+\textit{Italic}: [reduced] italic's γ de-slanted, scaled 0.609 x 0.603 and placed as regular's ᵞ, slanted back, pushed outward by 4.1 to 0.89 times regular's ᵞ's weight (38.7; the style's ᵛ over regular's); advance 335; anchors: none.\par
+\textit{Semibold}: [reduced] semibold's γ scaled 0.609 x 0.603 and placed as regular's ᵞ, pushed inward by 1.5 to 1.13 times regular's ᵞ's weight (48.9; the style's ᵛ over regular's); advance 391; anchors: none.\par
+\textit{Semibold italic}: [reduced] semibold\_italic's γ de-slanted, scaled 0.609 x 0.603 and placed as regular's ᵞ, slanted back, pushed inward by 1.1 to 1.12 times regular's ᵞ's weight (48.3; the style's ᵛ over regular's); advance 391; anchors: none.\par
+}
+\end{minipage}\par\bigskip
+\begin{minipage}{\linewidth}
+\subsection*{{\LibDraft \char"1D5F}\ U+1D5F Modifier Letter Small Delta (reduced) (outside the base groups){\normalfont\small\quad 2026-12-31 (the style's own letter reduced as regular's; not chosen, second row: regular's modifier slanted or pushed outward, as for ᵜ)}}
+{\renewcommand{\arraystretch}{1.5}\begin{tabular}{@{}lcccc@{}}
+ & \small Regular & \small Italic & \small Semibold & \small Semibold italic\\\hline
+\small Libertinus & {\LibDraft\upshape\mdseries \char"03B4\char"1D5F\char"1D5B} & {\LibDraft\itshape\mdseries \char"03B4\textcolor{draft}{\char"1D5F}\char"1D5B} & {\LibDraft\upshape\bfseries \char"03B4\textcolor{draft}{\char"1D5F}\char"1D5B} & {\LibDraft\itshape\bfseries \char"03B4\textcolor{draft}{\char"1D5F}\char"1D5B}\\
+\small Gentium Plus & {\Gentium\upshape\mdseries \char"03B4\char"1D5F\char"1D5B} & {\Gentium\itshape\mdseries \char"03B4\char"1D5F\char"1D5B} & {\Gentium\upshape\bfseries \char"03B4\char"1D5F\char"1D5B} & {\Gentium\itshape\bfseries \char"03B4\char"1D5F\char"1D5B}\\
+\small Noto Serif & {\Noto\upshape\mdseries \char"03B4\char"1D5F\char"1D5B} & {\Noto\itshape\mdseries \char"03B4\char"1D5F\char"1D5B} & {\Noto\upshape\bfseries \char"03B4\char"1D5F\char"1D5B} & {\Noto\itshape\bfseries \char"03B4\char"1D5F\char"1D5B}\\
+\small Junicode Two Beta & {\Junicode\upshape\mdseries \char"03B4\char"1D5F\char"1D5B} & {\Junicode\itshape\mdseries \char"03B4\char"1D5F\char"1D5B} & {\Junicode\upshape\bfseries \char"03B4\char"1D5F\char"1D5B} & {\Junicode\itshape\bfseries \char"03B4\char"1D5F\char"1D5B}\\
+\parbox{2.6cm}{\footnotesize regular's, slanted or pushed outward} &  & {\LibDraft\itshape\mdseries \char"03B4\char"F642\char"1D5B} & {\LibDraft\upshape\bfseries \char"03B4\char"F642\char"1D5B} & {\LibDraft\itshape\bfseries \char"03B4\char"F642\char"1D5B}\\
+\end{tabular}}\par\smallskip
+{\footnotesize
+\textit{Italic}: [reduced] italic's δ de-slanted, scaled 0.597 x 0.521 and placed as regular's ᵟ, slanted back, pushed outward by 4.4 to 0.89 times regular's ᵟ's weight (39.9; the style's ᵛ over regular's); advance 329; anchors: none.\par
+\textit{Semibold}: [reduced] semibold's δ scaled 0.597 x 0.521 and placed as regular's ᵟ, pushed outward by 1.9 to 1.13 times regular's ᵟ's weight (50.4; the style's ᵛ over regular's); advance 382; anchors: none.\par
+\textit{Semibold italic}: [reduced] semibold\_italic's δ de-slanted, scaled 0.597 x 0.521 and placed as regular's ᵟ, slanted back, pushed outward by 1.4 to 1.12 times regular's ᵟ's weight (49.8; the style's ᵛ over regular's); advance 382; anchors: none.\par
 }
 \end{minipage}\par\bigskip
 \section*{Control points of the drafts}
@@ -1140,8 +1302,8 @@ Every draft as compiled into \verb|fonts/*-draft.otf| (what FontForge shows on o
 \node[anchor=north west, font=\scriptsize, inner sep=0pt] at (0,-1.485) {Italic (draft): 48 on-curve points};
 \end{tikzpicture}\hfill
 \begin{tikzpicture}[baseline=0pt]
-\fill[gray!18, nonzero rule, fill opacity=0.75] (2.926,2.651) .. controls (2.926,3.322) and (2.293,3.597) .. (1.633,3.597) .. controls (0.990,3.597) and (0.247,3.558) .. (0.132,3.531) -- (0.132,3.344) .. controls (0.132,3.322) and (0.148,3.305) .. (0.176,3.305) -- (0.341,3.322) -- (0.380,3.322) .. controls (0.522,3.322) and (0.544,3.228) .. (0.544,3.075) -- (0.544,0.423) .. controls (0.544,0.269) and (0.467,0.181) .. (0.242,0.181) -- (0.165,0.181) .. controls (0.137,0.181) and (0.121,0.165) .. (0.121,0.132) -- (0.121,0.005) -- (0.132,-0.005) .. controls (0.132,-0.005) and (0.808,0.005) .. (1.006,0.005) .. controls (1.221,0.005) and (1.628,-0.005) .. (1.628,-0.005) -- (1.639,0.005) -- (1.639,0.132) .. controls (1.639,0.165) and (1.617,0.181) .. (1.595,0.181) -- (1.518,0.181) .. controls (1.298,0.181) and (1.216,0.253) .. (1.216,0.423) -- (1.216,1.518) .. controls (1.501,1.518) and (1.661,1.496) .. (1.738,1.358) -- (2.233,0.434) .. controls (2.376,0.176) and (2.623,-0.033) .. (2.948,-0.033) .. controls (3.030,-0.033) and (3.239,-0.022) .. (3.399,0.027) -- (3.377,0.220) .. controls (3.157,0.192) and (2.986,0.297) .. (2.865,0.539) -- (2.299,1.617) .. controls (2.689,1.826) and (2.926,2.095) .. (2.926,2.651) -- cycle (2.266,2.574) .. controls (2.266,2.024) and (2.018,1.771) .. (1.485,1.771) -- (1.216,1.771) -- (1.216,3.327) .. controls (1.347,3.355) and (1.463,3.371) .. (1.661,3.371) .. controls (1.991,3.371) and (2.266,3.118) .. (2.266,2.574) -- cycle (0.880,1.771) -- (0.176,1.771) .. controls (0.121,1.771) and (0.071,1.672) .. (0.071,1.606) .. controls (0.071,1.562) and (0.088,1.518) .. (0.127,1.518) -- (0.880,1.518) -- (0.880,1.771) -- cycle;
-\draw[black!70, line width=0.25pt] (2.926,2.651) .. controls (2.926,3.322) and (2.293,3.597) .. (1.633,3.597) .. controls (0.990,3.597) and (0.247,3.558) .. (0.132,3.531) -- (0.132,3.344) .. controls (0.132,3.322) and (0.148,3.305) .. (0.176,3.305) -- (0.341,3.322) -- (0.380,3.322) .. controls (0.522,3.322) and (0.544,3.228) .. (0.544,3.075) -- (0.544,0.423) .. controls (0.544,0.269) and (0.467,0.181) .. (0.242,0.181) -- (0.165,0.181) .. controls (0.137,0.181) and (0.121,0.165) .. (0.121,0.132) -- (0.121,0.005) -- (0.132,-0.005) .. controls (0.132,-0.005) and (0.808,0.005) .. (1.006,0.005) .. controls (1.221,0.005) and (1.628,-0.005) .. (1.628,-0.005) -- (1.639,0.005) -- (1.639,0.132) .. controls (1.639,0.165) and (1.617,0.181) .. (1.595,0.181) -- (1.518,0.181) .. controls (1.298,0.181) and (1.216,0.253) .. (1.216,0.423) -- (1.216,1.518) .. controls (1.501,1.518) and (1.661,1.496) .. (1.738,1.358) -- (2.233,0.434) .. controls (2.376,0.176) and (2.623,-0.033) .. (2.948,-0.033) .. controls (3.030,-0.033) and (3.239,-0.022) .. (3.399,0.027) -- (3.377,0.220) .. controls (3.157,0.192) and (2.986,0.297) .. (2.865,0.539) -- (2.299,1.617) .. controls (2.689,1.826) and (2.926,2.095) .. (2.926,2.651) -- cycle (2.266,2.574) .. controls (2.266,2.024) and (2.018,1.771) .. (1.485,1.771) -- (1.216,1.771) -- (1.216,3.327) .. controls (1.347,3.355) and (1.463,3.371) .. (1.661,3.371) .. controls (1.991,3.371) and (2.266,3.118) .. (2.266,2.574) -- cycle (0.880,1.771) -- (0.176,1.771) .. controls (0.121,1.771) and (0.071,1.672) .. (0.071,1.606) .. controls (0.071,1.562) and (0.088,1.518) .. (0.127,1.518) -- (0.880,1.518) -- (0.880,1.771) -- cycle;
+\fill[gray!18, nonzero rule, fill opacity=0.75] (2.926,2.651) .. controls (2.926,3.322) and (2.293,3.597) .. (1.633,3.597) .. controls (0.990,3.597) and (0.247,3.558) .. (0.132,3.531) -- (0.132,3.344) .. controls (0.132,3.322) and (0.148,3.305) .. (0.176,3.305) -- (0.341,3.322) -- (0.380,3.322) .. controls (0.522,3.322) and (0.544,3.228) .. (0.544,3.075) -- (0.544,0.423) .. controls (0.544,0.269) and (0.467,0.181) .. (0.242,0.181) -- (0.165,0.181) .. controls (0.137,0.181) and (0.121,0.165) .. (0.121,0.132) -- (0.121,0.005) -- (0.132,-0.005) .. controls (0.132,-0.005) and (0.808,0.005) .. (1.006,0.005) .. controls (1.221,0.005) and (1.628,-0.005) .. (1.628,-0.005) -- (1.639,0.005) -- (1.639,0.132) .. controls (1.639,0.165) and (1.617,0.181) .. (1.595,0.181) -- (1.518,0.181) .. controls (1.298,0.181) and (1.216,0.253) .. (1.216,0.423) -- (1.216,1.518) .. controls (1.501,1.518) and (1.661,1.496) .. (1.738,1.358) -- (2.233,0.434) .. controls (2.376,0.176) and (2.623,-0.033) .. (2.948,-0.033) .. controls (3.030,-0.033) and (3.239,-0.022) .. (3.399,0.027) -- (3.377,0.220) .. controls (3.157,0.192) and (2.986,0.297) .. (2.865,0.539) -- (2.299,1.617) .. controls (2.689,1.826) and (2.926,2.095) .. (2.926,2.651) -- cycle (2.266,2.574) .. controls (2.266,2.024) and (2.018,1.771) .. (1.485,1.771) -- (1.216,1.771) -- (1.216,3.069) .. controls (1.216,3.261) and (1.276,3.371) .. (1.661,3.371) .. controls (1.991,3.371) and (2.266,3.118) .. (2.266,2.574) -- cycle (0.880,1.771) -- (0.176,1.771) .. controls (0.121,1.771) and (0.071,1.672) .. (0.071,1.606) .. controls (0.071,1.562) and (0.088,1.518) .. (0.127,1.518) -- (0.880,1.518) -- (0.880,1.771) -- cycle;
+\draw[black!70, line width=0.25pt] (2.926,2.651) .. controls (2.926,3.322) and (2.293,3.597) .. (1.633,3.597) .. controls (0.990,3.597) and (0.247,3.558) .. (0.132,3.531) -- (0.132,3.344) .. controls (0.132,3.322) and (0.148,3.305) .. (0.176,3.305) -- (0.341,3.322) -- (0.380,3.322) .. controls (0.522,3.322) and (0.544,3.228) .. (0.544,3.075) -- (0.544,0.423) .. controls (0.544,0.269) and (0.467,0.181) .. (0.242,0.181) -- (0.165,0.181) .. controls (0.137,0.181) and (0.121,0.165) .. (0.121,0.132) -- (0.121,0.005) -- (0.132,-0.005) .. controls (0.132,-0.005) and (0.808,0.005) .. (1.006,0.005) .. controls (1.221,0.005) and (1.628,-0.005) .. (1.628,-0.005) -- (1.639,0.005) -- (1.639,0.132) .. controls (1.639,0.165) and (1.617,0.181) .. (1.595,0.181) -- (1.518,0.181) .. controls (1.298,0.181) and (1.216,0.253) .. (1.216,0.423) -- (1.216,1.518) .. controls (1.501,1.518) and (1.661,1.496) .. (1.738,1.358) -- (2.233,0.434) .. controls (2.376,0.176) and (2.623,-0.033) .. (2.948,-0.033) .. controls (3.030,-0.033) and (3.239,-0.022) .. (3.399,0.027) -- (3.377,0.220) .. controls (3.157,0.192) and (2.986,0.297) .. (2.865,0.539) -- (2.299,1.617) .. controls (2.689,1.826) and (2.926,2.095) .. (2.926,2.651) -- cycle (2.266,2.574) .. controls (2.266,2.024) and (2.018,1.771) .. (1.485,1.771) -- (1.216,1.771) -- (1.216,3.069) .. controls (1.216,3.261) and (1.276,3.371) .. (1.661,3.371) .. controls (1.991,3.371) and (2.266,3.118) .. (2.266,2.574) -- cycle (0.880,1.771) -- (0.176,1.771) .. controls (0.121,1.771) and (0.071,1.672) .. (0.071,1.606) .. controls (0.071,1.562) and (0.088,1.518) .. (0.127,1.518) -- (0.880,1.518) -- (0.880,1.771) -- cycle;
 
 \draw[gray!50, line width=0.2pt] (-0.2,0) -- (3.514,0);
 \draw[draft!60, line width=0.2pt] (2.926,2.651) -- (2.926,3.322);\draw[draft, line width=0.2pt, fill=white] (2.926,3.322) circle (0.35pt);
@@ -1176,8 +1338,8 @@ Every draft as compiled into \verb|fonts/*-draft.otf| (what FontForge shows on o
 \draw[draft!60, line width=0.2pt] (2.926,2.651) -- (2.926,2.095);\draw[draft, line width=0.2pt, fill=white] (2.926,2.095) circle (0.35pt);
 \draw[draft!60, line width=0.2pt] (2.266,2.574) -- (2.266,2.024);\draw[draft, line width=0.2pt, fill=white] (2.266,2.024) circle (0.35pt);
 \draw[draft!60, line width=0.2pt] (1.485,1.771) -- (2.018,1.771);\draw[draft, line width=0.2pt, fill=white] (2.018,1.771) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.216,3.327) -- (1.347,3.355);\draw[draft, line width=0.2pt, fill=white] (1.347,3.355) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.661,3.371) -- (1.463,3.371);\draw[draft, line width=0.2pt, fill=white] (1.463,3.371) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.216,3.069) -- (1.216,3.261);\draw[draft, line width=0.2pt, fill=white] (1.216,3.261) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.661,3.371) -- (1.276,3.371);\draw[draft, line width=0.2pt, fill=white] (1.276,3.371) circle (0.35pt);
 \draw[draft!60, line width=0.2pt] (1.661,3.371) -- (1.991,3.371);\draw[draft, line width=0.2pt, fill=white] (1.991,3.371) circle (0.35pt);
 \draw[draft!60, line width=0.2pt] (2.266,2.574) -- (2.266,3.118);\draw[draft, line width=0.2pt, fill=white] (2.266,3.118) circle (0.35pt);
 \draw[draft!60, line width=0.2pt] (0.176,1.771) -- (0.121,1.771);\draw[draft, line width=0.2pt, fill=white] (0.121,1.771) circle (0.35pt);
@@ -1217,7 +1379,7 @@ Every draft as compiled into \verb|fonts/*-draft.otf| (what FontForge shows on o
 \fill (2.266,2.574) circle (0.45pt);
 \fill (1.485,1.771) circle (0.45pt);
 \fill (1.216,1.771) circle (0.45pt);
-\fill (1.216,3.327) circle (0.45pt);
+\fill (1.216,3.069) circle (0.45pt);
 \fill (1.661,3.371) circle (0.45pt);
 \fill (2.266,2.574) circle (0.45pt);
 \fill (0.880,1.771) circle (0.45pt);
@@ -1229,8 +1391,8 @@ Every draft as compiled into \verb|fonts/*-draft.otf| (what FontForge shows on o
 \node[anchor=north west, font=\scriptsize, inner sep=0pt] at (0,-1.485) {Semibold (draft): 42 on-curve points};
 \end{tikzpicture}\hfill
 \begin{tikzpicture}[baseline=0pt]
-\fill[gray!18, nonzero rule, fill opacity=0.75] (3.272,2.651) .. controls (3.393,3.322) and (2.833,3.597) .. (2.200,3.597) .. controls (1.584,3.597) and (0.863,3.558) .. (0.748,3.531) -- (0.715,3.349) .. controls (0.709,3.327) and (0.720,3.311) .. (0.748,3.311) -- (0.913,3.322) .. controls (0.918,3.322) and (0.924,3.322) .. (0.929,3.322) .. controls (0.935,3.322) and (0.940,3.322) .. (0.946,3.322) .. controls (1.083,3.322) and (1.089,3.228) .. (1.061,3.075) -- (0.594,0.423) .. controls (0.567,0.269) and (0.478,0.181) .. (0.264,0.181) -- (0.187,0.181) .. controls (0.160,0.181) and (0.143,0.165) .. (0.137,0.132) -- (0.115,0.005) -- (0.121,-0.005) .. controls (0.121,-0.005) and (0.775,0.005) .. (0.962,0.005) .. controls (1.171,0.005) and (1.562,-0.005) .. (1.562,-0.005) -- (1.573,0.005) -- (1.595,0.132) .. controls (1.600,0.165) and (1.584,0.181) .. (1.562,0.181) -- (1.485,0.181) .. controls (1.276,0.181) and (1.210,0.253) .. (1.237,0.423) -- (1.430,1.518) .. controls (1.705,1.518) and (1.853,1.496) .. (1.903,1.358) -- (2.216,0.434) .. controls (2.310,0.176) and (2.508,-0.033) .. (2.821,-0.033) .. controls (2.898,-0.033) and (3.102,-0.022) .. (3.267,0.027) -- (3.278,0.220) .. controls (3.063,0.192) and (2.915,0.297) .. (2.843,0.539) -- (2.491,1.617) .. controls (2.904,1.826) and (3.173,2.095) .. (3.272,2.651) -- cycle (2.629,2.574) .. controls (2.530,2.024) and (2.249,1.771) .. (1.738,1.771) -- (1.474,1.771) -- (1.749,3.327) .. controls (1.881,3.355) and (1.996,3.371) .. (2.189,3.371) .. controls (2.502,3.371) and (2.722,3.118) .. (2.629,2.574) -- cycle (1.171,1.760) -- (0.478,1.760) .. controls (0.423,1.760) and (0.357,1.666) .. (0.352,1.600) .. controls (0.346,1.562) and (0.357,1.518) .. (0.390,1.518) -- (1.122,1.518) -- (1.171,1.760) -- cycle;
-\draw[black!70, line width=0.25pt] (3.272,2.651) .. controls (3.393,3.322) and (2.833,3.597) .. (2.200,3.597) .. controls (1.584,3.597) and (0.863,3.558) .. (0.748,3.531) -- (0.715,3.349) .. controls (0.709,3.327) and (0.720,3.311) .. (0.748,3.311) -- (0.913,3.322) .. controls (0.918,3.322) and (0.924,3.322) .. (0.929,3.322) .. controls (0.935,3.322) and (0.940,3.322) .. (0.946,3.322) .. controls (1.083,3.322) and (1.089,3.228) .. (1.061,3.075) -- (0.594,0.423) .. controls (0.567,0.269) and (0.478,0.181) .. (0.264,0.181) -- (0.187,0.181) .. controls (0.160,0.181) and (0.143,0.165) .. (0.137,0.132) -- (0.115,0.005) -- (0.121,-0.005) .. controls (0.121,-0.005) and (0.775,0.005) .. (0.962,0.005) .. controls (1.171,0.005) and (1.562,-0.005) .. (1.562,-0.005) -- (1.573,0.005) -- (1.595,0.132) .. controls (1.600,0.165) and (1.584,0.181) .. (1.562,0.181) -- (1.485,0.181) .. controls (1.276,0.181) and (1.210,0.253) .. (1.237,0.423) -- (1.430,1.518) .. controls (1.705,1.518) and (1.853,1.496) .. (1.903,1.358) -- (2.216,0.434) .. controls (2.310,0.176) and (2.508,-0.033) .. (2.821,-0.033) .. controls (2.898,-0.033) and (3.102,-0.022) .. (3.267,0.027) -- (3.278,0.220) .. controls (3.063,0.192) and (2.915,0.297) .. (2.843,0.539) -- (2.491,1.617) .. controls (2.904,1.826) and (3.173,2.095) .. (3.272,2.651) -- cycle (2.629,2.574) .. controls (2.530,2.024) and (2.249,1.771) .. (1.738,1.771) -- (1.474,1.771) -- (1.749,3.327) .. controls (1.881,3.355) and (1.996,3.371) .. (2.189,3.371) .. controls (2.502,3.371) and (2.722,3.118) .. (2.629,2.574) -- cycle (1.171,1.760) -- (0.478,1.760) .. controls (0.423,1.760) and (0.357,1.666) .. (0.352,1.600) .. controls (0.346,1.562) and (0.357,1.518) .. (0.390,1.518) -- (1.122,1.518) -- (1.171,1.760) -- cycle;
+\fill[gray!18, nonzero rule, fill opacity=0.75] (3.272,2.651) .. controls (3.393,3.322) and (2.833,3.597) .. (2.200,3.597) .. controls (1.584,3.597) and (0.863,3.558) .. (0.748,3.531) -- (0.715,3.349) .. controls (0.709,3.327) and (0.720,3.311) .. (0.748,3.311) -- (0.913,3.322) .. controls (0.918,3.322) and (0.924,3.322) .. (0.929,3.322) .. controls (0.935,3.322) and (0.940,3.322) .. (0.946,3.322) .. controls (1.083,3.322) and (1.089,3.228) .. (1.061,3.075) -- (0.594,0.423) .. controls (0.567,0.269) and (0.478,0.181) .. (0.264,0.181) -- (0.187,0.181) .. controls (0.160,0.181) and (0.143,0.165) .. (0.137,0.132) -- (0.115,0.005) -- (0.121,-0.005) .. controls (0.121,-0.005) and (0.775,0.005) .. (0.962,0.005) .. controls (1.171,0.005) and (1.562,-0.005) .. (1.562,-0.005) -- (1.573,0.005) -- (1.595,0.132) .. controls (1.600,0.165) and (1.584,0.181) .. (1.562,0.181) -- (1.485,0.181) .. controls (1.276,0.181) and (1.210,0.253) .. (1.237,0.423) -- (1.430,1.518) .. controls (1.705,1.518) and (1.853,1.496) .. (1.903,1.358) -- (2.216,0.434) .. controls (2.310,0.176) and (2.508,-0.033) .. (2.821,-0.033) .. controls (2.898,-0.033) and (3.102,-0.022) .. (3.267,0.027) -- (3.278,0.220) .. controls (3.063,0.192) and (2.915,0.297) .. (2.843,0.539) -- (2.491,1.617) .. controls (2.904,1.826) and (3.173,2.095) .. (3.272,2.651) -- cycle (2.629,2.574) .. controls (2.530,2.024) and (2.249,1.771) .. (1.738,1.771) -- (1.474,1.771) -- (1.716,3.135) .. controls (1.743,3.294) and (1.815,3.371) .. (2.189,3.371) .. controls (2.502,3.371) and (2.722,3.118) .. (2.629,2.574) -- cycle (1.171,1.760) -- (0.478,1.760) .. controls (0.423,1.760) and (0.357,1.666) .. (0.352,1.600) .. controls (0.346,1.562) and (0.357,1.518) .. (0.390,1.518) -- (1.122,1.518) -- (1.171,1.760) -- cycle;
+\draw[black!70, line width=0.25pt] (3.272,2.651) .. controls (3.393,3.322) and (2.833,3.597) .. (2.200,3.597) .. controls (1.584,3.597) and (0.863,3.558) .. (0.748,3.531) -- (0.715,3.349) .. controls (0.709,3.327) and (0.720,3.311) .. (0.748,3.311) -- (0.913,3.322) .. controls (0.918,3.322) and (0.924,3.322) .. (0.929,3.322) .. controls (0.935,3.322) and (0.940,3.322) .. (0.946,3.322) .. controls (1.083,3.322) and (1.089,3.228) .. (1.061,3.075) -- (0.594,0.423) .. controls (0.567,0.269) and (0.478,0.181) .. (0.264,0.181) -- (0.187,0.181) .. controls (0.160,0.181) and (0.143,0.165) .. (0.137,0.132) -- (0.115,0.005) -- (0.121,-0.005) .. controls (0.121,-0.005) and (0.775,0.005) .. (0.962,0.005) .. controls (1.171,0.005) and (1.562,-0.005) .. (1.562,-0.005) -- (1.573,0.005) -- (1.595,0.132) .. controls (1.600,0.165) and (1.584,0.181) .. (1.562,0.181) -- (1.485,0.181) .. controls (1.276,0.181) and (1.210,0.253) .. (1.237,0.423) -- (1.430,1.518) .. controls (1.705,1.518) and (1.853,1.496) .. (1.903,1.358) -- (2.216,0.434) .. controls (2.310,0.176) and (2.508,-0.033) .. (2.821,-0.033) .. controls (2.898,-0.033) and (3.102,-0.022) .. (3.267,0.027) -- (3.278,0.220) .. controls (3.063,0.192) and (2.915,0.297) .. (2.843,0.539) -- (2.491,1.617) .. controls (2.904,1.826) and (3.173,2.095) .. (3.272,2.651) -- cycle (2.629,2.574) .. controls (2.530,2.024) and (2.249,1.771) .. (1.738,1.771) -- (1.474,1.771) -- (1.716,3.135) .. controls (1.743,3.294) and (1.815,3.371) .. (2.189,3.371) .. controls (2.502,3.371) and (2.722,3.118) .. (2.629,2.574) -- cycle (1.171,1.760) -- (0.478,1.760) .. controls (0.423,1.760) and (0.357,1.666) .. (0.352,1.600) .. controls (0.346,1.562) and (0.357,1.518) .. (0.390,1.518) -- (1.122,1.518) -- (1.171,1.760) -- cycle;
 
 \draw[gray!50, line width=0.2pt] (-0.2,0) -- (3.377,0);
 \draw[draft!60, line width=0.2pt] (3.272,2.651) -- (3.393,3.322);\draw[draft, line width=0.2pt, fill=white] (3.393,3.322) circle (0.35pt);
@@ -1269,8 +1431,8 @@ Every draft as compiled into \verb|fonts/*-draft.otf| (what FontForge shows on o
 \draw[draft!60, line width=0.2pt] (3.272,2.651) -- (3.173,2.095);\draw[draft, line width=0.2pt, fill=white] (3.173,2.095) circle (0.35pt);
 \draw[draft!60, line width=0.2pt] (2.629,2.574) -- (2.530,2.024);\draw[draft, line width=0.2pt, fill=white] (2.530,2.024) circle (0.35pt);
 \draw[draft!60, line width=0.2pt] (1.738,1.771) -- (2.249,1.771);\draw[draft, line width=0.2pt, fill=white] (2.249,1.771) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.749,3.327) -- (1.881,3.355);\draw[draft, line width=0.2pt, fill=white] (1.881,3.355) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (2.189,3.371) -- (1.996,3.371);\draw[draft, line width=0.2pt, fill=white] (1.996,3.371) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.716,3.135) -- (1.743,3.294);\draw[draft, line width=0.2pt, fill=white] (1.743,3.294) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (2.189,3.371) -- (1.815,3.371);\draw[draft, line width=0.2pt, fill=white] (1.815,3.371) circle (0.35pt);
 \draw[draft!60, line width=0.2pt] (2.189,3.371) -- (2.502,3.371);\draw[draft, line width=0.2pt, fill=white] (2.502,3.371) circle (0.35pt);
 \draw[draft!60, line width=0.2pt] (2.629,2.574) -- (2.722,3.118);\draw[draft, line width=0.2pt, fill=white] (2.722,3.118) circle (0.35pt);
 \draw[draft!60, line width=0.2pt] (0.478,1.760) -- (0.423,1.760);\draw[draft, line width=0.2pt, fill=white] (0.423,1.760) circle (0.35pt);
@@ -1311,7 +1473,7 @@ Every draft as compiled into \verb|fonts/*-draft.otf| (what FontForge shows on o
 \fill (2.629,2.574) circle (0.45pt);
 \fill (1.738,1.771) circle (0.45pt);
 \fill (1.474,1.771) circle (0.45pt);
-\fill (1.749,3.327) circle (0.45pt);
+\fill (1.716,3.135) circle (0.45pt);
 \fill (2.189,3.371) circle (0.45pt);
 \fill (2.629,2.574) circle (0.45pt);
 \fill (1.171,1.760) circle (0.45pt);
@@ -2406,7 +2568,7 @@ Every draft as compiled into \verb|fonts/*-draft.otf| (what FontForge shows on o
 \fill[gray!18, nonzero rule, fill opacity=0.75] (0.660,-0.671) .. controls (0.583,-0.671) and (0.533,-0.660) .. (0.478,-0.588) .. controls (0.407,-0.489) and (0.324,-0.390) .. (0.099,-0.390) .. controls (-0.005,-0.390) and (-0.181,-0.495) .. (-0.181,-0.654) .. controls (-0.181,-0.918) and (0.127,-1.001) .. (0.423,-1.001) .. controls (0.561,-1.001) and (0.940,-0.968) .. (1.188,-0.759) .. controls (1.507,-0.506) and (1.738,-0.137) .. (1.738,0.567) -- (1.738,3.129) .. controls (1.738,3.283) and (1.809,3.355) .. (2.035,3.366) -- (2.128,3.371) .. controls (2.156,3.371) and (2.172,3.388) .. (2.172,3.415) -- (2.172,3.547) -- (2.161,3.558) .. controls (1.903,3.553) and (1.507,3.547) .. (1.287,3.547) .. controls (1.073,3.547) and (0.786,3.553) .. (0.528,3.558) -- (0.517,3.547) -- (0.517,3.415) .. controls (0.517,3.388) and (0.539,3.371) .. (0.567,3.371) -- (0.676,3.366) .. controls (0.957,3.349) and (1.067,3.317) .. (1.067,3.047) -- (1.067,0.445) .. controls (1.067,-0.544) and (0.841,-0.671) .. (0.660,-0.671) -- cycle (2.145,1.248) .. controls (2.205,1.248) and (2.249,1.358) .. (2.249,1.435) .. controls (2.249,1.479) and (2.233,1.523) .. (2.194,1.523) -- (0.627,1.523) .. controls (0.572,1.523) and (0.528,1.419) .. (0.528,1.342) .. controls (0.528,1.298) and (0.544,1.248) .. (0.583,1.248) -- (2.145,1.248) -- cycle;
 \draw[black!70, line width=0.25pt] (0.660,-0.671) .. controls (0.583,-0.671) and (0.533,-0.660) .. (0.478,-0.588) .. controls (0.407,-0.489) and (0.324,-0.390) .. (0.099,-0.390) .. controls (-0.005,-0.390) and (-0.181,-0.495) .. (-0.181,-0.654) .. controls (-0.181,-0.918) and (0.127,-1.001) .. (0.423,-1.001) .. controls (0.561,-1.001) and (0.940,-0.968) .. (1.188,-0.759) .. controls (1.507,-0.506) and (1.738,-0.137) .. (1.738,0.567) -- (1.738,3.129) .. controls (1.738,3.283) and (1.809,3.355) .. (2.035,3.366) -- (2.128,3.371) .. controls (2.156,3.371) and (2.172,3.388) .. (2.172,3.415) -- (2.172,3.547) -- (2.161,3.558) .. controls (1.903,3.553) and (1.507,3.547) .. (1.287,3.547) .. controls (1.073,3.547) and (0.786,3.553) .. (0.528,3.558) -- (0.517,3.547) -- (0.517,3.415) .. controls (0.517,3.388) and (0.539,3.371) .. (0.567,3.371) -- (0.676,3.366) .. controls (0.957,3.349) and (1.067,3.317) .. (1.067,3.047) -- (1.067,0.445) .. controls (1.067,-0.544) and (0.841,-0.671) .. (0.660,-0.671) -- cycle (2.145,1.248) .. controls (2.205,1.248) and (2.249,1.358) .. (2.249,1.435) .. controls (2.249,1.479) and (2.233,1.523) .. (2.194,1.523) -- (0.627,1.523) .. controls (0.572,1.523) and (0.528,1.419) .. (0.528,1.342) .. controls (0.528,1.298) and (0.544,1.248) .. (0.583,1.248) -- (2.145,1.248) -- cycle;
 
-\draw[gray!50, line width=0.2pt] (-0.2,0) -- (2.255,0);
+\draw[gray!50, line width=0.2pt] (-0.2,0) -- (2.706,0);
 \draw[draft!60, line width=0.2pt] (0.660,-0.671) -- (0.583,-0.671);\draw[draft, line width=0.2pt, fill=white] (0.583,-0.671) circle (0.35pt);
 \draw[draft!60, line width=0.2pt] (0.478,-0.588) -- (0.533,-0.660);\draw[draft, line width=0.2pt, fill=white] (0.533,-0.660) circle (0.35pt);
 \draw[draft!60, line width=0.2pt] (0.478,-0.588) -- (0.407,-0.489);\draw[draft, line width=0.2pt, fill=white] (0.407,-0.489) circle (0.35pt);
@@ -8060,181 +8222,181 @@ Every draft as compiled into \verb|fonts/*-draft.otf| (what FontForge shows on o
 \node[anchor=north west, font=\scriptsize, inner sep=0pt] at (0,-1.485) {Italic (draft): 46 on-curve points};
 \end{tikzpicture}\hfill
 \begin{tikzpicture}[baseline=0pt]
-\fill[gray!18, nonzero rule, fill opacity=0.75] (1.644,1.083) -- (1.820,1.083) -- (1.820,0.511) .. controls (1.820,0.380) and (1.705,0.242) .. (1.573,0.242) -- (1.292,0.242) .. controls (0.880,0.242) and (0.748,0.451) .. (0.627,0.830) .. controls (0.561,0.841) and (0.484,0.830) .. (0.429,0.803) .. controls (0.456,0.578) and (0.500,0.049) .. (0.511,0.005) .. controls (0.511,-0.005) and (0.517,-0.011) .. (0.533,-0.011) .. controls (0.627,0.005) and (0.671,0.011) .. (0.803,0.011) -- (2.090,0.011) .. controls (2.090,0.011) and (2.607,0.005) .. (2.882,0.000) .. controls (2.915,0.033) and (2.915,0.154) .. (2.882,0.187) .. controls (2.497,0.203) and (2.403,0.231) .. (2.403,0.688) -- (2.403,1.870) .. controls (2.403,2.326) and (2.497,2.349) .. (2.882,2.365) .. controls (2.915,2.398) and (2.915,2.519) .. (2.882,2.552) .. controls (2.612,2.546) and (2.084,2.541) .. (2.084,2.541) -- (1.226,2.541) .. controls (0.962,2.541) and (0.484,2.552) .. (0.484,2.552) .. controls (0.407,2.277) and (0.363,1.914) .. (0.319,1.633) .. controls (0.374,1.600) and (0.456,1.589) .. (0.528,1.606) .. controls (0.638,2.002) and (0.902,2.310) .. (1.320,2.310) -- (1.573,2.310) .. controls (1.694,2.310) and (1.820,2.194) .. (1.820,2.046) -- (1.820,1.270) -- (1.644,1.270) .. controls (1.265,1.270) and (1.171,1.320) .. (1.155,1.567) .. controls (1.122,1.600) and (0.968,1.600) .. (0.935,1.567) .. controls (0.940,1.375) and (0.946,1.325) .. (0.946,1.171) .. controls (0.946,1.023) and (0.940,0.951) .. (0.935,0.786) .. controls (0.968,0.753) and (1.122,0.753) .. (1.155,0.786) .. controls (1.171,1.083) and (1.270,1.083) .. (1.622,1.083) .. controls (1.633,1.083) and (1.639,1.083) .. (1.644,1.083) -- cycle;
-\draw[black!70, line width=0.25pt] (1.644,1.083) -- (1.820,1.083) -- (1.820,0.511) .. controls (1.820,0.380) and (1.705,0.242) .. (1.573,0.242) -- (1.292,0.242) .. controls (0.880,0.242) and (0.748,0.451) .. (0.627,0.830) .. controls (0.561,0.841) and (0.484,0.830) .. (0.429,0.803) .. controls (0.456,0.578) and (0.500,0.049) .. (0.511,0.005) .. controls (0.511,-0.005) and (0.517,-0.011) .. (0.533,-0.011) .. controls (0.627,0.005) and (0.671,0.011) .. (0.803,0.011) -- (2.090,0.011) .. controls (2.090,0.011) and (2.607,0.005) .. (2.882,0.000) .. controls (2.915,0.033) and (2.915,0.154) .. (2.882,0.187) .. controls (2.497,0.203) and (2.403,0.231) .. (2.403,0.688) -- (2.403,1.870) .. controls (2.403,2.326) and (2.497,2.349) .. (2.882,2.365) .. controls (2.915,2.398) and (2.915,2.519) .. (2.882,2.552) .. controls (2.612,2.546) and (2.084,2.541) .. (2.084,2.541) -- (1.226,2.541) .. controls (0.962,2.541) and (0.484,2.552) .. (0.484,2.552) .. controls (0.407,2.277) and (0.363,1.914) .. (0.319,1.633) .. controls (0.374,1.600) and (0.456,1.589) .. (0.528,1.606) .. controls (0.638,2.002) and (0.902,2.310) .. (1.320,2.310) -- (1.573,2.310) .. controls (1.694,2.310) and (1.820,2.194) .. (1.820,2.046) -- (1.820,1.270) -- (1.644,1.270) .. controls (1.265,1.270) and (1.171,1.320) .. (1.155,1.567) .. controls (1.122,1.600) and (0.968,1.600) .. (0.935,1.567) .. controls (0.940,1.375) and (0.946,1.325) .. (0.946,1.171) .. controls (0.946,1.023) and (0.940,0.951) .. (0.935,0.786) .. controls (0.968,0.753) and (1.122,0.753) .. (1.155,0.786) .. controls (1.171,1.083) and (1.270,1.083) .. (1.622,1.083) .. controls (1.633,1.083) and (1.639,1.083) .. (1.644,1.083) -- cycle;
+\fill[gray!18, nonzero rule, fill opacity=0.75] (1.534,1.083) -- (1.710,1.083) -- (1.710,0.511) .. controls (1.710,0.380) and (1.595,0.242) .. (1.463,0.242) -- (1.182,0.242) .. controls (0.770,0.242) and (0.638,0.451) .. (0.517,0.830) .. controls (0.451,0.841) and (0.374,0.830) .. (0.319,0.803) .. controls (0.346,0.578) and (0.390,0.049) .. (0.401,0.005) .. controls (0.401,-0.005) and (0.407,-0.011) .. (0.423,-0.011) .. controls (0.517,0.005) and (0.561,0.011) .. (0.693,0.011) -- (1.980,0.011) .. controls (1.980,0.011) and (2.497,0.005) .. (2.772,0.000) .. controls (2.805,0.033) and (2.805,0.154) .. (2.772,0.187) .. controls (2.387,0.203) and (2.293,0.231) .. (2.293,0.688) -- (2.293,1.870) .. controls (2.293,2.326) and (2.387,2.349) .. (2.772,2.365) .. controls (2.805,2.398) and (2.805,2.519) .. (2.772,2.552) .. controls (2.502,2.546) and (1.974,2.541) .. (1.974,2.541) -- (1.116,2.541) .. controls (0.852,2.541) and (0.374,2.552) .. (0.374,2.552) .. controls (0.297,2.277) and (0.253,1.914) .. (0.209,1.633) .. controls (0.264,1.600) and (0.346,1.589) .. (0.418,1.606) .. controls (0.528,2.002) and (0.792,2.310) .. (1.210,2.310) -- (1.463,2.310) .. controls (1.584,2.310) and (1.710,2.194) .. (1.710,2.046) -- (1.710,1.270) -- (1.534,1.270) .. controls (1.155,1.270) and (1.061,1.320) .. (1.045,1.567) .. controls (1.012,1.600) and (0.858,1.600) .. (0.825,1.567) .. controls (0.830,1.375) and (0.836,1.325) .. (0.836,1.171) .. controls (0.836,1.023) and (0.830,0.951) .. (0.825,0.786) .. controls (0.858,0.753) and (1.012,0.753) .. (1.045,0.786) .. controls (1.061,1.083) and (1.160,1.083) .. (1.512,1.083) .. controls (1.523,1.083) and (1.529,1.083) .. (1.534,1.083) -- cycle;
+\draw[black!70, line width=0.25pt] (1.534,1.083) -- (1.710,1.083) -- (1.710,0.511) .. controls (1.710,0.380) and (1.595,0.242) .. (1.463,0.242) -- (1.182,0.242) .. controls (0.770,0.242) and (0.638,0.451) .. (0.517,0.830) .. controls (0.451,0.841) and (0.374,0.830) .. (0.319,0.803) .. controls (0.346,0.578) and (0.390,0.049) .. (0.401,0.005) .. controls (0.401,-0.005) and (0.407,-0.011) .. (0.423,-0.011) .. controls (0.517,0.005) and (0.561,0.011) .. (0.693,0.011) -- (1.980,0.011) .. controls (1.980,0.011) and (2.497,0.005) .. (2.772,0.000) .. controls (2.805,0.033) and (2.805,0.154) .. (2.772,0.187) .. controls (2.387,0.203) and (2.293,0.231) .. (2.293,0.688) -- (2.293,1.870) .. controls (2.293,2.326) and (2.387,2.349) .. (2.772,2.365) .. controls (2.805,2.398) and (2.805,2.519) .. (2.772,2.552) .. controls (2.502,2.546) and (1.974,2.541) .. (1.974,2.541) -- (1.116,2.541) .. controls (0.852,2.541) and (0.374,2.552) .. (0.374,2.552) .. controls (0.297,2.277) and (0.253,1.914) .. (0.209,1.633) .. controls (0.264,1.600) and (0.346,1.589) .. (0.418,1.606) .. controls (0.528,2.002) and (0.792,2.310) .. (1.210,2.310) -- (1.463,2.310) .. controls (1.584,2.310) and (1.710,2.194) .. (1.710,2.046) -- (1.710,1.270) -- (1.534,1.270) .. controls (1.155,1.270) and (1.061,1.320) .. (1.045,1.567) .. controls (1.012,1.600) and (0.858,1.600) .. (0.825,1.567) .. controls (0.830,1.375) and (0.836,1.325) .. (0.836,1.171) .. controls (0.836,1.023) and (0.830,0.951) .. (0.825,0.786) .. controls (0.858,0.753) and (1.012,0.753) .. (1.045,0.786) .. controls (1.061,1.083) and (1.160,1.083) .. (1.512,1.083) .. controls (1.523,1.083) and (1.529,1.083) .. (1.534,1.083) -- cycle;
 
-\draw[gray!50, line width=0.2pt] (-0.2,0) -- (3.267,0);
-\draw[draft!60, line width=0.2pt] (1.820,0.511) -- (1.820,0.380);\draw[draft, line width=0.2pt, fill=white] (1.820,0.380) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.573,0.242) -- (1.705,0.242);\draw[draft, line width=0.2pt, fill=white] (1.705,0.242) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.292,0.242) -- (0.880,0.242);\draw[draft, line width=0.2pt, fill=white] (0.880,0.242) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (0.627,0.830) -- (0.748,0.451);\draw[draft, line width=0.2pt, fill=white] (0.748,0.451) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (0.627,0.830) -- (0.561,0.841);\draw[draft, line width=0.2pt, fill=white] (0.561,0.841) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (0.429,0.803) -- (0.484,0.830);\draw[draft, line width=0.2pt, fill=white] (0.484,0.830) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (0.429,0.803) -- (0.456,0.578);\draw[draft, line width=0.2pt, fill=white] (0.456,0.578) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (0.511,0.005) -- (0.500,0.049);\draw[draft, line width=0.2pt, fill=white] (0.500,0.049) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (0.511,0.005) -- (0.511,-0.005);\draw[draft, line width=0.2pt, fill=white] (0.511,-0.005) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (0.533,-0.011) -- (0.517,-0.011);\draw[draft, line width=0.2pt, fill=white] (0.517,-0.011) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (0.533,-0.011) -- (0.627,0.005);\draw[draft, line width=0.2pt, fill=white] (0.627,0.005) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (0.803,0.011) -- (0.671,0.011);\draw[draft, line width=0.2pt, fill=white] (0.671,0.011) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (2.090,0.011) -- (2.090,0.011);\draw[draft, line width=0.2pt, fill=white] (2.090,0.011) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (2.882,0.000) -- (2.607,0.005);\draw[draft, line width=0.2pt, fill=white] (2.607,0.005) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (2.882,0.000) -- (2.915,0.033);\draw[draft, line width=0.2pt, fill=white] (2.915,0.033) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (2.882,0.187) -- (2.915,0.154);\draw[draft, line width=0.2pt, fill=white] (2.915,0.154) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (2.882,0.187) -- (2.497,0.203);\draw[draft, line width=0.2pt, fill=white] (2.497,0.203) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (2.403,0.688) -- (2.403,0.231);\draw[draft, line width=0.2pt, fill=white] (2.403,0.231) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (2.403,1.870) -- (2.403,2.326);\draw[draft, line width=0.2pt, fill=white] (2.403,2.326) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (2.882,2.365) -- (2.497,2.349);\draw[draft, line width=0.2pt, fill=white] (2.497,2.349) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (2.882,2.365) -- (2.915,2.398);\draw[draft, line width=0.2pt, fill=white] (2.915,2.398) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (2.882,2.552) -- (2.915,2.519);\draw[draft, line width=0.2pt, fill=white] (2.915,2.519) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (2.882,2.552) -- (2.612,2.546);\draw[draft, line width=0.2pt, fill=white] (2.612,2.546) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (2.084,2.541) -- (2.084,2.541);\draw[draft, line width=0.2pt, fill=white] (2.084,2.541) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.226,2.541) -- (0.962,2.541);\draw[draft, line width=0.2pt, fill=white] (0.962,2.541) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (0.484,2.552) -- (0.484,2.552);\draw[draft, line width=0.2pt, fill=white] (0.484,2.552) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (0.484,2.552) -- (0.407,2.277);\draw[draft, line width=0.2pt, fill=white] (0.407,2.277) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (0.319,1.633) -- (0.363,1.914);\draw[draft, line width=0.2pt, fill=white] (0.363,1.914) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (0.319,1.633) -- (0.374,1.600);\draw[draft, line width=0.2pt, fill=white] (0.374,1.600) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (0.528,1.606) -- (0.456,1.589);\draw[draft, line width=0.2pt, fill=white] (0.456,1.589) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (0.528,1.606) -- (0.638,2.002);\draw[draft, line width=0.2pt, fill=white] (0.638,2.002) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.320,2.310) -- (0.902,2.310);\draw[draft, line width=0.2pt, fill=white] (0.902,2.310) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.573,2.310) -- (1.694,2.310);\draw[draft, line width=0.2pt, fill=white] (1.694,2.310) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.820,2.046) -- (1.820,2.194);\draw[draft, line width=0.2pt, fill=white] (1.820,2.194) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.644,1.270) -- (1.265,1.270);\draw[draft, line width=0.2pt, fill=white] (1.265,1.270) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.155,1.567) -- (1.171,1.320);\draw[draft, line width=0.2pt, fill=white] (1.171,1.320) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.155,1.567) -- (1.122,1.600);\draw[draft, line width=0.2pt, fill=white] (1.122,1.600) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (0.935,1.567) -- (0.968,1.600);\draw[draft, line width=0.2pt, fill=white] (0.968,1.600) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (0.935,1.567) -- (0.940,1.375);\draw[draft, line width=0.2pt, fill=white] (0.940,1.375) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (0.946,1.171) -- (0.946,1.325);\draw[draft, line width=0.2pt, fill=white] (0.946,1.325) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (0.946,1.171) -- (0.946,1.023);\draw[draft, line width=0.2pt, fill=white] (0.946,1.023) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (0.935,0.786) -- (0.940,0.951);\draw[draft, line width=0.2pt, fill=white] (0.940,0.951) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (0.935,0.786) -- (0.968,0.753);\draw[draft, line width=0.2pt, fill=white] (0.968,0.753) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.155,0.786) -- (1.122,0.753);\draw[draft, line width=0.2pt, fill=white] (1.122,0.753) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.155,0.786) -- (1.171,1.083);\draw[draft, line width=0.2pt, fill=white] (1.171,1.083) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.622,1.083) -- (1.270,1.083);\draw[draft, line width=0.2pt, fill=white] (1.270,1.083) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.622,1.083) -- (1.633,1.083);\draw[draft, line width=0.2pt, fill=white] (1.633,1.083) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.644,1.083) -- (1.639,1.083);\draw[draft, line width=0.2pt, fill=white] (1.639,1.083) circle (0.35pt);
-\fill (1.644,1.083) circle (0.45pt);
-\fill (1.820,1.083) circle (0.45pt);
-\fill (1.820,0.511) circle (0.45pt);
-\fill (1.573,0.242) circle (0.45pt);
-\fill (1.292,0.242) circle (0.45pt);
-\fill (0.627,0.830) circle (0.45pt);
-\fill (0.429,0.803) circle (0.45pt);
-\fill (0.511,0.005) circle (0.45pt);
-\fill (0.533,-0.011) circle (0.45pt);
-\fill (0.803,0.011) circle (0.45pt);
-\fill (2.090,0.011) circle (0.45pt);
-\fill (2.882,0.000) circle (0.45pt);
-\fill (2.882,0.187) circle (0.45pt);
-\fill (2.403,0.688) circle (0.45pt);
-\fill (2.403,1.870) circle (0.45pt);
-\fill (2.882,2.365) circle (0.45pt);
-\fill (2.882,2.552) circle (0.45pt);
-\fill (2.084,2.541) circle (0.45pt);
-\fill (1.226,2.541) circle (0.45pt);
-\fill (0.484,2.552) circle (0.45pt);
-\fill (0.319,1.633) circle (0.45pt);
-\fill (0.528,1.606) circle (0.45pt);
-\fill (1.320,2.310) circle (0.45pt);
-\fill (1.573,2.310) circle (0.45pt);
-\fill (1.820,2.046) circle (0.45pt);
-\fill (1.820,1.270) circle (0.45pt);
-\fill (1.644,1.270) circle (0.45pt);
-\fill (1.155,1.567) circle (0.45pt);
-\fill (0.935,1.567) circle (0.45pt);
-\fill (0.946,1.171) circle (0.45pt);
-\fill (0.935,0.786) circle (0.45pt);
-\fill (1.155,0.786) circle (0.45pt);
-\fill (1.622,1.083) circle (0.45pt);
-\fill (1.644,1.083) circle (0.45pt);
+\draw[gray!50, line width=0.2pt] (-0.2,0) -- (3.157,0);
+\draw[draft!60, line width=0.2pt] (1.710,0.511) -- (1.710,0.380);\draw[draft, line width=0.2pt, fill=white] (1.710,0.380) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.463,0.242) -- (1.595,0.242);\draw[draft, line width=0.2pt, fill=white] (1.595,0.242) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.182,0.242) -- (0.770,0.242);\draw[draft, line width=0.2pt, fill=white] (0.770,0.242) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (0.517,0.830) -- (0.638,0.451);\draw[draft, line width=0.2pt, fill=white] (0.638,0.451) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (0.517,0.830) -- (0.451,0.841);\draw[draft, line width=0.2pt, fill=white] (0.451,0.841) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (0.319,0.803) -- (0.374,0.830);\draw[draft, line width=0.2pt, fill=white] (0.374,0.830) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (0.319,0.803) -- (0.346,0.578);\draw[draft, line width=0.2pt, fill=white] (0.346,0.578) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (0.401,0.005) -- (0.390,0.049);\draw[draft, line width=0.2pt, fill=white] (0.390,0.049) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (0.401,0.005) -- (0.401,-0.005);\draw[draft, line width=0.2pt, fill=white] (0.401,-0.005) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (0.423,-0.011) -- (0.407,-0.011);\draw[draft, line width=0.2pt, fill=white] (0.407,-0.011) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (0.423,-0.011) -- (0.517,0.005);\draw[draft, line width=0.2pt, fill=white] (0.517,0.005) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (0.693,0.011) -- (0.561,0.011);\draw[draft, line width=0.2pt, fill=white] (0.561,0.011) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.980,0.011) -- (1.980,0.011);\draw[draft, line width=0.2pt, fill=white] (1.980,0.011) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (2.772,0.000) -- (2.497,0.005);\draw[draft, line width=0.2pt, fill=white] (2.497,0.005) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (2.772,0.000) -- (2.805,0.033);\draw[draft, line width=0.2pt, fill=white] (2.805,0.033) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (2.772,0.187) -- (2.805,0.154);\draw[draft, line width=0.2pt, fill=white] (2.805,0.154) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (2.772,0.187) -- (2.387,0.203);\draw[draft, line width=0.2pt, fill=white] (2.387,0.203) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (2.293,0.688) -- (2.293,0.231);\draw[draft, line width=0.2pt, fill=white] (2.293,0.231) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (2.293,1.870) -- (2.293,2.326);\draw[draft, line width=0.2pt, fill=white] (2.293,2.326) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (2.772,2.365) -- (2.387,2.349);\draw[draft, line width=0.2pt, fill=white] (2.387,2.349) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (2.772,2.365) -- (2.805,2.398);\draw[draft, line width=0.2pt, fill=white] (2.805,2.398) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (2.772,2.552) -- (2.805,2.519);\draw[draft, line width=0.2pt, fill=white] (2.805,2.519) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (2.772,2.552) -- (2.502,2.546);\draw[draft, line width=0.2pt, fill=white] (2.502,2.546) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.974,2.541) -- (1.974,2.541);\draw[draft, line width=0.2pt, fill=white] (1.974,2.541) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.116,2.541) -- (0.852,2.541);\draw[draft, line width=0.2pt, fill=white] (0.852,2.541) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (0.374,2.552) -- (0.374,2.552);\draw[draft, line width=0.2pt, fill=white] (0.374,2.552) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (0.374,2.552) -- (0.297,2.277);\draw[draft, line width=0.2pt, fill=white] (0.297,2.277) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (0.209,1.633) -- (0.253,1.914);\draw[draft, line width=0.2pt, fill=white] (0.253,1.914) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (0.209,1.633) -- (0.264,1.600);\draw[draft, line width=0.2pt, fill=white] (0.264,1.600) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (0.418,1.606) -- (0.346,1.589);\draw[draft, line width=0.2pt, fill=white] (0.346,1.589) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (0.418,1.606) -- (0.528,2.002);\draw[draft, line width=0.2pt, fill=white] (0.528,2.002) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.210,2.310) -- (0.792,2.310);\draw[draft, line width=0.2pt, fill=white] (0.792,2.310) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.463,2.310) -- (1.584,2.310);\draw[draft, line width=0.2pt, fill=white] (1.584,2.310) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.710,2.046) -- (1.710,2.194);\draw[draft, line width=0.2pt, fill=white] (1.710,2.194) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.534,1.270) -- (1.155,1.270);\draw[draft, line width=0.2pt, fill=white] (1.155,1.270) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.045,1.567) -- (1.061,1.320);\draw[draft, line width=0.2pt, fill=white] (1.061,1.320) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.045,1.567) -- (1.012,1.600);\draw[draft, line width=0.2pt, fill=white] (1.012,1.600) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (0.825,1.567) -- (0.858,1.600);\draw[draft, line width=0.2pt, fill=white] (0.858,1.600) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (0.825,1.567) -- (0.830,1.375);\draw[draft, line width=0.2pt, fill=white] (0.830,1.375) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (0.836,1.171) -- (0.836,1.325);\draw[draft, line width=0.2pt, fill=white] (0.836,1.325) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (0.836,1.171) -- (0.836,1.023);\draw[draft, line width=0.2pt, fill=white] (0.836,1.023) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (0.825,0.786) -- (0.830,0.951);\draw[draft, line width=0.2pt, fill=white] (0.830,0.951) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (0.825,0.786) -- (0.858,0.753);\draw[draft, line width=0.2pt, fill=white] (0.858,0.753) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.045,0.786) -- (1.012,0.753);\draw[draft, line width=0.2pt, fill=white] (1.012,0.753) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.045,0.786) -- (1.061,1.083);\draw[draft, line width=0.2pt, fill=white] (1.061,1.083) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.512,1.083) -- (1.160,1.083);\draw[draft, line width=0.2pt, fill=white] (1.160,1.083) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.512,1.083) -- (1.523,1.083);\draw[draft, line width=0.2pt, fill=white] (1.523,1.083) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.534,1.083) -- (1.529,1.083);\draw[draft, line width=0.2pt, fill=white] (1.529,1.083) circle (0.35pt);
+\fill (1.534,1.083) circle (0.45pt);
+\fill (1.710,1.083) circle (0.45pt);
+\fill (1.710,0.511) circle (0.45pt);
+\fill (1.463,0.242) circle (0.45pt);
+\fill (1.182,0.242) circle (0.45pt);
+\fill (0.517,0.830) circle (0.45pt);
+\fill (0.319,0.803) circle (0.45pt);
+\fill (0.401,0.005) circle (0.45pt);
+\fill (0.423,-0.011) circle (0.45pt);
+\fill (0.693,0.011) circle (0.45pt);
+\fill (1.980,0.011) circle (0.45pt);
+\fill (2.772,0.000) circle (0.45pt);
+\fill (2.772,0.187) circle (0.45pt);
+\fill (2.293,0.688) circle (0.45pt);
+\fill (2.293,1.870) circle (0.45pt);
+\fill (2.772,2.365) circle (0.45pt);
+\fill (2.772,2.552) circle (0.45pt);
+\fill (1.974,2.541) circle (0.45pt);
+\fill (1.116,2.541) circle (0.45pt);
+\fill (0.374,2.552) circle (0.45pt);
+\fill (0.209,1.633) circle (0.45pt);
+\fill (0.418,1.606) circle (0.45pt);
+\fill (1.210,2.310) circle (0.45pt);
+\fill (1.463,2.310) circle (0.45pt);
+\fill (1.710,2.046) circle (0.45pt);
+\fill (1.710,1.270) circle (0.45pt);
+\fill (1.534,1.270) circle (0.45pt);
+\fill (1.045,1.567) circle (0.45pt);
+\fill (0.825,1.567) circle (0.45pt);
+\fill (0.836,1.171) circle (0.45pt);
+\fill (0.825,0.786) circle (0.45pt);
+\fill (1.045,0.786) circle (0.45pt);
+\fill (1.512,1.083) circle (0.45pt);
+\fill (1.534,1.083) circle (0.45pt);
 \node[anchor=north west, font=\scriptsize, inner sep=0pt] at (0,-1.485) {Semibold (draft): 34 on-curve points};
 \end{tikzpicture}\hfill
 \begin{tikzpicture}[baseline=0pt]
-\fill[gray!18, nonzero rule, fill opacity=0.75] (1.776,1.089) -- (1.947,1.089) -- (1.826,0.517) .. controls (1.798,0.385) and (1.655,0.247) .. (1.529,0.247) -- (1.259,0.247) .. controls (0.863,0.247) and (0.781,0.456) .. (0.748,0.836) .. controls (0.682,0.847) and (0.605,0.836) .. (0.550,0.808) .. controls (0.528,0.583) and (0.462,0.055) .. (0.462,0.011) .. controls (0.462,0.000) and (0.462,-0.005) .. (0.478,-0.005) .. controls (0.572,0.011) and (0.616,0.017) .. (0.742,0.017) -- (1.974,0.017) .. controls (1.974,0.017) and (2.470,0.011) .. (2.733,0.005) .. controls (2.772,0.038) and (2.794,0.160) .. (2.772,0.192) .. controls (2.403,0.209) and (2.321,0.236) .. (2.420,0.693) -- (2.673,1.875) .. controls (2.772,2.332) and (2.865,2.354) .. (3.239,2.370) .. controls (3.278,2.403) and (3.300,2.524) .. (3.278,2.557) .. controls (3.019,2.552) and (2.508,2.546) .. (2.508,2.546) -- (1.683,2.546) .. controls (1.430,2.546) and (0.973,2.557) .. (0.973,2.557) .. controls (0.841,2.282) and (0.726,1.919) .. (0.621,1.639) .. controls (0.671,1.606) and (0.742,1.595) .. (0.814,1.611) .. controls (1.006,2.007) and (1.325,2.315) .. (1.727,2.315) -- (1.969,2.315) .. controls (2.084,2.315) and (2.183,2.200) .. (2.151,2.051) -- (1.985,1.276) -- (1.815,1.276) .. controls (1.452,1.276) and (1.369,1.325) .. (1.408,1.573) .. controls (1.386,1.606) and (1.237,1.606) .. (1.199,1.573) .. controls (1.166,1.380) and (1.155,1.331) .. (1.122,1.177) .. controls (1.089,1.028) and (1.073,0.957) .. (1.034,0.792) .. controls (1.056,0.759) and (1.204,0.759) .. (1.243,0.792) .. controls (1.325,1.089) and (1.419,1.089) .. (1.760,1.089) .. controls (1.765,1.089) and (1.771,1.089) .. (1.776,1.089) -- cycle;
-\draw[black!70, line width=0.25pt] (1.776,1.089) -- (1.947,1.089) -- (1.826,0.517) .. controls (1.798,0.385) and (1.655,0.247) .. (1.529,0.247) -- (1.259,0.247) .. controls (0.863,0.247) and (0.781,0.456) .. (0.748,0.836) .. controls (0.682,0.847) and (0.605,0.836) .. (0.550,0.808) .. controls (0.528,0.583) and (0.462,0.055) .. (0.462,0.011) .. controls (0.462,0.000) and (0.462,-0.005) .. (0.478,-0.005) .. controls (0.572,0.011) and (0.616,0.017) .. (0.742,0.017) -- (1.974,0.017) .. controls (1.974,0.017) and (2.470,0.011) .. (2.733,0.005) .. controls (2.772,0.038) and (2.794,0.160) .. (2.772,0.192) .. controls (2.403,0.209) and (2.321,0.236) .. (2.420,0.693) -- (2.673,1.875) .. controls (2.772,2.332) and (2.865,2.354) .. (3.239,2.370) .. controls (3.278,2.403) and (3.300,2.524) .. (3.278,2.557) .. controls (3.019,2.552) and (2.508,2.546) .. (2.508,2.546) -- (1.683,2.546) .. controls (1.430,2.546) and (0.973,2.557) .. (0.973,2.557) .. controls (0.841,2.282) and (0.726,1.919) .. (0.621,1.639) .. controls (0.671,1.606) and (0.742,1.595) .. (0.814,1.611) .. controls (1.006,2.007) and (1.325,2.315) .. (1.727,2.315) -- (1.969,2.315) .. controls (2.084,2.315) and (2.183,2.200) .. (2.151,2.051) -- (1.985,1.276) -- (1.815,1.276) .. controls (1.452,1.276) and (1.369,1.325) .. (1.408,1.573) .. controls (1.386,1.606) and (1.237,1.606) .. (1.199,1.573) .. controls (1.166,1.380) and (1.155,1.331) .. (1.122,1.177) .. controls (1.089,1.028) and (1.073,0.957) .. (1.034,0.792) .. controls (1.056,0.759) and (1.204,0.759) .. (1.243,0.792) .. controls (1.325,1.089) and (1.419,1.089) .. (1.760,1.089) .. controls (1.765,1.089) and (1.771,1.089) .. (1.776,1.089) -- cycle;
+\fill[gray!18, nonzero rule, fill opacity=0.75] (1.666,1.089) -- (1.837,1.089) -- (1.716,0.517) .. controls (1.688,0.385) and (1.545,0.247) .. (1.419,0.247) -- (1.149,0.247) .. controls (0.753,0.247) and (0.671,0.456) .. (0.638,0.836) .. controls (0.572,0.847) and (0.495,0.836) .. (0.440,0.808) .. controls (0.418,0.583) and (0.352,0.055) .. (0.352,0.011) .. controls (0.352,0.000) and (0.352,-0.005) .. (0.368,-0.005) .. controls (0.462,0.011) and (0.506,0.017) .. (0.632,0.017) -- (1.864,0.017) .. controls (1.864,0.017) and (2.359,0.011) .. (2.623,0.005) .. controls (2.662,0.038) and (2.684,0.160) .. (2.662,0.192) .. controls (2.293,0.209) and (2.211,0.236) .. (2.310,0.693) -- (2.563,1.875) .. controls (2.662,2.332) and (2.756,2.354) .. (3.129,2.370) .. controls (3.168,2.403) and (3.190,2.524) .. (3.168,2.557) .. controls (2.909,2.552) and (2.398,2.546) .. (2.398,2.546) -- (1.573,2.546) .. controls (1.320,2.546) and (0.863,2.557) .. (0.863,2.557) .. controls (0.731,2.282) and (0.616,1.919) .. (0.511,1.639) .. controls (0.561,1.606) and (0.632,1.595) .. (0.704,1.611) .. controls (0.896,2.007) and (1.216,2.315) .. (1.617,2.315) -- (1.859,2.315) .. controls (1.974,2.315) and (2.073,2.200) .. (2.040,2.051) -- (1.875,1.276) -- (1.705,1.276) .. controls (1.342,1.276) and (1.259,1.325) .. (1.298,1.573) .. controls (1.276,1.606) and (1.127,1.606) .. (1.089,1.573) .. controls (1.056,1.380) and (1.045,1.331) .. (1.012,1.177) .. controls (0.979,1.028) and (0.962,0.957) .. (0.924,0.792) .. controls (0.946,0.759) and (1.095,0.759) .. (1.133,0.792) .. controls (1.216,1.089) and (1.309,1.089) .. (1.650,1.089) .. controls (1.655,1.089) and (1.661,1.089) .. (1.666,1.089) -- cycle;
+\draw[black!70, line width=0.25pt] (1.666,1.089) -- (1.837,1.089) -- (1.716,0.517) .. controls (1.688,0.385) and (1.545,0.247) .. (1.419,0.247) -- (1.149,0.247) .. controls (0.753,0.247) and (0.671,0.456) .. (0.638,0.836) .. controls (0.572,0.847) and (0.495,0.836) .. (0.440,0.808) .. controls (0.418,0.583) and (0.352,0.055) .. (0.352,0.011) .. controls (0.352,0.000) and (0.352,-0.005) .. (0.368,-0.005) .. controls (0.462,0.011) and (0.506,0.017) .. (0.632,0.017) -- (1.864,0.017) .. controls (1.864,0.017) and (2.359,0.011) .. (2.623,0.005) .. controls (2.662,0.038) and (2.684,0.160) .. (2.662,0.192) .. controls (2.293,0.209) and (2.211,0.236) .. (2.310,0.693) -- (2.563,1.875) .. controls (2.662,2.332) and (2.756,2.354) .. (3.129,2.370) .. controls (3.168,2.403) and (3.190,2.524) .. (3.168,2.557) .. controls (2.909,2.552) and (2.398,2.546) .. (2.398,2.546) -- (1.573,2.546) .. controls (1.320,2.546) and (0.863,2.557) .. (0.863,2.557) .. controls (0.731,2.282) and (0.616,1.919) .. (0.511,1.639) .. controls (0.561,1.606) and (0.632,1.595) .. (0.704,1.611) .. controls (0.896,2.007) and (1.216,2.315) .. (1.617,2.315) -- (1.859,2.315) .. controls (1.974,2.315) and (2.073,2.200) .. (2.040,2.051) -- (1.875,1.276) -- (1.705,1.276) .. controls (1.342,1.276) and (1.259,1.325) .. (1.298,1.573) .. controls (1.276,1.606) and (1.127,1.606) .. (1.089,1.573) .. controls (1.056,1.380) and (1.045,1.331) .. (1.012,1.177) .. controls (0.979,1.028) and (0.962,0.957) .. (0.924,0.792) .. controls (0.946,0.759) and (1.095,0.759) .. (1.133,0.792) .. controls (1.216,1.089) and (1.309,1.089) .. (1.650,1.089) .. controls (1.655,1.089) and (1.661,1.089) .. (1.666,1.089) -- cycle;
 
-\draw[gray!50, line width=0.2pt] (-0.2,0) -- (3.129,0);
-\draw[draft!60, line width=0.2pt] (1.826,0.517) -- (1.798,0.385);\draw[draft, line width=0.2pt, fill=white] (1.798,0.385) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.529,0.247) -- (1.655,0.247);\draw[draft, line width=0.2pt, fill=white] (1.655,0.247) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.259,0.247) -- (0.863,0.247);\draw[draft, line width=0.2pt, fill=white] (0.863,0.247) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (0.748,0.836) -- (0.781,0.456);\draw[draft, line width=0.2pt, fill=white] (0.781,0.456) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (0.748,0.836) -- (0.682,0.847);\draw[draft, line width=0.2pt, fill=white] (0.682,0.847) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (0.550,0.808) -- (0.605,0.836);\draw[draft, line width=0.2pt, fill=white] (0.605,0.836) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (0.550,0.808) -- (0.528,0.583);\draw[draft, line width=0.2pt, fill=white] (0.528,0.583) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (0.462,0.011) -- (0.462,0.055);\draw[draft, line width=0.2pt, fill=white] (0.462,0.055) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (0.462,0.011) -- (0.462,0.000);\draw[draft, line width=0.2pt, fill=white] (0.462,0.000) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (0.478,-0.005) -- (0.462,-0.005);\draw[draft, line width=0.2pt, fill=white] (0.462,-0.005) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (0.478,-0.005) -- (0.572,0.011);\draw[draft, line width=0.2pt, fill=white] (0.572,0.011) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (0.742,0.017) -- (0.616,0.017);\draw[draft, line width=0.2pt, fill=white] (0.616,0.017) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.974,0.017) -- (1.974,0.017);\draw[draft, line width=0.2pt, fill=white] (1.974,0.017) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (2.733,0.005) -- (2.470,0.011);\draw[draft, line width=0.2pt, fill=white] (2.470,0.011) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (2.733,0.005) -- (2.772,0.038);\draw[draft, line width=0.2pt, fill=white] (2.772,0.038) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (2.772,0.192) -- (2.794,0.160);\draw[draft, line width=0.2pt, fill=white] (2.794,0.160) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (2.772,0.192) -- (2.403,0.209);\draw[draft, line width=0.2pt, fill=white] (2.403,0.209) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (2.420,0.693) -- (2.321,0.236);\draw[draft, line width=0.2pt, fill=white] (2.321,0.236) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (2.673,1.875) -- (2.772,2.332);\draw[draft, line width=0.2pt, fill=white] (2.772,2.332) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (3.239,2.370) -- (2.865,2.354);\draw[draft, line width=0.2pt, fill=white] (2.865,2.354) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (3.239,2.370) -- (3.278,2.403);\draw[draft, line width=0.2pt, fill=white] (3.278,2.403) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (3.278,2.557) -- (3.300,2.524);\draw[draft, line width=0.2pt, fill=white] (3.300,2.524) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (3.278,2.557) -- (3.019,2.552);\draw[draft, line width=0.2pt, fill=white] (3.019,2.552) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (2.508,2.546) -- (2.508,2.546);\draw[draft, line width=0.2pt, fill=white] (2.508,2.546) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.683,2.546) -- (1.430,2.546);\draw[draft, line width=0.2pt, fill=white] (1.430,2.546) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (0.973,2.557) -- (0.973,2.557);\draw[draft, line width=0.2pt, fill=white] (0.973,2.557) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (0.973,2.557) -- (0.841,2.282);\draw[draft, line width=0.2pt, fill=white] (0.841,2.282) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (0.621,1.639) -- (0.726,1.919);\draw[draft, line width=0.2pt, fill=white] (0.726,1.919) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (0.621,1.639) -- (0.671,1.606);\draw[draft, line width=0.2pt, fill=white] (0.671,1.606) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (0.814,1.611) -- (0.742,1.595);\draw[draft, line width=0.2pt, fill=white] (0.742,1.595) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (0.814,1.611) -- (1.006,2.007);\draw[draft, line width=0.2pt, fill=white] (1.006,2.007) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.727,2.315) -- (1.325,2.315);\draw[draft, line width=0.2pt, fill=white] (1.325,2.315) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.969,2.315) -- (2.084,2.315);\draw[draft, line width=0.2pt, fill=white] (2.084,2.315) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (2.151,2.051) -- (2.183,2.200);\draw[draft, line width=0.2pt, fill=white] (2.183,2.200) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.815,1.276) -- (1.452,1.276);\draw[draft, line width=0.2pt, fill=white] (1.452,1.276) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.408,1.573) -- (1.369,1.325);\draw[draft, line width=0.2pt, fill=white] (1.369,1.325) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.408,1.573) -- (1.386,1.606);\draw[draft, line width=0.2pt, fill=white] (1.386,1.606) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.199,1.573) -- (1.237,1.606);\draw[draft, line width=0.2pt, fill=white] (1.237,1.606) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.199,1.573) -- (1.166,1.380);\draw[draft, line width=0.2pt, fill=white] (1.166,1.380) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.122,1.177) -- (1.155,1.331);\draw[draft, line width=0.2pt, fill=white] (1.155,1.331) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.122,1.177) -- (1.089,1.028);\draw[draft, line width=0.2pt, fill=white] (1.089,1.028) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.034,0.792) -- (1.073,0.957);\draw[draft, line width=0.2pt, fill=white] (1.073,0.957) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.034,0.792) -- (1.056,0.759);\draw[draft, line width=0.2pt, fill=white] (1.056,0.759) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.243,0.792) -- (1.204,0.759);\draw[draft, line width=0.2pt, fill=white] (1.204,0.759) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.243,0.792) -- (1.325,1.089);\draw[draft, line width=0.2pt, fill=white] (1.325,1.089) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.760,1.089) -- (1.419,1.089);\draw[draft, line width=0.2pt, fill=white] (1.419,1.089) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.760,1.089) -- (1.765,1.089);\draw[draft, line width=0.2pt, fill=white] (1.765,1.089) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.776,1.089) -- (1.771,1.089);\draw[draft, line width=0.2pt, fill=white] (1.771,1.089) circle (0.35pt);
-\fill (1.776,1.089) circle (0.45pt);
-\fill (1.947,1.089) circle (0.45pt);
-\fill (1.826,0.517) circle (0.45pt);
-\fill (1.529,0.247) circle (0.45pt);
-\fill (1.259,0.247) circle (0.45pt);
-\fill (0.748,0.836) circle (0.45pt);
-\fill (0.550,0.808) circle (0.45pt);
-\fill (0.462,0.011) circle (0.45pt);
-\fill (0.478,-0.005) circle (0.45pt);
-\fill (0.742,0.017) circle (0.45pt);
-\fill (1.974,0.017) circle (0.45pt);
-\fill (2.733,0.005) circle (0.45pt);
-\fill (2.772,0.192) circle (0.45pt);
-\fill (2.420,0.693) circle (0.45pt);
-\fill (2.673,1.875) circle (0.45pt);
-\fill (3.239,2.370) circle (0.45pt);
-\fill (3.278,2.557) circle (0.45pt);
-\fill (2.508,2.546) circle (0.45pt);
-\fill (1.683,2.546) circle (0.45pt);
-\fill (0.973,2.557) circle (0.45pt);
-\fill (0.621,1.639) circle (0.45pt);
-\fill (0.814,1.611) circle (0.45pt);
-\fill (1.727,2.315) circle (0.45pt);
-\fill (1.969,2.315) circle (0.45pt);
-\fill (2.151,2.051) circle (0.45pt);
-\fill (1.985,1.276) circle (0.45pt);
-\fill (1.815,1.276) circle (0.45pt);
-\fill (1.408,1.573) circle (0.45pt);
-\fill (1.199,1.573) circle (0.45pt);
-\fill (1.122,1.177) circle (0.45pt);
-\fill (1.034,0.792) circle (0.45pt);
-\fill (1.243,0.792) circle (0.45pt);
-\fill (1.760,1.089) circle (0.45pt);
-\fill (1.776,1.089) circle (0.45pt);
+\draw[gray!50, line width=0.2pt] (-0.2,0) -- (3.019,0);
+\draw[draft!60, line width=0.2pt] (1.716,0.517) -- (1.688,0.385);\draw[draft, line width=0.2pt, fill=white] (1.688,0.385) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.419,0.247) -- (1.545,0.247);\draw[draft, line width=0.2pt, fill=white] (1.545,0.247) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.149,0.247) -- (0.753,0.247);\draw[draft, line width=0.2pt, fill=white] (0.753,0.247) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (0.638,0.836) -- (0.671,0.456);\draw[draft, line width=0.2pt, fill=white] (0.671,0.456) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (0.638,0.836) -- (0.572,0.847);\draw[draft, line width=0.2pt, fill=white] (0.572,0.847) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (0.440,0.808) -- (0.495,0.836);\draw[draft, line width=0.2pt, fill=white] (0.495,0.836) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (0.440,0.808) -- (0.418,0.583);\draw[draft, line width=0.2pt, fill=white] (0.418,0.583) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (0.352,0.011) -- (0.352,0.055);\draw[draft, line width=0.2pt, fill=white] (0.352,0.055) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (0.352,0.011) -- (0.352,0.000);\draw[draft, line width=0.2pt, fill=white] (0.352,0.000) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (0.368,-0.005) -- (0.352,-0.005);\draw[draft, line width=0.2pt, fill=white] (0.352,-0.005) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (0.368,-0.005) -- (0.462,0.011);\draw[draft, line width=0.2pt, fill=white] (0.462,0.011) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (0.632,0.017) -- (0.506,0.017);\draw[draft, line width=0.2pt, fill=white] (0.506,0.017) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.864,0.017) -- (1.864,0.017);\draw[draft, line width=0.2pt, fill=white] (1.864,0.017) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (2.623,0.005) -- (2.359,0.011);\draw[draft, line width=0.2pt, fill=white] (2.359,0.011) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (2.623,0.005) -- (2.662,0.038);\draw[draft, line width=0.2pt, fill=white] (2.662,0.038) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (2.662,0.192) -- (2.684,0.160);\draw[draft, line width=0.2pt, fill=white] (2.684,0.160) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (2.662,0.192) -- (2.293,0.209);\draw[draft, line width=0.2pt, fill=white] (2.293,0.209) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (2.310,0.693) -- (2.211,0.236);\draw[draft, line width=0.2pt, fill=white] (2.211,0.236) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (2.563,1.875) -- (2.662,2.332);\draw[draft, line width=0.2pt, fill=white] (2.662,2.332) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (3.129,2.370) -- (2.756,2.354);\draw[draft, line width=0.2pt, fill=white] (2.756,2.354) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (3.129,2.370) -- (3.168,2.403);\draw[draft, line width=0.2pt, fill=white] (3.168,2.403) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (3.168,2.557) -- (3.190,2.524);\draw[draft, line width=0.2pt, fill=white] (3.190,2.524) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (3.168,2.557) -- (2.909,2.552);\draw[draft, line width=0.2pt, fill=white] (2.909,2.552) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (2.398,2.546) -- (2.398,2.546);\draw[draft, line width=0.2pt, fill=white] (2.398,2.546) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.573,2.546) -- (1.320,2.546);\draw[draft, line width=0.2pt, fill=white] (1.320,2.546) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (0.863,2.557) -- (0.863,2.557);\draw[draft, line width=0.2pt, fill=white] (0.863,2.557) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (0.863,2.557) -- (0.731,2.282);\draw[draft, line width=0.2pt, fill=white] (0.731,2.282) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (0.511,1.639) -- (0.616,1.919);\draw[draft, line width=0.2pt, fill=white] (0.616,1.919) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (0.511,1.639) -- (0.561,1.606);\draw[draft, line width=0.2pt, fill=white] (0.561,1.606) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (0.704,1.611) -- (0.632,1.595);\draw[draft, line width=0.2pt, fill=white] (0.632,1.595) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (0.704,1.611) -- (0.896,2.007);\draw[draft, line width=0.2pt, fill=white] (0.896,2.007) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.617,2.315) -- (1.216,2.315);\draw[draft, line width=0.2pt, fill=white] (1.216,2.315) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.859,2.315) -- (1.974,2.315);\draw[draft, line width=0.2pt, fill=white] (1.974,2.315) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (2.040,2.051) -- (2.073,2.200);\draw[draft, line width=0.2pt, fill=white] (2.073,2.200) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.705,1.276) -- (1.342,1.276);\draw[draft, line width=0.2pt, fill=white] (1.342,1.276) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.298,1.573) -- (1.259,1.325);\draw[draft, line width=0.2pt, fill=white] (1.259,1.325) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.298,1.573) -- (1.276,1.606);\draw[draft, line width=0.2pt, fill=white] (1.276,1.606) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.089,1.573) -- (1.127,1.606);\draw[draft, line width=0.2pt, fill=white] (1.127,1.606) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.089,1.573) -- (1.056,1.380);\draw[draft, line width=0.2pt, fill=white] (1.056,1.380) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.012,1.177) -- (1.045,1.331);\draw[draft, line width=0.2pt, fill=white] (1.045,1.331) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.012,1.177) -- (0.979,1.028);\draw[draft, line width=0.2pt, fill=white] (0.979,1.028) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (0.924,0.792) -- (0.962,0.957);\draw[draft, line width=0.2pt, fill=white] (0.962,0.957) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (0.924,0.792) -- (0.946,0.759);\draw[draft, line width=0.2pt, fill=white] (0.946,0.759) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.133,0.792) -- (1.095,0.759);\draw[draft, line width=0.2pt, fill=white] (1.095,0.759) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.133,0.792) -- (1.216,1.089);\draw[draft, line width=0.2pt, fill=white] (1.216,1.089) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.650,1.089) -- (1.309,1.089);\draw[draft, line width=0.2pt, fill=white] (1.309,1.089) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.650,1.089) -- (1.655,1.089);\draw[draft, line width=0.2pt, fill=white] (1.655,1.089) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.666,1.089) -- (1.661,1.089);\draw[draft, line width=0.2pt, fill=white] (1.661,1.089) circle (0.35pt);
+\fill (1.666,1.089) circle (0.45pt);
+\fill (1.837,1.089) circle (0.45pt);
+\fill (1.716,0.517) circle (0.45pt);
+\fill (1.419,0.247) circle (0.45pt);
+\fill (1.149,0.247) circle (0.45pt);
+\fill (0.638,0.836) circle (0.45pt);
+\fill (0.440,0.808) circle (0.45pt);
+\fill (0.352,0.011) circle (0.45pt);
+\fill (0.368,-0.005) circle (0.45pt);
+\fill (0.632,0.017) circle (0.45pt);
+\fill (1.864,0.017) circle (0.45pt);
+\fill (2.623,0.005) circle (0.45pt);
+\fill (2.662,0.192) circle (0.45pt);
+\fill (2.310,0.693) circle (0.45pt);
+\fill (2.563,1.875) circle (0.45pt);
+\fill (3.129,2.370) circle (0.45pt);
+\fill (3.168,2.557) circle (0.45pt);
+\fill (2.398,2.546) circle (0.45pt);
+\fill (1.573,2.546) circle (0.45pt);
+\fill (0.863,2.557) circle (0.45pt);
+\fill (0.511,1.639) circle (0.45pt);
+\fill (0.704,1.611) circle (0.45pt);
+\fill (1.617,2.315) circle (0.45pt);
+\fill (1.859,2.315) circle (0.45pt);
+\fill (2.040,2.051) circle (0.45pt);
+\fill (1.875,1.276) circle (0.45pt);
+\fill (1.705,1.276) circle (0.45pt);
+\fill (1.298,1.573) circle (0.45pt);
+\fill (1.089,1.573) circle (0.45pt);
+\fill (1.012,1.177) circle (0.45pt);
+\fill (0.924,0.792) circle (0.45pt);
+\fill (1.133,0.792) circle (0.45pt);
+\fill (1.650,1.089) circle (0.45pt);
+\fill (1.666,1.089) circle (0.45pt);
 \node[anchor=north west, font=\scriptsize, inner sep=0pt] at (0,-1.485) {Semibold italic (draft): 34 on-curve points};
 \end{tikzpicture}\hfill
 \par\bigskip\end{minipage}\par
@@ -10830,8 +10992,8 @@ Every draft as compiled into \verb|fonts/*-draft.otf| (what FontForge shows on o
 \node[anchor=north west, font=\scriptsize, inner sep=0pt] at (0,-1.485) {Semibold (draft): 24 on-curve points};
 \end{tikzpicture}\hfill
 \begin{tikzpicture}[baseline=0pt]
-\fill[gray!18, nonzero rule, fill opacity=0.75] (0.638,1.468) -- (0.682,1.375) -- (1.001,1.507) -- (1.166,2.216) .. controls (1.199,2.107) and (1.309,2.007) .. (1.490,2.007) .. controls (1.881,2.007) and (2.145,2.304) .. (2.222,2.635) .. controls (2.233,2.689) and (2.238,2.739) .. (2.238,2.783) .. controls (2.238,3.075) and (1.991,3.173) .. (1.848,3.206) .. controls (2.062,3.289) and (2.277,3.415) .. (2.332,3.635) .. controls (2.337,3.663) and (2.337,3.696) .. (2.337,3.723) .. controls (2.337,3.938) and (2.117,4.048) .. (1.875,4.048) .. controls (1.397,4.048) and (1.138,3.624) .. (1.050,3.239) -- (0.638,1.468) -- cycle (1.452,3.448) .. controls (1.551,3.883) and (1.721,3.943) .. (1.820,3.943) .. controls (1.925,3.943) and (1.985,3.844) .. (1.985,3.723) .. controls (1.985,3.685) and (1.980,3.646) .. (1.974,3.608) .. controls (1.947,3.487) and (1.853,3.245) .. (1.749,3.245) .. controls (1.749,3.245) and (1.732,3.261) .. (1.710,3.272) .. controls (1.683,3.283) and (1.655,3.300) .. (1.595,3.300) .. controls (1.512,3.300) and (1.441,3.261) .. (1.424,3.206) .. controls (1.424,3.196) and (1.419,3.184) .. (1.419,3.179) .. controls (1.419,3.124) and (1.458,3.102) .. (1.545,3.102) .. controls (1.595,3.102) and (1.622,3.113) .. (1.650,3.124) .. controls (1.677,3.135) and (1.710,3.146) .. (1.721,3.146) .. controls (1.831,3.146) and (1.870,3.008) .. (1.875,2.871) .. controls (1.875,2.783) and (1.864,2.684) .. (1.848,2.618) .. controls (1.804,2.436) and (1.677,2.095) .. (1.490,2.095) .. controls (1.435,2.095) and (1.380,2.200) .. (1.347,2.315) -- (1.171,2.216) -- (1.452,3.448) -- cycle (1.628,3.201) .. controls (1.622,3.196) and (1.617,3.196) .. (1.611,3.190) .. controls (1.617,3.196) and (1.611,3.201) .. (1.611,3.201) .. controls (1.617,3.201) and (1.622,3.201) .. (1.628,3.201) -- cycle;
-\draw[black!70, line width=0.25pt] (0.638,1.468) -- (0.682,1.375) -- (1.001,1.507) -- (1.166,2.216) .. controls (1.199,2.107) and (1.309,2.007) .. (1.490,2.007) .. controls (1.881,2.007) and (2.145,2.304) .. (2.222,2.635) .. controls (2.233,2.689) and (2.238,2.739) .. (2.238,2.783) .. controls (2.238,3.075) and (1.991,3.173) .. (1.848,3.206) .. controls (2.062,3.289) and (2.277,3.415) .. (2.332,3.635) .. controls (2.337,3.663) and (2.337,3.696) .. (2.337,3.723) .. controls (2.337,3.938) and (2.117,4.048) .. (1.875,4.048) .. controls (1.397,4.048) and (1.138,3.624) .. (1.050,3.239) -- (0.638,1.468) -- cycle (1.452,3.448) .. controls (1.551,3.883) and (1.721,3.943) .. (1.820,3.943) .. controls (1.925,3.943) and (1.985,3.844) .. (1.985,3.723) .. controls (1.985,3.685) and (1.980,3.646) .. (1.974,3.608) .. controls (1.947,3.487) and (1.853,3.245) .. (1.749,3.245) .. controls (1.749,3.245) and (1.732,3.261) .. (1.710,3.272) .. controls (1.683,3.283) and (1.655,3.300) .. (1.595,3.300) .. controls (1.512,3.300) and (1.441,3.261) .. (1.424,3.206) .. controls (1.424,3.196) and (1.419,3.184) .. (1.419,3.179) .. controls (1.419,3.124) and (1.458,3.102) .. (1.545,3.102) .. controls (1.595,3.102) and (1.622,3.113) .. (1.650,3.124) .. controls (1.677,3.135) and (1.710,3.146) .. (1.721,3.146) .. controls (1.831,3.146) and (1.870,3.008) .. (1.875,2.871) .. controls (1.875,2.783) and (1.864,2.684) .. (1.848,2.618) .. controls (1.804,2.436) and (1.677,2.095) .. (1.490,2.095) .. controls (1.435,2.095) and (1.380,2.200) .. (1.347,2.315) -- (1.171,2.216) -- (1.452,3.448) -- cycle (1.628,3.201) .. controls (1.622,3.196) and (1.617,3.196) .. (1.611,3.190) .. controls (1.617,3.196) and (1.611,3.201) .. (1.611,3.201) .. controls (1.617,3.201) and (1.622,3.201) .. (1.628,3.201) -- cycle;
+\fill[gray!18, nonzero rule, fill opacity=0.75] (0.638,1.468) -- (0.682,1.375) -- (1.001,1.507) -- (1.166,2.216) .. controls (1.199,2.107) and (1.309,2.007) .. (1.490,2.007) .. controls (1.881,2.007) and (2.145,2.304) .. (2.222,2.635) .. controls (2.233,2.689) and (2.238,2.739) .. (2.238,2.783) .. controls (2.238,3.075) and (1.991,3.173) .. (1.842,3.206) .. controls (2.062,3.289) and (2.277,3.415) .. (2.332,3.635) .. controls (2.337,3.663) and (2.337,3.696) .. (2.337,3.723) .. controls (2.337,3.938) and (2.117,4.048) .. (1.875,4.048) .. controls (1.397,4.048) and (1.144,3.624) .. (1.050,3.239) -- (0.638,1.468) -- cycle (1.452,3.448) .. controls (1.551,3.883) and (1.721,3.943) .. (1.820,3.943) .. controls (1.925,3.943) and (1.985,3.844) .. (1.985,3.723) .. controls (1.985,3.685) and (1.980,3.646) .. (1.974,3.608) .. controls (1.947,3.487) and (1.853,3.245) .. (1.749,3.245) .. controls (1.749,3.245) and (1.732,3.256) .. (1.710,3.272) .. controls (1.683,3.283) and (1.655,3.300) .. (1.595,3.300) .. controls (1.512,3.300) and (1.441,3.261) .. (1.424,3.206) .. controls (1.424,3.196) and (1.419,3.184) .. (1.419,3.179) .. controls (1.424,3.124) and (1.458,3.102) .. (1.545,3.102) .. controls (1.595,3.102) and (1.622,3.113) .. (1.650,3.124) .. controls (1.677,3.135) and (1.710,3.146) .. (1.721,3.146) .. controls (1.831,3.146) and (1.870,3.008) .. (1.875,2.871) .. controls (1.875,2.783) and (1.864,2.684) .. (1.848,2.618) .. controls (1.804,2.436) and (1.677,2.095) .. (1.490,2.095) .. controls (1.435,2.095) and (1.380,2.200) .. (1.342,2.315) -- (1.166,2.216) -- (1.452,3.448) -- cycle;
+\draw[black!70, line width=0.25pt] (0.638,1.468) -- (0.682,1.375) -- (1.001,1.507) -- (1.166,2.216) .. controls (1.199,2.107) and (1.309,2.007) .. (1.490,2.007) .. controls (1.881,2.007) and (2.145,2.304) .. (2.222,2.635) .. controls (2.233,2.689) and (2.238,2.739) .. (2.238,2.783) .. controls (2.238,3.075) and (1.991,3.173) .. (1.842,3.206) .. controls (2.062,3.289) and (2.277,3.415) .. (2.332,3.635) .. controls (2.337,3.663) and (2.337,3.696) .. (2.337,3.723) .. controls (2.337,3.938) and (2.117,4.048) .. (1.875,4.048) .. controls (1.397,4.048) and (1.144,3.624) .. (1.050,3.239) -- (0.638,1.468) -- cycle (1.452,3.448) .. controls (1.551,3.883) and (1.721,3.943) .. (1.820,3.943) .. controls (1.925,3.943) and (1.985,3.844) .. (1.985,3.723) .. controls (1.985,3.685) and (1.980,3.646) .. (1.974,3.608) .. controls (1.947,3.487) and (1.853,3.245) .. (1.749,3.245) .. controls (1.749,3.245) and (1.732,3.256) .. (1.710,3.272) .. controls (1.683,3.283) and (1.655,3.300) .. (1.595,3.300) .. controls (1.512,3.300) and (1.441,3.261) .. (1.424,3.206) .. controls (1.424,3.196) and (1.419,3.184) .. (1.419,3.179) .. controls (1.424,3.124) and (1.458,3.102) .. (1.545,3.102) .. controls (1.595,3.102) and (1.622,3.113) .. (1.650,3.124) .. controls (1.677,3.135) and (1.710,3.146) .. (1.721,3.146) .. controls (1.831,3.146) and (1.870,3.008) .. (1.875,2.871) .. controls (1.875,2.783) and (1.864,2.684) .. (1.848,2.618) .. controls (1.804,2.436) and (1.677,2.095) .. (1.490,2.095) .. controls (1.435,2.095) and (1.380,2.200) .. (1.342,2.315) -- (1.166,2.216) -- (1.452,3.448) -- cycle;
 
 \draw[gray!50, line width=0.2pt] (-0.2,0) -- (1.958,0);
 \draw[draft!60, line width=0.2pt] (1.166,2.216) -- (1.199,2.107);\draw[draft, line width=0.2pt, fill=white] (1.199,2.107) circle (0.35pt);
@@ -10841,15 +11003,15 @@ Every draft as compiled into \verb|fonts/*-draft.otf| (what FontForge shows on o
 \draw[draft!60, line width=0.2pt] (2.222,2.635) -- (2.233,2.689);\draw[draft, line width=0.2pt, fill=white] (2.233,2.689) circle (0.35pt);
 \draw[draft!60, line width=0.2pt] (2.238,2.783) -- (2.238,2.739);\draw[draft, line width=0.2pt, fill=white] (2.238,2.739) circle (0.35pt);
 \draw[draft!60, line width=0.2pt] (2.238,2.783) -- (2.238,3.075);\draw[draft, line width=0.2pt, fill=white] (2.238,3.075) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.848,3.206) -- (1.991,3.173);\draw[draft, line width=0.2pt, fill=white] (1.991,3.173) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.848,3.206) -- (2.062,3.289);\draw[draft, line width=0.2pt, fill=white] (2.062,3.289) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.842,3.206) -- (1.991,3.173);\draw[draft, line width=0.2pt, fill=white] (1.991,3.173) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.842,3.206) -- (2.062,3.289);\draw[draft, line width=0.2pt, fill=white] (2.062,3.289) circle (0.35pt);
 \draw[draft!60, line width=0.2pt] (2.332,3.635) -- (2.277,3.415);\draw[draft, line width=0.2pt, fill=white] (2.277,3.415) circle (0.35pt);
 \draw[draft!60, line width=0.2pt] (2.332,3.635) -- (2.337,3.663);\draw[draft, line width=0.2pt, fill=white] (2.337,3.663) circle (0.35pt);
 \draw[draft!60, line width=0.2pt] (2.337,3.723) -- (2.337,3.696);\draw[draft, line width=0.2pt, fill=white] (2.337,3.696) circle (0.35pt);
 \draw[draft!60, line width=0.2pt] (2.337,3.723) -- (2.337,3.938);\draw[draft, line width=0.2pt, fill=white] (2.337,3.938) circle (0.35pt);
 \draw[draft!60, line width=0.2pt] (1.875,4.048) -- (2.117,4.048);\draw[draft, line width=0.2pt, fill=white] (2.117,4.048) circle (0.35pt);
 \draw[draft!60, line width=0.2pt] (1.875,4.048) -- (1.397,4.048);\draw[draft, line width=0.2pt, fill=white] (1.397,4.048) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.050,3.239) -- (1.138,3.624);\draw[draft, line width=0.2pt, fill=white] (1.138,3.624) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.050,3.239) -- (1.144,3.624);\draw[draft, line width=0.2pt, fill=white] (1.144,3.624) circle (0.35pt);
 \draw[draft!60, line width=0.2pt] (1.452,3.448) -- (1.551,3.883);\draw[draft, line width=0.2pt, fill=white] (1.551,3.883) circle (0.35pt);
 \draw[draft!60, line width=0.2pt] (1.820,3.943) -- (1.721,3.943);\draw[draft, line width=0.2pt, fill=white] (1.721,3.943) circle (0.35pt);
 \draw[draft!60, line width=0.2pt] (1.820,3.943) -- (1.925,3.943);\draw[draft, line width=0.2pt, fill=white] (1.925,3.943) circle (0.35pt);
@@ -10859,14 +11021,14 @@ Every draft as compiled into \verb|fonts/*-draft.otf| (what FontForge shows on o
 \draw[draft!60, line width=0.2pt] (1.974,3.608) -- (1.947,3.487);\draw[draft, line width=0.2pt, fill=white] (1.947,3.487) circle (0.35pt);
 \draw[draft!60, line width=0.2pt] (1.749,3.245) -- (1.853,3.245);\draw[draft, line width=0.2pt, fill=white] (1.853,3.245) circle (0.35pt);
 \draw[draft!60, line width=0.2pt] (1.749,3.245) -- (1.749,3.245);\draw[draft, line width=0.2pt, fill=white] (1.749,3.245) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.710,3.272) -- (1.732,3.261);\draw[draft, line width=0.2pt, fill=white] (1.732,3.261) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.710,3.272) -- (1.732,3.256);\draw[draft, line width=0.2pt, fill=white] (1.732,3.256) circle (0.35pt);
 \draw[draft!60, line width=0.2pt] (1.710,3.272) -- (1.683,3.283);\draw[draft, line width=0.2pt, fill=white] (1.683,3.283) circle (0.35pt);
 \draw[draft!60, line width=0.2pt] (1.595,3.300) -- (1.655,3.300);\draw[draft, line width=0.2pt, fill=white] (1.655,3.300) circle (0.35pt);
 \draw[draft!60, line width=0.2pt] (1.595,3.300) -- (1.512,3.300);\draw[draft, line width=0.2pt, fill=white] (1.512,3.300) circle (0.35pt);
 \draw[draft!60, line width=0.2pt] (1.424,3.206) -- (1.441,3.261);\draw[draft, line width=0.2pt, fill=white] (1.441,3.261) circle (0.35pt);
 \draw[draft!60, line width=0.2pt] (1.424,3.206) -- (1.424,3.196);\draw[draft, line width=0.2pt, fill=white] (1.424,3.196) circle (0.35pt);
 \draw[draft!60, line width=0.2pt] (1.419,3.179) -- (1.419,3.184);\draw[draft, line width=0.2pt, fill=white] (1.419,3.184) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.419,3.179) -- (1.419,3.124);\draw[draft, line width=0.2pt, fill=white] (1.419,3.124) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.419,3.179) -- (1.424,3.124);\draw[draft, line width=0.2pt, fill=white] (1.424,3.124) circle (0.35pt);
 \draw[draft!60, line width=0.2pt] (1.545,3.102) -- (1.458,3.102);\draw[draft, line width=0.2pt, fill=white] (1.458,3.102) circle (0.35pt);
 \draw[draft!60, line width=0.2pt] (1.545,3.102) -- (1.595,3.102);\draw[draft, line width=0.2pt, fill=white] (1.595,3.102) circle (0.35pt);
 \draw[draft!60, line width=0.2pt] (1.650,3.124) -- (1.622,3.113);\draw[draft, line width=0.2pt, fill=white] (1.622,3.113) circle (0.35pt);
@@ -10879,13 +11041,7 @@ Every draft as compiled into \verb|fonts/*-draft.otf| (what FontForge shows on o
 \draw[draft!60, line width=0.2pt] (1.848,2.618) -- (1.804,2.436);\draw[draft, line width=0.2pt, fill=white] (1.804,2.436) circle (0.35pt);
 \draw[draft!60, line width=0.2pt] (1.490,2.095) -- (1.677,2.095);\draw[draft, line width=0.2pt, fill=white] (1.677,2.095) circle (0.35pt);
 \draw[draft!60, line width=0.2pt] (1.490,2.095) -- (1.435,2.095);\draw[draft, line width=0.2pt, fill=white] (1.435,2.095) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.347,2.315) -- (1.380,2.200);\draw[draft, line width=0.2pt, fill=white] (1.380,2.200) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.628,3.201) -- (1.622,3.196);\draw[draft, line width=0.2pt, fill=white] (1.622,3.196) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.611,3.190) -- (1.617,3.196);\draw[draft, line width=0.2pt, fill=white] (1.617,3.196) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.611,3.190) -- (1.617,3.196);\draw[draft, line width=0.2pt, fill=white] (1.617,3.196) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.611,3.201) -- (1.611,3.201);\draw[draft, line width=0.2pt, fill=white] (1.611,3.201) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.611,3.201) -- (1.617,3.201);\draw[draft, line width=0.2pt, fill=white] (1.617,3.201) circle (0.35pt);
-\draw[draft!60, line width=0.2pt] (1.628,3.201) -- (1.622,3.201);\draw[draft, line width=0.2pt, fill=white] (1.622,3.201) circle (0.35pt);
+\draw[draft!60, line width=0.2pt] (1.342,2.315) -- (1.380,2.200);\draw[draft, line width=0.2pt, fill=white] (1.380,2.200) circle (0.35pt);
 \fill (0.638,1.468) circle (0.45pt);
 \fill (0.682,1.375) circle (0.45pt);
 \fill (1.001,1.507) circle (0.45pt);
@@ -10893,7 +11049,7 @@ Every draft as compiled into \verb|fonts/*-draft.otf| (what FontForge shows on o
 \fill (1.490,2.007) circle (0.45pt);
 \fill (2.222,2.635) circle (0.45pt);
 \fill (2.238,2.783) circle (0.45pt);
-\fill (1.848,3.206) circle (0.45pt);
+\fill (1.842,3.206) circle (0.45pt);
 \fill (2.332,3.635) circle (0.45pt);
 \fill (2.337,3.723) circle (0.45pt);
 \fill (1.875,4.048) circle (0.45pt);
@@ -10914,14 +11070,10 @@ Every draft as compiled into \verb|fonts/*-draft.otf| (what FontForge shows on o
 \fill (1.875,2.871) circle (0.45pt);
 \fill (1.848,2.618) circle (0.45pt);
 \fill (1.490,2.095) circle (0.45pt);
-\fill (1.347,2.315) circle (0.45pt);
-\fill (1.171,2.216) circle (0.45pt);
+\fill (1.342,2.315) circle (0.45pt);
+\fill (1.166,2.216) circle (0.45pt);
 \fill (1.452,3.448) circle (0.45pt);
-\fill (1.628,3.201) circle (0.45pt);
-\fill (1.611,3.190) circle (0.45pt);
-\fill (1.611,3.201) circle (0.45pt);
-\fill (1.628,3.201) circle (0.45pt);
-\node[anchor=north west, font=\scriptsize, inner sep=0pt] at (0,-1.485) {Semibold italic (draft): 35 on-curve points};
+\node[anchor=north west, font=\scriptsize, inner sep=0pt] at (0,-1.485) {Semibold italic (draft): 31 on-curve points};
 \end{tikzpicture}\hfill
 \par\bigskip\end{minipage}\par
 \par\begin{minipage}{\linewidth}
@@ -11484,167 +11636,4 @@ The recipes that take a part from another letter, run in regular and compared wi
 \char"1D5E & {\LibDraft\fontsize{34}{40}\selectfont \char"1D5E} & {\LibDraft\fontsize{34}{40}\selectfont\color{draft}\char"F612} & 74.1\,\% & 57.3\,\% at +20 & 364 / 364 & \parbox{5.4cm}{\footnotesize regular's γ scaled 0.609 x 0.603 and placed as regular's ᵞ, pushed outward by 4.5 to 1.00 times regular's ᵞ's weight (43.3; the style's ᵛ over regular's)}\\
 \char"1D5F & {\LibDraft\fontsize{34}{40}\selectfont \char"1D5F} & {\LibDraft\fontsize{34}{40}\selectfont\color{draft}\char"F613} & 11.9\,\% & 11.9\,\% at +0 & 353 / 353 & \parbox{5.4cm}{\footnotesize regular's δ scaled 0.597 x 0.521 and placed as regular's ᵟ, pushed outward by 6.0 to 1.00 times regular's ᵟ's weight (44.6; the style's ᵛ over regular's)}\\
 \end{tabular}}
-\section*{Pending}
-Tentative, or redrafted after a comment.\par\medskip
-\begin{minipage}{\linewidth}
-\subsection*{{\LibDraft \char"02F9}\ U+02F9 Modifier Letter Begin High Tone (copy) (outside the base groups){\normalfont\small\quad 2026-11-14 (the lighter style's, emboldened as stage 3's copied marks); semibold italic: slanted as italic's, which the designer slanted; upright in Gentium Plus italic (˽ ˾ slanted) and Noto Serif italic}}
-{\renewcommand{\arraystretch}{1.5}\begin{tabular}{@{}lcccc@{}}
- & \small Regular & \small Italic & \small Semibold & \small Semibold italic\\\hline
-\small Libertinus & {\LibDraft\upshape\mdseries \char"0061\char"02F9\char"02C8} & {\LibDraft\itshape\mdseries \char"0061\char"02F9\char"02C8} & {\LibDraft\upshape\bfseries \char"0061\textcolor{draft}{\char"02F9}\char"02C8} & {\LibDraft\itshape\bfseries \char"0061\textcolor{draft}{\char"02F9}\char"02C8}\\
-\small Gentium Plus & {\Gentium\upshape\mdseries \char"0061\char"02F9\char"02C8} & {\Gentium\itshape\mdseries \char"0061\char"02F9\char"02C8} & {\Gentium\upshape\bfseries \char"0061\char"02F9\char"02C8} & {\Gentium\itshape\bfseries \char"0061\char"02F9\char"02C8}\\
-\small Noto Serif & {\Noto\upshape\mdseries \char"0061\char"02F9\char"02C8} & {\Noto\itshape\mdseries \char"0061\char"02F9\char"02C8} & {\Noto\upshape\bfseries \char"0061\char"02F9\char"02C8} & {\Noto\itshape\bfseries \char"0061\char"02F9\char"02C8}\\
-\small Junicode Two Beta & {\Junicode\upshape\mdseries \char"0061\char"02F9\char"02C8} & {\Junicode\itshape\mdseries \char"0061\char"02F9\char"02C8} & {\Junicode\upshape\bfseries \char"0061\char"02F9\char"02C8} & {\Junicode\itshape\bfseries \char"0061\char"02F9\char"02C8}\\
-\end{tabular}}\par\smallskip
-{\footnotesize
-\textit{Semibold}: [copy] regular's ˹ pushed outward by 2.9 (stage 3's rule); advance 216; anchors: none.\par
-\textit{Semibold italic}: [copy] italic's ˹ pushed outward by 2.8 (stage 3's rule); advance 216; anchors: none.\par
-}
-\end{minipage}\par\bigskip
-\begin{minipage}{\linewidth}
-\subsection*{{\LibDraft \char"02FA}\ U+02FA Modifier Letter End High Tone (copy) (outside the base groups){\normalfont\small\quad 2026-11-14 (the lighter style's, emboldened as stage 3's copied marks); semibold italic: slanted as italic's, which the designer slanted; upright in Gentium Plus italic (˽ ˾ slanted) and Noto Serif italic}}
-{\renewcommand{\arraystretch}{1.5}\begin{tabular}{@{}lcccc@{}}
- & \small Regular & \small Italic & \small Semibold & \small Semibold italic\\\hline
-\small Libertinus & {\LibDraft\upshape\mdseries \char"0061\char"02FA\char"02C8} & {\LibDraft\itshape\mdseries \char"0061\char"02FA\char"02C8} & {\LibDraft\upshape\bfseries \char"0061\textcolor{draft}{\char"02FA}\char"02C8} & {\LibDraft\itshape\bfseries \char"0061\textcolor{draft}{\char"02FA}\char"02C8}\\
-\small Gentium Plus & {\Gentium\upshape\mdseries \char"0061\char"02FA\char"02C8} & {\Gentium\itshape\mdseries \char"0061\char"02FA\char"02C8} & {\Gentium\upshape\bfseries \char"0061\char"02FA\char"02C8} & {\Gentium\itshape\bfseries \char"0061\char"02FA\char"02C8}\\
-\small Noto Serif & {\Noto\upshape\mdseries \char"0061\char"02FA\char"02C8} & {\Noto\itshape\mdseries \char"0061\char"02FA\char"02C8} & {\Noto\upshape\bfseries \char"0061\char"02FA\char"02C8} & {\Noto\itshape\bfseries \char"0061\char"02FA\char"02C8}\\
-\small Junicode Two Beta & {\Junicode\upshape\mdseries \char"0061\char"02FA\char"02C8} & {\Junicode\itshape\mdseries \char"0061\char"02FA\char"02C8} & {\Junicode\upshape\bfseries \char"0061\char"02FA\char"02C8} & {\Junicode\itshape\bfseries \char"0061\char"02FA\char"02C8}\\
-\end{tabular}}\par\smallskip
-{\footnotesize
-\textit{Semibold}: [copy] regular's ˺ pushed outward by 2.9 (stage 3's rule); advance 216; anchors: none.\par
-\textit{Semibold italic}: [copy] italic's ˺ pushed outward by 2.9 (stage 3's rule); advance 216; anchors: none.\par
-}
-\end{minipage}\par\bigskip
-\begin{minipage}{\linewidth}
-\subsection*{{\LibDraft \char"02FB}\ U+02FB Modifier Letter Begin Low Tone (copy) (outside the base groups){\normalfont\small\quad 2026-11-14 (the lighter style's, emboldened as stage 3's copied marks); semibold italic: slanted as italic's, which the designer slanted; upright in Gentium Plus italic (˽ ˾ slanted) and Noto Serif italic}}
-{\renewcommand{\arraystretch}{1.5}\begin{tabular}{@{}lcccc@{}}
- & \small Regular & \small Italic & \small Semibold & \small Semibold italic\\\hline
-\small Libertinus & {\LibDraft\upshape\mdseries \char"0061\char"02FB\char"02CC} & {\LibDraft\itshape\mdseries \char"0061\char"02FB\char"02CC} & {\LibDraft\upshape\bfseries \char"0061\textcolor{draft}{\char"02FB}\char"02CC} & {\LibDraft\itshape\bfseries \char"0061\textcolor{draft}{\char"02FB}\char"02CC}\\
-\small Gentium Plus & {\Gentium\upshape\mdseries \char"0061\char"02FB\char"02CC} & {\Gentium\itshape\mdseries \char"0061\char"02FB\char"02CC} & {\Gentium\upshape\bfseries \char"0061\char"02FB\char"02CC} & {\Gentium\itshape\bfseries \char"0061\char"02FB\char"02CC}\\
-\small Noto Serif & {\Noto\upshape\mdseries \char"0061\char"02FB\char"02CC} & {\Noto\itshape\mdseries \char"0061\char"02FB\char"02CC} & {\Noto\upshape\bfseries \char"0061\char"02FB\char"02CC} & {\Noto\itshape\bfseries \char"0061\char"02FB\char"02CC}\\
-\small Junicode Two Beta & {\Junicode\upshape\mdseries \char"0061\char"02FB\char"02CC} & {\Junicode\itshape\mdseries \char"0061\char"02FB\char"02CC} & {\Junicode\upshape\bfseries \char"0061\char"02FB\char"02CC} & {\Junicode\itshape\bfseries \char"0061\char"02FB\char"02CC}\\
-\end{tabular}}\par\smallskip
-{\footnotesize
-\textit{Semibold}: [copy] regular's ˻ pushed outward by 2.9 (stage 3's rule); advance 216; anchors: none.\par
-\textit{Semibold italic}: [copy] italic's ˻ pushed outward by 2.9 (stage 3's rule); advance 216; anchors: none.\par
-}
-\end{minipage}\par\bigskip
-\begin{minipage}{\linewidth}
-\subsection*{{\LibDraft \char"02FC}\ U+02FC Modifier Letter End Low Tone (copy) (outside the base groups){\normalfont\small\quad 2026-11-14 (the lighter style's, emboldened as stage 3's copied marks); semibold italic: slanted as italic's, which the designer slanted; upright in Gentium Plus italic (˽ ˾ slanted) and Noto Serif italic}}
-{\renewcommand{\arraystretch}{1.5}\begin{tabular}{@{}lcccc@{}}
- & \small Regular & \small Italic & \small Semibold & \small Semibold italic\\\hline
-\small Libertinus & {\LibDraft\upshape\mdseries \char"0061\char"02FC\char"02CC} & {\LibDraft\itshape\mdseries \char"0061\char"02FC\char"02CC} & {\LibDraft\upshape\bfseries \char"0061\textcolor{draft}{\char"02FC}\char"02CC} & {\LibDraft\itshape\bfseries \char"0061\textcolor{draft}{\char"02FC}\char"02CC}\\
-\small Gentium Plus & {\Gentium\upshape\mdseries \char"0061\char"02FC\char"02CC} & {\Gentium\itshape\mdseries \char"0061\char"02FC\char"02CC} & {\Gentium\upshape\bfseries \char"0061\char"02FC\char"02CC} & {\Gentium\itshape\bfseries \char"0061\char"02FC\char"02CC}\\
-\small Noto Serif & {\Noto\upshape\mdseries \char"0061\char"02FC\char"02CC} & {\Noto\itshape\mdseries \char"0061\char"02FC\char"02CC} & {\Noto\upshape\bfseries \char"0061\char"02FC\char"02CC} & {\Noto\itshape\bfseries \char"0061\char"02FC\char"02CC}\\
-\small Junicode Two Beta & {\Junicode\upshape\mdseries \char"0061\char"02FC\char"02CC} & {\Junicode\itshape\mdseries \char"0061\char"02FC\char"02CC} & {\Junicode\upshape\bfseries \char"0061\char"02FC\char"02CC} & {\Junicode\itshape\bfseries \char"0061\char"02FC\char"02CC}\\
-\end{tabular}}\par\smallskip
-{\footnotesize
-\textit{Semibold}: [copy] regular's ˼ pushed outward by 2.9 (stage 3's rule); advance 216; anchors: none.\par
-\textit{Semibold italic}: [copy] italic's ˼ pushed outward by 2.8 (stage 3's rule); advance 216; anchors: none.\par
-}
-\end{minipage}\par\bigskip
-\begin{minipage}{\linewidth}
-\subsection*{{\LibDraft \char"02FD}\ U+02FD Modifier Letter Shelf (copy) (outside the base groups){\normalfont\small\quad 2026-11-14 (the lighter style's, emboldened as stage 3's copied marks); semibold italic: slanted as italic's, which the designer slanted; upright in Gentium Plus italic (˽ ˾ slanted) and Noto Serif italic}}
-{\renewcommand{\arraystretch}{1.5}\begin{tabular}{@{}lcccc@{}}
- & \small Regular & \small Italic & \small Semibold & \small Semibold italic\\\hline
-\small Libertinus & {\LibDraft\upshape\mdseries \char"0061\char"02FD\char"02CC} & {\LibDraft\itshape\mdseries \char"0061\char"02FD\char"02CC} & {\LibDraft\upshape\bfseries \char"0061\textcolor{draft}{\char"02FD}\char"02CC} & {\LibDraft\itshape\bfseries \char"0061\textcolor{draft}{\char"02FD}\char"02CC}\\
-\small Gentium Plus & {\Gentium\upshape\mdseries \char"0061\char"02FD\char"02CC} & {\Gentium\itshape\mdseries \char"0061\char"02FD\char"02CC} & {\Gentium\upshape\bfseries \char"0061\char"02FD\char"02CC} & {\Gentium\itshape\bfseries \char"0061\char"02FD\char"02CC}\\
-\small Noto Serif & {\Noto\upshape\mdseries \char"0061\char"02FD\char"02CC} & {\Noto\itshape\mdseries \char"0061\char"02FD\char"02CC} & {\Noto\upshape\bfseries \char"0061\char"02FD\char"02CC} & {\Noto\itshape\bfseries \char"0061\char"02FD\char"02CC}\\
-\small Junicode Two Beta & {\Junicode\upshape\mdseries \char"0061\char"02FD\char"02CC} & {\Junicode\itshape\mdseries \char"0061\char"02CC\,{\normalsize\color{gray}--}} & {\Junicode\upshape\bfseries \char"0061\char"02FD\char"02CC} & {\Junicode\itshape\bfseries \char"0061\char"02CC\,{\normalsize\color{gray}--}}\\
-\end{tabular}}\par\smallskip
-{\footnotesize
-\textit{Semibold}: [copy] regular's ˽ pushed outward by 3.1 (stage 3's rule); advance 350; anchors: none.\par
-\textit{Semibold italic}: [copy] italic's ˽ pushed outward by 3.0 (stage 3's rule); advance 350; anchors: none.\par
-}
-\end{minipage}\par\bigskip
-\begin{minipage}{\linewidth}
-\subsection*{{\LibDraft \char"02FE}\ U+02FE Modifier Letter Open Shelf (copy) (outside the base groups){\normalfont\small\quad 2026-11-14 (the lighter style's, emboldened as stage 3's copied marks); semibold italic: slanted as italic's, which the designer slanted; upright in Gentium Plus italic (˽ ˾ slanted) and Noto Serif italic}}
-{\renewcommand{\arraystretch}{1.5}\begin{tabular}{@{}lcccc@{}}
- & \small Regular & \small Italic & \small Semibold & \small Semibold italic\\\hline
-\small Libertinus & {\LibDraft\upshape\mdseries \char"0061\char"02FE\char"02CC} & {\LibDraft\itshape\mdseries \char"0061\char"02FE\char"02CC} & {\LibDraft\upshape\bfseries \char"0061\textcolor{draft}{\char"02FE}\char"02CC} & {\LibDraft\itshape\bfseries \char"0061\textcolor{draft}{\char"02FE}\char"02CC}\\
-\small Gentium Plus & {\Gentium\upshape\mdseries \char"0061\char"02FE\char"02CC} & {\Gentium\itshape\mdseries \char"0061\char"02FE\char"02CC} & {\Gentium\upshape\bfseries \char"0061\char"02FE\char"02CC} & {\Gentium\itshape\bfseries \char"0061\char"02FE\char"02CC}\\
-\small Noto Serif & {\Noto\upshape\mdseries \char"0061\char"02FE\char"02CC} & {\Noto\itshape\mdseries \char"0061\char"02FE\char"02CC} & {\Noto\upshape\bfseries \char"0061\char"02FE\char"02CC} & {\Noto\itshape\bfseries \char"0061\char"02FE\char"02CC}\\
-\small Junicode Two Beta & {\Junicode\upshape\mdseries \char"0061\char"02FE\char"02CC} & {\Junicode\itshape\mdseries \char"0061\char"02CC\,{\normalsize\color{gray}--}} & {\Junicode\upshape\bfseries \char"0061\char"02FE\char"02CC} & {\Junicode\itshape\bfseries \char"0061\char"02CC\,{\normalsize\color{gray}--}}\\
-\end{tabular}}\par\smallskip
-{\footnotesize
-\textit{Semibold}: [copy] regular's ˾ pushed outward by 3.1 (stage 3's rule); advance 320; anchors: none.\par
-\textit{Semibold italic}: [copy] italic's ˾ pushed outward by 3.1 (stage 3's rule); advance 320; anchors: none.\par
-}
-\end{minipage}\par\bigskip
-\begin{minipage}{\linewidth}
-\subsection*{{\LibDraft \char"02FF}\ U+02FF Modifier Letter Low Left Arrow (copy) (outside the base groups){\normalfont\small\quad 2026-11-14 (the lighter style's, emboldened as stage 3's copied marks); semibold italic: slanted as italic's, which the designer slanted; upright in Gentium Plus italic (˽ ˾ slanted) and Noto Serif italic}}
-{\renewcommand{\arraystretch}{1.5}\begin{tabular}{@{}lcccc@{}}
- & \small Regular & \small Italic & \small Semibold & \small Semibold italic\\\hline
-\small Libertinus & {\LibDraft\upshape\mdseries \char"0061\char"02FF\char"2190} & {\LibDraft\itshape\mdseries \char"0061\char"02FF\char"2190} & {\LibDraft\upshape\bfseries \char"0061\textcolor{draft}{\char"02FF}\char"2190} & {\LibDraft\itshape\bfseries \char"0061\textcolor{draft}{\char"02FF}\char"2190}\\
-\small Gentium Plus & {\Gentium\upshape\mdseries \char"0061\char"02FF\char"2190} & {\Gentium\itshape\mdseries \char"0061\char"02FF\char"2190} & {\Gentium\upshape\bfseries \char"0061\char"02FF\char"2190} & {\Gentium\itshape\bfseries \char"0061\char"02FF\char"2190}\\
-\small Noto Serif & {\Noto\upshape\mdseries \char"0061\char"02FF} & {\Noto\itshape\mdseries \char"0061\char"02FF} & {\Noto\upshape\bfseries \char"0061\char"02FF} & {\Noto\itshape\bfseries \char"0061\char"02FF}\\
-\small Junicode Two Beta & {\Junicode\upshape\mdseries \char"0061\char"02FF\char"2190} & {\Junicode\itshape\mdseries \char"0061\char"02FF\char"2190} & {\Junicode\upshape\bfseries \char"0061\char"02FF\char"2190} & {\Junicode\itshape\bfseries \char"0061\char"02FF\char"2190}\\
-\end{tabular}}\par\smallskip
-{\footnotesize
-\textit{Semibold}: [copy] regular's ˿ pushed outward by 2.3 (stage 3's rule); advance 426; anchors: none.\par
-\textit{Semibold italic}: [copy] italic's ˿ pushed outward by 2.3 (stage 3's rule); advance 426; anchors: none.\par
-}
-\end{minipage}\par\bigskip
-\begin{minipage}{\linewidth}
-\subsection*{{\LibDraft \char"1D5C}\ U+1D5C Modifier Letter Small Ain (copy) (outside the base groups){\normalfont\small\quad 2026-11-22 (regular's, slanted as italic ᵛ is regular's; pushed outward in the semibold styles)}}
-{\renewcommand{\arraystretch}{1.5}\begin{tabular}{@{}lcccc@{}}
- & \small Regular & \small Italic & \small Semibold & \small Semibold italic\\\hline
-\small Libertinus & {\LibDraft\upshape\mdseries \char"0295\char"1D5C\char"02E4} & {\LibDraft\itshape\mdseries \char"0295\textcolor{draft}{\char"1D5C}\char"02E4} & {\LibDraft\upshape\bfseries \char"0295\textcolor{draft}{\char"1D5C}\char"02E4} & {\LibDraft\itshape\bfseries \char"0295\textcolor{draft}{\char"1D5C}\char"02E4}\\
-\small Gentium Plus & {\Gentium\upshape\mdseries \char"0295\char"1D5C\char"02E4} & {\Gentium\itshape\mdseries \char"0295\char"1D5C\char"02E4} & {\Gentium\upshape\bfseries \char"0295\char"1D5C\char"02E4} & {\Gentium\itshape\bfseries \char"0295\char"1D5C\char"02E4}\\
-\small Noto Serif & {\Noto\upshape\mdseries \char"0295\char"1D5C\char"02E4} & {\Noto\itshape\mdseries \char"0295\char"1D5C\char"02E4} & {\Noto\upshape\bfseries \char"0295\char"1D5C\char"02E4} & {\Noto\itshape\bfseries \char"0295\char"1D5C\char"02E4}\\
-\small Junicode Two Beta & {\Junicode\upshape\mdseries \char"0295\char"1D5C\char"02E4} & {\Junicode\itshape\mdseries \char"0295\char"1D5C} & {\Junicode\upshape\bfseries \char"0295\char"1D5C\char"02E4} & {\Junicode\itshape\bfseries \char"0295\char"1D5C}\\
-\end{tabular}}\par\smallskip
-{\footnotesize
-\textit{Italic}: [copy] regular's ᵜ slanted (tan 0.213); advance 508; anchors: none.\par
-\textit{Semibold}: [copy] regular's ᵜ, pushed outward by 5.4 (stage 3's rule); advance 508; anchors: none.\par
-\textit{Semibold italic}: [copy] regular's ᵜ slanted (tan 0.203), pushed outward by 5.4 (stage 3's rule); advance 508; anchors: none.\par
-}
-\end{minipage}\par\bigskip
-\begin{minipage}{\linewidth}
-\subsection*{{\LibDraft \char"1D5D}\ U+1D5D Modifier Letter Small Beta (reduced) (outside the base groups){\normalfont\small\quad 2026-11-22 (the style's own letter reduced as regular's; second row: regular's modifier slanted or pushed outward, as for ᵜ)}}
-{\renewcommand{\arraystretch}{1.5}\begin{tabular}{@{}lcccc@{}}
- & \small Regular & \small Italic & \small Semibold & \small Semibold italic\\\hline
-\small Libertinus & {\LibDraft\upshape\mdseries \char"03B2\char"1D5D\char"1D5B} & {\LibDraft\itshape\mdseries \char"03B2\textcolor{draft}{\char"1D5D}\char"1D5B} & {\LibDraft\upshape\bfseries \char"03B2\textcolor{draft}{\char"1D5D}\char"1D5B} & {\LibDraft\itshape\bfseries \char"03B2\textcolor{draft}{\char"1D5D}\char"1D5B}\\
-\small Gentium Plus & {\Gentium\upshape\mdseries \char"03B2\char"1D5D\char"1D5B} & {\Gentium\itshape\mdseries \char"03B2\char"1D5D\char"1D5B} & {\Gentium\upshape\bfseries \char"03B2\char"1D5D\char"1D5B} & {\Gentium\itshape\bfseries \char"03B2\char"1D5D\char"1D5B}\\
-\small Noto Serif & {\Noto\upshape\mdseries \char"03B2\char"1D5D\char"1D5B} & {\Noto\itshape\mdseries \char"03B2\char"1D5D\char"1D5B} & {\Noto\upshape\bfseries \char"03B2\char"1D5D\char"1D5B} & {\Noto\itshape\bfseries \char"03B2\char"1D5D\char"1D5B}\\
-\small Junicode Two Beta & {\Junicode\upshape\mdseries \char"03B2\char"1D5D\char"1D5B} & {\Junicode\itshape\mdseries \char"03B2\char"1D5D\char"1D5B} & {\Junicode\upshape\bfseries \char"03B2\char"1D5D\char"1D5B} & {\Junicode\itshape\bfseries \char"03B2\char"1D5D\char"1D5B}\\
-\parbox{2.6cm}{\footnotesize regular's, slanted or pushed outward} &  & {\LibDraft\itshape\mdseries \char"03B2\char"F640\char"1D5B} & {\LibDraft\upshape\bfseries \char"03B2\char"F640\char"1D5B} & {\LibDraft\itshape\bfseries \char"03B2\char"F640\char"1D5B}\\
-\end{tabular}}\par\smallskip
-{\footnotesize
-\textit{Italic}: [reduced] italic's β de-slanted, scaled 0.554 x 0.523 and placed as regular's ᵝ, slanted back, pushed outward by 2.8 to 0.89 times regular's ᵝ's weight (35.6; the style's ᵛ over regular's); advance 287; anchors: none.\par
-\textit{Semibold}: [reduced] semibold's β scaled 0.554 x 0.523 and placed as regular's ᵝ, pushed outward by 0.4 to 1.13 times regular's ᵝ's weight (45.0; the style's ᵛ over regular's); advance 326; anchors: none.\par
-\textit{Semibold italic}: [reduced] semibold\_italic's β de-slanted, scaled 0.554 x 0.523 and placed as regular's ᵝ, slanted back, pushed inward by 0.5 to 1.12 times regular's ᵝ's weight (44.4; the style's ᵛ over regular's); advance 326; anchors: none.\par
-}
-\end{minipage}\par\bigskip
-\begin{minipage}{\linewidth}
-\subsection*{{\LibDraft \char"1D5E}\ U+1D5E Modifier Letter Small Greek Gamma (reduced) (outside the base groups){\normalfont\small\quad 2026-11-22 (the style's own letter reduced as regular's; second row: regular's modifier slanted or pushed outward, as for ᵜ)}}
-{\renewcommand{\arraystretch}{1.5}\begin{tabular}{@{}lcccc@{}}
- & \small Regular & \small Italic & \small Semibold & \small Semibold italic\\\hline
-\small Libertinus & {\LibDraft\upshape\mdseries \char"03B3\char"1D5E\char"1D5B} & {\LibDraft\itshape\mdseries \char"03B3\textcolor{draft}{\char"1D5E}\char"1D5B} & {\LibDraft\upshape\bfseries \char"03B3\textcolor{draft}{\char"1D5E}\char"1D5B} & {\LibDraft\itshape\bfseries \char"03B3\textcolor{draft}{\char"1D5E}\char"1D5B}\\
-\small Gentium Plus & {\Gentium\upshape\mdseries \char"03B3\char"1D5E\char"1D5B} & {\Gentium\itshape\mdseries \char"03B3\char"1D5E\char"1D5B} & {\Gentium\upshape\bfseries \char"03B3\char"1D5E\char"1D5B} & {\Gentium\itshape\bfseries \char"03B3\char"1D5E\char"1D5B}\\
-\small Noto Serif & {\Noto\upshape\mdseries \char"03B3\char"1D5E\char"1D5B} & {\Noto\itshape\mdseries \char"03B3\char"1D5E\char"1D5B} & {\Noto\upshape\bfseries \char"03B3\char"1D5E\char"1D5B} & {\Noto\itshape\bfseries \char"03B3\char"1D5E\char"1D5B}\\
-\small Junicode Two Beta & {\Junicode\upshape\mdseries \char"03B3\char"1D5E\char"1D5B} & {\Junicode\itshape\mdseries \char"03B3\char"1D5E\char"1D5B} & {\Junicode\upshape\bfseries \char"03B3\char"1D5E\char"1D5B} & {\Junicode\itshape\bfseries \char"03B3\char"1D5E\char"1D5B}\\
-\parbox{2.6cm}{\footnotesize regular's, slanted or pushed outward} &  & {\LibDraft\itshape\mdseries \char"03B3\char"F641\char"1D5B} & {\LibDraft\upshape\bfseries \char"03B3\char"F641\char"1D5B} & {\LibDraft\itshape\bfseries \char"03B3\char"F641\char"1D5B}\\
-\end{tabular}}\par\smallskip
-{\footnotesize
-\textit{Italic}: [reduced] italic's γ de-slanted, scaled 0.609 x 0.603 and placed as regular's ᵞ, slanted back, pushed outward by 4.1 to 0.89 times regular's ᵞ's weight (38.7; the style's ᵛ over regular's); advance 335; anchors: none.\par
-\textit{Semibold}: [reduced] semibold's γ scaled 0.609 x 0.603 and placed as regular's ᵞ, pushed inward by 1.5 to 1.13 times regular's ᵞ's weight (48.9; the style's ᵛ over regular's); advance 391; anchors: none.\par
-\textit{Semibold italic}: [reduced] semibold\_italic's γ de-slanted, scaled 0.609 x 0.603 and placed as regular's ᵞ, slanted back, pushed inward by 1.1 to 1.12 times regular's ᵞ's weight (48.3; the style's ᵛ over regular's); advance 391; anchors: none.\par
-}
-\end{minipage}\par\bigskip
-\begin{minipage}{\linewidth}
-\subsection*{{\LibDraft \char"1D5F}\ U+1D5F Modifier Letter Small Delta (reduced) (outside the base groups){\normalfont\small\quad 2026-11-22 (the style's own letter reduced as regular's; second row: regular's modifier slanted or pushed outward, as for ᵜ)}}
-{\renewcommand{\arraystretch}{1.5}\begin{tabular}{@{}lcccc@{}}
- & \small Regular & \small Italic & \small Semibold & \small Semibold italic\\\hline
-\small Libertinus & {\LibDraft\upshape\mdseries \char"03B4\char"1D5F\char"1D5B} & {\LibDraft\itshape\mdseries \char"03B4\textcolor{draft}{\char"1D5F}\char"1D5B} & {\LibDraft\upshape\bfseries \char"03B4\textcolor{draft}{\char"1D5F}\char"1D5B} & {\LibDraft\itshape\bfseries \char"03B4\textcolor{draft}{\char"1D5F}\char"1D5B}\\
-\small Gentium Plus & {\Gentium\upshape\mdseries \char"03B4\char"1D5F\char"1D5B} & {\Gentium\itshape\mdseries \char"03B4\char"1D5F\char"1D5B} & {\Gentium\upshape\bfseries \char"03B4\char"1D5F\char"1D5B} & {\Gentium\itshape\bfseries \char"03B4\char"1D5F\char"1D5B}\\
-\small Noto Serif & {\Noto\upshape\mdseries \char"03B4\char"1D5F\char"1D5B} & {\Noto\itshape\mdseries \char"03B4\char"1D5F\char"1D5B} & {\Noto\upshape\bfseries \char"03B4\char"1D5F\char"1D5B} & {\Noto\itshape\bfseries \char"03B4\char"1D5F\char"1D5B}\\
-\small Junicode Two Beta & {\Junicode\upshape\mdseries \char"03B4\char"1D5F\char"1D5B} & {\Junicode\itshape\mdseries \char"03B4\char"1D5F\char"1D5B} & {\Junicode\upshape\bfseries \char"03B4\char"1D5F\char"1D5B} & {\Junicode\itshape\bfseries \char"03B4\char"1D5F\char"1D5B}\\
-\parbox{2.6cm}{\footnotesize regular's, slanted or pushed outward} &  & {\LibDraft\itshape\mdseries \char"03B4\char"F642\char"1D5B} & {\LibDraft\upshape\bfseries \char"03B4\char"F642\char"1D5B} & {\LibDraft\itshape\bfseries \char"03B4\char"F642\char"1D5B}\\
-\end{tabular}}\par\smallskip
-{\footnotesize
-\textit{Italic}: [reduced] italic's δ de-slanted, scaled 0.597 x 0.521 and placed as regular's ᵟ, slanted back, pushed outward by 4.4 to 0.89 times regular's ᵟ's weight (39.9; the style's ᵛ over regular's); advance 329; anchors: none.\par
-\textit{Semibold}: [reduced] semibold's δ scaled 0.597 x 0.521 and placed as regular's ᵟ, pushed outward by 1.9 to 1.13 times regular's ᵟ's weight (50.4; the style's ᵛ over regular's); advance 382; anchors: none.\par
-\textit{Semibold italic}: [reduced] semibold\_italic's δ de-slanted, scaled 0.597 x 0.521 and placed as regular's ᵟ, slanted back, pushed outward by 1.4 to 1.12 times regular's ᵟ's weight (49.8; the style's ᵛ over regular's); advance 382; anchors: none.\par
-}
-\end{minipage}\par\bigskip
 \end{document}

@@ -19,7 +19,7 @@ the base letter in the patched font, and per class (a~, b~) the shift and fit
 that stage 8 uses: fit_base's shift and fit; "s" for the stem match of the
 bottom-tail letters; "|" for the stem-midline shift of stem_axis letters.
 
-make_stem_check_table() is the stem-midline check of the l-like and i-like
+make_stem_check_markdown() is the stem-midline check of the l-like and i-like
 letters: how far each above and below anchor's mark axis lies from the
 letter's own stem midline.
 """
@@ -44,7 +44,7 @@ from .font_patching_derivedanchors import (
 from .font_patching_inherit import MIN_FIT, fit_base
 from .fontmetrics_helpers import SLOPE, get_anchor_candidate
 from .fontmetrics_loader import load_fontmetrics
-from .fontmetrics_report import STYLE_KEYS, STYLE_LABELS, apply_style, texify
+from .fontmetrics_report import STYLE_KEYS, STYLE_LABELS, apply_style
 
 ABOVE_MARK, BELOW_MARK = 0x0302, 0x0331  # circumflex, macron below
 
@@ -183,81 +183,10 @@ def _style_block(style_key, cols, derived_by_name):
         out.append([k] + rows[k])
     return out
 
-def make_derived_anchors_tables(max_cols=16):
-    """Return LaTeX for all tables (tabular bodies wrapped in table floats)."""
-    from .fontmetrics_report import wrap_in_table_environment
-
-    cols, derived_by_name = _columns()
-    n = len(cols)
-    parts = -(-n // max_cols)
-    size = -(-n // parts)
-    chunks = [cols[i:i + size] for i in range(0, n, size)]
-
-    tables = []
-    for idx, chunk in enumerate(chunks, start=1):
-        rows = [
-            ["hex"] + [f"{cp:04X}" for cp, _, _ in chunk],
-            ["base"] + [f"{b:04X}" for _, b, _ in chunk],
-        ]
-        for style_key in STYLE_KEYS:
-            rows.extend(_style_block(style_key, chunk, derived_by_name))
-        tables.append(wrap_in_table_environment(
-            texify(rows),
-            caption=f"Derived letters and inherited anchors {idx}/{len(chunks)}",
-            label=f"table:derived_anchors_{idx}",
-            size="scriptsize",
-            colsep="2.5pt",
-        ))
-    return "\n".join(tables)
-
 # l-like and i-like letters for the stem-midline check, by glyph name where unencoded
 STEM_CHECK = [0x006C, 0x013A, 0x013C, 0x013E, 0x0140, 0x0142, 0x019A, 0x026B, 0x026C, 0x026D,
               0x026E, 0x2C61, 0x0069, 0x0131, 0x0268, "uni0268.dotless", 0x0269]
 STEM_TOL_CHECK = 5  # an offset beyond this is printed in bold
-
-def make_stem_check_table():
-    """
-    LaTeX table: per style, the offset of each above (a) and below (b)
-    anchor's mark axis (sheared, with K) from the letter's own stem midline
-    (stem_midline in font_patching_derivedanchors.py), in the patched fonts.
-    Offsets beyond STEM_TOL_CHECK are bold.
-    """
-    from .fontmetrics_helpers import SHIFT_K
-    from .fontmetrics_report import wrap_in_table_environment
-
-    def label(item):
-        return f'\\char"{item:04X}' if isinstance(item, int) else "ɨ.dl"
-
-    rows = [["", *(label(i) for i in STEM_CHECK)],
-            ["hex", *(f"{i:04X}" if isinstance(i, int) else "dotless" for i in STEM_CHECK)]]
-    for style_key in STYLE_KEYS:
-        meta = FONTS[f"{style_key}_patch"]
-        font = TTFont(meta["path"])
-        cmap = font.getBestCmap()
-        anchors = _anchors(font, meta["lookup_index"])
-        slope = SLOPE[style_key]
-        cells = {0: [], 2: []}
-        for item in STEM_CHECK:
-            g = cmap.get(item) if isinstance(item, int) else item
-            mid = stem_midline(font, style_key, g) if g else None
-            for cls in (0, 2):
-                xy = anchors.get(g, {}).get(cls) if g else None
-                if xy is None or mid is None:
-                    cells[cls].append("")
-                    continue
-                k = SHIFT_K.get(style_key, {}).get(str(cls), 0)
-                off = round(xy[0] - xy[1] * slope + k - mid)
-                cell = f"{off:+d}"
-                cells[cls].append(f"\\textbf{{{cell}}}" if abs(off) > STEM_TOL_CHECK else cell)
-        rows.append([f"\\hline {STYLE_LABELS[style_key]} a", *cells[0]])
-        rows.append(["b", *cells[2]])
-    return wrap_in_table_environment(
-        texify(rows),
-        caption="Stem-midline check: offset of the mark axis from the stem midline, patched fonts",
-        label="table:stem_check",
-        size="scriptsize",
-        colsep="2.5pt",
-    )
 
 # ------------------------------------------------------------
 # Markdown versions (DERIVED-LETTERS.md, since 2026-11-16)

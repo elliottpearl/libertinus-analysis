@@ -9,7 +9,7 @@ Every revision of this file updates both the section it concerns (the details) a
 Waiting for Elliott (a review or a decision):
 - **References in the SFDs for copied letters:** which to use: exact copies (recommended: all), near copies, letters drawn differently in some styles, and semibold italic's widths ("Copies that could be references").
 - **Tone letters ˥–˩:** separate bars only, or joined contours too ("Add/reconcile Langscitinus changes").
-- **Missing glyphs:** the slant of ˹–˿ in the italics; the drafts of ᵜ ᵝ ᵞ ᵟ; the drafted revisions of regular ɋ Ɋ, semibold Ɉ and italic ẝ, to take or drop; the fat serifs of semibold ɑ ɒ ʊ ʠ (deferred) ("Missing glyphs, phase 2").
+- **Missing glyphs:** the fat serifs of semibold ɑ ɒ ʊ ʠ (deferred) ("Missing glyphs, phase 2").
 
 Ready to work on:
 - **Curated anchors, A–Z and a–z:** start with m above in the italics, semibold italic's designer anchors far from the candidate, and the small leftovers ("Check the curated anchors").
@@ -206,27 +206,7 @@ If taken up:
 
 ## Missing glyphs, phase 2: coverage as broad as Langscitinus, toward Gentium Plus
 
-Survey of 2026-11-14. Coverage was counted per Unicode block with Unicode 14 data (Python's `unicodedata`), so characters added in Unicode 15 and 16 are not counted. The patched columns were counted again on 2026-12-26. Phase 1 and the approved drafts are in the archive.
-
-### Decision: slant of the geometric modifiers in the italics
-
-Should the geometric spacing modifiers be upright in the italic styles?
-- The tone corners ˹ ˺ ˻ ˼, the shelves ˽ ˾ and the arrow ˿ are at issue, and perhaps the other geometric ones: ˪ ˫ ˯–˲, and later the tone letters ˥–˩ and Modifier Tone Letters.
-- Libertinus italic slants all its spacing modifiers (tan 11.5°), and the semibold italic drafts copy italic's, so they are slanted too.
-- Gentium Plus italic keeps ˹ ˺ ˻ ˼ ˿ upright and slants ˽ ˾ (and ˥ ˪). Noto Serif italic keeps all upright. Junicode italic slants them.
-- Upright in semibold italic would also mean revising italic's own: designer glyphs revised on the sheet, as ɋ Ɋ ẝ Ɉ are.
-
-### Decision: the modifier letters ᵜ ᵝ ᵞ ᵟ (drafted 2026-11-22, pending)
-
-ᵜ ᵝ ᵞ ᵟ (U+1D5C–1D5F, in `BASE_SUPERSCRIPT_CONSONANT`) exist only in regular. They are drafted in italic, semibold and semibold italic on `tex/missing_glyphs_test_sheet.pdf` (`missing_glyphs.py`, `draft_reduced` and `draft_from_regular`), pending.
-- Regular's ᵝ ᵞ ᵟ are drawn apart from β γ δ, not reduced from them: the best scaled fits miss by 25%, 69% and 22% of the ink, and ᵞ's tail is a closed teardrop, not γ's loop. ᵜ is a superscript ᴥ (U+1D25), which no style has.
-- The designer's own superscripts in the other styles: italic ᵛ is regular's ᵛ slanted; semibold ᵛ is semibold's own v reduced; semibold ˤ is regular's unchanged.
-- Decide for ᵝ ᵞ ᵟ between:
-  - **reduced** (the main row): the style's own β γ δ, de-slanted, scaled to the box of regular's modifier at its height and side bearings, and pushed outward or inward to regular's modifier weight times the style's ᵛ over regular's ᵛ (italic 0.89, semibold 1.13, semibold italic 1.12). The italics get their own β γ δ designs (italic γ's loop).
-  - **regular's** (the second row, PUA U+F640–F642 in the draft fonts): regular's modifier slanted, and pushed outward in the semibold styles by stage 3's rule. The italics then have a slanted roman design (ᵞ's teardrop).
-- ᵜ has only the second recipe (regular's, slanted, pushed outward in the semibold styles): accept or redraw.
-- Neither recipe gives anchors: the letters are outside `BASE_LATIN` / `BASE_IPA`, so stage 6 does not see them.
-- To approve: set their entries in `DECISIONS` to `"approved"` (and, if regular's is chosen for ᵝ ᵞ ᵟ, make `draft_from_regular` their recipe), then run `run_missing_glyphs_sheet.py` and `run_patch_font.py`.
+Survey of 2026-11-14. Coverage was counted per Unicode block with Unicode 14 data (Python's `unicodedata`), so characters added in Unicode 15 and 16 are not counted. The patched columns were counted again on 2026-12-26 (the two blocks with the approved modifiers on 2026-12-31). Phase 1 and the approved drafts are in the archive.
 
 ### Fat serifs in semibold ɑ ɒ ʊ ʠ
 
@@ -248,10 +228,6 @@ How this was checked:
 - The four agree in both semibold styles, so semibold italic's are probably semibold's slanted. This is a designer inconsistency, not provably a mistake. But nothing else in either semibold style has it, and Gentium Plus Bold's ɑ has an ordinary foot serif.
 - Fix (suggested, deferred 2026-11-14): revise the four in both semibold styles, giving them the style's own serif (the foot of semibold a or u, the head of semibold u or q). Show them on the sheet as revisions of the designer's glyphs. Then redraft ꭤ from the revised ɑ.
 
-### Drafted revisions of the designer's glyphs, not in the patch
-
-Regular ɋ and Ɋ (U+F630, U+F631), semibold Ɉ (U+F632) and italic ẝ (U+F633) were revised because of problems found while drafting. The revisions are only in the draft fonts and on `tex/missing_glyphs_test_sheet.pdf`, under "revised:". To take into the patch, or drop.
-
 ### Coverage per block
 
 | Block | assigned | patched R / I / SB / SBI | Langscitinus R | Gentium Plus R | Noto Serif R |
@@ -259,11 +235,11 @@ Regular ɋ and Ɋ (U+F630, U+F631), semibold Ɉ (U+F632) and italic ẝ (U+F633)
 | Basic Latin, Latin-1, Latin Extended-A | 319 | full | full | 318 | full |
 | Latin Extended-B | 208 | 208 / 207 / 206 / 207 | 208 | 208 | 208 |
 | IPA Extensions | 96 | full | full | full | full |
-| Spacing Modifier Letters | 80 | 75 / 75 / 68 / 68 | 75 | 80 | 80 |
+| Spacing Modifier Letters | 80 | 75 / 75 / 75 / 75 | 75 | 80 | 80 |
 | Combining Diacritical Marks | 112 | 112 / 112 / 110 / 110 | 111 | 108 | 112 |
 | Latin Extended Additional | 256 | 256 / 253 / 252 / 252 | 256 | 256 | 256 |
 | Latin Extended-C | 32 | 20 | 19 | 32 | 32 |
-| Phonetic Extensions | 128 | 37 / 19 / 20 / 19 | 39 | 128 | 128 |
+| Phonetic Extensions | 128 | 37 / 23 / 24 / 23 | 39 | 128 | 128 |
 | Phonetic Extensions Supplement | 64 | 5 / 6 / 5 / 5 | 9 | 64 | 64 |
 | Combining Diacritical Marks Supplement | 64 | 0 | 4 | 15 | 63 |
 | Combining Diacritical Marks Extended | 31 | 0 | 0 | 11 | 26 |
@@ -315,7 +291,6 @@ Styles in parentheses are those that lack the character; none means all four.
 
 **Spacing Modifier Letters**
 - ˥ ˦ ˧ ˨ ˩: the glyphs are easy (a staff and a bar). The contour ligatures are medium: GSUB that joins sequences of tone letters into one contour, as Gentium and Charis do. Not in Langscitinus.
-- ˹–˿ (SB SBI, 7): easy, drafted, pending ("Decision: slant of the geometric modifiers in the italics"). They exist in regular and italic, drawn one by one, so the draft copies the lighter style's and emboldens it.
 
 **Combining Diacritical Marks**
 - ̈́ (SB SBI): easy. The dialytika tonos of the style's ΐ ΰ (as `dotaccent.cap` comes from İ).
@@ -355,7 +330,7 @@ Styles in parentheses are those that lack the character; none means all four.
 - Hard: the palatal-hook letters 𝼒 𝼓 𝼔 𝼕 𝼖 𝼗 𝼘. Libertinus has no palatal hook. Drawing it once also unlocks ᶀ–ᶎ in Phonetic Extensions Supplement.
 
 Totals:
-- Matching regular in every style (counted 2026-12-26 over the blocks of the table): 22 glyphs in italic, 32 in each semibold style. These include the subscript and superscript modifier letters ᴕ ᵅ ᵆ ᵌ ᵎ ᵔ ᵕ ᵙ ᵜ–ᵧ (Phonetic Extensions), which regular has and the others lack (semibold has ᵅ).
+- Matching regular in every style (counted 2026-12-26 over the blocks of the table, less those approved 2026-12-31): 18 glyphs in italic, 21 in each semibold style. These include the subscript and superscript modifier letters ᴕ ᵅ ᵆ ᵌ ᵎ ᵔ ᵕ ᵙ ᵠ–ᵧ (Phonetic Extensions), which regular has and the others lack (semibold has ᵅ).
 - In every style: Latin Extended-C (12), tone (5 + 6 marks), Latin Extended-E (7) and Latin Extended-G (31).
 
 ### Later, beyond these blocks

@@ -38,21 +38,9 @@ def load_all_fontmetrics() -> dict[str, dict]:
 # Accessors (raw only — no derived metrics here)
 # ----------------------------------------------------------------------
 
-def get_glyph(style_metrics: dict, cp: int) -> dict | None:
-    return style_metrics["codepoint"].get(cp)
-
-
 def get_anchor(style_metrics: dict, cp: int, anchor_name: str):
     entry = style_metrics["codepoint"].get(cp)
     if not entry:
         return None
     anchors = entry.get("anchors", {})
     return anchors.get(anchor_name)
-
-
-def get_bbox(style_metrics: dict, cp: int):
-    entry = style_metrics["codepoint"].get(cp)
-    if not entry:
-        return None
-    return entry.get("bbox")
-    

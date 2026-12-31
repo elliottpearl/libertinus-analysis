@@ -109,8 +109,6 @@ from .font_hinting import fix_hints, hint_new_glyphs
 from .font_naming import save_renamed
 from .font_source import get_source, open_original
 
-# --- Future modules (commented out) ---
-
 # Stage 1 always deletes the anchors in DELETE in data/anchor_deletions.py.
 # The audit's own "bad" verdicts are also deleted only if DELETE_BAD_ANCHORS
 # is true. It is off because the audit's list is not limited to Latin and

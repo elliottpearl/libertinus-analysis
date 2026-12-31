@@ -13,7 +13,7 @@ import unicodedata
 from .accent_heights_sheet import Heights, _table
 from fontTools.ttLib import TTFont
 
-from .accent_proposal import ABOVE, FONTS, PATCH, REST, Proposal, _comparison_paths, path
+from .accent_proposal import ABOVE, FONTS, REST, Proposal, _comparison_paths, path
 from .cap_anchors_sheet import _head
 from .config import TEX_DIR
 from .font_context import FONTS as REGISTRY

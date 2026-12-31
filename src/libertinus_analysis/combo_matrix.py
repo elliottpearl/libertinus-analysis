@@ -1,7 +1,5 @@
 # combo_matrix.py
 
-from fontTools.ttLib import TTFont
-import uharfbuzz as hb
 
 from .font_context import FontContext
 from .classifiers import (

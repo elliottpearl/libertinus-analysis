@@ -502,7 +502,7 @@ Add stacking for the common above-marks in all four styles: ring, dieresis, macr
 
 The use case: a user types a letter and two above marks in a chosen order and wants them stacked as typed. Two paths: (1) HarfBuzz composes the letter and the first mark where a precomposed letter exists (a + U+0308 → ä), so the second mark attaches to a precomposed letter, by mark-to-base: it needs an above anchor at stacking height (regular ä ö ü and italic ā have one; italic and semibold ä ö ü do not, and the PDF scans found italic ö̀ and ä̀ crashing into the dots); (2) with CGJ, or a letter with no precomposed form (ŋ̈̀, ɛ̃́), the first mark stays a glyph and the second needs mark-to-mark, which the fonts barely have (regular: grave and breve as first marks; semibold italic: none). Where the whole triplet has a precomposed form (u + ̈ + ̀ → ǜ), normalization takes it and the designer's glyph decides; CGJ after the letter avoids that.
 
-Started 2026-11-18: test sheet `tex/stack_test_sheet.pdf` (`run_stack_sheet.py`, `stack_drafts.py`): the two paths in original and patched fonts and in draft fonts with two candidate stacking clearances. The clearance was settled by stages 9a and 9d (`ANCHOR-MODEL-HISTORY.md`, "Open decisions").
+Started 2026-11-18: test sheet `tex/stack_test_sheet.pdf` (`run_stack_sheet.py`, `stack_drafts.py`; all deleted 2026-12-31 as superseded): the two paths in original and patched fonts and in draft fonts with two candidate stacking clearances. The clearance was settled by stages 9a and 9d (`ANCHOR-MODEL-HISTORY.md`, "Open decisions").
 
 Path (1): done 2026-12-24 for lowercase letters and capitals (stage 9a, `font_patching_stacking.py`; `ANCHOR-HEURISTICS.md`, "A second above mark"; `tex/stacking_anchors_sheet.pdf`). Left out: Ľ, letters with an ascender (ď ĥ ḱ), letters with two above marks. On lowercase a double acute, breve, hook or double grave as the second mark is tight (medians 6–21; the double acute touches in semibold á, ẃ …).
 
@@ -537,7 +537,7 @@ Fixed in the patch, not in the SFDs (stage 2, `font_patching_dotoutlines.py`, 20
   - semibold (17): the same without Ɉ, plus ẜ ẝ;
   - semibold italic (18): the same plus Ɉ ẜ ẝ.
 - **Revised designer glyphs** (stage 2): semibold ɭ; ʅ (all styles); italic ɍ; U+E27F ɿ with descender; U+034F CGJ.
-  - The sheet also carries revisions that are not in the patch: regular ɋ and Ɋ (U+F630, U+F631), semibold Ɉ (U+F632), italic ẝ (U+F633).
+  - Since 2026-12-31 also the revisions on the sheet: regular ɋ and Ɋ (U+F630, U+F631), semibold Ɉ (U+F632), italic ẝ (U+F633).
 - **Marks** (stage 3): about 45 in semibold, 63 in semibold italic, from U+0332–036F; semibold U+0358–0363 replaced.
 - **Ʉ** (approved 2026-11-14): U with the style's own U+0336 across both stems, placed as in regular's Ʉ; the recipe reproduces regular's at 0.2% mismatch.
   - It is in `BASE_LATIN`, `BASE_CAP`, `@capitals` (all four styles) and `data/derived_letters.py` (from U, above and below).
@@ -545,12 +545,14 @@ Fixed in the patch, not in the SFDs (stage 2, `font_patching_dotoutlines.py`, 20
 - **Phase 2 drafts of 2026-11-14.** None of these is in Langscitinus.
   - ꭤ (all four styles), approved: ɑ flipped top to bottom in de-slanted coordinates (`flipped()`). Gentium's ꭤ is its ɑ flipped (0.1% mismatch; rotated: 74%). In `BASE_LATIN`; stage 6 gives it the candidate (x-height).
   - ⱻ (all four styles), approved: `e.sc` turned (`turned()`). In `BASE_LATIN`; stage 6 gives it the candidate (small-capital height).
-  - ˪ ˫ ˯–˸ (12, semibold and semibold italic), approved; ˹–˿ (7) pending. The lighter style's outline, pushed outward as stage 3 pushes the above marks it copies (`draft_modifier()`).
-    - ˹–˿ wait for the decision below ("Slant of the geometric modifiers in the italics").
+  - ˪ ˫ ˯–˸ (12, semibold and semibold italic), approved; ˹–˿ (7) approved 2026-12-31. The lighter style's outline, pushed outward as stage 3 pushes the above marks it copies (`draft_modifier()`).
+    - ˹–˿ are slanted in semibold italic, as the designer's are in italic (as in Junicode; Noto Serif italic keeps all of them upright, Gentium Plus italic all but ˽ ˾).
   - ꭤ in the semibold styles inherits the fat foot serif of the designer's ɑ (see "Fat serifs in semibold ɑ ɒ ʊ ʠ" below).
     - The designer's own semibold modifiers have 1.0–1.25 times the ink of the lighter style's; this gives about 1.12.
     - `copied()`, which pushes out by the stems' difference, gave 1.7–2.9 times, so it is not used.
-- The sheet's "All drafts in context" now lists, under "revised:", the designer's glyphs revised because of problems found while drafting: regular ɋ Ɋ, italic ẝ, semibold Ɉ. These revisions are only in the draft fonts (PUA U+F630–F633), not in the patch.
+- The sheet's "All drafts in context" now lists, under "revised:", the designer's glyphs revised because of problems found while drafting: regular ɋ Ɋ, italic ẝ, semibold Ɉ. They are in the patch since 2026-12-31 (`"replaces"` in `data/draft_glyphs/`): ɋ and Ɋ have the tail at g's depth, semibold Ɉ has its bar centred on the stem and an advance width of 462, J's + 82 as in the other styles (the designer's 380 is J's; with it the bar passed the right edge by 29), and italic ẝ has a blunt bar with regular's overhangs.
+- **ᵜ ᵝ ᵞ ᵟ** (italic and both semibold styles, drafted 2026-11-22, approved 2026-12-31): ᵝ ᵞ ᵟ are the style's own β γ δ, de-slanted, reduced to the box of regular's modifier and brought to the weight of the style's ᵛ (`draft_reduced`). Not chosen: regular's modifier slanted and pushed outward (`draft_from_regular`), which would give the italics a slanted roman design. ᵜ, a superscript ᴥ that no style has, is made that way. They have no mark anchors: they are outside `BASE_LATIN` and `BASE_IPA`.
+- **Ɍ ⱻ in the semibold styles** (2026-12-31): the approved outlines were brought up to date with the patched letters they are built from (R's rounded counter corner; ᴇ, whose advance width is 20 smaller with the outline unchanged).
 - ỿ was drawn by hand, approved and put in the patch on 2026-12-26 (`y_loop_sheet.py`, `tex/y_loop_test_sheet.pdf`): each style's own y with a loop of few points, regular's teardrop counter with its tip on the descender's left edge, heaviest at the left. Splicing regular's loop and sweeping a nib of fixed angle (2026-11-14) had both failed. Ỿ is still to be drawn, in the same way.
 
 ## Capital J forms in the italics
@@ -562,6 +564,6 @@ Found 2026-11-15, in the review of the report's "Precomposed characters" section
 | italic | flag, tail to −200 | flag, J moved 47 left, tail only to −166 | flag (J's) | flat (`J.alt`) |
 | semibold italic | flag, tail to −164 | **flat**: Ĳ's J, tail to −196, no crossbar | flag (J's) | flat |
 
-- Ɉ already follows J: the draft keeps J's flag, and the candidate made from Ĳ's J was rejected (`missing_glyphs.py`, `draft_J_bar`).
+- Ɉ already follows J: the draft keeps J's flag, and the candidate made from Ĳ's J was rejected (`draft_J_bar_ij`, removed from `missing_glyphs.py` on 2026-12-31).
 - Italic Ĵ: done 2026-12-24 (stage 2b, rebuilt from J; it inherits J's below anchor). Semibold italic Ĵ: done the same day (stage 2b, J with `circumflex.cap`; `tex/odd_letters_test_sheet.pdf`). The table shows the released fonts.
 - Leave Ĳ as it is: a ligature, with its own J.

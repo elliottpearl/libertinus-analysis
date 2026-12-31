@@ -794,29 +794,3 @@ def audit_all_styles():
             e["verdict"] = "bad" if "bad" in levels else "suspect" if "suspect" in levels else "ok"
 
     return all_entries
-
-
-def audit_placement(style_key, font_key, codepoints):
-    """
-    Run the tests of how marks sit on the anchors of one font, restricted to
-    the given codepoints. The tests of copies, within or across styles, are
-    left out: they ask where an anchor came from, not whether it works.
-
-    Returns ({(glyph name, class): entry}, context).
-    """
-    ctx = load_style(style_key, font_key)
-    entries = {key: e for key, e in _collect(ctx).items() if e["cp"] in codepoints}
-
-    for e in entries.values():
-        _measure_mark_gaps(ctx, e)
-    normal = _normal_gaps(entries)
-    for e in entries.values():
-        _test_side(ctx, e)
-        _test_inside(ctx, e)
-        _test_extent_and_centre(ctx, e)
-        _test_collisions(ctx, e, normal)
-        _test_reference_and_clearance(ctx, e)
-        _test_precomposed(e)
-    _test_turned(ctx, entries)
-
-    return entries, ctx

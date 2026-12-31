@@ -24,7 +24,7 @@ from functools import cache
 from fontTools.ttLib import TTFont
 
 from .accent_shift_sheet import _number
-from .cap_accent_offset_sheet import FEET, _drawn_place, _feet, _joined, _lined, _read
+from .cap_accent_offset_sheet import _drawn_place, _feet, _joined, _lined, _read
 from .cap_anchors_sheet import CGJ, COMPARISON, STYLES, _comparison_paths, _head, _parallel, _write
 from .config import TEX_DIR
 from .flat_stacks_sheet import FILES

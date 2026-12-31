@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A diagnostic sandbox for combining-mark (GPOS mark-to-base) behavior in Libertinus Serif, aimed at IPA and linguistics notation. It measures the four original fonts, reports on them in a XeLaTeX PDF, and builds patched fonts (`fonts/*-patch.otf`) with corrected and added anchors. It is exploratory and unfinished; expect legacy modules and half-built stages.
+A diagnostic sandbox for combining-mark (GPOS mark-to-base) behavior in Libertinus Serif, aimed at IPA and linguistics notation. It measures the four original fonts, reports on them in a XeLaTeX PDF, and builds patched fonts (`fonts/*-patch.otf`) with corrected and added anchors. It is exploratory and unfinished; expect half-built stages.
 
 Reference clones, all **read-only** (do not edit or commit in them):
 - `../libertinus` (https://github.com/alerque/libertinus): upstream, with design docs in `documentation/` (e.g. `Design-Guidelines.md`), sources and full git history. The fonts and `.sfd` files in `fonts/` are release v7.051.
@@ -32,7 +32,9 @@ LIBERTINUS_SOURCE=otf .venv/bin/python run_patch_font.py   # the same, from the 
 ./run_xelatex_report.sh                               # tex/libertinus-analysis.tex -> PDF
 ```
 
-**`SCRIPTS.md` describes every script**, including the test sheets (`run_*_sheet.py`, one per design decision; most need the patched fonts, and their PDF is built with `cd tex && xelatex <name>.tex`). Read its entry before running or editing one, and add an entry for a new one. The sheets whose proposal is in the patch are records: their scripts stop unless given `--again` (`record_script.py`); do not run them again, and give a new sheet the same guard once it is approved. After changing a draft glyph recipe, run `run_missing_glyphs_sheet.py`, then the patch.
+**`SCRIPTS.md` describes every script**, including the test sheets (`run_*_sheet.py`, one per design decision; most need the patched fonts, and their PDF is built with `cd tex && xelatex <name>.tex`). Read its entry before running or editing one, and add an entry for a new one. The sheets whose proposal is in the patch are records: their scripts stop unless given `--again` (`record_script.py`); do not run them again, and give a new sheet the same guard once it is approved. After changing an approved draft glyph recipe, run `run_missing_glyphs_sheet.py --accept` with the letters (without it the approved outlines are kept), then the patch.
+
+**Test fonts** (`fonts/*-<name>.otf` made for a test sheet) are temporary. When a decision closes every issue on a sheet, record it at the top of the sheet, build the final PDF before the patch changes, commit the sheet, PDF and fonts, then delete the fonts in a later commit, unless an open sheet also uses them. The PDF is the record and is not rebuilt. If the issue is reopened, generate new test fonts from the current patch. A sheet that was only scratch is deleted whole: script, `.tex`, PDF and fonts. Never delete the originals, the `-patch` fonts or the comparison fonts under this rule.
 
 Everything in `tex/proofreading/` is gitignored except `pdf_combos_*.tex`/`.pdf`: the proofreading PDFs must not be redistributed.
 
@@ -54,7 +56,7 @@ Everything is keyed by style: `regular`, `italic`, `semibold`, `semibold_italic`
 
 1. **Extract** — `fontmetrics_extractor.py` reads the original fonts on demand and returns per-glyph bbox, anchors, width, sidebearings, tags (schema in `data/fontmetrics/SCHEMA.md`). Code gets this through `fontmetrics_loader.py` (`load_fontmetrics`, cached per run, read-only), so anything that needs outlines belongs in the extractor. The `data/fontmetrics/{style}.json` files are an optional dump from `run_build_fontmetrics.py`, for reading by eye; no code reads them, and they can be out of date.
 2. **Derive** — `fontmetrics_helpers.py` holds the per-style reference tables (`VERTICAL_THRESHOLDS_OPT`, `ANCHOR_Y_REF_OPT`, `CLEARANCES_OPT`, `OPTICAL_CORRECTION`) and the candidate functions (`get_aya`, `get_bya`, and `get_anchor_candidate` for (X, Y)); see "Anchor model and candidates" below.
-3. **Report** — `fontmetrics_report.py` builds LaTeX table bodies written to `tex/input/`, which `tex/libertinus-analysis.tex` `\input`s; `run_print_combo_matrix.py`, with `classifiers.py`, produces the base x mark grids. The tables read each base anchor's owner from `data/anchor_provenance/{style}.json`, which every patch run rewrites, so run the patch first. Generated `.tex` fragments and the PDF are committed.
+3. **Report** — `fontmetrics_report.py` builds LaTeX table bodies written to `tex/input/`, which `tex/libertinus-analysis.tex` `\input`s; `run_print_combo_matrix.py`, with `combo_matrix.py` and `classifiers.py`, produces the base x mark grids. The tables read each base anchor's owner from `data/anchor_provenance/{style}.json`, which every patch run rewrites, so run the patch first. Generated `.tex` fragments and the PDF are committed.
 4. **Patch** — `font_patching.py` orchestrates stages on the GPOS lookup and GSUB (see below).
 
 Character sets (which bases, which marks) come from `data/ipa/ipa_unicode.py` as `unicode_groups[NAME]["items"]`, e.g. `BASE_LATIN`, `BASE_IPA`, `MARK_ABOVE`, `MARK_BELOW`.
@@ -123,10 +125,6 @@ Reviewed by hand, style by style; the only scripted stages are the `.cap` forms 
 - Change mark anchors one at a time, as curated anchors in `marks` / `marks_by_name` of `data/fontanchors_human/{style}.py`, and check them by eye on the mark zone figures (`run_print_mark_zones.py`).
 - A curated mark anchor must obey the mark-axis rule itself: stage 4 skips it and only reports a violation. In an italic style a vertical move of Δy also moves X by Δy·tan θ.
 - Record findings and open decisions in `ANCHOR-MODEL-HISTORY.md` ("Mark anchors"); change the report only when what the patch does changes.
-
-### Legacy code
-
-Files with `legacy` in the name (`font_patching_legacy.py`, `legacy-geometry.py`, `data/legacy-fontdata/`) are superseded and not on the active paths. `data/vertical_data.py` predates the `*_OPT` tables in `fontmetrics_helpers.py` and disagrees with them in places; the `*_OPT` tables are the ones the code uses.
 
 ## LaTeX conventions
 

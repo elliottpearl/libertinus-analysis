@@ -1,9 +1,7 @@
 # implied_anchors.py
 # Input SFD file; output to stdout a report on implied anchors
-import fontforge
 import unicodedata
 
-from .config import FONTS_DIR
 
 from data.ipa.ipa_unicode import (
     PRECOMPOSED_CAPITAL_VOWELS,

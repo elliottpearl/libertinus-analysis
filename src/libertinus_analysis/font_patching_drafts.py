@@ -12,6 +12,10 @@ class) where the font lacks the character, before the anchor stages, so that
 stages 6-8 give the drafts their anchors as they would the designer's
 letters, and stage 10 puts the draft capitals in @capitals (data/fea/{style}/ccmp.fea).
 
+An entry marked "replaces" is an approved revision of a glyph the designer
+drew (regular ɋ Ɋ, semibold Ɉ, italic ẝ; 2026-12-31): its outline and advance
+replace the designer's.
+
 The recipes read the patched fonts but take a letter as missing from the
 original fonts' coverage, so rebuilding the drafts after a patch that
 contains them gives the same outlines.
@@ -21,6 +25,8 @@ import json
 from pathlib import Path
 
 from fontTools.pens.t2CharStringPen import T2CharStringPen
+
+from .font_patching_redraw import _replace_outline
 
 DRAFTS_DIR = Path("data/draft_glyphs")
 
@@ -37,6 +43,10 @@ def add_draft_glyphs(ttfont, font_key):
     report = []
     for glyph_name, entry in drafts.items():
         cp, advance = entry["unicode"], entry["advance"]
+        if cp in cmap and entry.get("replaces"):
+            _replace_outline(ttfont, cmap[cp], [(op, tuple(tuple(p) for p in pts)) for op, pts in entry["outline"]], advance)
+            report.append(f"U+{cp:04X} {cmap[cp]}: replaced by the approved revision, advance {advance}")
+            continue
         if cp in cmap:
             report.append(f"U+{cp:04X} {glyph_name}: already in the font; draft not added")
             continue

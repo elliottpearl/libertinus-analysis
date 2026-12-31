@@ -25,7 +25,7 @@ Before stage 4, which places the .cap marks by the precomposed capitals, and sta
 
 import math
 
-from .font_patching_accents import _outline_points
+from .accent_pairs import MIN_GAP, WIDE, _gap, raise_to_gap
 from .font_patching_addmarks import _bounds, _contours, _points, _recording
 from .font_patching_dotoutlines import _write
 from .font_patching_semibold_marks import LIGHT, SEMIBOLD_ITALIC_SLANT, ink, to_ink, transformed
@@ -36,10 +36,7 @@ ACCENTS = {"grave.cap": 0x0300, "acute.cap": 0x0301, "circumflex.cap": 0x0302, "
            "breveinvertedcmb.cap": 0x0311, "hungarumlaut.cap": 0x030B, "uni030F.cap": 0x030F, "hookabovecomb.cap": 0x0309}
 TOUCHING = {"regular": "Ẳ"}   # gap 1. Until 2026-12-31 also regular Ẵ, italic Ẩ Ố, semibold italic ố, which stage 9- (BESIDE_*) places
 SLOPE = {"regular": 0, "italic": math.tan(math.radians(12)), "semibold_italic": SEMIBOLD_ITALIC_SLANT}
-RAISE = 40
-WIDE = 30      # a gap this wide need not be kept (semibold italic Ể 70)
 NESTED = "ṤṦ"  # their dot is resized and placed later (stage 9-, NESTED_DOT)
-MIN_GAP = 14   # where the designer's accents touch (gap 1: semibold Ẳ, semibold italic Ố Ẳ)
 ABOVE = 600    # accents stand wholly above this
 SAME = 3   # units: some letters have the accent redrawn by a point or two
 
@@ -74,18 +71,8 @@ def _on(new, old, slope):
     return [(op, tuple((x + dx, y + dy) for x, y in points)) for op, points in new]
 
 
-def _gap(one, two):
-    a, b = ([p for c in _contours(r) for p in _outline_points(c)] for r in (one, two))
-    return min(math.dist(p, q) for p in a for q in b)
-
-
 def _flat(contours):
     return [step for contour in contours for step in contour]
-
-
-def _raised(recording, rise, slope):
-    dx = round(rise * slope)
-    return [(op, tuple((x + dx, y + rise) for x, y in points)) for op, points in recording]
 
 
 def _breve_hook(glyphset, cmap, new, slope):
@@ -102,10 +89,8 @@ def _breve_hook(glyphset, cmap, new, slope):
     dx = round(middle - (h[0] + h[2]) / 2)
     hook = [(op, tuple((x + dx, y + round(dy)) for x, y in points)) for op, points in new["hookabovecomb.cap"]]
     semibold = [c for c in _contours(_recording(model.getGlyphSet(), model.getBestCmap()[ord("Ẳ")])) if _bounds(c)[1] >= ABOVE]
-    want, rise = max(_gap(*semibold), MIN_GAP), 0
-    while _gap(breve_new, _raised(hook, rise, slope)) < want - 0.5 and rise < RAISE:
-        rise += 1
-    return _flat(letter) + breve_new + _raised(hook, rise, slope)
+    hook, _ = raise_to_gap(breve_new, hook, max(_gap(*semibold), MIN_GAP), slope)
+    return _flat(letter) + breve_new + hook
 
 
 def heavier_accents(ttfont, font_key):
@@ -154,11 +139,8 @@ def patch_capital_accents(ttfont, font_key):
         if len(accents) == 2 and glyph not in ACCENTS and glyph != "IJacute" and names.get(glyph, "") not in tuple(NESTED):
             accents.sort(key=lambda a: _bounds(a[0])[1] + _bounds(a[0])[3])
             (low, low_new), (high, high_new) = accents
-            before, rise = _gap(low, high), 0
-            want = min(max(before, MIN_GAP), WIDE)
-            while _gap(low_new, _raised(high_new, rise, slope)) < want - 0.5 and rise < RAISE:
-                rise += 1
-            accents[1][1] = _raised(high_new, rise, slope)
+            want = min(max(_gap(low, high), MIN_GAP), WIDE)
+            accents[1][1], rise = raise_to_gap(low_new, high_new, want, slope)
             raised.append(f"{names.get(glyph, glyph)} {rise}")
         drawn[glyph] = _flat(letter) + [step for _, after in accents for step in after]
     if font_key == "semibold_italic":
@@ -182,10 +164,9 @@ def raise_touching_accents(ttfont, font_key):
         if len(accents) != 2:
             raise ValueError(f"{font_key} {char}: {len(accents)} accents")
         low, high = accents
-        before, rise = _gap(low, high), 0
-        while _gap(low, _raised(high, rise, SLOPE[font_key])) < MIN_GAP - 0.5 and rise < RAISE:
-            rise += 1
-        recording = _flat([_raised(c, rise, SLOPE[font_key]) if c is high else c for c in contours])
+        before = _gap(low, high)
+        raised, rise = raise_to_gap(low, high, MIN_GAP, SLOPE[font_key])
+        recording = _flat([raised if c is high else c for c in contours])
 
         def draw(pen, recording=recording):
             for op, points in recording:

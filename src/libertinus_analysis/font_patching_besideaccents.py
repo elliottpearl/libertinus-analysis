@@ -22,26 +22,15 @@ tables change nothing). In this order:
 
 from data.precomposed_redraw import BESIDE_AS, BESIDE_DOT, BESIDE_DRAWING, BESIDE_FIRST, BESIDE_FOOT, BESIDE_LEVEL, BESIDE_OVER, BESIDE_RISE, BESIDE_WEIGHT
 
+from .accent_pairs import MIN_GAP, WIDE, _foot, _gap, raise_to_gap, split_accents
 from .font_patching_accents import SLOPE, _contour_bounds, _middle, _shifted, dot_distance, split_accent, split_dot
 from .font_patching_addmarks import _recording
-from .font_patching_capaccents import MIN_GAP, RAISE, WIDE, _gap, _on
+from .font_patching_capaccents import _on
 from .font_patching_dotoutlines import _replay, _write
 from .font_patching_semibold_marks import LIGHT, ink, to_ink, transformed
 from .font_source import open_original
 
 REACH = 80   # units the dot may move sideways
-
-
-def _foot(contour):
-    return _contour_bounds([contour])[1]
-
-
-def _two(ttfont, char):
-    """(letter contours, first accent, second accent): the second has the higher foot."""
-    letter, accents = split_accent(ttfont.getBestCmap(), ttfont.getGlyphSet(), char)
-    if len(accents) != 2:
-        raise ValueError(f"{char}: {len(accents)} accent outlines, not 2")
-    return letter, *sorted(accents, key=_foot)
 
 
 def _draw(ttfont, char, contours):
@@ -51,17 +40,14 @@ def _draw(ttfont, char, contours):
 def _heavier(ttfont, font_key, char, single, model):
     slope = SLOPE[font_key]
     light, semibold = open_original(LIGHT[font_key]), open_original("semibold")
-    letter, low, old = _two(ttfont, char)
-    share = ink(_two(light, model)[2]) / ink(_recording(light.getGlyphSet(), single))
-    drawing = _two(semibold, char)[2]
+    letter, low, old = split_accents(ttfont, char)
+    share = ink(split_accents(light, model)[2]) / ink(_recording(light.getGlyphSet(), single))
+    drawing = split_accents(semibold, char)[2]
     if slope:
         drawing = transformed(drawing, 1, slope, 1)
     new = _on(to_ink(drawing, share * ink(_recording(ttfont.getGlyphSet(), single))), old, slope)
-    before, rise = _gap(low, old), 0
-    want = min(max(before, MIN_GAP), WIDE)
-    while _gap(low, _shifted(new, round(rise * slope), rise)) < want - 0.5 and rise < RAISE:
-        rise += 1
-    new = _shifted(new, round(rise * slope), rise)
+    before = _gap(low, old)
+    new, rise = raise_to_gap(low, new, min(max(before, MIN_GAP), WIDE), slope)
     _draw(ttfont, char, [*letter, low, new])
     return f"beside, weight: {char} ink {ink(old):.0f} -> {ink(new):.0f}, {share:.2f} of {single}'s; raised {rise}, gap {before:.0f} -> {_gap(low, new):.0f}"
 
@@ -74,16 +60,13 @@ def _as_sister(ttfont, font_key, char, sister, sideways=False):
     if isinstance(sister, tuple):
         sister, style = sister
         model, model_slope = open_original(style), SLOPE[style]
-    letter, low, old = _two(ttfont, char)
-    _, model_low, model_high = _two(model, sister)
+    letter, low, old = split_accents(ttfont, char)
+    _, model_low, model_high = split_accents(model, sister)
     new = old if sideways else _shifted(old, 0, round(_foot(low) + _foot(model_high) - _foot(model_low) - _foot(old)))
     offset = _middle([model_high], model_slope) - _middle([model_low], model_slope) if wanted is None else wanted
     new = _shifted(new, round(_middle([low], slope) + offset - _middle([new], slope)), 0)
     if wanted is not None:
-        flat, rise = new, 0
-        while _gap(low, new) < MIN_GAP - 0.5 and rise < RAISE:
-            rise += 1
-            new = _shifted(flat, round(rise * slope), rise)
+        new, _ = raise_to_gap(low, new, MIN_GAP, slope)
     if _gap(low, new) < MIN_GAP - 0.5:
         raise ValueError(f"{font_key} {char}: gap {_gap(low, new):.0f} with the distance of {sister}")
     _draw(ttfont, char, [*letter, low, new])
@@ -92,11 +75,9 @@ def _as_sister(ttfont, font_key, char, sister, sideways=False):
 
 
 def _rise(ttfont, font_key, char, gap):
-    letter, low, old = _two(ttfont, char)
-    before, rise = _gap(low, old), 0
-    while _gap(low, _shifted(old, round(rise * SLOPE[font_key]), rise)) < gap - 0.5 and rise < RAISE:
-        rise += 1
-    new = _shifted(old, round(rise * SLOPE[font_key]), rise)
+    letter, low, old = split_accents(ttfont, char)
+    before = _gap(low, old)
+    new, rise = raise_to_gap(low, old, gap, SLOPE[font_key])
     _draw(ttfont, char, [*letter, low, new])
     return f"beside, rise: {char} {rise}, foot {_foot(old) - _foot(low):.0f} -> {_foot(new) - _foot(low):.0f} above the first's, gap {before:.0f} -> {_gap(low, new):.0f}"
 
@@ -108,7 +89,7 @@ def _to_foot(contour, foot, slope):
 
 def _own_drawing(ttfont, font_key, char, plain):
     slope = SLOPE[font_key]
-    letter, low, old = _two(ttfont, char)
+    letter, low, old = split_accents(ttfont, char)
     single, = split_accent(ttfont.getBestCmap(), ttfont.getGlyphSet(), plain)[1]
     new = _to_foot(single, _foot(old), slope)
     new = _shifted(new, round(_middle([old], slope) - _middle([new], slope)), 0)
@@ -119,14 +100,14 @@ def _own_drawing(ttfont, font_key, char, plain):
 
 def _level(ttfont, font_key, char, sister):
     slope = SLOPE[font_key]
-    letter, low, high = _two(ttfont, char)
-    new = [_to_foot(c, _foot(model), slope) for c, model in zip((low, high), _two(ttfont, sister)[1:])]
+    letter, low, high = split_accents(ttfont, char)
+    new = [_to_foot(c, _foot(model), slope) for c, model in zip((low, high), split_accents(ttfont, sister)[1:])]
     _draw(ttfont, char, [*letter, *new])
     return f"beside, level: {char} as {sister}, feet {_foot(low):.0f} {_foot(high):.0f} -> {_foot(new[0]):.0f} {_foot(new[1]):.0f}"
 
 
 def _set_foot(ttfont, font_key, char, height):
-    letter, low, old = _two(ttfont, char)
+    letter, low, old = split_accents(ttfont, char)
     new = _to_foot(old, _foot(low) + height, SLOPE[font_key])
     if _gap(low, new) < MIN_GAP - 0.5:
         raise ValueError(f"{font_key} {char}: gap {_gap(low, new):.0f} at {height}")
@@ -135,7 +116,7 @@ def _set_foot(ttfont, font_key, char, height):
 
 
 def _first_as_alone(ttfont, font_key, char, plain):
-    letter, *accents = _two(ttfont, char)
+    letter, *accents = split_accents(ttfont, char)
     single, = split_accent(ttfont.getBestCmap(), ttfont.getGlyphSet(), plain)[1]
     size = lambda c: [b - a for a, b in zip(_contour_bounds([c])[:2], _contour_bounds([c])[2:])]
     first = min(accents, key=lambda c: sum(abs(a - b) for a, b in zip(size(c), size(single))))     # Ṥ: the dot can be the lower one

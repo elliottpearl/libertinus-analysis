@@ -4,6 +4,11 @@ Closed sections and decided items moved out of `TODO.md` (first on 2026-12-26), 
 
 # Closed sections
 
+## Repeated code (`AUDIT.md`, finding 9; closed 2026-12-31)
+
+- [x] One `data/fea/ccmp.fea` for the four styles, and one module, `accent_pairs.py`, for splitting a letter into its two accents and raising the upper one until the gap is wide enough. The patched fonts are unchanged.
+  - Left by decision: the small helpers copied between sheet modules (most sheets are records), the three functions shared by `implied_anchors.py` and `implied_cap_marks.py`, and `bent`, `bend`, `top_y` in two recipes of `missing_glyphs.py` (merge them when the recipes are next edited).
+
 ## q below (opened and closed 2026-12-31)
 
 - [x] Marks below q stood on its stem, those below p under the middle of the letter. The comparison fonts treat the two alike.

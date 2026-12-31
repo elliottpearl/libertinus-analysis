@@ -2,7 +2,7 @@
 
 Report only: no other project file was changed. It covers commit `1deb816`. All rebuilding and experiments were done in a copy outside the repository.
 
-**Status (2026-12-31, after the audit):** everything is settled but finding 9, which is low priority (`TODO.md`, "Repeated code"). The table says what was done; the sections below describe the state the audit found, unless marked as corrected or done.
+**Status (2026-12-31, after the audit):** everything is settled. The table says what was done; the sections below describe the state the audit found, unless marked as corrected or done.
 
 Four questions: do the docs match the code; are the lists that must stay in step in step; which data entries have no effect; what code is dead or duplicated.
 
@@ -28,7 +28,7 @@ What needs work is around the fonts: a check that misses some tables, scripts th
 | 6 | 34 more curated anchors reproduced within 3 to 10 units | decision | each tested alone; 16 dropped, 18 kept (`tex/curated_trim_test_sheet.pdf`) |
 | 7 | One deletion whose reason is wrong (semibold italic ɜ) | data | deletion kept, reason corrected: regular's ɜ, copied, on the candidate's place by accident |
 | 8 | Dead code and leftover files | cleanup | removed, except `copied_anchors.tex` and `precomposed_existing.tex`, which live scripts write |
-| 9 | Repeated code | cleanup | **open**, low priority |
+| 9 | Repeated code | cleanup | done: one `ccmp.fea`, one module for pairs of accents; small helpers left |
 | 10 | Size of the repository | housekeeping | done: `git gc`, and the test fonts of closed sheets deleted |
 
 ### 1. The data check misses the newer tables
@@ -128,14 +128,16 @@ One entry in regular still has the reason `UNREVIEWED`: c below. The rounded let
 
 ### 9. Repeated code
 
-Checked again on 2026-12-31, after the cleanup: still open.
+Done 2026-12-31. The patched fonts are the same table by table before and after, except `head` (timestamp and checksum).
+
+- **One `data/fea/ccmp.fea` for all four styles.** The four files differed only in comments, order and which comment block listed a capital. A glyph that a style lacks stops the patch.
+- **`accent_pairs.py`** has `split_accents` (it was `_two` in two modules and `_split` in `font_patching_joinedaccents.py`) and `raise_to_gap` (the loop was written out eight times). The loop in `nest_dot` (`font_patching_accents.py`) stays: it measures otherwise and has no limit.
+
+Left as they are:
 
 - `implied_anchors.py` and `implied_cap_marks.py` share three identical functions.
-- `missing_glyphs.py` has four helper functions written out twice.
-- `_moments`, `_rect`, `_recording`, `_sample`, `_signed` and `fam_files` are each copied between two or three modules.
-- "Split a letter into its first and second accent" exists in three versions (`_two` in `font_patching_besideaccents.py` and `font_patching_gravecircumflex.py`, `_split` in `font_patching_joinedaccents.py`), and "raise until the gap is wide enough" is a loop written out at least six times. If one thing is simplified in the patch, this is the best candidate.
-
-The four `ccmp.fea` files differ only in comments, order and which comment block lists a capital. The class lists hold the same letters, so one shared file might do. That was not tested.
+- `missing_glyphs.py` has `bent`, `bend` and `top_y` in two recipes, which draw approved outlines; merge them when the recipes are next edited.
+- `_moments`, `_rect`, `_recording`, `_sample`, `_signed` and `fam_files` are 2 to 7 lines each, and most copies are in test sheets.
 
 ### 10. Size
 

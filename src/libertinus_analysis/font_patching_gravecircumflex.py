@@ -11,18 +11,10 @@ designer draws beside a circumflex, lower than grave.cap. The lowercase letters 
 
 from data.precomposed_redraw import GRAVE_BY_SEMIBOLD
 
-from .font_patching_accents import SLOPE, _contour_bounds, _middle, _shifted, split_accent
-from .font_patching_capaccents import MIN_GAP, RAISE, WIDE, _gap
+from .accent_pairs import MIN_GAP, WIDE, _foot, _gap, raise_to_gap, split_accents
+from .font_patching_accents import SLOPE, _middle, _shifted
 from .font_patching_dotoutlines import _replay, _write
 from .font_source import open_original
-
-
-def _two(cmap, glyphset, char):
-    """(letter, circumflex, grave): the grave has the higher foot."""
-    letter, accents = split_accent(cmap, glyphset, char)
-    if len(accents) != 2:
-        raise ValueError(f"{char}: {len(accents)} accents, not a circumflex and a grave")
-    return letter, *sorted(accents, key=lambda c: _contour_bounds([c])[1])
 
 
 def patch_circumflex_graves(ttfont, font_key):
@@ -30,22 +22,19 @@ def patch_circumflex_graves(ttfont, font_key):
     chars = GRAVE_BY_SEMIBOLD.get(font_key, "")
     if not chars:
         return []
-    cmap, glyphset, slope = ttfont.getBestCmap(), ttfont.getGlyphSet(), SLOPE[font_key]
+    cmap, slope = ttfont.getBestCmap(), SLOPE[font_key]
     semibold = open_original("semibold")
     report, drawn = [], {}
     for char in chars:
-        _, model_low, model_high = _two(semibold.getBestCmap(), semibold.getGlyphSet(), char)
-        letter, low, old = _two(cmap, glyphset, char)
+        _, model_low, model_high = split_accents(semibold, char)
+        letter, low, old = split_accents(ttfont, char)
         new = [(op, tuple((round(x + slope * y), y) for x, y in points)) for op, points in model_high] if char.isupper() else old
-        foot = lambda c: _contour_bounds([c])[1]
-        dy = round(foot(low) + foot(model_high) - foot(model_low) - foot(new))
+        dy = round(_foot(low) + _foot(model_high) - _foot(model_low) - _foot(new))
         distance = _middle([model_high], 0) - _middle([model_low], 0)
         placed = _shifted(new, 0, dy)
         placed = _shifted(placed, round(_middle([low], slope) + distance - _middle([placed], slope)), 0)
-        want, rise = min(max(_gap(model_low, model_high), MIN_GAP), WIDE), 0
-        while _gap(low, _shifted(placed, round(rise * slope), rise)) < want - 0.5 and rise < RAISE:
-            rise += 1
-        placed = _shifted(placed, round(rise * slope), rise)
+        want = min(max(_gap(model_low, model_high), MIN_GAP), WIDE)
+        placed, rise = raise_to_gap(low, placed, want, slope)
         drawn[cmap[ord(char)]] = [*letter, low, placed]
         report.append(f"grave by semibold: {char} {cmap[ord(char)]} {_middle([old], slope) - _middle([low], slope):+.0f} -> "
                       f"{_middle([placed], slope) - _middle([low], slope):+.0f} from the circumflex, raised {rise}, gap {_gap(low, placed):.0f}")

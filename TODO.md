@@ -15,7 +15,6 @@ Ready to work on:
 - **Curated anchors, A–Z and a–z:** start with m above in the italics, semibold italic's designer anchors far from the candidate, and the small leftovers ("Check the curated anchors").
 - **Langscitinus:** contour tone marks, a few letters, and its anchor and kerning changes to check ("Add/reconcile Langscitinus changes").
 - **Shear of the italic marks:** the asymmetric marks ("Check the consistency of the shear").
-- **Repeated code** in the patch and sheet modules ("Repeated code"); low priority.
 - **SFD references as a check of `fit_base`** ("Read the designer's accent offsets from the SFD references"); low priority.
 
 Deferred:
@@ -114,10 +113,6 @@ The marks of the italic styles are not all sheared alike. The shear that makes a
 ## Kerning before a double grave (deferred 2026-12-29)
 
 - [ ] The double grave U+030F on a short letter still touches T V W Y and other tall letters before it in some pairs (Vȉ, Tə̏, Yz̏). Left until they turn up in a real text; f ʃ ʄ are done (archive), and `font_patching_gravekern.py` takes other first letters in `FIRST`.
-
-## Repeated code (`AUDIT.md`, finding 9; low priority)
-
-- [ ] The fonts are not affected. The best candidate is "split a letter into its first and second accent", in three versions, and the loop "raise until the gap is wide enough", written out at least six times. Then the small helpers copied between sheet modules, and perhaps one shared `ccmp.fea` for the four styles (not tested).
 
 ## Read the designer's accent offsets from the SFD references (opened 2026-11-21; low priority since 2026-12-29)
 

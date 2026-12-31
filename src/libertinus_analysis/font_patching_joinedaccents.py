@@ -10,42 +10,28 @@ slant, and its foot. Then it rises along the slant until the gap is the model's 
 
 from data.precomposed_redraw import JOINED
 
-from .font_patching_accents import SLOPE, _contour_bounds, _middle, _shifted, split_accent
-from .font_patching_capaccents import MIN_GAP, RAISE, WIDE, _gap
+from .accent_pairs import MIN_GAP, WIDE, _foot, _gap, raise_to_gap, split_accents
+from .font_patching_accents import SLOPE, _contour_bounds, _middle, _shifted
 from .font_patching_dotoutlines import _replay, _write
 from .font_source import open_original
-
-
-def _foot(contour):
-    return _contour_bounds([contour])[1]
-
-
-def _split(ttfont, char, count):
-    """(letter, *accents), the lowest foot first."""
-    letter, accents = split_accent(ttfont.getBestCmap(), ttfont.getGlyphSet(), char)
-    if len(accents) != count:
-        raise ValueError(f"{char}: {len(accents)} accent outlines, not {count}")
-    return letter, *sorted(accents, key=_foot)
 
 
 def patch_joined_accents(ttfont, font_key):
     """Returns report lines."""
     slope, report, drawn = SLOPE[font_key], [], {}
     for char, (plain, sister, model_style) in JOINED.get(font_key, {}).items():
-        letter, _ = _split(ttfont, char, 1)
-        _, low = _split(ttfont, plain, 1)
-        _, sister_low, high = _split(ttfont, sister, 2)
+        letter, _ = split_accents(ttfont, char, 1)
+        _, low = split_accents(ttfont, plain, 1)
+        _, sister_low, high = split_accents(ttfont, sister)
         model_low, model_high, model_slope = sister_low, high, slope
         if model_style != font_key:
-            _, model_low, model_high = _split(open_original(model_style), char, 2)
+            _, model_low, model_high = split_accents(open_original(model_style), char)
             model_slope = SLOPE[model_style]
         placed = _shifted(high, 0, round(_foot(low) + _foot(model_high) - _foot(model_low) - _foot(high)))
         distance = _middle([model_high], model_slope) - _middle([model_low], model_slope)
         placed = _shifted(placed, round(_middle([low], slope) + distance - _middle([placed], slope)), 0)
-        want, rise = min(max(_gap(model_low, model_high), MIN_GAP), WIDE), 0
-        while _gap(low, _shifted(placed, round(rise * slope), rise)) < want - 0.5 and rise < RAISE:
-            rise += 1
-        placed = _shifted(placed, round(rise * slope), rise)
+        want = min(max(_gap(model_low, model_high), MIN_GAP), WIDE)
+        placed, rise = raise_to_gap(low, placed, want, slope)
         name = ttfont.getBestCmap()[ord(char)]
         drawn[name] = [*letter, low, placed]
         report.append(f"joined accents: {char} {name} separated, upper accent of {sister} {distance:+.0f} from the lower, "

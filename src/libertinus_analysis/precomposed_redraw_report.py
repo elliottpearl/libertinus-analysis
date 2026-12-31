@@ -183,7 +183,7 @@ def _find_all(mark, whole):
 
 
 # Ordinary accent -> capital form, where the names differ by more than ".cap"
-# (lookup ccmp_cap_accents in data/fea/{style}/ccmp.fea).
+# (lookup ccmp_cap_accents in data/fea/ccmp.fea).
 CAP_FORM = {"acutecomb": "acute.cap", "gravecomb": "grave.cap", "uni0302": "circumflex.cap",
             "uni0306": "breve.cap", "uni0307": "dotaccent.cap", "uni0308": "dieresis.cap",
             "uni030B": "hungarumlaut.cap", "uni030C": "caron.cap"}

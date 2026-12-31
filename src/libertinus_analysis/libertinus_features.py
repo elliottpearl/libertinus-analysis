@@ -5,7 +5,7 @@ Libertinus keeps its GSUB in feature files with C preprocessor lines
 (sources/features/gsub.fea and the files it includes) and compiles them with
 tools/build.py. data/fea/libertinus/ holds unmodified copies of those files
 from release v7.051. `gsub_feature_text` puts them together as build.py does,
-with the style's own data/fea/{style}/ccmp.fea in place of upstream's, and adds
+with the patch's own data/fea/ccmp.fea in place of upstream's, and adds
 the rule build.py generates for the overline and double low line (U+0305,
 U+0332, whose width follows the letter's), and the patch's split of a
 ligature followed by a mark (`_ligatures_before_marks`, 2026-12-23).
@@ -16,6 +16,7 @@ import unicodedata
 from pathlib import Path
 
 FEATURES_DIR = Path("data/fea/libertinus")
+PATCH_CCMP = Path("data/fea/ccmp.fea")   # the patch's own, for all styles
 NESTED = "uni01E9.nested"
 
 _DIRECTIVE = re.compile(r"^\s*#(ifdef|ifndef|if|else|endif|define|include)\b\s*(.*?)\s*$")

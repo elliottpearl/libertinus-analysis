@@ -3,7 +3,7 @@
 GSUB-patching stage of the patching pipeline.
 
 Rebuilds the whole GSUB: Libertinus's own feature files (data/fea/libertinus)
-with the style's human-curated ccmp.fea in place of upstream's, while
+with the human-curated data/fea/ccmp.fea (all styles) in place of upstream's, while
 preserving GPOS and GDEF. (Until 2026-11-30 only ccmp.fea was compiled, which
 dropped the other 25 features from the patched fonts.)
 """
@@ -13,7 +13,7 @@ from io import StringIO
 from fontTools.feaLib.builder import Builder
 from fontTools.ttLib.tables import otTables
 
-from .libertinus_features import gsub_feature_text
+from .libertinus_features import PATCH_CCMP, gsub_feature_text
 
 
 def _merge_mark_glyph_sets(ttfont, built_gdef):
@@ -61,7 +61,7 @@ def _drop_feature_names(ttfont):
     names.names = [rec for rec in names.names if rec.nameID not in ids]
 
 
-def patch_gsub_ccmp(ttfont, font_key: str, ccmp_path="default") -> None:
+def patch_gsub_ccmp(ttfont, font_key: str, ccmp_path=PATCH_CCMP) -> None:
     """
     Rebuild GSUB from Libertinus's features with the human-curated ccmp.fea.
 
@@ -72,9 +72,6 @@ def patch_gsub_ccmp(ttfont, font_key: str, ccmp_path="default") -> None:
     ccmp_path=None compiles upstream's own ccmp.fea. A feature error, or a
     feature lost in the rebuild, stops the patch.
     """
-    if ccmp_path == "default":
-        ccmp_path = f"data/fea/{font_key}/ccmp.fea"
-
     def tags():
         return {r.FeatureTag for r in ttfont["GSUB"].table.FeatureList.FeatureRecord}
 

@@ -106,7 +106,7 @@ Stages, in order (modules are `font_patching_*.py` unless named in full). Each o
 | 9e, 9e2, 9f | `kerning`, `horns`, `gravekern`, `smallcaps` | Latin kerning, ď ľ ť before ascenders, space between f ʃ ʄ and a double grave, then small-cap kerning (needs the font's GSUB) |
 | 9g | `smallcapaccents` | Anchors and glyphs for accented small capitals |
 | 9h | `nestedcaron` | Adds `uni01E9.nested`, ǩ with the caron beside the ascender (Skolt Sami), reached by `cv01`; the default ǩ stays. Another opt-in feature, `cv02` (stage 10, no new glyphs), stacks the accents of ấ ế ắ … for texts that are not Vietnamese |
-| 10 | `libertinus_features.py` | Rebuilds the whole GSUB from `data/fea/libertinus/` (unmodified) with `data/fea/{style}/ccmp.fea`, which also splits most double-accented letters (Ṓ ṍ ǡ) so that they stack |
+| 10 | `libertinus_features.py` | Rebuilds the whole GSUB from `data/fea/libertinus/` (unmodified) with `data/fea/ccmp.fea`, which also splits most double-accented letters (Ṓ ṍ ǡ) so that they stack |
 | 11 | `sortcoverage` | Sorts BaseCoverage and MarkCoverage |
 | 12 | `font_hinting.py` | Hints added or redrawn glyphs; repairs some of the release's hints |
 

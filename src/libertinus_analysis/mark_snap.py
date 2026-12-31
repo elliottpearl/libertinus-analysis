@@ -79,9 +79,9 @@ def _regular_offsets():
             for g, (cls, anchors) in _mark_anchors(font, "regular_patch").items()}
 
 
-def _ccmp(style_key):
-    """(.cap glyph -> encoded mark glyph, set of @capitals glyphs) from the style's ccmp.fea."""
-    text = (ROOT / "data" / "fea" / style_key / "ccmp.fea").read_text(encoding="utf-8")
+def _ccmp():
+    """(.cap glyph -> encoded mark glyph, set of @capitals glyphs) from the patch's ccmp.fea."""
+    text = (ROOT / "data" / "fea" / "ccmp.fea").read_text(encoding="utf-8")
     text = re.sub(r"#[^\n]*", "", text)
     caps = {cap: src for src, cap in re.findall(r"sub\s+(\S+)\s+by\s+(\S+\.cap)\s*;", text)}
     m = re.search(r"@capitals\s*=\s*\[(.*?)\]\s*;", text, re.S)
@@ -107,7 +107,7 @@ def snap_candidates(style_key, reg_offsets):
     rev = {}
     for cp, g in sorted(cmap.items()):
         rev.setdefault(g, cp)
-    caps, capitals = _ccmp(style_key)
+    caps, capitals = _ccmp()
     curated = _curated(style_key, cmap)
     slope = SLOPE[style_key]
 

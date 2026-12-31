@@ -87,7 +87,7 @@ Langscitinus (`../langscitinus`, copy in `fonts/LangscitinusSerif-*`, commit 411
 
 Characters Langscitinus has and the patched fonts lack (cmap, 2026-12-23):
 - [ ] **Chao tone letters ˥ ˦ ˧ ˨ ˩ (U+02E5–02E9)**: regular only (commit 4116197, "built the five IPA tone symbols", for Ponsonnet). None of the four patched styles has them. Langscitinus has no contour GSUB: ˥˩ is two separate bars. Gentium Plus, Noto Serif and Brill join sequences into one contour (Noto and Brill by ligature glyphs uni02E502E9 …, Gentium by segments uni02E5.1 compTnLtrSeg31 uni02E9.rstaff). To decide: draw the bars in all four styles, and whether to add the contour feature (which approach, which sequences: 2 and 3 levels at least) or leave contours to the separate bars. Also the left-stem tone letters U+A712–A716, which Gentium has.
-- [ ] **Contour tone marks U+1DC4–1DC7** (macron-acute, grave-macron, macron-grave, acute-macron): all four Langscitinus styles (added 2025-12-16, anchor classes fixed 2026-11-30 for Pratchett). Also consider U+1DC8 U+1DC9 U+1DCB U+1DCC, which Gentium, Noto and Brill have. When added, put them in `@accents` of the four `ccmp.fea` (dot removal) and decide their `.cap` forms.
+- [ ] **Contour tone marks U+1DC4–1DC7** (macron-acute, grave-macron, macron-grave, acute-macron): all four Langscitinus styles (added 2025-12-16, anchor classes fixed 2026-11-30 for Pratchett). Also consider U+1DC8 U+1DC9 U+1DCB U+1DCC, which Gentium, Noto and Brill have. When added, put them in `@accents` of `data/fea/ccmp.fea` (dot removal) and decide their `.cap` forms.
 - [ ] Regular: Cyrillic Ӆ ӆ (U+04C5–04C6, El with tail, for Khanty; semibold too); modifier letters ᴺ ᴿ ᶑ ᶣ ᶮ ᶾ (U+1D3A U+1D3F U+1D91 U+1DA3 U+1DAE U+1DBE; ᶣ in italic too); ⅄ U+2144; insular d ꝺ U+A77A (italic too); ꭖ ꭗ U+AB56–AB57.
 - [ ] Semibold: subscript ₘ ₙ (U+2098–2099).
 
@@ -270,7 +270,7 @@ Langscitinus is built on Libertinus 6.11; these fonts are 7.051. Before importin
   - Regular and italic look sound (zero advance, above the x-height): import.
   - Semibold and semibold italic are broken (advances 397 and 366; semibold ᷇ at y 623–801): own recipe instead, from the style's macron and acute or grave.
   - Add ᷈ ᷉ (U+1DC8–1DC9, in Gentium) by the same recipe.
-  - Add all of them to `@accents` in the four `ccmp.fea` files, so that they remove the dot of i (Soft_Dotted; `i + U+1DC4` is now `.notdef`).
+  - Add all of them to `@accents` in `data/fea/ccmp.fea`, so that they remove the dot of i (Soft_Dotted; `i + U+1DC4` is now `.notdef`).
 - **Regular only:** ᴺ ᴿ ᶑ ᶣ ᶮ ᶾ ꝺ ꭖ ꭗ ⅄ (and ᶣ ꝺ in italic too).
   - Import into regular (and italic).
   - Use own recipes in the other styles: superscripts by the existing superscript recipe, ᶑ = ɗ + ɖ's tail, ⅄ = Y turned; ꝺ (insular d) and ꭖ ꭗ are medium.

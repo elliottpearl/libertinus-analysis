@@ -1,10 +1,14 @@
+# The patch's ccmp feature, the same file for all four styles (stage 10; one file per style until 2026-12-31).
+# Every glyph named here must exist in every patched style: a missing one stops the patch.
+# data/fea/libertinus/ccmp.fea is upstream's own and is not used by the patch.
+
 lookup ccmp_cap_accents {
   sub acutecomb       by acute.cap;
   sub gravecomb       by grave.cap;
   sub uni0302         by circumflex.cap;
   sub tildecomb       by tildecomb.cap;   # G̃ (Guarani) and other capitals without a precomposed tilde form
   sub uni0306         by breve.cap;
-# Add 7 .cap marks from existing custom glyphs
+  # .cap marks from existing custom glyphs
   sub uni0307         by dotaccent.cap;
   sub uni0308         by dieresis.cap;
   sub hookabovecomb   by hookabovecomb.cap;
@@ -65,7 +69,7 @@ feature ccmp {
     Eth Oslash Dcroat Hbar Lslash OE
     # Ɽ R with tail (2026-11-10): it has an above anchor at the capital reference since then
     uni2C64
-    # capitals with a stroke, bar or middle dot, derived in stage 8 (2026-11-11), those in this font
+    # capitals with a stroke, bar or middle dot, derived in stage 8 (2026-11-11)
     Ldot uni2C62 uni023D uni2C60 Tbar uni023E uni01E4 uni023A uni023B uni0243 uni0244 uni0246 uni0248 uni024C uni024E uni2C63
     # capitals with a hook, tail or descender, derived in stage 8 (2026-11-11)
     uni01A4 uni01AC uni01AE uni2C67 uni2C6E
@@ -77,7 +81,7 @@ feature ccmp {
     # uni0196 (capital iota) is a true capital (of U+0269 in African
     # orthographies), so it takes the capital marks, at its ascender anchor
     # not uni0294 uni0295 uni0296 (glottal stop, pharyngeal): undecided
-    # Latin capitals added 2026-11-08 (Ŋ Ƅ Ƣ Ɋ Ỻ Ⱪ Ⱬ Ⅎ, those in this font)
+    # Latin capitals added 2026-11-08 (Ŋ Ƅ Ƣ Ɋ Ỻ Ⱪ Ⱬ Ⅎ)
     Eng uni0184 uni01A2 uni024A uni1EFA uni2C69 uni2C6B uni2132
     # Ɐ Ʌ turned A and V (2026-11-14)
     uni2C6F uni0245

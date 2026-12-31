@@ -34,7 +34,7 @@ STYLE_LABEL = {"regular": "regular", "italic": "italic",
 SFD = {"regular": "Regular", "italic": "Italic",
        "semibold": "Semibold", "semibold_italic": "SemiboldItalic"}
 FONTS_DIR = Path("fonts")
-CCMP = Path("data/fea")
+CCMP = Path("data/fea/ccmp.fea")
 
 # (key, plain English name, designer's SFD name), in report order
 CLASSES = [
@@ -108,9 +108,9 @@ def index_names(style, marks):
     return out
 
 
-def cap_forms(style):
-    """Base mark glyph -> its .cap form, from the style's ccmp.fea."""
-    text = (CCMP / style / "ccmp.fea").read_text(encoding="utf-8")
+def cap_forms():
+    """Base mark glyph -> its .cap form, from the patch's ccmp.fea."""
+    text = CCMP.read_text(encoding="utf-8")
     m = re.search(r"lookup ccmp_cap_accents \{(.*?)\}", text, re.S)
     return dict(re.findall(r"sub\s+(\S+)\s+by\s+(\S+);", m.group(1))) if m else {}
 
@@ -140,7 +140,7 @@ def load():
             # stage 9a2 adds an overlay class for U+0334-U+0338 (font_patching_attached.py)
             patched[6] = "overlay"
         entry["patch"]["names"] = patched
-        entry["cap"] = cap_forms(style)
+        entry["cap"] = cap_forms()
         data[style] = entry
     return data
 

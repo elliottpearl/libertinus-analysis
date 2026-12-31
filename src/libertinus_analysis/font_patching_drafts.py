@@ -10,7 +10,7 @@ written to data/draft_glyphs/{style}.json once approved. This stage only
 reads that file: it adds each glyph (outline, advance, cmap, GDEF base
 class) where the font lacks the character, before the anchor stages, so that
 stages 6-8 give the drafts their anchors as they would the designer's
-letters, and stage 10 puts the draft capitals in @capitals (data/fea/{style}/ccmp.fea).
+letters, and stage 10 puts the draft capitals in @capitals (data/fea/ccmp.fea).
 
 An entry marked "replaces" is an approved revision of a glyph the designer
 drew (regular ɋ Ɋ, semibold Ɉ, italic ẝ; 2026-12-31): its outline and advance

@@ -12,7 +12,7 @@ letter. The rule replaces the designer's anchors too.
        letters that have such an anchor (166-173 in every style). Capitals:
        CAPITAL_CLEARANCE, for a second mark in its flatter capital form, which
        ccmp gives it after the letters of @accented_capitals (all but the hook
-       above; data/fea/{style}/ccmp.fea), and which hangs lower from its anchor.
+       above; data/fea/ccmp.fea), and which hangs lower from its anchor.
     X  the axis of the accent drawn on the letter, carried up along the style's
        slant: the drawn accent is matched with the style's own mark (ordinary
        or capital form), whose mark anchor, moved with it, is where the letter

@@ -357,7 +357,7 @@ BASE_BELOW = [
 ]
 
 # letters with a full ascender, after which the above marks take their capital forms too:
-# @ascenders in data/fea/{style}/ccmp.fea (2026-12-19); the dot above only after @ascenders_dot
+# @ascenders in data/fea/ccmp.fea (2026-12-19); the dot above only after @ascenders_dot
 BASE_ASCENDER = [ord(c) for c in (
     "bdfhklßþðđħķļŀłſƀƃƌƒƙƚƥƭȡȴɓɖɗɦɧɫɬɭɮɸɺʃʄ"
     "ʆʎβθꝥḅḇḍḏḑḓḥḩḫḳḵḷḻḽẖẜẝⱡⱨⱪỻ"
@@ -365,7 +365,7 @@ BASE_ASCENDER = [ord(c) for c in (
 
 # bases to test for capital alternates
 BASE_CAP = [
-    # The Latin and IPA capitals of @capitals in data/fea/{style}/ccmp.fea,
+    # The Latin and IPA capitals of @capitals in data/fea/ccmp.fea,
     # after which the above marks take their capital forms (2026-11-08).
     # Not shown: the Greek and Cyrillic capitals of @capitals, whose
     # combinations with marks are all precomposed.

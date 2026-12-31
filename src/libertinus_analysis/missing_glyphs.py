@@ -1984,7 +1984,7 @@ def _draft_anchors(ttfont, key, drafted):
     Give the drafts anchors as the patch would if the designer had drawn
     them: stage 6 (the candidate, for the base groups), 7 (curated), 7b (stem
     axis), 8 (derived letters inherit their base letter's anchor), then 10
-    (ccmp: the draft capitals join @capitals, as in regular's ccmp.fea, so
+    (ccmp: the draft capitals are in @capitals of data/fea/ccmp.fea, so
     that above marks take their .cap forms) and 11 (coverage sorted). The
     stages run on the whole font. An anchor outside the drafts that a later
     stage of the patch had set (LATER_STAGES, by data/anchor_provenance) is put
@@ -2056,37 +2056,17 @@ def _draft_anchors(ttfont, key, drafted):
                     how = stage
                 prev = table.get(glyph, {})
             result.setdefault(glyph, {})[cls] = (*xy, how)
-    _draft_ccmp(ttfont, key, drafted)
+    _draft_ccmp(ttfont)
     return result
 
 
-def _draft_ccmp(ttfont, key, drafted):
-    """GSUB ccmp rebuilt from the style's ccmp.fea with the draft capitals regular lists added to @capitals."""
+def _draft_ccmp(ttfont):
+    """GSUB ccmp rebuilt from the patch's ccmp.fea, whose @capitals has the draft capitals."""
     from fontTools.feaLib.builder import Builder
-    import re
 
-    regular = Path("data/fea/regular/ccmp.fea").read_text(encoding="utf-8")
-    fea = Path(f"data/fea/{key}/ccmp.fea").read_text(encoding="utf-8")
-
-    def capitals(text):
-        m = re.search(r"@capitals\s*=\s*\[(.*?)\];", text, re.S)
-        return m, {w for line in m.group(1).splitlines() for w in line.split("#")[0].split()}
-    m, own = capitals(fea)
-    add = sorted(g for g in capitals(regular)[1] & drafted if g not in own)
-    if add:
-        fea = (fea[:m.end(1)] + "    # draft capitals (missing_glyphs.py)\n    " + " ".join(add) + "\n  "
-               + fea[m.end(1):])
     gpos, gdef = ttfont["GPOS"], ttfont["GDEF"]
-    Builder(ttfont, io_fea(fea, f"data/fea/{key}/ccmp.fea")).build()
+    Builder(ttfont, "data/fea/ccmp.fea").build()
     ttfont["GPOS"], ttfont["GDEF"] = gpos, gdef
-
-
-def io_fea(text, path):
-    """A feature file as a file object with the original's name (so that include() resolves beside it)."""
-    import io
-    f = io.StringIO(text)
-    f.name = path
-    return f
 
 
 APPROVED_DIR = Path("data/draft_glyphs")

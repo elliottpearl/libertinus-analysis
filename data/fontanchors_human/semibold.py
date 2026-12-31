@@ -113,8 +113,8 @@ anchors = {
         0x01A2: { # Ƣ gha: as in Gentium Plus and Charis SIL (2026-11-18): above at the centre of the whole
                   # letter (the anchor-model candidate), below at the baseline, midway between the bowl's left
                   # edge and the descending stem; no mark collides (test sheet tex/gha_anchor_test_sheet.pdf)
-            0: (454, 850),
             2: (359, -110),
+            # above: not curated since 2026-12-31, the candidate is the same
         },
         0x01A3: { # ƣ gha: as in Gentium Plus and Charis SIL (2026-11-18): above at the centre of the whole
                   # letter (the anchor-model candidate), below at the baseline, midway between the bowl's left
@@ -198,11 +198,11 @@ anchors = {
         },
         0x028E: { # ʎ turned y: X at the centre of the turned V: midpoint of the feet's outer edges at the baseline (across the slant), carried at the slant to the anchor's height (2026-11-21; above was 230, below the candidate 243)
             0: (243, 885),  # ascender reference
-            2: (243, -110),
+            # below: not curated since 2026-12-31, the candidate is the same
         },
         0x0293: { # ʓ: above as ʒ's above anchor, at ʒ's Y; the tops match within a few units, regular's method (2026-11-07)
             0: (231, 645),
-            2: (236, -415),  # below: ymin -328 minus the descender clearance (87), no overshoot correction (the curl is sharp); X the candidate's (ʒ matches 32-49%) (2026-11-07)
+            # below: not curated since 2026-12-31, stage 8 gives it within 2
         },
         0x029F: { # ʟ: above over the stem, as L, regular's method (2026-11-07)
             0: (148, 645),

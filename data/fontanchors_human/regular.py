@@ -143,7 +143,7 @@ anchors = {
         },
         0x01A9: { # Esh
             0: (268, 850), # xm above
-            2: (277, -110), # xm below
+            # below: not curated since 2026-12-31, the candidate is the same
         },
         0x01B1: { # Upsilon
             0: (329, 850), # xm above
@@ -154,11 +154,10 @@ anchors = {
             2: (324, -110) # ymin
         },
         0x01B5: { # Z stroke
-            0: (320, 850), # Z
             2: (287, -110) # Z
+            # above: not curated since 2026-12-31, inherited from Z at the same place
         },
         0x0237: { # dotless j
-            0: (152, 645),  # 2026-11-12: X on the stem's axis (stem-axis rule, stage 7b, which sets it over this value), was 152; above on the stem's midline, as j (2026-11-07): j takes this dotless form before nearly every above mark; the designer's (140, 645) was 12 left
             2: (58, -319),  # below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, as italic f; was (109, -319) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
         },
         0x023F: {  # ȿ s-swash-tail
@@ -221,7 +220,7 @@ anchors = {
         },
         0x028E: {  # ʎ turned y: X at the centre of the turned V: midpoint of the feet's outer edges at the baseline (across the slant), carried at the slant to the anchor's height (2026-11-21; above was 242, mirrored from y's below anchor, 2026-11-07; the designer's was a's 209)
             0: (248, 885),  # ascender reference
-            2: (248, -110),
+            # below: not curated since 2026-12-31, the candidate is the same
         },
         0x0293: { # ʓ: above as ʒ's (218, 645) plus the outline shift (+4); not inherited, the stem match finds no stems in an ezh (38%) (2026-11-07; the designer's was a's (209, 645))
             0: (222, 645),

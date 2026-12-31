@@ -109,7 +109,7 @@ Stages, in order (modules are `font_patching_*.py` unless named in full). Each o
 | 12 | `font_hinting.py` | Hints added or redrawn glyphs; repairs some of the release's hints |
 
 Rules when changing the patch:
-- **Fix a bad base anchor by deletion (stage 1) + candidate (stage 6)** wherever the candidate is right; curate only what the stages cannot get right. Remove from the file (do not comment out) a curated anchor that a stage reproduces within about 10 units; if the designer's anchor would then return, add it to `DELETE`.
+- **Fix a bad base anchor by deletion (stage 1) + candidate (stage 6)** wherever the candidate is right; curate only what the stages cannot get right. Remove from the file (do not comment out) a curated anchor that a stage reproduces within about 10 units; if the designer's anchor would then return, add it to `DELETE`. Delete a carelessly copied designer anchor even where the model gives the same place (decided 2026-12-31): the provenance must not credit the designer with an accident.
 - In `data/anchor_deletions.py` each entry holds the designer's checked coordinates and a reason from the vocabulary at the top of the file: what is wrong with the anchor, or the later rule that sets it. Never record candidate coordinates. Why a curated anchor is right goes with it in `data/fontanchors_human/{style}.py`.
 - `DELETE_BAD_ANCHORS` in `font_patching.py` stays off: the audit's own list is unreviewed. `data/fontanchors_audit/` is regenerated; human decisions go in `DELETE` / `KEEP`.
 - Never compile `ccmp.fea` alone into a font that is to be used: feaLib replaces the whole GSUB. It also destroys GPOS and GDEF, which stage 10 saves and restores.

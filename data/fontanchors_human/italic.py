@@ -101,11 +101,10 @@ anchors = {
             0: (518, 850),
             2: (270, -319),
         },
-        0x01A2: { # Ƣ gha: as in Gentium Plus and Charis SIL (2026-11-18): above at the centre of the whole
-                  # letter (the anchor-model candidate), below at the baseline, midway between the bowl's left
+        0x01A2: { # Ƣ gha: as in Gentium Plus and Charis SIL (2026-11-18): below at the baseline, midway between the bowl's left
                   # edge and the descending stem; no mark collides (test sheet tex/gha_anchor_test_sheet.pdf)
-            0: (622, 850),
             2: (351, -110),
+            # above: not curated since 2026-12-31, the candidate is the same
         },
         0x01A3: { # ƣ gha: as in Gentium Plus and Charis SIL (2026-11-18): above at the centre of the whole
                   # letter (the anchor-model candidate), below at the baseline, midway between the bowl's left
@@ -156,11 +155,7 @@ anchors = {
         0x0290: { # ʐ: above on the midline of the top bar (63..371); the hook does not count
             0: (354, 645),
         },
-        0x0291: { # ʑ: above on the midline of the top bar (62..372); the curl does not count
-            0: (354, 645),
-        },
-        0x0237: { # ȷ dotless j: above on the stem's midline, as j (2026-11-07): j takes this dotless form before nearly every above mark; the designer's (140, 645) was regular's, unslanted, 143 left
-            0: (270, 645),  # 2026-11-12: X on the axis of the dot of j (stem-axis rule, stage 7b, which sets it over this value), was 283
+        0x0237: { # ȷ dotless j: above by the stem-axis rule (stage 7b)
             2: (-11, -319),  # below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, as f; was (70, -281) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
         },
         0x0188: { # ƈ c with hook: c's halfway rule on ƈ without its hook, over the bowl; the hook turns away from the
@@ -183,8 +178,8 @@ anchors = {
             2: (91, -214),  # below: under the stem side of the tail, where l's stem would put it: l's own below anchor is under its curled foot (2026-12-27), which this letter does not have
         },
         0x026D: { # ɭ l with retroflex hook
-            0: (312, 890),  # above over the stem midline, as l should be (l itself is 20 left of its stem) (2026-11-07)
             2: (61, -287),  # below: under the stem side of the tail, where l's stem would put it: l's own below anchor is under its curled foot (2026-12-27), which this letter does not have
+            # above: not curated since 2026-12-31, inherited from l within 1
         },
         0x026E: { # ɮ: below ʒ's below anchor (130) + the shift of the ezh (+77 at its bowl; redrawn, 77-106), as regular (2026-11-07)
             2: (207, -319),
@@ -226,10 +221,7 @@ anchors = {
         },
         0x028E: { # ʎ turned y: X at the centre of the turned V: midpoint of the feet's outer edges at the baseline (across the slant), carried at the slant to the anchor's height (2026-11-21; above unchanged, below was the candidate 231)
             0: (442, 890),  # ascender reference
-            2: (229, -110),
-        },
-        0x0293: { # ʓ ezh with curl
-            2: (133, -399),  # below: ymin -312 minus the descender clearance (87), no overshoot correction (the curl is sharp); X the candidate's (ʒ matches 26-35%) (2026-11-07)
+            # below: not curated since 2026-12-31, the candidate is within 2
         },
         0x0294: { # glottal stop, top 672: above the capline
             0: (376, 867), # 850 + 27 - 10 (bowl overshoot); x = W/2 + Y tan 12

@@ -314,7 +314,6 @@ TOP = [
 ]
 
 DOT_SIZE = "dot too heavy beside the accent, or of another size than in the other letters"
-DOT_AXIS = "dot left of the caron's axis"
 # {letter: (plain letter, distance)}: the ring where the plain letter has it, and the acute above it with its middle
 # that far right of the ring's middle, across the slant; its drawing and its gap to the ring stay.
 # Approved 2026-12-30 (tex/ring_circumflex_test_sheet.pdf): the ring of å was moved on 2026-12-29 without that of ǻ. 14 as the designer has it in the romans.
@@ -322,7 +321,8 @@ NESTED_ACUTE = {"ǻ": ("å", 14)}
 
 # {style: letters}: the grave beside the circumflex goes where semibold has it (font_patching_gravecircumflex.py).
 # Approved 2026-12-30 (tex/grave_circumflex_test_sheet.pdf): the designer had it on the right in this style only, and the lowercase grave on the capitals.
-GRAVE_BY_SEMIBOLD = {"semibold_italic": "ẦỀỒầềồ"}
+# ề ồ go by ầ (BESIDE_AS) and left this list on 2026-12-31.
+GRAVE_BY_SEMIBOLD = {"semibold_italic": "ẦỀỒầ"}
 
 # {style: {letter: (plain letter, sister letter, style)}}: two accents that the designer drew as one outline, separated: the
 # plain letter's accent, and the sister's upper accent, as far from it as in the sister, or as in the letter itself in another
@@ -339,9 +339,10 @@ BESIDE_WEIGHT = {"semibold": SMALL_CAPITAL_ACCENTS, "semibold_italic": SMALL_CAP
 # the other styles; the sheet had Ố by Ấ, which left both 9 higher and 15 nearer than Ế (changed at the approval).
 # Since tex/sisters_test_sheet.pdf (approved 2026-12-30) every group of a, e and o where a letter was 8 or more off goes by one letter;
 # semibold italic ẩ ể ổ by semibold, since none of the three was a model, and Ắ too, whose acute was almost centred.
+# Not listed, since they agree already: italic Ấ (JOINED places it by Ế) and italic ổ (as ể).
 BESIDE_AS = {
     "regular": {"ấ": "ế", "ố": "ế", "ề": "ầ", "ồ": "ầ", "ể": "ẩ", "ổ": "ẩ", "Ẩ": "Ể", "Ổ": "Ể"},
-    "italic": {"Ầ": "Ề", "Ấ": "Ế", "Ố": "Ế", "ầ": "ồ", "ề": "ồ", "ẩ": "ể", "ổ": "ể", "Ẩ": "Ể", "Ổ": "Ể"},
+    "italic": {"Ầ": "Ề", "Ố": "Ế", "ầ": "ồ", "ề": "ồ", "ẩ": "ể", "Ẩ": "Ể", "Ổ": "Ể"},
     "semibold": {"ấ": "ế", "ố": "ế", "ề": "ầ", "ồ": "ầ", "Ẩ": "Ể", "Ổ": "Ể"},
     "semibold_italic": {"Ấ": "Ế", "Ố": "Ế", "ố": "ấ", "Ể": "Ổ", "Ẩ": "Ổ", "ề": "ầ", "ồ": "ầ", "ẩ": ("ẩ", "semibold"),
                         "ể": ("ẩ", "semibold"), "ổ": ("ẩ", "semibold"), "Ắ": ("Ắ", "semibold")},
@@ -350,7 +351,7 @@ BESIDE_AS = {
 BESIDE_DOT = {"Ṥ": ("Ṡ", 30), "ṥ": ("ṡ", 30)}
 # The rest approved 2026-12-31 (tex/nested_test_sheet.pdf), except ṧ in BESIDE_RISE (2026-12-30, tex/sisters_test_sheet.pdf).
 # BESIDE_OVER: {style: {letter: units, or sister letter, or (letter, style)}}: sideways only, across the slant. 0 is on the first accent's axis: the tilde, as the
-# single tilde, breve and circumflex share one axis, and the italic dot, which NESTED_DOT centres by the caron's upright box, 7 to 13 too far right.
+# single tilde, breve and circumflex share one axis, and the dot of Ṧ ṧ in the italic styles (in semibold italic NESTED_DOT, which goes by the caron's upright box, leaves it 7 to 13 too far right).
 TILDE_ON_AXIS = {char: 0 for char in "ẴẪỄỖẵẫễỗ"}
 DOT_ON_AXIS = {char: 0 for char in "Ṧṧ"}
 BESIDE_OVER = {
@@ -389,6 +390,6 @@ LEFT = [
 NESTED_DOT = [
     ("Ṥṥ", ("semibold", "semibold_italic"), 0.9, False, DOT_SIZE),
     ("Ṧṧ", ("semibold", "semibold_italic"), 0.9, True, DOT_SIZE),
-    ("Ṧṧ", ("italic",), None, True, DOT_AXIS),
+    # italic Ṧ ṧ left this list on 2026-12-31: BESIDE_OVER puts their dot on the axis
 ]
 NESTED_GAP = 16   # semibold Ṧ's, as the designer drew it

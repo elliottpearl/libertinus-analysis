@@ -17,7 +17,7 @@ instead of the design slant of 11.5.
 The drawings are found in every glyph: capitals, ĺ, the .cap marks themselves, Greek and Cyrillic. Tilde, macron,
 diaeresis and dot are bolder already. Not reached, and never shown: Ǘ Ǚ Ǜ Ǻ Ḕ Ḗ Ḯ Ṍ Ṑ Ṓ Ṹ, which ccmp splits.
 
-Also here, in every style: TOUCHING, the other Vietnamese letters whose accents touched or nearly touched in the
+Also here: TOUCHING, the other Vietnamese letters (now only regular Ẳ) whose accents touched in the
 designer's drawing. The upper accent rises along the slant to a gap of MIN_GAP; nothing else changes.
 
 Before stage 4, which places the .cap marks by the precomposed capitals, and stage 9-, which copies them (ḱ ĥ).
@@ -34,7 +34,7 @@ from .font_source import open_original
 # capital form: the lowercase mark whose weight ratio it takes
 ACCENTS = {"grave.cap": 0x0300, "acute.cap": 0x0301, "circumflex.cap": 0x0302, "caron.cap": 0x030C, "breve.cap": 0x0306,
            "breveinvertedcmb.cap": 0x0311, "hungarumlaut.cap": 0x030B, "uni030F.cap": 0x030F, "hookabovecomb.cap": 0x0309}
-TOUCHING = {"regular": "ẲẴ", "italic": "ẨỐ", "semibold_italic": "ố"}   # gaps 1 11, 2 3, 2
+TOUCHING = {"regular": "Ẳ"}   # gap 1. Until 2026-12-31 also regular Ẵ, italic Ẩ Ố, semibold italic ố, which stage 9- (BESIDE_*) places
 SLOPE = {"regular": 0, "italic": math.tan(math.radians(12)), "semibold_italic": SEMIBOLD_ITALIC_SLANT}
 RAISE = 40
 WIDE = 30      # a gap this wide need not be kept (semibold italic Ể 70)

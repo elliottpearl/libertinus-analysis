@@ -8,6 +8,10 @@ does not say which. The reason says only what is wrong with the designer's ancho
 below where it fits, or that a later rule sets the anchor whatever the designer's was (STEM_AXIS,
 INHERITED).
 
+A copied anchor (REGULAR_COPY, copied()) is deleted even where the model puts its own at the same place
+(decided 2026-12-31): the designer's is good there only by accident, and the provenance file then names the
+stage that sets the anchor, not the designer.
+
 KEEP: the same shape; the reason says why the designer's anchor is right. It matters only with
 DELETE_BAD_ANCHORS on in font_patching.py, when stage 1 also deletes the anchor audit's "bad" anchors
 (data/fontanchors_audit/{style}.py), except these.
@@ -44,6 +48,7 @@ def copied(letter):
 
 DELETE = {
     "regular": {
+        "uni0237": {0: ((140, 645), OFF_STEM_AXIS)},  # ȷ
         "N": {0: ((346, 850), OFF_CENTRE)},  # N
         "W": {0: ((450, 850), OFF_CENTRE)},  # W
         "F": {0: ((284, 850), OFF_CENTRE)},  # F
@@ -176,6 +181,7 @@ DELETE = {
         "uni1E73": {0: ((255, 645), INHERITED)},  # ṳ
     },
     "italic": {
+        "uni0237": {0: ((140, 645), REGULAR_COPY)},  # ȷ
         "H": {2: ((320, -107), OFF_CENTRE)},  # H
         "E": {0: ((413, 850), OFF_CENTRE)},  # E
         "W": {0: ((610, 850), OFF_CENTRE), 2: ((439, -107), OFF_VERTEX)},  # W
@@ -207,7 +213,7 @@ DELETE = {
         "uni0184": {0: ((267, 805), REGULAR_COPY)},  # Ƅ
         "uni0194": {0: ((331, 805), REGULAR_COPY)},  # Ɣ
         "uni0199": {2: ((263, -107), REGULAR_COPY)},  # ƙ
-        "uni01A2": {0: ((355, 804), REGULAR_COPY)},  # Ƣ
+        "uni01A2": {0: ((355, 804), REGULAR_COPY), 2: ((350, -113), REGULAR_COPY)},  # Ƣ: both 4 left of regular's
         "uni0250": {2: ((229, -114), REGULAR_COPY)},  # ɐ
         "uni025E": {2: ((256, -114), REGULAR_COPY)},  # ɞ
         "uni0262": {0: ((265, 645), REGULAR_COPY)},  # ɢ
@@ -279,6 +285,7 @@ DELETE = {
         "u": {2: ((248, -111), OFF_CENTRE)},  # u
     },
     "semibold_italic": {
+        "uni0237": {0: ((140, 645), REGULAR_COPY)},  # ȷ
         "E": {0: ((273, 850), OFF_CENTRE)},  # E
         "l": {2: ((135, -110), REGULAR_COPY)},  # l
         "ae": {2: ((327, -109), REGULAR_COPY)},  # æ
@@ -328,7 +335,7 @@ DELETE = {
         "a": {0: ((379, 645), SLANT_NO_K), 2: ((196, -110), REGULAR_COPY)},  # a
         "s": {0: ((326, 645), SLANT_NO_K)},  # s
         "uni0279": {2: ((190, -114), TURNED)},  # ɹ
-        "uni025C": {0: ((194, 645), OFF_CENTRE)},  # ɜ
+        "uni025C": {0: ((194, 645), REGULAR_COPY)},  # ɜ: the candidate falls on the same place, by accident
         "uni028A": {2: ((258, -114), REGULAR_COPY)},  # ʊ
         "I": {0: ((150, 850), STEM_AXIS)},  # I
         "dotlessi": {0: ((132, 645), STEM_AXIS), 2: ((139, -108), OFF_STEM_AXIS)},  # ı

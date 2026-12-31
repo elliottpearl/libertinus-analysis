@@ -2,7 +2,7 @@
 
 Report only: no other project file was changed. It covers commit `1deb816`. All rebuilding and experiments were done in a copy outside the repository.
 
-**Status:** findings 1, 2 and 3 were fixed the same day, after this report; their text below describes the state before. Findings 4 to 10 are open.
+**Status:** findings 1 to 5 and 7 were settled the same day, after this report; their text below describes the state before. On 7 the deletion stays and its reason was corrected: the anchor is regular's ɜ, copied, and coincides with the candidate by accident. Of finding 5, italic Ƣ below stays curated: the anchor that would have replaced it is regular's, copied, and the model gives another place. Findings 6 and 8 to 10 are open, except that `git gc` was run.
 
 Four questions: do the docs match the code; are the lists that must stay in step in step; which data entries have no effect; what code is dead or duplicated.
 

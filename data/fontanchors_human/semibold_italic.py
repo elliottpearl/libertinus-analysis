@@ -101,8 +101,8 @@ anchors = {
         0x01A2: { # Ƣ gha: as in Gentium Plus and Charis SIL (2026-11-18): above at the centre of the whole
                   # letter (the anchor-model candidate), below at the baseline, midway between the bowl's left
                   # edge and the descending stem; no mark collides (test sheet tex/gha_anchor_test_sheet.pdf)
-            0: (464, 850),
             2: (345, -110),
+            # above: not curated since 2026-12-31, the candidate is the same
         },
         0x01A3: { # ƣ gha: as in Gentium Plus and Charis SIL (2026-11-18): above at the centre of the whole
                   # letter (the anchor-model candidate), below at the baseline, midway between the bowl's left
@@ -163,8 +163,7 @@ anchors = {
         0x0291: { # ʑ: above on the midline of the top bar (60..407), less K = 150; the curl does not count
             0: (215, 645),
         },
-        0x0237: { # ȷ dotless j: above on the stem's midline, as j (2026-11-07): j takes this dotless form before nearly every above mark, less K = 150; the designer's (140, 645) was regular's, 31 left
-            0: (150, 645),  # 2026-11-12: X on the axis of the dot of j (stem-axis rule, stage 7b, which sets it over this value), was 171
+        0x0237: { # ȷ dotless j: above by the stem-axis rule (stage 7b)
             2: (36, -319),  # below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, plus 12 (K below), as f; was (93, -292) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
         },
         0x0188: { # ƈ c with hook: c's halfway rule on ƈ without its hook, over the bowl; the hook turns away from the
@@ -222,9 +221,6 @@ anchors = {
         0x028C: { # ʌ: below centre of the gap between the feet, as regular, plus 12 (K below) (2026-11-07)
             2: (209, -110),
         },
-        0x028D: { # ʍ turned w: below centred on the middle foot, not the bbox midpoint
-            2: (369, -110),
-        },
         0x028E: { # ʎ turned y: X at the centre of the turned V: midpoint of the feet's outer edges at the baseline (across the slant), carried at the slant to the anchor's height, less K (150 above, -12 below) (2026-11-21; above was 286, below the candidate 256, pulled right by the advance lane)
             0: (283, 890),  # ascender reference
             2: (242, -110),
@@ -232,10 +228,6 @@ anchors = {
         0x0292: { # ʒ: above, the candidate's X (211; the designer's 218 was regular's) at the x-height reference, as ʒ in
                   # the other styles: the candidate's Y (667) is raised by the top's 14-unit overshoot (2026-11-07)
             0: (211, 645),
-        },
-        0x0293: { # ʓ: above as ʒ's above anchor, at ʒ's Y; the tops match within a few units less K = 150, regular's method (2026-11-07)
-            0: (213, 645),  # follows ʒ's candidate (211) + 2 (2026-11-07)
-            2: (157, -415),  # below: ymin -328 minus the descender clearance (87), no overshoot correction (the curl is sharp); X the candidate's (ʒ matches 39-56%) (2026-11-07)
         },
         0x029F: { # ʟ: above over the stem, as L less K = 150, regular's method (2026-11-07)
             0: (137, 645),

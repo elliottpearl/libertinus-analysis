@@ -1,0 +1,842 @@
+{
+ "Ṥ": {
+  "regular": {
+   "clearance": 30,
+   "offset": -166,
+   "overlap": 107,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "italic": {
+   "clearance": 30,
+   "offset": -179,
+   "overlap": 105,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "semibold": {
+   "clearance": 30,
+   "offset": -184,
+   "overlap": 123,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "semibold_italic": {
+   "clearance": 30,
+   "offset": -187,
+   "overlap": 119,
+   "date": "2026-12-31",
+   "note": "acute 7 lower, as on Ś, tex/first_accent_test_sheet.pdf"
+  }
+ },
+ "ṥ": {
+  "regular": {
+   "clearance": 30,
+   "offset": -130,
+   "overlap": 126,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "italic": {
+   "clearance": 30,
+   "offset": -150,
+   "overlap": 151,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "semibold": {
+   "clearance": 30,
+   "offset": -153,
+   "overlap": 146,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "semibold_italic": {
+   "clearance": 30,
+   "offset": -163,
+   "overlap": 153,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  }
+ },
+ "Ṧ": {
+  "regular": {
+   "clearance": 22,
+   "offset": 4,
+   "overlap": 22,
+   "date": "2026-12-31",
+   "note": "every letter and style compared, tex/nested_test_sheet.pdf"
+  },
+  "italic": {
+   "clearance": 24,
+   "offset": 0,
+   "overlap": 15,
+   "date": "2026-12-31",
+   "note": "every letter and style compared, tex/nested_test_sheet.pdf"
+  },
+  "semibold": {
+   "clearance": 17,
+   "offset": 0,
+   "overlap": 30,
+   "date": "2026-12-31",
+   "note": "every letter and style compared, tex/nested_test_sheet.pdf"
+  },
+  "semibold_italic": {
+   "clearance": 20,
+   "offset": 0,
+   "overlap": 19,
+   "date": "2026-12-31",
+   "note": "every letter and style compared, tex/nested_test_sheet.pdf"
+  }
+ },
+ "ṧ": {
+  "regular": {
+   "clearance": 37,
+   "offset": 0,
+   "overlap": 26,
+   "date": "2026-12-31",
+   "note": "every letter and style compared, tex/nested_test_sheet.pdf"
+  },
+  "italic": {
+   "clearance": 37,
+   "offset": -1,
+   "overlap": 15,
+   "date": "2026-12-31",
+   "note": "every letter and style compared, tex/nested_test_sheet.pdf"
+  },
+  "semibold": {
+   "clearance": 37,
+   "offset": 0,
+   "overlap": 15,
+   "date": "2026-12-31",
+   "note": "every letter and style compared, tex/nested_test_sheet.pdf"
+  },
+  "semibold_italic": {
+   "clearance": 31,
+   "offset": 0,
+   "overlap": 13,
+   "date": "2026-12-31",
+   "note": "every letter and style compared, tex/nested_test_sheet.pdf"
+  }
+ },
+ "Ấ": {
+  "regular": {
+   "clearance": 34,
+   "offset": 171,
+   "overlap": 50,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "italic": {
+   "clearance": 15,
+   "offset": 152,
+   "overlap": 47,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "semibold": {
+   "clearance": 30,
+   "offset": 171,
+   "overlap": 41,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "semibold_italic": {
+   "clearance": 31,
+   "offset": 168,
+   "overlap": 44,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  }
+ },
+ "ấ": {
+  "regular": {
+   "clearance": 29,
+   "offset": 158,
+   "overlap": 78,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "italic": {
+   "clearance": 28,
+   "offset": 154,
+   "overlap": 68,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "semibold": {
+   "clearance": 21,
+   "offset": 156,
+   "overlap": 68,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "semibold_italic": {
+   "clearance": 21,
+   "offset": 145,
+   "overlap": 61,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  }
+ },
+ "Ầ": {
+  "regular": {
+   "clearance": 31,
+   "offset": -170,
+   "overlap": 49,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "italic": {
+   "clearance": 38,
+   "offset": -195,
+   "overlap": 44,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "semibold": {
+   "clearance": 30,
+   "offset": -170,
+   "overlap": 37,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "semibold_italic": {
+   "clearance": 30,
+   "offset": -171,
+   "overlap": 32,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  }
+ },
+ "ầ": {
+  "regular": {
+   "clearance": 26,
+   "offset": -154,
+   "overlap": 78,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "italic": {
+   "clearance": 26,
+   "offset": -164,
+   "overlap": 68,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "semibold": {
+   "clearance": 23,
+   "offset": -157,
+   "overlap": 66,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "semibold_italic": {
+   "clearance": 27,
+   "offset": -157,
+   "overlap": 60,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  }
+ },
+ "Ẩ": {
+  "regular": {
+   "clearance": 27,
+   "offset": 158,
+   "overlap": 91,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "italic": {
+   "clearance": 16,
+   "offset": 137,
+   "overlap": 80,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "semibold": {
+   "clearance": 27,
+   "offset": 158,
+   "overlap": 76,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "semibold_italic": {
+   "clearance": 30,
+   "offset": 159,
+   "overlap": 78,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  }
+ },
+ "ẩ": {
+  "regular": {
+   "clearance": 30,
+   "offset": 124,
+   "overlap": 78,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "italic": {
+   "clearance": 34,
+   "offset": 128,
+   "overlap": 68,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "semibold": {
+   "clearance": 26,
+   "offset": 124,
+   "overlap": 64,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "semibold_italic": {
+   "clearance": 34,
+   "offset": 124,
+   "overlap": 58,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  }
+ },
+ "Ắ": {
+  "regular": {
+   "clearance": 36,
+   "offset": 28,
+   "overlap": 20,
+   "date": "2026-12-31",
+   "note": "every letter and style compared, tex/nested_test_sheet.pdf"
+  },
+  "italic": {
+   "clearance": 36,
+   "offset": 27,
+   "overlap": 20,
+   "date": "2026-12-31",
+   "note": "every letter and style compared, tex/nested_test_sheet.pdf"
+  },
+  "semibold": {
+   "clearance": 30,
+   "offset": 29,
+   "overlap": 25,
+   "date": "2026-12-31",
+   "note": "every letter and style compared, tex/nested_test_sheet.pdf"
+  },
+  "semibold_italic": {
+   "clearance": 32,
+   "offset": 29,
+   "overlap": 24,
+   "date": "2026-12-31",
+   "note": "every letter and style compared, tex/nested_test_sheet.pdf"
+  }
+ },
+ "ắ": {
+  "regular": {
+   "clearance": 39,
+   "offset": 29,
+   "overlap": 48,
+   "date": "2026-12-31",
+   "note": "every letter and style compared, tex/nested_test_sheet.pdf"
+  },
+  "italic": {
+   "clearance": 40,
+   "offset": 25,
+   "overlap": 48,
+   "date": "2026-12-31",
+   "note": "every letter and style compared, tex/nested_test_sheet.pdf"
+  },
+  "semibold": {
+   "clearance": 32,
+   "offset": 29,
+   "overlap": 58,
+   "date": "2026-12-31",
+   "note": "every letter and style compared, tex/nested_test_sheet.pdf"
+  },
+  "semibold_italic": {
+   "clearance": 37,
+   "offset": 20,
+   "overlap": 50,
+   "date": "2026-12-31",
+   "note": "every letter and style compared, tex/nested_test_sheet.pdf"
+  }
+ },
+ "Ằ": {
+  "regular": {
+   "clearance": 32,
+   "offset": -27,
+   "overlap": 21,
+   "date": "2026-12-31",
+   "note": "every letter and style compared, tex/nested_test_sheet.pdf"
+  },
+  "italic": {
+   "clearance": 30,
+   "offset": -26,
+   "overlap": 21,
+   "date": "2026-12-31",
+   "note": "every letter and style compared, tex/nested_test_sheet.pdf"
+  },
+  "semibold": {
+   "clearance": 30,
+   "offset": -26,
+   "overlap": 22,
+   "date": "2026-12-31",
+   "note": "every letter and style compared, tex/nested_test_sheet.pdf"
+  },
+  "semibold_italic": {
+   "clearance": 29,
+   "offset": -26,
+   "overlap": 21,
+   "date": "2026-12-31",
+   "note": "every letter and style compared, tex/nested_test_sheet.pdf"
+  }
+ },
+ "ằ": {
+  "regular": {
+   "clearance": 47,
+   "offset": -30,
+   "overlap": 40,
+   "date": "2026-12-31",
+   "note": "every letter and style compared, tex/nested_test_sheet.pdf"
+  },
+  "italic": {
+   "clearance": 43,
+   "offset": -31,
+   "overlap": 40,
+   "date": "2026-12-31",
+   "note": "every letter and style compared, tex/nested_test_sheet.pdf"
+  },
+  "semibold": {
+   "clearance": 44,
+   "offset": -32,
+   "overlap": 46,
+   "date": "2026-12-31",
+   "note": "every letter and style compared, tex/nested_test_sheet.pdf"
+  },
+  "semibold_italic": {
+   "clearance": 42,
+   "offset": -31,
+   "overlap": 42,
+   "date": "2026-12-31",
+   "note": "every letter and style compared, tex/nested_test_sheet.pdf"
+  }
+ },
+ "Ẳ": {
+  "regular": {
+   "clearance": 14,
+   "offset": 0,
+   "overlap": 47,
+   "date": "2026-12-31",
+   "note": "every letter and style compared, tex/nested_test_sheet.pdf"
+  },
+  "italic": {
+   "clearance": 14,
+   "offset": 0,
+   "overlap": 47,
+   "date": "2026-12-31",
+   "note": "every letter and style compared, tex/nested_test_sheet.pdf"
+  },
+  "semibold": {
+   "clearance": 15,
+   "offset": 1,
+   "overlap": 46,
+   "date": "2026-12-31",
+   "note": "every letter and style compared, tex/nested_test_sheet.pdf"
+  },
+  "semibold_italic": {
+   "clearance": 14,
+   "offset": 8,
+   "overlap": 45,
+   "date": "2026-12-31",
+   "note": "every letter and style compared, tex/nested_test_sheet.pdf"
+  }
+ },
+ "ẳ": {
+  "regular": {
+   "clearance": 23,
+   "offset": 0,
+   "overlap": 66,
+   "date": "2026-12-31",
+   "note": "every letter and style compared, tex/nested_test_sheet.pdf"
+  },
+  "italic": {
+   "clearance": 22,
+   "offset": 0,
+   "overlap": 66,
+   "date": "2026-12-31",
+   "note": "every letter and style compared, tex/nested_test_sheet.pdf"
+  },
+  "semibold": {
+   "clearance": 22,
+   "offset": 0,
+   "overlap": 71,
+   "date": "2026-12-31",
+   "note": "every letter and style compared, tex/nested_test_sheet.pdf"
+  },
+  "semibold_italic": {
+   "clearance": 21,
+   "offset": 1,
+   "overlap": 68,
+   "date": "2026-12-31",
+   "note": "every letter and style compared, tex/nested_test_sheet.pdf"
+  }
+ },
+ "Ế": {
+  "regular": {
+   "clearance": 33,
+   "offset": 172,
+   "overlap": 52,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "italic": {
+   "clearance": 15,
+   "offset": 152,
+   "overlap": 47,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "semibold": {
+   "clearance": 30,
+   "offset": 172,
+   "overlap": 42,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "semibold_italic": {
+   "clearance": 30,
+   "offset": 168,
+   "overlap": 44,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  }
+ },
+ "ế": {
+  "regular": {
+   "clearance": 29,
+   "offset": 158,
+   "overlap": 78,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "italic": {
+   "clearance": 28,
+   "offset": 154,
+   "overlap": 68,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "semibold": {
+   "clearance": 21,
+   "offset": 156,
+   "overlap": 68,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "semibold_italic": {
+   "clearance": 21,
+   "offset": 145,
+   "overlap": 61,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  }
+ },
+ "Ề": {
+  "regular": {
+   "clearance": 32,
+   "offset": -172,
+   "overlap": 49,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "italic": {
+   "clearance": 38,
+   "offset": -195,
+   "overlap": 44,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "semibold": {
+   "clearance": 30,
+   "offset": -172,
+   "overlap": 37,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "semibold_italic": {
+   "clearance": 30,
+   "offset": -171,
+   "overlap": 33,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  }
+ },
+ "ề": {
+  "regular": {
+   "clearance": 26,
+   "offset": -154,
+   "overlap": 78,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "italic": {
+   "clearance": 26,
+   "offset": -164,
+   "overlap": 68,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "semibold": {
+   "clearance": 23,
+   "offset": -157,
+   "overlap": 66,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "semibold_italic": {
+   "clearance": 27,
+   "offset": -157,
+   "overlap": 60,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  }
+ },
+ "Ể": {
+  "regular": {
+   "clearance": 27,
+   "offset": 158,
+   "overlap": 91,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "italic": {
+   "clearance": 16,
+   "offset": 137,
+   "overlap": 80,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "semibold": {
+   "clearance": 27,
+   "offset": 158,
+   "overlap": 76,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "semibold_italic": {
+   "clearance": 30,
+   "offset": 159,
+   "overlap": 78,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  }
+ },
+ "ể": {
+  "regular": {
+   "clearance": 30,
+   "offset": 124,
+   "overlap": 78,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "italic": {
+   "clearance": 34,
+   "offset": 128,
+   "overlap": 68,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "semibold": {
+   "clearance": 26,
+   "offset": 123,
+   "overlap": 64,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "semibold_italic": {
+   "clearance": 34,
+   "offset": 124,
+   "overlap": 58,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  }
+ },
+ "Ố": {
+  "regular": {
+   "clearance": 26,
+   "offset": 167,
+   "overlap": 57,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "italic": {
+   "clearance": 15,
+   "offset": 152,
+   "overlap": 47,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "semibold": {
+   "clearance": 26,
+   "offset": 167,
+   "overlap": 43,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "semibold_italic": {
+   "clearance": 30,
+   "offset": 168,
+   "overlap": 44,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  }
+ },
+ "ố": {
+  "regular": {
+   "clearance": 29,
+   "offset": 158,
+   "overlap": 78,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "italic": {
+   "clearance": 25,
+   "offset": 150,
+   "overlap": 68,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "semibold": {
+   "clearance": 21,
+   "offset": 156,
+   "overlap": 68,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "semibold_italic": {
+   "clearance": 21,
+   "offset": 145,
+   "overlap": 61,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  }
+ },
+ "Ồ": {
+  "regular": {
+   "clearance": 31,
+   "offset": -168,
+   "overlap": 47,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "italic": {
+   "clearance": 42,
+   "offset": -198,
+   "overlap": 42,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "semibold": {
+   "clearance": 30,
+   "offset": -168,
+   "overlap": 35,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "semibold_italic": {
+   "clearance": 30,
+   "offset": -169,
+   "overlap": 30,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  }
+ },
+ "ồ": {
+  "regular": {
+   "clearance": 26,
+   "offset": -154,
+   "overlap": 78,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "italic": {
+   "clearance": 27,
+   "offset": -164,
+   "overlap": 68,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "semibold": {
+   "clearance": 23,
+   "offset": -157,
+   "overlap": 66,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "semibold_italic": {
+   "clearance": 27,
+   "offset": -157,
+   "overlap": 60,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  }
+ },
+ "Ổ": {
+  "regular": {
+   "clearance": 27,
+   "offset": 158,
+   "overlap": 91,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "italic": {
+   "clearance": 16,
+   "offset": 137,
+   "overlap": 80,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "semibold": {
+   "clearance": 27,
+   "offset": 158,
+   "overlap": 76,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "semibold_italic": {
+   "clearance": 30,
+   "offset": 159,
+   "overlap": 78,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  }
+ },
+ "ổ": {
+  "regular": {
+   "clearance": 30,
+   "offset": 124,
+   "overlap": 78,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "italic": {
+   "clearance": 34,
+   "offset": 128,
+   "overlap": 68,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "semibold": {
+   "clearance": 28,
+   "offset": 126,
+   "overlap": 64,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  },
+  "semibold_italic": {
+   "clearance": 34,
+   "offset": 124,
+   "overlap": 58,
+   "date": "2026-12-31",
+   "note": "sister letters and styles compared, tex/beside_test_sheet.pdf and tex/sisters_test_sheet.pdf"
+  }
+ }
+}

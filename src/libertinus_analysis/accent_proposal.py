@@ -49,6 +49,16 @@ class Proposal:
     nested_acute: dict = field(default_factory=dict)   # as NESTED_ACUTE
     grave_by_semibold: dict = field(default_factory=dict)   # as GRAVE_BY_SEMIBOLD
     joined: dict = field(default_factory=dict)      # as JOINED
+    beside_weight: dict = field(default_factory=dict)   # as BESIDE_WEIGHT
+    beside_as: dict = field(default_factory=dict)   # as BESIDE_AS
+    beside_over: dict = field(default_factory=dict)   # as BESIDE_OVER
+    beside_rise: dict = field(default_factory=dict)   # as BESIDE_RISE
+    beside_drawing: dict = field(default_factory=dict)   # as BESIDE_DRAWING
+    beside_level: dict = field(default_factory=dict)   # as BESIDE_LEVEL
+    beside_foot: dict = field(default_factory=dict)   # as BESIDE_FOOT
+    beside_first: dict = field(default_factory=dict)   # as BESIDE_FIRST
+    beside_dot: dict = field(default_factory=dict)  # as BESIDE_DOT
+    second_raise: dict = field(default_factory=dict)   # as SECOND_RAISE in font_patching_marktomark.py
     outline: dict = field(default_factory=dict)     # {table of font_patching_roundedletters: {code point: classes}}
     marks_by_name: dict = field(default_factory=dict)   # {style: {mark glyph: {class: (x, y)}}}
     raised: dict = field(default_factory=dict)      # as RAISED in font_patching_sourceerrors.py
@@ -66,7 +76,7 @@ def _anchor_y(char, side):
 
 def _build(job):
     p, style = job
-    from . import font_patching, font_patching_roundedletters, font_patching_sourceerrors
+    from . import font_patching, font_patching_marktomark, font_patching_roundedletters, font_patching_sourceerrors
     listed = lambda rows: {(char, side) for letters, styles, side, _ in rows if style in styles for char in letters}
     if twice := listed(p.shift) & listed(redraw.SHIFT):
         raise ValueError(f"{style}: already in SHIFT, would move twice: {sorted(twice)}")
@@ -79,6 +89,15 @@ def _build(job):
         getattr(font_patching_roundedletters, table).update(letters)
     redraw.GRAVE_BY_SEMIBOLD.update(p.grave_by_semibold)
     redraw.JOINED.update(p.joined)
+    redraw.BESIDE_WEIGHT.update(p.beside_weight)
+    for table, entries in ((redraw.BESIDE_AS, p.beside_as), (redraw.BESIDE_OVER, p.beside_over), (redraw.BESIDE_RISE, p.beside_rise),
+                           (redraw.BESIDE_FOOT, p.beside_foot), (redraw.BESIDE_FIRST, p.beside_first)):
+        for where, letters in entries.items():
+            table[where] = {**table.get(where, {}), **letters}
+    redraw.BESIDE_DOT.update(p.beside_dot)
+    font_patching_marktomark.SECOND_RAISE.update(p.second_raise)
+    redraw.BESIDE_DRAWING.update(p.beside_drawing)
+    redraw.BESIDE_LEVEL.update(p.beside_level)
     bases = importlib.import_module(f"data.fontanchors_human.{style}").anchors["bases"]
     for char, anchors in p.curated.get(style, {}).items():
         bases.setdefault(ord(char), {}).update({side: (x, _anchor_y(char, side)) for side, x in anchors.items()})

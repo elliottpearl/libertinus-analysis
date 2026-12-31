@@ -134,7 +134,7 @@
 "aeacute": {"0": "stacking", "2": "precomposed", "3": "attached"},
 "agrave": {"0": "stacking", "2": "precomposed", "3": "attached", "4": "attached", "6": "attached"},
 "amacron": {"0": "stacking", "2": "precomposed", "3": "attached", "4": "attached", "6": "attached"},
-"aogonek": {"0": "curated", "2": "stacking"},
+"aogonek": {"0": "precomposed", "2": "stacking"},
 "aring": {"0": "stacking", "2": "precomposed", "3": "attached", "4": "attached", "6": "attached"},
 "aringacute": {"2": "precomposed", "3": "attached", "4": "attached", "6": "attached"},
 "atilde": {"0": "stacking", "2": "precomposed", "3": "attached", "4": "attached", "6": "attached"},

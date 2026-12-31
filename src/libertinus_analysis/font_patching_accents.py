@@ -48,7 +48,7 @@ from fontTools.pens.recordingPen import RecordingPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
-from data.precomposed_redraw import CIRCUMFLEX_BELOW, COMMA_BELOW, FOOT, LEVEL, NESTED_ACUTE, NESTED_DOT, NESTED_GAP, PLACE, ROMANS, SHIFT, SHIFT_AS, SHIFT_UNFOUND, TOP
+from data.precomposed_redraw import BREVE_BELOW, CIRCUMFLEX_BELOW, COMMA_BELOW, FOOT, HORNED_DRAWING, LEVEL, NESTED_ACUTE, NESTED_DOT, NESTED_GAP, PLACE, ROMANS, SHIFT, SHIFT_AS, SHIFT_UNFOUND, TOP
 from .font_context import FONTS
 from .font_patching_capmarks import _contours as _points
 from .font_patching_dotless import DOTLESS
@@ -263,7 +263,10 @@ STROKES_LEVEL = 12   # the strokes of one accent have their feet this nearly lev
 
 
 def foot_accent(ttfont, font_key, char, y):
-    """Move the letter's accent above along the slant until its foot is at y. Returns the rise."""
+    """
+    Move the letter's accent above along the slant until its foot is at y. Returns the rise.
+    Of two accents above (Ầ), the lower one's foot goes to y and the upper one moves with it.
+    """
     cmap, glyphset = ttfont.getBestCmap(), ttfont.getGlyphSet()
     letter = list(_contours(glyphset, cmap[ord(char)]))
     feet = [_contour_bounds([c])[1] for c in letter]
@@ -272,6 +275,8 @@ def foot_accent(ttfont, font_key, char, y):
     around = lambda b: b[1] > max(feet) - RING_STROKE and any(b[0] <= t[0] and b[1] <= t[1] and b[2] >= t[2] and b[3] >= t[3] for t in top)   # a ring's outer edge
     accent = [c for c, b in zip(letter, boxes) if around(b)]
     letter = [c for c, b in zip(letter, boxes) if not around(b)]
+    if sum(unicodedata.combining(m) == 230 for m in decompose(ord(char))[1:]) > 1:
+        letter, accent = split_accent(cmap, glyphset, char)
     dy = round(y - _contour_bounds(accent)[1])
     dx = round(dy * SLOPE[font_key])
     if dy:
@@ -287,7 +292,7 @@ def top_accent(ttfont, font_key, name, y, tall=False):
     """
     Move the glyph's accent below along the slant until its top is at y. Returns the rise.
     The accent is every contour wholly under the baseline and no higher than a dot (not the tail of y); on the
-    letters in COMMA_BELOW and CIRCUMFLEX_BELOW, which have no tail, the comma or circumflex (tall).
+    letters in COMMA_BELOW, CIRCUMFLEX_BELOW and BREVE_BELOW, which have no tail, the comma, circumflex or breve (tall).
     """
     contours = list(_contours(ttfont.getGlyphSet(), name))
     boxes = [_contour_bounds([c]) for c in contours]
@@ -437,12 +442,12 @@ def patch_accents(ttfont, font_key, lookup_index):
             report.append(f"accent foot: {char} {style.cmap[ord(char)]} at {y} ({foot_accent(ttfont, font_key, char, y):+d})")
     for char in ACCENTED:
         check_anchor(char, "above")
-    report += horned_accents(ttfont, SLOPE[font_key])   # after SHIFT and FOOT: they follow the plain letters' accents
+    report += horned_accents(ttfont, SLOPE[font_key], HORNED_DRAWING.get(font_key, {}))   # after SHIFT and FOOT: they follow the plain letters' accents
     for letters, styles, y, _ in TOP:
         for char in letters if font_key in styles else "":
             check_anchor(char, "below")
             name = style.cmap[ord(char)]
-            rise = top_accent(ttfont, font_key, name, y, char in COMMA_BELOW + CIRCUMFLEX_BELOW)
+            rise = top_accent(ttfont, font_key, name, y, char in COMMA_BELOW + CIRCUMFLEX_BELOW + BREVE_BELOW)
             if name in DOTLESS:
                 top_accent(ttfont, font_key, DOTLESS[name], y)
             report.append(f"accent top: {char} {name} at {y} ({rise:+d})")

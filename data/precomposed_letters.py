@@ -83,10 +83,15 @@ PRECOMPOSED_BELOW = [
     0x1EEE, 0x1EEF, 0x1EF2, 0x1EF3, 0x1EF6, 0x1EF7, 0x1EF8, 0x1EF9,  # ỮữỲỳỶỷỸỹ
 ]
 
+# The shift of the base inside the letter, measured by hand where fit_base finds a weak fit: (codepoint, anchor class, style) -> units.
+# Semibold ą is redrawn (match 69%), but still an a with an ogonek: its bowl is 8 to 13 right of a's, its stem 11 to 13 (2026-11-07, 2026-12-31).
+SHIFT_BY_HAND = {
+    (0x0105, 0, "semibold"): 12,
+}
+
 # Left out, with the reason: codepoint -> (styles, reason), where styles is a tuple of the
 # styles in which the letter does not inherit, or None for every style.
 EXCLUDED_ABOVE = {
-    0x0105: (('semibold',), "semibold (match 69%)"),  # ą
     0x0123: (None, "regular: 30 new overlaps; italic: 30 new overlaps; semibold: 30 new overlaps; semibold_italic: 30 new overlaps"),  # ģ
     0x01A0: (None, "regular: 1 new overlaps; italic: 1 new overlaps; semibold: 2 new overlaps; semibold_italic: 1 new overlaps"),  # Ơ
     0x01A1: (None, "regular: 3 new overlaps; italic: 3 new overlaps; semibold: 12 new overlaps; semibold_italic: 8 new overlaps"),  # ơ

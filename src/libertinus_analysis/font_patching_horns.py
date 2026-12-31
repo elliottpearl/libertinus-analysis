@@ -4,7 +4,8 @@ The apostrophe carons ď ľ ť and the accents of the horned letters (2026-12-30
 Stage 9-, after FOOT: horned_accents. The accent of a horned letter goes where the plain letter has it (ớ as ó), as in
     the comparison fonts, plus what the letter's own drawing is shifted by (the italic horned letters are wider than the
     plain ones). It stops at MIN_GAP from the horn and the letter; one that is already nearer is not moved towards the
-    horn, and moves under MIN_MOVE are left out.
+    horn, and moves under MIN_MOVE are left out. Before that, the letters of HORNED_DRAWING (data/precomposed_redraw.py) get
+    the plain letter's drawing of the accent, at its height.
 Stage 9e, after the kerning: caron_kerning. Kerns of ď ľ ť before b h k l and closing punctuation, to MIN_GAP.
 
 Their widths are in stage 2b (font_patching_widths.py, CARONS_AND_HORNS).
@@ -182,13 +183,36 @@ def _step(m, char, slope):
     return move if abs(move) >= MIN_MOVE else 0
 
 
-def horned_accents(ttfont, slope):
-    """Returns report lines."""
-    m, lines = Shapes(ttfont), []
+def _draw_as_plain(font, m, char, plain, slope):
+    """The accent of the plain letter, where it stands there, shifted as the letter's own drawing is."""
+    cmap = font.getBestCmap()
+
+    def split(c):
+        contours = _split_contours(_recording(font.getGlyphSet(), cmap[ord(c)]))
+        k = max(range(len(contours)), key=lambda i: max(y for _, points in contours[i] for _, y in points))
+        return contours[:k] + contours[k + 1:], contours[k]
+    letter, shift, name = split(char)[0], round(m.body_shift(char, slope)), cmap[ord(char)]
+    accent = [(op, tuple((x + shift, y) for x, y in points)) for op, points in split(plain)[1]]
+    _replace_outline(font, name, [s for c in [*letter, accent] for s in c], font["hmtx"][name][0])
+    return f"accent of a horned letter: {char} {name}, the drawing of {plain}'s"
+
+
+def horned_accents(ttfont, slope, drawings):
+    """drawings: the style's part of HORNED_DRAWING. Returns report lines."""
+    lines = [_draw_as_plain(ttfont, Shapes(ttfont), char, plain, slope) for char, plain in drawings.items()]
+    m = Shapes(ttfont)
     for char in ACCENTED:
         if dx := _step(m, char, slope):
             _move_accent(ttfont, char, dx)
             lines.append(f"accent of a horned letter: {char} {m.cmap[ord(char)]} {dx:+d}, as on {_plain(char)[0]}")
+    for char in drawings:     # the plain letter's place can be nearer to the horn than MIN_GAP: then left until it is not
+        accent, rest = Shapes(ttfont).accent(char)
+        left = next((dx for dx in range(0, 21) if _distance([(x - dx, y) for x, y in accent], rest) >= MIN_GAP - 0.5), None)
+        if left is None:
+            raise ValueError(f"{char}: the accent is {_distance(accent, rest):.0f} from the horn or the letter")
+        if left:
+            _move_accent(ttfont, char, -left)
+            lines.append(f"accent of a horned letter: {char} {-left:+d}, {MIN_GAP} from the horn")
     return lines
 
 

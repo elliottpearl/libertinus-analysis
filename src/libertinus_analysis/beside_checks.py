@@ -14,7 +14,7 @@ import json
 from datetime import date
 
 from data.precomposed_beside import BESIDE, NESTED
-from data.precomposed_redraw import GRAVE_BY_SEMIBOLD, JOINED
+from data.precomposed_redraw import BESIDE_AS, BESIDE_DOT, BESIDE_FOOT, BESIDE_OVER, BESIDE_RISE, BESIDE_WEIGHT, GRAVE_BY_SEMIBOLD, JOINED
 
 from .config import ROOT
 
@@ -34,7 +34,9 @@ def _set_by_patch(char, style):
     """Whether the patch itself sets the gap, by a rule approved on a test sheet."""
     from .font_patching_capaccents import TOUCHING   # it imports the report, through font_patching_accents
     return (char in JOINED.get(style, {}) or char in GRAVE_BY_SEMIBOLD.get(style, "")
-            or char in TOUCHING.get(style, ""))
+            or char in TOUCHING.get(style, "") or char in BESIDE_AS.get(style, {}) or char in BESIDE_DOT
+            or char in BESIDE_OVER.get(style, {}) or char in BESIDE_RISE.get(style, {}) or char in BESIDE_FOOT.get(style, {})
+            or any(char in letters for letters, *_ in BESIDE_WEIGHT.get(style, ())))
 
 
 def status(records, char, style, measured):

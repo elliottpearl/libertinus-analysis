@@ -29,6 +29,9 @@ of the single acute's or grave's, moved along the slant. The first mark's anchor
 second mark, so it is the double accent's own anchor that differs: in the mark-to-mark
 lookup, and, for stage 9a's lowercase letters (ã), in a mark-to-base lookup of these two
 marks alone (add_double_accents), after the main one. Over a plain letter nothing changes.
+
+SECOND_RAISE moves other marks in the same way, by a number of units along the slant, where a style has them nearer or
+further as second marks than the other styles; on capitals and ascenders too.
 """
 
 from fontTools.otlLib.builder import buildAnchor, buildMarkBasePosSubtable
@@ -36,11 +39,17 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.ttLib.tables import otTables as ot
 
 from .font_patching_inherit import find_mark_to_base_subtables, get_anchor_from_baserec, get_base_record_for_glyph
-from .font_patching_stacking import ABOVE, BELOW, BELOW_CLEARANCE, CAPITAL_CLEARANCE, CLEARANCE, SLOPE, lowercase_letters
+from .font_patching_stacking import (
+    ABOVE, BELOW, BELOW_CLEARANCE, CAPITAL_CLEARANCE, CLEARANCE, SLOPE, ascender_letters, capital_letters, lowercase_letters,
+)
 
 
 # Double accent: the single one whose foot it takes as a second mark. The capital forms have room enough.
 DOUBLES = {0x030B: 0x0301, 0x030F: 0x0300}
+# {style: {mark glyph: units}}: a second mark stands that much higher (negative: lower) than its anchor over a letter puts it.
+# Regular's macron hangs lower from its anchor than the other styles', its capital diaeresis higher: with these the gap to the
+# first mark is that of the other styles (approved 2026-12-31, tex/second_marks_test_sheet.pdf).
+SECOND_RAISE = {"regular": {"uni0304": 18, "dieresis.cap": -16}}
 
 
 def above_marks(ttfont, lookup_index):
@@ -94,22 +103,32 @@ def double_accent_anchors(ttfont, style, lookup_index):
     return out
 
 
+def raised_anchors(ttfont, style, lookup_index):
+    """{glyph: (x, y)}: the anchors of the marks of SECOND_RAISE as second marks."""
+    marks = above_marks(ttfont, lookup_index)
+    return {g: (round(marks[g][0] - rise * SLOPE[style]), marks[g][1] - rise) for g, rise in SECOND_RAISE.get(style, {}).items()}
+
+
 def add_double_accents(ttfont, style, lookup_index):
-    """Append the mark-to-base lookup of the double accents on stage 9a's lowercase letters. Returns the number of letters."""
+    """Append the mark-to-base lookup of the double accents on stage 9a's lowercase letters, and of SECOND_RAISE's marks on
+    all of its letters. Returns the number of letters."""
     cmap, gpos = ttfont.getBestCmap(), ttfont["GPOS"].table
-    marks = double_accent_anchors(ttfont, style, lookup_index)
+    marks, raised = double_accent_anchors(ttfont, style, lookup_index), raised_anchors(ttfont, style, lookup_index)
     sub = next(s for s in find_mark_to_base_subtables(ttfont, lookup_index) if cmap[0x030B] in s.MarkCoverage.glyphs)
     bases = {}
-    for letter, _ in lowercase_letters(cmap):
+    lowercase = {letter for letter, _ in lowercase_letters(cmap)}
+    others = [letter for letter, _ in [*capital_letters(cmap), *ascender_letters(cmap)] if letter not in lowercase] if raised else []
+    for letter in [*(l for l, _ in lowercase_letters(cmap)), *others]:
         record, _ = get_base_record_for_glyph(sub, cmap[ord(letter)])
         xy = get_anchor_from_baserec(record, ABOVE) if record is not None else None
         if xy:
-            bases[cmap[ord(letter)]] = {0: buildAnchor(*xy)}
+            classes = ([0] if letter in lowercase else []) + ([1] if raised else [])
+            bases[cmap[ord(letter)]] = {c: buildAnchor(*xy) for c in classes}
     main, lookup = gpos.LookupList.Lookup[lookup_index], ot.Lookup()
     lookup.LookupType, lookup.LookupFlag, lookup.SubTableCount = 4, main.LookupFlag, 1
     if hasattr(main, "MarkFilteringSet"):
         lookup.MarkFilteringSet = main.MarkFilteringSet
-    lookup.SubTable = [buildMarkBasePosSubtable({g: (0, buildAnchor(*xy)) for g, xy in marks.items()}, bases, ttfont.getReverseGlyphMap())]
+    lookup.SubTable = [buildMarkBasePosSubtable({g: (c, buildAnchor(*xy)) for c, group in enumerate((marks, raised)) for g, xy in group.items()}, bases, ttfont.getReverseGlyphMap())]
     gpos.LookupList.Lookup.append(lookup)
     index = len(gpos.LookupList.Lookup) - 1
     gpos.LookupList.LookupCount = index + 1
@@ -189,7 +208,8 @@ def add_mark_to_mark(ttfont, style, lookup_index):
     """Append the lookup. Returns first_mark_anchors() and first_mark_anchors_below()."""
     above = first_mark_anchors(ttfont, style, lookup_index)
     below = first_mark_anchors_below(ttfont, style, lookup_index)
-    second = {**above_marks(ttfont, lookup_index), **double_accent_anchors(ttfont, style, lookup_index)}
+    second = {**above_marks(ttfont, lookup_index), **double_accent_anchors(ttfont, style, lookup_index),
+              **raised_anchors(ttfont, style, lookup_index)}
     subtables = [
         _mark_mark_subtable(ttfont, {g: (int(is_flat(g)), xy) for g, xy in second.items()}, above),
         _mark_mark_subtable(ttfont, {g: (0, xy) for g, xy in below_marks(ttfont, lookup_index).items()}, below),
@@ -205,7 +225,8 @@ def add_mark_to_mark(ttfont, style, lookup_index):
 
 def patch_mark_to_mark(ttfont, style, lookup_index):
     """Stage 9d. Returns report lines."""
-    old, new = above_marks(ttfont, lookup_index), double_accent_anchors(ttfont, style, lookup_index)
+    old = above_marks(ttfont, lookup_index)
+    new = {**double_accent_anchors(ttfont, style, lookup_index), **raised_anchors(ttfont, style, lookup_index)}
     count = add_double_accents(ttfont, style, lookup_index)     # before the mark-to-mark lookup, which must be the last
     above, below = add_mark_to_mark(ttfont, style, lookup_index)
     index = len(ttfont["GPOS"].table.LookupList.Lookup) - 1

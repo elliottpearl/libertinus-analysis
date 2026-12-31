@@ -5,7 +5,8 @@ Precomposed-letter stage of the Libertinus patching pipeline (stage 9).
 Each precomposed Latin letter listed in data/precomposed_letters.py that
 lacks an above or below anchor takes its base letter's final anchor (after
 stages 1-8), moved by the fit of the base inside the precomposed glyph
-(fit_base in font_patching_inherit, shared with stage 8). The base is the
+(fit_base in font_patching_inherit, shared with stage 8), or by a shift
+measured by hand (SHIFT_BY_HAND: semibold ą). The base is the
 deepest Unicode decomposition base, or ı / ȷ for i / j below.
 
 Unlike stage 8, this stage only fills gaps: an existing anchor (designer or
@@ -15,6 +16,8 @@ have curated anchors in stage 7).
 """
 
 import unicodedata
+
+from data.precomposed_letters import SHIFT_BY_HAND
 
 from .font_patching_anchors import load_human_anchors
 from .font_patching_inherit import (
@@ -123,7 +126,10 @@ def patch_precomposed_anchors(ttfont, font_key, anchor_class, lookup_index):
             continue
 
         dx, match, scale = fit_base(ttfont, font_key, glyph_name, base_name, anchor_class, base_xy)
-        if match < MIN_FIT:
+        by_hand = SHIFT_BY_HAND.get((cp, anchor_class, style))
+        if by_hand is not None:
+            dx, scale = by_hand, 1
+        elif match < MIN_FIT:
             report.append(f"{glyph_name}: base '{base_name}' fits {match:.0%} on that side, below {MIN_FIT:.0%}; SKIPPED")
             continue
 
@@ -131,6 +137,7 @@ def patch_precomposed_anchors(ttfont, font_key, anchor_class, lookup_index):
         baserec_new, _ = ensure_base_record_for_glyph(sub, glyph_name)
         set_anchor_in_baserec(baserec_new, anchor_class, ax, ay)
         fit = f"shift {dx:+d}" + (f", scale {scale:.3f}" if abs(scale - 1) > 1e-3 else "")
+        fit += " by hand" if by_hand is not None else ""
         report.append(f"{glyph_name}: added inherited anchor class {anchor_class} = ({ax}, {ay}) from '{base_name}' {base_xy}, {fit} (fit {match:.0%})")
 
     return report

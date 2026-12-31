@@ -245,6 +245,15 @@ anchors = {
         },
     },
     "marks": {
+        0x0302: { # circumflex
+            0: (1, 689),  # 2026-12-30: at the height of the drawn circumflex of â ê î ô û (tex/accent_level_test_sheet.pdf), 8 higher, along the slant; was (3, 697)
+        },
+        0x0303: { # tilde
+            0: (-7, 693),  # 2026-12-30: at the height of the drawn tilde (tex/accent_level_test_sheet.pdf), 4 higher, along the slant; was (-6, 697)
+        },
+        0x0309: { # hook above
+            0: (-3, 769),  # 2026-12-30: at the height of the drawn hook (tex/accent_level_test_sheet.pdf), 4 lower, in every style; was (-4, 765)
+        },
         0x0306: { # breve
             0: (-24, 674),  # 2026-12-30: at the height of the designer's ă ĕ ğ ŏ ŭ, which is even in every style (within 3); it stood 7 lower on ă. X on the mark's axis
         },
@@ -315,6 +324,9 @@ anchors = {
         },
     },
     "marks_by_name": {
+        "circumflex.cap": { # 2026-12-30: at the height of the drawn circumflex of Â Ê Î Ô Û (tex/accent_level_test_sheet.pdf), 5 above stage 4's, along the slant
+            0: (23, 678),
+        },
         "hookabovecomb.cap": { # 2026-12-30: the hook's foot at 690 on capitals, as on the precomposed ones (tex/horn_caron_test_sheet.pdf): 24 above stage 4's, along the slant
             0: (-24, 792),
         },

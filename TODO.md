@@ -7,20 +7,18 @@ Every revision of this file updates both the section it concerns (the details) a
 ## At a glance
 
 Waiting for Elliott (a review or a decision):
-- **Clearance of accents side by side** (Ấ ế ṥ ắ …): look at the 28 letters and record what is good ("Precomposed letters: what is left").
 - **References in the SFDs for copied letters:** which to use: exact copies (recommended: all), near copies, letters drawn differently in some styles, and semibold italic's widths ("Copies that could be references").
 - **Tone letters ˥–˩:** separate bars only, or joined contours too ("Add/reconcile Langscitinus changes").
 - **Missing glyphs:** the slant of ˹–˿ in the italics; the drafts of ᵜ ᵝ ᵞ ᵟ; the drafted revisions of regular ɋ Ɋ, semibold Ɉ and italic ẝ, to take or drop; the fat serifs of semibold ɑ ɒ ʊ ʠ (deferred) ("Missing glyphs, phase 2").
 
 Ready to work on:
 - **Curated anchors, A–Z and a–z:** start with m above in the italics, semibold italic's designer anchors far from the candidate, and the small leftovers ("Check the curated anchors").
-- **Above anchors of the vowels:** measure again, then audit against the letterform and the comparison fonts ("Audit the above anchors of the vowels").
 - **Langscitinus:** contour tone marks, a few letters, and its anchor and kerning changes to check ("Add/reconcile Langscitinus changes").
 - **Shear of the italic marks:** the asymmetric marks ("Check the consistency of the shear").
 - **SFD references as a check of `fit_base`** ("Read the designer's accent offsets from the SFD references"); low priority.
 
 Deferred:
-- **Greek and Cyrillic** after the Latin changes: macron heights, accents sideways, capital breve, missing anchors, widths ("Greek and Cyrillic: what the Latin decisions leave inconsistent").
+- **Greek and Cyrillic** after the Latin changes: macron heights, accents not snapped sideways, capital breve, missing anchors, widths ("Greek and Cyrillic: what the Latin decisions leave inconsistent").
 - **Horned letters:** the semibold horn's place on Ơ ơ, and the wider o and u in italic; a redraw ("Horned letters: drawings").
 - **Double grave after T V W Y and other tall letters:** kerning, until a pair turns up in a real text ("Kerning before a double grave").
 
@@ -35,10 +33,8 @@ The widths, accents and hooks are done (2026-12-30, archive). Not on that sheet,
 
 ## Precomposed letters: what is left
 
-Every letter, those with an open difference first: `tex/precomposed_redraw_sheet.pdf`. A difference that stays on purpose goes in `LEFT` (`data/precomposed_redraw.py`).
+Every letter: `tex/precomposed_redraw_sheet.pdf`. The accents are snapped to the anchors, and no difference from them is open since 2026-12-31 (Ḳ and Ǣ were the last); a new one would be listed first. A difference that stays on purpose goes in `LEFT` (`data/precomposed_redraw.py`).
 
-- [ ] **Heights, 5 to 9 off** (low priority; sideways, and 10 or more, all is done, 2026-12-30; archive). They come from the combining marks: the circumflex in italic stands 8 lower than the drawn one, the acute in semibold italic 5 to 9 higher, semibold's double acute 8 lower. Too small to see; a few mark anchors would settle them.
-- [ ] **Clearance of accents side by side** (opened 2026-12-30): `tex/precomposed_redraw_sheet.pdf`, "Side by side on purpose" (20 letters) and "Nested on purpose" (8) (`data/precomposed_beside.py`). None is recorded as checked yet; 14 of the 112 letter-styles have a gap set by an approved rule. Record with `run_precomposed_redraw_report.py --checked LETTERS [--styles …] [--note …]`.
 
 ## Greek and Cyrillic: what the Latin decisions leave inconsistent
 
@@ -48,7 +44,7 @@ Opened 2026-12-30. Elliott takes these scripts up separately; nothing here is de
   - Ӣ 713, 718, 730, 716; Ӯ 713, 765, 730, 720.
   - Ᾱ 705, 725, 722, 723; Ῑ 708, 728, 725, 726; Ῡ 699, 719, 716, 717.
   - Lowercase: only italic is off, ӣ 499 and ӯ 570. ᾱ ῑ ῡ are within 4.
-- [ ] **Accents sideways.** Latin accents were moved to the anchors (2026-12-27 to 2026-12-30, `SHIFT`); their Cyrillic and Greek twins were not. Where they are 20 or more apart:
+- [ ] **Accents not snapped sideways.** Latin accents were snapped to the anchors (2026-12-27 to 2026-12-31, `SHIFT`); their Cyrillic and Greek twins were not. Where they are 20 or more apart:
   - Ѐ, against È: 23, 25, 21 in regular, italic, semibold.
   - ё against ë: −22 in italic. It was the same as ë in every style of the release; now it differs by 5 to 22.
   - Ё against Ë: 45 in semibold italic (71 in the release).
@@ -83,27 +79,6 @@ Curated anchors were made style by style and at different times, and some disagr
 - [ ] Semibold italic Ƶ U+01B5: above (312, 850) is italic's 462 − 150; the model gives (332, 873), because Ƶ's top is about 23 above the capline. Below (267, −110) matches the old bbox-centre slide; the model gives 299.
 - [ ] Semibold italic below anchors without K below (−12): about 12 off (Y, listed here before, has the stem-axis rule since 2026-12-26). Invisible in practice, but adding 12 would make them consistent.
 - [ ] Regular small X adjustments of 4–10 units on designer anchors (r below 140, superscripts ʳ ʷ ʸ ᵐ ᵖ above): deliberate, or only rounding?
-
-## Audit the above anchors of the vowels
-
-Judge each against its letterform (the outline rule that fits it) and the comparison fonts. The precomposed letters show where to look; once an anchor is settled, their accents are snapped to it.
-
-- [ ] **Measure again first.** The figures below are of 2026-11-07 and 2026-11-09. Since then a and u are settled (2026-12-30; archive), o O e have taken the rounded letter rule (stage 7c, 2026-12-17), and semibold italic y the candidate (2026-11-18).
-
-From the survey of 2026-11-07, where the patched anchor differed from the median mark centre of the designer's precomposed glyphs by more than 15:
-- italic o +20, O +22, E −20, Y −17;
-- semibold y −19, Æ −16;
-- semibold italic y +29 (regular's anchor, copied), Y −58, a +18, A −15, Æ −19.
-
-Regular O is within 12, but its marks land 16–19 left of the centre line of O.
-
-Two cautions:
-- Italic and semibold italic Y and U were curated so that shaped marks land on their axes, and their precomposed glyphs disagree by 14–58.
-- The semibold italic precomposed glyphs also run 30–40 right of the anchor model for g and E.
-
-With the symmetric marks on their axes (2026-11-09), the median offset of composed marks from the precomposed glyphs per letter confirms the lowercase figures (italic o +19, semibold y −18, semibold italic y +30, a +22). (Marks on ı landed 12–18 right of ì í î ï; settled 2026-12-27, when those accents were moved to ı's anchor.) The capitals were not remeasured.
-
-O and o lean to the left, unlike most of the other humanist letters, so their optical centre at the top may lie right of the bbox midpoint. That is a reason to move their above anchors right, to weigh in the audit.
 
 ## Add/reconcile Langscitinus changes to patch: tone letters, contour tone marks, … (opened 2026-12-23)
 

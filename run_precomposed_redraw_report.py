@@ -3,10 +3,11 @@
 # run_precomposed_redraw_report.py
 #
 # After run_patch_font.py: every precomposed Latin letter against where the
-# patched anchors put the same accent on the same letter, by largest delta, with
+# patched anchors put the same accent on the same letter; those with nothing open
+# designer -> patch, with how far each accent moved, by largest move; with
 # the method, patterns, stacks, the letters that are fine as they are
-# (data/precomposed_fine.py) and those not compared; last, the letters whose
-# accents stage 9- of the patch redraws (data/precomposed_redraw.py), released
+# (data/precomposed_fine.py) and those not compared; last, in brief,
+# the redrawing strategies that the other sections do not explain, released
 # against patched -> tex/precomposed_redraw_sheet.tex (PDF: cd tex && xelatex
 # precomposed_redraw_sheet.tex, three runs).
 #

@@ -123,6 +123,8 @@
 \newcommand{\rfishdesc}{\char"E27F }
 % ǩ with the caron beside the ascender (patched fonts)
 \newcommand{\nestedcaron}[1]{{\addfontfeatures{CharacterVariant=1}#1}}
+% the accents of ế ắ ... stacked, not in the Vietnamese form (patched fonts)
+\newcommand{\stackedaccents}[1]{{\addfontfeatures{CharacterVariant=2}#1}}
 % a mark set apart from its base: move right #1, raise #2, set #3 (a combining mark, shaped alone), move back
 % (see "Moving a mark by hand")
 \newcommand{\markat}[3]{\kern#1\raisebox{#2}{#3}\kern-#1}
@@ -644,47 +646,45 @@ Two examples, in the patched fonts:
 	\item \textbf{Å with dot below.}
 	\verb|\char"00C5\char"0323| starts with Å (precomposed), but the below mark is reordered before the ring and composes with the A, 
 	so the result is Ạ (precomposed) with a combining ring: {\LibertinusSerifPatch\char"00C5\char"0323}.
-	The ring of the precomposed Å is lost, and the combining ring sits 34 to 51 units higher.
+	The ring of the precomposed Å is lost, and the combining ring sits 71 to 76 units higher.
 	Å with macron below, {\LibertinusSerifPatch\char"00C5\char"0331}, keeps its ring, because there is no precomposed A with macron below.
 	With the CGJ, \verb|\char"00C5\cgj\char"0323| keeps Å and attaches the dot by the anchor of Å: {\LibertinusSerifPatch\char"00C5\cgj\char"0323}.
-	\item \textbf{ü with acute.}
-	\verb|\char"00FC\char"0301| composes to ǘ (U+01D8), in which the designer set the acute low, between the dots: {\LibertinusSerifPatch\char"00FC\char"0301}.
-	With the CGJ, \verb|\char"00FC\cgj\char"0301| stacks the acute above the dots: {\LibertinusSerifPatch\char"00FC\cgj\char"0301}.
+	\item \textbf{ê with acute.}
+	\verb|\char"00EA\char"0301| composes to ế (U+1EBF), a Vietnamese letter, in which the acute stands beside the circumflex: {\LibertinusSerifPatch\char"00EA\char"0301}.
+	With the CGJ, \verb|\char"00EA\cgj\char"0301| stacks the acute above the circumflex: {\LibertinusSerifPatch\char"00EA\cgj\char"0301}.
 \end{itemize}
 
 The place of the CGJ matters. 
 After a precomposed letter, as in these examples, it keeps that letter, and only the marks after the CGJ are placed by anchors.
-After the plain letter, \verb|u\cgj\char"0308\char"0301|, it prevents every precomposed glyph, and all the marks are placed by anchors.
+After the plain letter, \verb|e\cgj\char"0302\char"0301|, it prevents every precomposed glyph, and all the marks are placed by anchors.
 
 For a base with a below mark and an above mark, 
 see \secref{sec:vowels-two-marks}.
 
 \subsection*{When to use CGJ}
 
+In the patched fonts, plain Unicode is right for most text.
+The accents of most precomposed letters stand where the anchors put the same mark, at one height ({\LibertinusSerifPatch\itshape āēīōūɛ\char"0304ɔ\char"0304}), so a CGJ is no longer needed to make marks level.
+And most letters with two marks above are stacked without it ({\LibertinusSerifPatch ḗ ṍ ǘ ǟ}).
+What is left:
+
 \begin{itemize}
-	\item Floating tones (see \secref{sec:floating-tones}): in \verb|\floattone{e}{\char"030F}| the CGJ stops e + double grave from becoming the precomposed ȅ, so that both double graves are placed by anchors at the same height.
+	\item \textbf{A single stacked ế, ắ \ldots\ in other text.} Where the Vietnamese form is not wanted, put the CGJ between the two marks, as in the example above: \verb|\char"00EA\cgj\char"0301|, \verb|\char"0103\cgj\char"0301|.
+	For a whole text, such as stress on ê î û (volume 624, Hewramî) or tone on vowels with a breve (volume 74), the feature \texttt{cv02} does the same without a CGJ at every letter: see \secref{sec:stacked-accents}.
+	\item \textbf{Floating tones} (see \secref{sec:floating-tones}): in \verb|\floattone{e}{\char"030F}| the CGJ stops e + double grave from becoming the precomposed ȅ, so that both double graves are placed by anchors at the same height.
 	Volume 530 writes them with a spacing ‶ (U+2036) instead, e.g.\ \emph{-kȅ‶} (p.~125) and \emph{ȁ‶} (p.~126).
-	\item Stress on ê î û (volume 624, Hewramî): e + U+0302 + CGJ + U+0301 avoids the Vietnamese ế, where the acute sits beside the circumflex, and stacks the acute on the circumflex.
-	This works in the patched fonts in all four styles.
-	\item Consistent mark height.
-	The designer did not draw a mark at exactly the same height in every precomposed letter, and a letter without a precomposed form takes the mark by its anchor, at a height of its own.
-	Most differences are too small to see, but some show when the letters meet in a word or on a page.
-	The clearest is the italic macron, about 30 units higher in ī ō ū ȳ than in ā ē, and than on ɛ ɔ, which have no precomposed form.
-	With a CGJ between the letter and the mark, the mark is placed by anchors, at one height on all letters of the same height:
-
-	\smallskip
-	{\LibertinusSerifPatch\itshape
-	\begin{tabular}{ll}
-		\textup{plain Unicode} & {\Large āēīōūɛ\char"0304ɔ\char"0304} \\
-		\textup{with CGJ} & {\Large a\cgj\char"0304e\cgj\char"0304i\cgj\char"0304o\cgj\char"0304u\cgj\char"0304ɛ\cgj\char"0304ɔ\cgj\char"0304} \\
-	\end{tabular}}
-
-	\smallskip
-	Use it on every letter that takes the mark, throughout the text, not only where the difference was noticed; otherwise it adds another inconsistency.
-	The exception is the ring of Å, which the designer set close to the letter on purpose: a CGJ raises it.
-	For vowels with a mark below and a mark above, such as volume 530's \emph{gbɛ̰̏} (p.~120) and \emph{mı̰̏} (p.~134, typed with ı), see \secref{sec:vowels-cgj}.
-	\item Showing the anchor placement instead of the precomposed glyph, as in this document.
+	\item \textbf{A precomposed letter that is to keep its own mark} when a mark below follows, as Å with dot below, above.
+	The ring of Å is close to the letter on purpose, and a CGJ after the plain A raises it.
+	\item \textbf{Showing the anchor placement} instead of the precomposed glyph, as in this document.
 \end{itemize}
+For vowels with a mark below and a mark above, such as volume 530's \emph{gbɛ̰̏} (p.~120) and \emph{mı̰̏} (p.~134, typed with ı), see \secref{sec:vowels-cgj}.
+
+\subsubsection*{A CGJ or a font feature?}
+A CGJ is a character in the text, and a font feature is a switch in the font.
+The CGJ acts at one place and says in any font that the marks are not to be composed, but it is copied with the text and may hinder searching.
+A feature is switched on once, for a word, a passage or the whole document, and leaves the text as it is; it exists only in this font, and in another font the letter has that font's own form.
+So use a feature where a whole text wants the other form, and a CGJ for single places and where no feature exists.
+The patched fonts have two such features beside those of Libertinus, both off by default: \texttt{cv01} (\secref{sec:nested-k-caron}) and \texttt{cv02} (\secref{sec:stacked-accents}).
 
 \newpage
 \section*{Anchor survey, with patches}
@@ -1169,28 +1169,20 @@ No command is needed.
 \item Do not put a CGJ after the vowel, unless you put one after every marked vowel in the text (see \secref{sec:vowels-cgj}).
 \end{enumerate}
 With these, each mark sits where it sits when the vowel has that mark alone: the mark drawn in the precomposed glyph is the same glyph's, and the mark attached to it by the inherited anchor lands where it does on the bare vowel.
-Measured with HarfBuzz on the patched fonts of November 2026, before the patch moved the accents of many precomposed letters (18 vowels A E I O U Ɛ Ɔ Ə a e i o u ɛ ɔ ə ɪ ʊ, 7 below marks, 10 above marks, 1260 combinations per style; cedilla and ogonek, which are attached to the letter, not measured), the two marks are within 20 units of their single-mark positions in all but 36, 59, 50 and 60 combinations (regular, italic, semibold, semibold italic), and within 40 in all but 8, 11, 7 and 13.
-The larger differences were in the vowels' above anchors, where the anchor puts a mark elsewhere than the designer's precomposed letter with the same mark: semibold italic {\LibertinusSerifPatch\bfseries\itshape Ḛ́ Ẹ́} (the acute 87 units left of {\LibertinusSerifPatch\bfseries\itshape É}'s), {\LibertinusSerifPatch\bfseries\itshape Ḛ̏} (74), regular {\LibertinusSerifPatch Ṵ̏ Ṳ̏ Ụ̏} (58), italic {\LibertinusSerifPatch\itshape ọ́} (the acute 63 right of {\LibertinusSerifPatch\itshape ó}'s).
-That is an open question of the anchors (\verb|TODO.md|, ``Audit the above anchors of the vowels''), not of encoding.
-In the original fonts, between 151 and 325 combinations per style are off by 40 units or more, and another 294 to 341 cannot be measured, because a mark is not clear of the letter.
+Measured with HarfBuzz on the patched fonts of 31 December 2026 (\verb|run_measure_two_marks.py|): 18 vowels (A E I O U Ɛ Ɔ Ə a e i o u ɛ ɔ ə ɪ ʊ), 7 below marks (tilde, dot, ring, diaeresis, macron, circumflex, vertical line) and 10 above marks (acute, grave, circumflex, tilde, macron, breve, diaeresis, double acute, caron, double grave), 1260 combinations per style.
+Both marks are within 15 units of their single-mark positions in every combination, in every style.
+In the original fonts, between 153 and 321 combinations per style are off by more than 40 units, and another 260 to 316 cannot be measured, because a mark is not clear of the letter.
 
 \subsubsection*{When to use CGJ with two marks}\label{sec:vowels-cgj}
-Plain Unicode and CGJ follow two different references.
 Plain Unicode sets each mark as the precomposed letters do, wherever one exists for the vowel and one of its marks, and by anchor otherwise.
-A CGJ after the vowel (\verb|e\cgj\char"0330\char"0301|) sets every mark by anchors on the bare vowel.
-The two agree only as far as the anchors agree with the precomposed letters, and they do not agree everywhere: besides the vowels' above anchors above, stage 9 inherits no anchor where the fit of the base is weak or a new overlap would result (the horn letters ơ ư above; semibold ą above; semibold italic ư ứ ừ ử ữ below, curated instead), and letters outside its lists (ɛ ɔ ə, and every IPA vowel) have no precomposed forms at all.
-So which encoding looks more consistent depends on the text.
+With a CGJ after the vowel, as in \verb|e\cgj\char"0330\char"0301|, every mark is set by anchors on the bare vowel.
+In the patched fonts the two now nearly agree, since the patch has moved the accents of the precomposed letters to the anchors.
+On a e i o u and their capitals, with an acute, grave, caron, circumflex, macron, double acute or double grave, alone or (e i u) with a tilde below, the above mark is within 16 units and the tilde below within 2, in every style.
 \begin{itemize}
-\item \textbf{CGJ on the two-mark vowels only} is the worst choice: their marks then differ from the same vowels' one-mark forms in the same text, which HarfBuzz takes from the precomposed letters.
-On the vowels with tilde below and acute, grave, caron, double acute or double grave, it moved (same measurement) the tilde below of ḛ ḭ ṵ (and capitals) by up to 16 units in regular, 47 in italic, 12 in semibold and 58 in semibold italic from the designer's ḛ ḭ ṵ, and the above mark of á à ǎ ő ȁ ó \ldots\ by up to 36, 63, 28 and 56 units from the designer's á ó.
-\item \textbf{CGJ after every marked vowel}, with one mark or two, sets every mark in the text by anchors.
-A mark then sits in the same relation to a vowel whatever other mark the vowel bears, and on e o a as on ɛ ɔ ə, so the result is consistent by construction, without further patching of the font.
-This includes the height of a mark, which varies among the precomposed letters: plain Unicode sets the italic macron of {\LibertinusSerifPatch\itshape ī} about 30 units higher than that of {\LibertinusSerifPatch\itshape ḭ\char"0304} or {\LibertinusSerifPatch\itshape ē}, and with a CGJ after each vowel all three are level (see \secref{sec:cgj}).
-It suits a text where many vowels carry two marks, or most vowels are IPA letters without precomposed forms, or a combination is visibly off with plain Unicode (semibold italic {\LibertinusSerifPatch\bfseries\itshape Ḛ́}).
-The cost: the precomposed letters are not used, so a mark is placed by the patch's anchor model, which differs from those whose accents have not been moved to it; and the text contains CGJs, which are invisible but are copied with it and may hinder searching.
-A command keeps it uniform, e.g.\ \verb|\newcommand{\anchored}[2]{#1\cgj#2}|, written \verb|\anchored{e}{\char"0330\char"0301}|.
-With the patched fonts, i works after a CGJ too (the dot is removed), so ı is not needed.
-\item \textbf{Plain Unicode} is the default: no markup, and each mark is the precomposed letter's where there is one.
+\item \textbf{Plain Unicode} is the default: no markup, and nothing invisible in the text.
+\item \textbf{A CGJ after every marked vowel}, with one mark or two, takes away the differences that are left. It is seldom worth it: the text then contains CGJs, which are copied with it and may hinder searching.
+If you do it, do it on every marked vowel, with a command, e.g.\ \verb|\newcommand{\anchored}[2]{#1\cgj#2}|, written \verb|\anchored{e}{\char"0330\char"0301}|; i works after a CGJ too (the dot is removed), so ı is not needed.
+\item \textbf{A CGJ on the two-mark vowels only} has no use: it separates their marks from those of the same vowels with one mark.
 \end{itemize}
 CGJ also remains the tool for showing an anchor on purpose (as this report does) and for floating tones (see \secref{sec:floating-tones}).
 
@@ -1316,6 +1308,46 @@ With \texttt{cv01} & {\LibertinusSerifPatch\addfontfeatures{CharacterVariant=1}\
 \end{itemize}
 Write ǩ as usual, as U+01E9 or as k with U+030C. The text stays the same, so searching and copying are not affected, and in another font the letter has that font's own form.
 No other letter changes. The feature has no effect on small capitals, or on ǩ with a mark below (ḳ\char"030C).
+
+\subsection*{Stacked accents instead of the Vietnamese form}\label{sec:stacked-accents}
+
+Unicode has single characters for a circumflex or breve with a second accent only on a e o and ă, for Vietnamese: ấ ầ ẩ ẫ, ế \ldots, ố \ldots, ắ \ldots\ and their capitals.
+The font draws them in the Vietnamese way, the second accent beside the circumflex or in the bowl of the breve.
+On any other letter the same accents are stacked.
+A text in another language that has both then shows two arrangements of one notation: stress on ê î û in Hewramî (volume 624), or tone on vowels with a breve (volume 74).
+The character variant \texttt{cv02} stacks them on a e o and ă too. It is off by default.
+
+\medskip
+\begin{tabular}{@{}ll@{}}
+Default & {\LibertinusSerifPatch \ribbiline{ế î́ û́ gbáŋắsá fúrŭ́sí}}\\[4pt]
+With \texttt{cv02} & {\LibertinusSerifPatch\addfontfeatures{CharacterVariant=2}\ribbiline{ế î́ û́ gbáŋắsá fúrŭ́sí}}\\[8pt]
+Default & {\LibertinusSerifPatch ấầẩẫ ếềểễ ốồổỗ ắằẳẵ\quad ẤẦẨẪ ẾỀỂỄ ỐỒỔỖ ẮẰẲẴ}\\[4pt]
+With \texttt{cv02} & {\LibertinusSerifPatch\addfontfeatures{CharacterVariant=2}ấầẩẫ ếềểễ ốồổỗ ắằẳẵ\quad ẤẦẨẪ ẾỀỂỄ ỐỒỔỖ ẮẰẲẴ}\\
+\end{tabular}
+
+\subsubsection*{How to use the stacked accents}
+\begin{itemize}
+\item For a whole document in XeLaTeX or LuaLaTeX, add the option where the font is loaded:
+\begin{verbatim}
+\setmainfont{LibertinusSerif-Regular-patch.otf}[
+  CharacterVariant = 2,
+  ItalicFont     = LibertinusSerif-Italic-patch.otf,
+  BoldFont       = LibertinusSerif-Semibold-patch.otf,
+  BoldItalicFont = LibertinusSerif-SemiboldItalic-patch.otf]
+\end{verbatim}
+With the nested caron too, write \verb|CharacterVariant = {1,2}|.
+\item For a word or a passage, define a command:
+\begin{verbatim}
+\newcommand{\stackedaccents}[1]{{\addfontfeatures{CharacterVariant=2}#1}}
+\end{verbatim}
+\verb|\stackedaccents{ber\char"1EBF}| gives {\LibertinusSerifPatch\stackedaccents{ber\char"1EBF}}.
+\item For a Vietnamese name in a text that has the option on, switch it off:
+\verb|{\addfontfeatures{RawFeature=-cv02}Nguyễn}|.
+\item On a web page, use \verb|font-feature-settings: "cv02"|; in LibreOffice, \verb|Libertinus Serif Patch:cv02|.
+\item Where the application has no such switch, or for one letter, use the CGJ (\secref{sec:cgj}); the result is the same.
+\end{itemize}
+Type the letters as usual. The dot and acute of ṥ and the dot and caron of ṧ keep their arrangement, since no text has been found with these pairs on another letter.
+The feature has no effect on small capitals.
 
 \subsection*{Dots above and below}\label{sec:dots}
 
@@ -2235,12 +2267,11 @@ and currently no above-anchor is set for ģ.
 Ơ ơ ư do inherit a below-anchor, except semibold italic ư, whose below-anchor is curated (see the last item).
 The capital u-horn characters do not have this above-mark--horn collision problem: Ư can and does inherit both 
 above and -below-anchors from U in all styles, and Ự inherits its above-anchor from U in all styles as well.
-\item ą (U+0105, latin small letter a with ogonek) semibold does not inherit an above-anchor from a in stage 9 because the fit (69\%) is bad.
-Semibold ą ({\bfseries ą}) has thicker lower bowl than semibold a ({\bfseries a}), as well a square-cut terminal, although their upper parts are similar.
-The above-anchor of semibold ą is curated at a's anchor plus the shift of ą's upper part (+12), instead of hard-coding this edge case into stage 9.
-In italic ({\itshape ą}) and semibold italic ({\bfseries\itshape ą}), the fit with a ({\itshape a {\bfseries a}}) is better 
-(95\% because of a square-cut terminal difference; 100\%), and the above-anchors are inherited. The curated anchor of semibold ą, 
-as well as te anchor of semibold a, with macron above:
+\item ą (U+0105, latin small letter a with ogonek) semibold inherits its above-anchor from a in stage 9 with a shift measured by hand, because the fit (69\%) is bad.
+Semibold ą ({\bfseries ą}) has a thicker lower bowl than semibold a ({\bfseries a}), as well as a square-cut terminal, although their upper parts are similar.
+The shift is that of ą's upper part (+12).
+In the other styles the fit with a is good, and the above-anchor is inherited as usual.
+Semibold ą and a with macron above:
 
 \verb|ą\cgj\char"0304\ a\cgj\char"0304| {\LibertinusSerifPatch\bfseries ą\cgj\char"0304\ a\cgj\char"0304}
 \item  ư ứ ừ ử ữ (U+01B0, U+1EE9, U+1EEB, U+1EED, U+1EEF) semibold italic do not inherit the below-anchor from u 
@@ -2258,7 +2289,7 @@ instead of hard-coding this edge case into stage 9.
 
 The grids show the IPA above-marks on the precomposed characters that inherit above and the below-marks on those that inherit below, 
 in the patched fonts only, ordered as the derived-letter grids, by base letter (A--Z, a--z, then by code point), then by code point.
-For completeness they include the characters whose anchor is curated instead of inherited (ą ư ứ ừ ử ữ).
+For completeness they include the characters whose anchor is curated instead of inherited (ư ứ ừ ử ữ).
 Samples and grid cells put the combining grapheme joiner (\verb|\cgj|) between the character and the mark, 
 so that the mark is positioned by the glyph's anchor and the shaper does not decompose and recompose the character.
 The exception is a character and mark that compose to one of the 24 precomposed characters with both an above- and a below-mark (e.g. Ç\,+\,acute $=$ Ḉ, ạ\,+\,circumflex $=$ ậ, Ơ\,+\,dot below $=$ Ợ):

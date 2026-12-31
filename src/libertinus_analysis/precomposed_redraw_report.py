@@ -2,7 +2,9 @@
 """
 Precomposed letters whose accents sit away from where the patched anchors put
 the same accent on the same letter: candidates for redrawing the precomposed
-glyph to the patch's anchors.
+glyph to the patch's anchors. Letters with such an open difference are shown beside
+the composed form; the others, designer -> patch, with how far each accent moved
+(precomposed_before_after.py).
 
 Each precomposed Latin letter is decomposed canonically, one level at a time,
 but an attached accent (horn, cedilla, ogonek) is never split off: Ữ is Ư +
@@ -24,8 +26,8 @@ in italic), Y at its inner edge (bottom for an accent above, top for one
 below), so dy is the change in the gap. delta = composed - precomposed: how far
 the precomposed accent would move to match the patch.
 
-Only the first accent on each side is compared. A letter with a second accent
-on the same side (a stack) is listed apart from the ranking: the second accent
+Only the first accent above and the first below are compared. A letter with a second accent
+above (a stack) is listed apart from the ranking: the second accent
 is placed on the first by stage 9d's mark-to-mark. For each
 stack the precomposed glyph's gap between the two accents and the second
 accent's horizontal offset are given. Letters with the second accent beside the
@@ -35,8 +37,8 @@ distance between the two accents, and whether that was checked by eye
 
 Letters that are fine as drawn (data/precomposed_fine.py: the apostrophe carons, the
 ring of Å, the Vietnamese horn letters) are neither compared nor ranked, only shown. The sheet ends
-with the letters that stage 9- of the patch redraws (PLACE in data/precomposed_redraw.py,
-font_patching_accents.py), released against patched. The letters whose accent the patch moves
+with the redrawing strategies that the other sections do not explain, in brief (the accents above h and k,
+then STRATEGIES), released against patched. The letters whose accent the patch moves
 in another way (SHIFT, LEVEL, FOOT, TOP, NESTED_DOT, or split by ccmp) are marked in the tables.
 
 Written to tex/precomposed_redraw_sheet.tex, with the method and every list. Read
@@ -52,7 +54,7 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.ttLib import TTFont
 
 from data.precomposed_fine import CARON, FINE, HORN, RING
-from data.precomposed_redraw import ALL, COMMA_BELOW, FOOT, ITALICS, LEFT, LEVEL, NESTED_ACUTE, NESTED_DOT, PLACE, ROMANS, SHIFT, TOP
+from data.precomposed_redraw import ALL, COMMA_BELOW, FOOT, ITALICS, LEFT, LEVEL, NESTED_ACUTE, NESTED_DOT, PLACE, ROMANS, SHIFT, SHIFT_AS, TOP
 from data.precomposed_beside import BESIDE, NESTED, UNSTACKED
 from . import beside_checks
 from .beside_checks import CHANGED, CHECKED, LETTERS as BESIDE_LETTERS, SET, TO_CHECK
@@ -83,7 +85,9 @@ BELOW = 220
 # A letter is a redraw candidate from this delta (units, the larger of |dx|, |dy|).
 THRESHOLD = 20
 OPEN_REACH = 10   # an undecided difference this large is listed first, in red
+SNAP_RESIDUE = 3   # where the place sideways is decided, a height this near the anchor's is settled
 ORDER = ("Every letter with at most one accent above and one below, ordered by its largest \\textbf{open} difference: one that the patch has not set and that is not left on purpose. "
+         f"Where the place sideways is decided, as on a snapped accent, a height within {SNAP_RESIDUE} of the anchor's is settled too. "
          f"A number in \\textcolor{{big}}{{red}} is open and {OPEN_REACH} or more; in black, open and smaller; in \\textcolor{{dim}}{{gray}}, decided: set by the patch or left as it is on purpose (\\texttt{{LEFT}} in \\texttt{{data/precomposed\\_redraw.py}}).\n")
 
 
@@ -214,10 +218,11 @@ class Result:
 
 
 class Style:
-    def __init__(self, style_key, ttfont=None):
-        """The style's patched font, or `ttfont` (a patched font in memory)."""
+    def __init__(self, style_key, ttfont=None, released=False):
+        """The style's patched font, `ttfont` (a patched font in memory), or the released OTF."""
         self.key = style_key
-        path = FONTS[f"{style_key}_patch"]["path"]
+        entry = FONTS[style_key if released else f"{style_key}_patch"]
+        path = entry["path"]
         if ttfont is None:
             self.ttfont, blob = TTFont(path), hb.Blob.from_file_path(str(path))
         else:
@@ -230,7 +235,7 @@ class Style:
         self.font = hb.Font(hb.Face(blob))
         self.slope = SLOPE[style_key]
         self.anchors, _ = extract_mark_attachment_data(
-            self.ttfont, FONTS[f"{style_key}_patch"]["lookup_index"])
+            self.ttfont, entry["lookup_index"])
 
     def shape(self, text):
         buf = hb.Buffer()
@@ -461,9 +466,9 @@ def _ranked(results):
     return flat, stacked
 
 
-def _decided(cp, side, style):
+def _decided(cp, side, style, dy):
     """(x, y): whether the place of the accent on that side is decided, sideways and in height: set by the patch
-    (data/precomposed_redraw.py), or left on purpose (LEFT; the height of an accent with another beside it, BESIDE)."""
+    (data/precomposed_redraw.py), or left on purpose (LEFT; the height of an accent with another beside it, BESIDE), or, in height, within SNAP_RESIDUE where the place sideways is decided."""
     char = chr(cp)
     placed = (cp in PLACE and style in PLACE[cp][0]) or (side == "above" and char in NESTED_ACUTE)
     x = placed or any(char in chars and style in where and which == side for chars, where, which, _ in SHIFT)
@@ -471,7 +476,8 @@ def _decided(cp, side, style):
     y = y or (side == "above" and char in LEVEL)
     y = y or (side == "above" and char in BESIDE_LETTERS)
     left = {axis for chars, which, axis, _ in LEFT if char in chars and which == side}
-    return x or "x" in left, y or "y" in left
+    x = x or "x" in left
+    return x, y or "y" in left or (x and abs(dy) <= SNAP_RESIDUE)
 
 
 def _is_split(per_style):
@@ -481,7 +487,10 @@ def _is_split(per_style):
 def _open(cp, per_style):
     """The largest difference from the anchors, sideways or in height, that is not decided."""
     return max((abs(value) for style, r in per_style.items() for _, side, dx, dy, _ in r.rows
-                for value, decided in zip((dx, dy), _decided(cp, side, style)) if not decided), default=0)
+                for value, decided in zip((dx, dy), _decided(cp, side, style, dy)) if not decided), default=0)
+
+
+DONE = "Nothing open"   # the group that is shown designer -> patch
 
 
 def _groups(entries):
@@ -491,7 +500,7 @@ def _groups(entries):
         (f"Open: {OPEN_REACH} or more", "Neither set by the patch nor left on purpose, in the direction in red.",
          [(cp, r) for n, cp, r in ranked if n >= OPEN_REACH]),
         (f"Open, but under {OPEN_REACH}", "", [(cp, r) for n, cp, r in ranked if 0 < n < OPEN_REACH]),
-        ("Nothing open", "Every difference is 0 or decided.", [(cp, r) for n, cp, r in ranked if n == 0]),
+        (DONE, "Each accent is at the anchor, or its place is decided. The designer's glyph, then the patch, with how far the accent moved (dx, dy).", [(cp, r) for n, cp, r in ranked if n == 0]),
     ]
 
 
@@ -520,22 +529,51 @@ def _in_styles(styles):
     return " in " + ", ".join(STYLE_LABEL[s].lower() for s in styles)
 
 
+def _moves(char, side):
+    """(snapped, sideways, height): the styles in which the accent on that side is snapped to the anchors (SHIFT, with
+    FOOT or TOP where its height was off), only moved sideways or by another letter (SHIFT_AS, LEVEL, LEFT), only set in height."""
+    shifted = {s for chars, where, which, _ in SHIFT if char in chars and which == side for s in where}
+    height = {s for chars, where, *_ in (FOOT if side == "above" else TOP) if char in chars for s in where}
+    if (side == "above" and char in LEVEL) or any(char in chars and which == side for chars, which, *_ in LEFT):
+        snapped = set()
+    elif side == "above" and char in SHIFT_AS:
+        snapped = shifted - set(ROMANS)
+    else:
+        snapped = shifted
+    return snapped, shifted - snapped, height - snapped
+
+
+MEASURED = 1   # an accent this near the anchor in every style is snapped, whichever list put it there
+NARROW = "ĩīĭȋ"   # the designer's accents on i, in every style about 10% narrower than the combining ones
+
+
+def _at_anchor(per_style, side):
+    """Whether the letter's one accent on that side is measured at the anchor in every style."""
+    if not per_style or any(r.split or any(s == side for s, *_ in r.stacks) for r in per_style.values()):
+        return False
+    rows = [[row for row in r.rows if row[1] == side] for r in per_style.values()]
+    return all(rows) and all(max(abs(dx), abs(dy)) <= MEASURED for found in rows for _, _, dx, dy, _ in found)
+
+
 def _changes(cp, per_style=None):
     """What the patch does to the letter's accents, as [(rule, text)], from the lists in data/precomposed_redraw.py."""
     char, out = chr(cp), []
     if cp in PLACE:
         out.append(("PLACE", "redrawn" + _in_styles(PLACE[cp][0])))
     for side in ("above", "below"):
-        styles = {s for chars, where, which, _ in SHIFT if char in chars and which == side for s in where}
-        if styles:
-            out.append(("SHIFT", f"moved sideways {side}" + _in_styles(styles)))
-    if char in LEVEL:
+        snapped, sideways, height = _moves(char, side)
+        if (sideways or height or (side == "above" and char in LEVEL)) and _at_anchor(per_style, side):
+            snapped, sideways, height = set(STYLES), set(), set()   # ḃ ḋ ḣ ỵ Ÿ Ẅ
+        if snapped:
+            out.append(("SNAP", f"snapped {side}" + _in_styles(snapped)))
+        if sideways:
+            how = f"moved sideways as {SHIFT_AS[char]}" if side == "above" and char in SHIFT_AS else f"moved sideways {side}"
+            out.append(("SIDEWAYS", how + _in_styles(sideways)))
+        if height:
+            out.append(("HEIGHT", f"height set {side}" + _in_styles(height)))
+    if char in LEVEL and not _at_anchor(per_style, "above"):
         glyph, other, _ = LEVEL[char]
         out.append(("LEVEL", ("capital form, " if glyph else "") + f"level with {other}"))
-    for rule, entries, side in (("FOOT", FOOT, "above"), ("TOP", TOP, "below")):
-        styles = {s for chars, where, _, _ in entries if char in chars for s in where}
-        if styles:
-            out.append((rule, f"height set {side}" + _in_styles(styles)))
     if char in NESTED_ACUTE:
         out.append(("NESTED_ACUTE", f"ring as on {NESTED_ACUTE[char][0]}, acute over it"))
     for chars, where, size, on_axis, _ in NESTED_DOT:
@@ -582,8 +620,8 @@ def _beside_states(entries, records):
     return count
 
 
-def _tex_rows(entries, letters, stacks=False, records=None):
-    """records: the clearance checks, for letters with accents side by side or nested; these without the composed form."""
+def _tex_rows(entries, letters, stacks=False):
+    """Letters with an open difference: the precomposed glyph, the composed form, and composed - precomposed."""
     rows = []
     for cp, r in entries:
         text = letters[cp]
@@ -592,28 +630,23 @@ def _tex_rows(entries, letters, stacks=False, records=None):
         label = _letter_label(cp, text)
         for _, change in _changes(cp, r):
             label += r"\\[-1pt]{\scriptsize\color{moved}" + change + "}"
-        if stacks and records is None and not _is_split(r) and _beside(r):
+        if stacks and not _is_split(r) and _beside(r):
             label += r"\\[-1pt]{\scriptsize\color{big}beside or nested, not listed}"
-        if records is not None:
-            for note in sorted({c["note"] for c in records.get(chr(cp), {}).values() if c.get("note")}):
-                label += r"\\[-1pt]{\scriptsize\color{dim}" + _tex_escape(note) + "}"
         cells = [r"\shortstack[l]{" + label + "}"]
         for s in STYLES:
             if s not in r:
                 cells += ["", ""]
                 continue
             res = r[s]
-            glyphs = f'{{\\LARGE{STYLE_TEX[s]} \\char"{cp:04X}\\relax{"" if records is not None else chr(92) + "," + composed}}}'
+            glyphs = f'{{\\LARGE{STYLE_TEX[s]} \\char"{cp:04X}\\relax\\,{composed}}}'
             vals = [(r"$\approx$" if approx else "") + ", ".join(
-                        _tex_delta(value, decided or res.split) for value, decided in zip((dx, dy), _decided(cp, side, s)))
+                        _tex_delta(value, decided or res.split) for value, decided in zip((dx, dy), _decided(cp, side, s, dy)))
                     for _, side, dx, dy, approx in res.rows]
             if res.problem:
                 vals.append(r"\textcolor{dim}{?}")
             if res.no_anchor:
                 vals.append(r"\textcolor{dim}{no anchor}")
-            if records is not None:
-                vals.append(_tex_beside(cp, s, res, records))
-            elif stacks:
+            if stacks:
                 gaps = "; ".join("?" if gap is None else f"{gap:+d}, {sdx:+d}"
                                  for _, gap, sdx in res.stacks) or "?"
                 vals.append(r"\textcolor{dim}{" + gaps.replace("-", "$-$") + "}")
@@ -630,173 +663,176 @@ def _tex_table(rows):
                      + [r"\bottomrule\end{longtable}"])
 
 
-# Words with the redrawn letters, and each beside ĺ, whose accent the designer
-# already set above the ascender, or beside ĥ, redrawn with them.
+def _tex_arrow(cp, style, size=r"\LARGE"):
+    """The designer's glyph in gray, an arrow, and what the patched font shows."""
+    glyph = f'{STYLE_TEX[style]}\\char"{cp:04X}\\relax'
+    return f"{{{size}{{\\color{{dim}}\\Released{glyph}}}\\,{{\\normalsize$\\to$}}\\,{{{glyph}}}}}"
+
+
+def _tex_move(move):
+    """dx, dy of one accent, designer to patch; gray where it did not move, a dash where it cannot be measured."""
+    if move.dx is None:
+        return r"\textcolor{dim}{---}"
+    text = (r"$\approx$" if move.approx else "") + f"{move.dx:+d}, {move.dy:+d}".replace("-", "$-$").replace("+0", "0")
+    return text if move.size else r"\textcolor{dim}{" + text + "}"
+
+
+def _move_size(moves):
+    return max((m.size for per in moves.values() for m in per), default=0)
+
+
+def _before_after_table(entries, letters, moves, records=None, notes=None, changes=True):
+    """Letters with nothing open: designer -> patch, with how far each accent moved; the largest moves first within the
+    order given by an open difference or a clearance to check. records: the clearance checks, shown only where one is
+    not up to date. notes: {letter: [text]} for the label."""
+    rows = []
+    for cp, r in entries:
+        label = _letter_label(cp, letters[cp])
+        lines = [("moved", change) for _, change in _changes(cp, r) if changes]
+        if chr(cp) in NARROW:
+            lines.append(("dim", "accent narrower than the combining one"))
+        lines += [("moved", note) for note in (notes or {}).get(chr(cp), ())]
+        left = max((max(abs(dx), abs(dy)) for res in r.values() if not res.split for *_, dx, dy, _ in res.rows), default=0)
+        if cp not in FINE:
+            if _open(cp, r) and not _is_split(r):
+                lines.append(("big", f"open: {_open(cp, r)} from the anchor"))
+            elif left > SNAP_RESIDUE:
+                lines.append(("dim", f"up to {left} from the anchor, kept"))
+        if records is not None:
+            lines += [("dim", _tex_escape(note)) for note in
+                      sorted({c["note"] for c in records.get(chr(cp), {}).values() if c.get("note")})]
+        label += "".join(r"\\[-1pt]{\scriptsize\color{" + colour + "}" + text + "}" for colour, text in lines)
+        cells = [r"\shortstack[l]{" + label + "}"]
+        for s in STYLES:
+            if s not in r:
+                cells += ["", ""]
+                continue
+            vals = [_tex_move(m) for m in moves[cp][s]]
+            if records is not None and beside_checks.status(records, chr(cp), s, r[s].beside)[0] != CHECKED:
+                vals.append(_tex_beside(cp, s, r[s], records))
+            cells += [_tex_arrow(cp, s), r"\shortstack[r]{\footnotesize " + r"\\\footnotesize ".join(vals) + "}"]
+        rows.append(" & ".join(cells) + r"\\[12pt]")
+    return _tex_table(rows)
+
+
+# Words with the letters whose accent goes above the ascender.
 WORDS = (
     ("Skolt Sami", "sääʹmǩiõll"),
-    ("Lakota", "wičháȟpi, ȟé, maȟpíya"),
-    ("Macedonian, romanized", "kuḱa, noḱ, sreḱa"),
-    ("Kurdish", "ḧeft, ḧeywan"),
-    ("Esperanto", "eĥoŝanĝo, ĥoro"),
-    ("beside ĺ and ĥ", "ĺḱĺ ĥȟĥ ĥḧĥ ĺǩĺ"),
+    ("Lakota", "wičháȟpi, maȟpíya"),
+    ("Macedonian, romanized", "kuḱa, noḱ"),
+)
+
+# The other strategies that the sections before do not explain: (title, text, ((style, letters), ...)), shown released and patched.
+STRATEGIES = (
+    ("Two accents side by side, alike on a, e and o",
+     "The second accent stands from the circumflex as in one model letter, where the designer had a different distance on each. In the semibold styles the small acute and grave of the capitals are heavier; "
+     "in semibold italic the grave moves to the left of the circumflex, as in the other styles; and pairs that the designer drew as one outline (italic Ấ ấ Ẳ, semibold italic ế) are separated.",
+     (("italic", "ẤẾỐ"), ("semibold_italic", "ẦỀỒ"), ("semibold_italic", "ầềồ"))),
+    ("Heavier accents in the semibold styles",
+     "Many accents of the capitals, the rings and the commas below were hardly heavier than in the light styles. They are redrawn with about the gain in weight that the designer gave the lowercase accents.",
+     (("semibold", "ÉŠĞ"), ("semibold", "åů"), ("semibold_italic", "ÉŠĞ"))),
+    ("Round dots in the italic styles",
+     "The dots and diaereses that were leaning ovals are round, on the same centre.",
+     (("italic", "ėṅö"), ("semibold_italic", "ėṅö"))),
+    ("Letters rebuilt from the plain letter",
+     "Italic Ǧ Ǩ Ǐ Ĵ Ǣ were drawn on another form of the letter, of another width. They are rebuilt from the plain letter and the accent; so is semibold italic Ĵ.",
+     (("italic", "ǦǨǏĴǢ"), ("semibold_italic", "Ĵ"))),
 )
 
 
-# Capitals whose accent below is redrawn in semibold italic, in words; the rest of each word is for comparison.
-WORDS_BELOW = (
-    ("Venda", "Ṱhohoyanḓou, ṰHOHOYANḒOU, TSHIVENḒA"),
-    ("Arabic, transliterated", "Ḍād, RAMAḌĀN, ḌḤṢṬẒ"),
-    ("beside each other", "ḒḘḼṊṰṶ"),
-)
+def _redraw_section():
+    """What the sections before do not explain: the accents above h and k, then the other strategies in brief."""
+    letters = sorted((cp for cp in PLACE if decompose(cp)[0] in "hk"), key=lambda cp: (decompose(cp)[0], cp))
+    out = [r"""\section{Other redrawing strategies}
+The introduction lists how accents are moved to the anchors. This section adds only what is not explained there or in the sections on stacks and attached accents.
 
+\subsection{Accents above the ascender: ĥ ȟ ḧ ḱ ǩ}
+The designer set most of these accents in the space right of the ascender, at uneven heights. In the patch they are above the ascender, where the anchors of h and k put them, as in Brill, Gentium Plus, Noto Serif, STIX Two, Junicode and TeX Gyre Pagella. They take the flatter capital forms, as every letter with an ascender does in composed text, and as the designer's own ĺ does. The letter itself is not redrawn.
 
-def _redraw_below_section(changes):
-    """The capitals redrawn in semibold italic only: released, patched, then in words and in numbers."""
-    s = "semibold_italic"
-    by = {c["cp"]: c for c in changes[s]}
-    letters = sorted((cp for cp in PLACE if PLACE[cp][0] == (s,)), key=lambda cp: (len(decompose(cp)), decompose(cp)[1], cp))
-    out = ["\n\\newpage\\subsection*{Accents below, semibold italic only}\n"
-           "The accents of Ḓ Ḙ Ḽ Ṋ Ṱ Ṷ Ḍ are redrawn in semibold italic (decided 2026-12-26). The designer set them right of the letter's middle, by a different amount under each (24 to 144 units, across the slant), in this style only. Now they are where the patched below anchors put them, as in the designer's own italic and in Brill. The dot of Ḍ is level with those of Ḅ Ḥ Ḳ \\ldots, whose height is set too. The letters and their widths do not change.\n\n"
-           "\\begin{center}\\begin{tabular}{l" + "c" * len(letters) + "}\\toprule\n"
-           "& " + " & ".join(f"U+{cp:04X}" for cp in letters) + "\\\\\\midrule\n"]
-    for label, family in (("released", "\\Released"), ("patch", "")):
-        out.append(label + " & " + " & ".join(
-            f"{{{family}\\fontsize{{44}}{{54}}\\selectfont{STYLE_TEX[s]}\\char\"{cp:04X}\\relax}}" for cp in letters) + "\\\\[14pt]\n")
-    out.append("italic, patch & " + " & ".join(
-        f"{{\\fontsize{{44}}{{54}}\\selectfont{STYLE_TEX['italic']}\\char\"{cp:04X}\\relax}}" for cp in letters) + "\\\\[14pt]\n")
-    out.append("\\bottomrule\\end{tabular}\\end{center}\n\n\\begin{longtable}{lll}\\toprule & released & patch\\\\\\midrule\\endhead\n")
-    for label, words in WORDS_BELOW:
-        out.append(f"{{\\small {label}}} & {{\\Released\\Large{STYLE_TEX[s]} {words}}} & {{\\Large{STYLE_TEX[s]} {words}}}\\\\[5pt]\n")
-    out.append("\\bottomrule\\end{longtable}\n\n{\\small\\begin{longtable}{llrrr}\\toprule letter & accent & top, released & patch & dx\\\\\\midrule\\endhead\n")
+For Skolt Sami, the character variant \texttt{cv01} (in \texttt{fontspec}, \texttt{RawFeature=+cv01}) gives an alternate ǩ with the caron beside the ascender. Default and alternate: """
+           + ", ".join(f"{{\\Large{STYLE_TEX[s]} ǩ {{\\addfontfeatures{{RawFeature=+cv01}}ǩ}}}}" for s in STYLES)
+           + ".\n\n" r"\begin{center}\renewcommand{\arraystretch}{1}\begin{tabular}{l*{4}{@{\hspace{9mm}}c}}\toprule" "\n"
+           "& " + " & ".join(STYLE_LABEL[s] for s in STYLES) + "\\\\\\midrule\n"]
     for cp in letters:
-        c = by[cp]
-        mid = [(b[0] + b[2]) / 2 - SLOPE[s] * (b[1] + b[3]) / 2 for b in (c["old"], c["new"])]
-        out.append(f"{chr(cp)} U+{cp:04X} & \\texttt{{{_tex_escape(c['mark'])}}} & {_tex_number(round(c['old'][3])).replace(chr(92) + 'textcolor{big}', '')} & "
-                   f"{_tex_number(round(c['new'][3])).replace(chr(92) + 'textcolor{big}', '')} & "
-                   f"{f'{round(mid[1] - mid[0]):+d}'.replace('-', '$-$')}\\\\\n")
-    out.append("\\bottomrule\\end{longtable}}\n")
+        cells = [f"U+{cp:04X}"] + [_tex_arrow(cp, s, "\\fontsize{32}{32}\\selectfont") for s in STYLES]
+        out.append(" & ".join(cells) + "\\\\[6pt]\n")
+    out.append("\\bottomrule\\end{tabular}\\end{center}\n\n"
+               "\\begin{center}\\begin{tabular}{llllll}\\toprule & & " + " & ".join(STYLE_LABEL[s] for s in STYLES) + "\\\\\\midrule\n")
+    for label, words in WORDS:
+        for family, name, version in (("\\Released", label, "released"), ("", "", "patch")):
+            out.append(f"{name} & {version} & " + " & ".join(f"{{{family}\\Large{STYLE_TEX[s]} {words}}}" for s in STYLES)
+                       + ("\\\\\n" if family else "\\\\[5pt]\n"))
+    out.append("\\bottomrule\\end{tabular}\\end{center}\n\n"
+               "\\newpage\\subsection{In brief}\nIn each sample the designer's glyphs are in gray, then the patch.\n\n")
+    for title, text, samples in STRATEGIES:
+        shown = "\\qquad ".join(
+            f"{{\\small {STYLE_LABEL[s]}}}\\enspace{{\\fontsize{{26}}{{32}}\\selectfont{STYLE_TEX[s]} {{\\color{{dim}}\\Released{STYLE_TEX[s]} {chars}}}"
+            f"\\,{{\\normalfont\\normalsize$\\to$}}\\,{chars}}}" for s, chars in samples)
+        out.append(f"\\textbf{{{title}.}} {text}\n\n{shown}\n\n\\bigskip\n")
     return "".join(out)
 
 
-def _redraw_section(changes):
-    """The redrawn letters: released against patched, large, then in words, then in numbers."""
-    by = {(c["cp"], s): c for s, cs in changes.items() for c in cs}
-    letters = sorted((cp for cp in PLACE if PLACE[cp][0] == ALL), key=lambda cp: (decompose(cp)[0], cp))
-    out = ["""\\section{The redrawn letters}
-The letters whose accent is replaced (\\texttt{PLACE}). Those whose accent is only moved are on their own test sheets: \\texttt{accent\\_shift}, \\texttt{feet\\_below}, \\texttt{capital\\_ring}, \\texttt{hook\\_above}, \\texttt{dot\\_above}, \\texttt{dot\\_macron\\_below} and \\texttt{stacked\\_dot\\_test\\_sheet.pdf}.
-
-\\subsection*{Accents above, on h and k, in all four styles}
-The accents of ḱ ǩ ȟ ḧ ĥ are redrawn in the patch in all four styles (stage 9-; decided 2026-12-19, ĥ outside regular 2026-12-26). The designer set them in the space right of the ascender, at uneven heights, except on ĥ outside regular, where the accent is above the ascender but up to 40 units from where the others go. Now they sit above the ascender, where the patched anchors of h and k put them, as in Brill, Gentium Plus, Noto Serif, STIX Two, Junicode and TeX Gyre Pagella. They take the flatter capital forms that every letter with an ascender takes in composed text (caron, dieresis, acute, circumflex), and that the designer used on ĺ in every style and on ĥ in all but regular.
-
-Only the accent is replaced: the redraw does not change the letter or its width. Semibold italic ḧ ḱ ǩ are wider than in the released font because stage 2b corrected their widths.
-
-\\textbf{Alternate ǩ.} An alternate ǩ (U+01E9) is now available in the patch, in all four styles, for Skolt Sami: its caron is beside the ascender, not above it. The character variant \\texttt{cv01} selects it (in \\texttt{fontspec}, \\texttt{RawFeature=+cv01}); the default ǩ is the one in the table. Default and alternate: NESTED_SAMPLES. Test sheet: \\texttt{nested\\_k\\_caron\\_test\\_sheet.pdf}.
-
-\\begin{center}\\renewcommand{\\arraystretch}{1}
-\\begin{tabular}{l*{4}{@{\\hspace{9mm}}c@{\\hspace{4mm}}c}}\\toprule
-""".replace("\\\\", "\\").replace("NESTED_SAMPLES", ", ".join(
-        f"{{\\Large{STYLE_TEX[s]} ǩ {{\\addfontfeatures{{RawFeature=+cv01}}ǩ}}}}" for s in STYLES))]
-    out.append("& " + " & ".join(r"\multicolumn{2}{c}{" + STYLE_LABEL[s] + "}" for s in STYLES) + r"\\" + "\n")
-    out.append(("& released & patch " * 4) + r"\\\midrule" + "\n")
-    for cp in letters:
-        cells = [f"U+{cp:04X}"]
-        for s in STYLES:
-            glyph = f"{STYLE_TEX[s]}\\char\"{cp:04X}\\relax"
-            cells.append("{\\Released\\fontsize{44}{44}\\selectfont" + glyph + "}")
-            cells.append("{\\fontsize{44}{44}\\selectfont" + glyph + "}" if (cp, s) in by
-                         else r"\textcolor{dim}{\small unchanged}")
-        out.append(" & ".join(cells) + r"\\[10pt]" + "\n")
-    out.append("\\bottomrule\\end{tabular}\\end{center}\n\n")
-
-    out.append("\\newpage\\subsection*{In words}\nUpper line: released fonts. Lower line: the patch.\n\n"
-               "{\\setlength{\\tabcolsep}{5pt}\\begin{longtable}{l" + "l" * 4 + "}\\toprule & "
-               + " & ".join(STYLE_LABEL[s] for s in STYLES) + r"\\\midrule\endhead" + "\n")
-    for label, words in WORDS:
-        for family, name in (("\\Released", label), ("", "")):
-            out.append(f"{{\\small {name}}} & " + " & ".join(
-                f"{{{family}\\Large{STYLE_TEX[s]} {words}}}" for s in STYLES)
-                + (r"\\[3pt]" if family else r"\\[12pt]") + "\n")
-    out.append("\\bottomrule\\end{longtable}}\n\n")
-
-    out.append("\\subsection*{In numbers}\nBottom and top of the accent, and how far its middle moves "
-               "(dx, across the slant in the italics). The ascender of h and k ends at 698.\n\n"
-               "{\\small\\begin{longtable}{lllrrrl}\\toprule letter & style & new accent & released & patch & dx & "
-               "advance (letter's)" + r"\\\midrule\endhead" + "\n")
-    for cp in letters:
-        for s in STYLES:
-            c = by.get((cp, s))
-            if c is None:
-                continue
-            o, n = c["old"], c["new"]
-            mid = [(b[0] + b[2]) / 2 - SLOPE[s] * (b[1] + b[3]) / 2 for b in (o, n)]
-            adv = f"{c['advance']}" + (f" \\textcolor{{big}}{{({c['base_advance']})}}"
-                                       if c["advance"] != c["base_advance"] else "")
-            out.append(f"{chr(cp)} U+{cp:04X} & {STYLE_LABEL[s]} & \\texttt{{{_tex_escape(c['mark'])}}} & "
-                       f"{o[1]:.0f}--{o[3]:.0f} & {n[1]:.0f}--{n[3]:.0f} & "
-                       f"{f'{round(mid[1] - mid[0]):+d}'.replace('-', '$-$')} & {adv}" + r"\\" + "\n")
-    out.append("\\bottomrule\\end{longtable}}\n")
-    return "".join(out) + _redraw_below_section(changes)
-
-
-def _fine_section():
-    """The letters that are fine as drawn: the glyphs only, by reason."""
+def _fine_section(results, letters, moves):
+    """The letters that are fine as drawn, by reason, designer -> patch."""
     out = ["\n\\subsection*{Not compared with the anchors}\n"
-           f"These {len(FINE)} letters are not built from a letter and the ordinary accent, so they are not measured here (\\texttt{{data/precomposed\\_fine.py}}).\n\n"
+           f"These {len(FINE)} letters are not built from a letter and the ordinary accent, so they are not compared with the anchors (\\texttt{{data/precomposed\\_fine.py}}).\n\n"
            "\\textbf{Caron as an apostrophe} (ď Ľ ľ ť): the Czech and Slovak form, a drawing of its own. It could be built with a comma above right, which is not worth a redraw. The patch corrects only the space after them (stages 2b and 9e).\n\n"
            "\\textbf{Ring merged with the apex} (Å): on purpose; the letter is one of its own in the Scandinavian languages. The combining ring keeps its clearance.\n\n"
            "\\textbf{Horn and accent above}: the accent stands where the plain letter has it (ớ as ó), clear of the horn (stage 9-, 2026-12-30). Ơ ơ ư have no above anchor on purpose: Vietnamese has every combination it needs as a precomposed letter, and other marks would run into the horn. (Ư has U's anchor, because on it no mark touched the horn.)\n\n"
-           "{\\Large\\begin{longtable}{llll}\\toprule & {\\normalsize caron} & {\\normalsize ring} & {\\normalsize horn}\\\\\\midrule\\endhead\n"]
-    for s in STYLES:
-        cells = [" ".join(chr(cp) for cp in FINE if FINE[cp] == reason) for reason in (CARON, RING, HORN)]
-        out.append(f"{{\\normalsize {STYLE_LABEL[s]}}} & " + " & ".join(f"{{{STYLE_TEX[s]} {c}}}" for c in cells) + "\\\\[3pt]\n")
-    out.append("\\bottomrule\\end{longtable}}\n")
+           ]
+    entries = [(cp, results[cp]) for reason in (CARON, RING, HORN) for cp in FINE if FINE[cp] == reason and cp in results]
+    out.append(_before_after_table(entries, letters, moves, changes=False))
     return "".join(out)
 
 
-CHECK_LEGEND = ("The last number is the \\textbf{{clearance}}: the nearest distance between the outlines of the two accents. It is\n"
+CHECK_LEGEND = ("Where the clearance between the two accents, the nearest distance between their outlines, is not checked by eye as they stand, it is the last number. It is\n"
                 "\\begin{{itemize}}\\itemsep0pt\n"
                 "\\item \\textcolor{{check}}{{to check}} ({to_check} letter-styles, with the nested ones): nobody has recorded looking at it;\n"
                 "\\item \\textcolor{{dim}}{{set}} ({set}): set by the patch, by a rule approved on a test sheet (touching or joined accents, the grave of semibold italic), but not checked for the letter by itself;\n"
-                "\\item \\textcolor{{dim}}{{checked}} ({checked}): checked by eye, and the accents stand as they did then;\n"
+                "\\item not shown ({checked}): checked by eye, and the accents stand as they did then;\n"
                 "\\item \\textcolor{{big}}{{changed}} ({changed}): checked, but the accents have moved since, by more than {same}.\n"
                 "\\end{{itemize}}\n"
                 "To record a check: \\texttt{{run\\_precomposed\\_redraw\\_report.py -{{}}-checked}} with the letters, and \\texttt{{-{{}}-styles}} and \\texttt{{-{{}}-note}} if needed.\n\n")
 
 
-def _beside_section(title, lead, decisions, entries, letters, records):
-    """The letters of BESIDE or NESTED: only as they are, since that they are not stacked is decided."""
+def _beside_section(title, lead, decisions, entries, letters, records, moves):
+    """The letters of BESIDE or NESTED: designer -> patch, since that they are not stacked is decided."""
     rank = {CHANGED: 0, TO_CHECK: 1}
 
     def order(entry):
         cp, per = entry
-        return (_open(cp, per) == 0, min(rank.get(beside_checks.status(records, chr(cp), s, r.beside)[0], 2) for s, r in per.items()))
+        return (_open(cp, per) == 0, min(rank.get(beside_checks.status(records, chr(cp), s, r.beside)[0], 2) for s, r in per.items()),
+                -_move_size(moves[cp]))
 
     chars = "".join(char for chars, _ in decisions for char in chars)
     chosen = sorted(((cp, r) for cp, r in entries if chr(cp) in chars), key=order)
     reasons = "".join(f"\\item {' '.join(chars)}: {reason}.\n" for chars, reason in decisions)
     return (f"\n\\subsection{{{title} ({len(chosen)})}}\n{lead}\n"
             f"\\begin{{itemize}}\\itemsep0pt\n{reasons}\\end{{itemize}}\n"
-            + _tex_table(_tex_rows(chosen, letters, stacks=True, records=records)))
+            + _before_after_table(chosen, letters, moves, records=records))
 
 
-def _split_table(entries, letters):
-    """Letters that ccmp splits: the designer's glyph, then what the font shows now."""
-    how = {char: f"designer: {what}; stacked since {day}" for chars, what, day in UNSTACKED for char in chars}
+def _attached_table(attached, fonts):
+    """Letters with only attached accents: designer -> patch, and whether the drawing changed."""
+    from .precomposed_before_after import same_drawing   # it imports this module
     rows = []
-    for cp, r in entries:
-        label = _letter_label(cp, letters[cp])
-        if chr(cp) in how:
-            what, since = how[chr(cp)].split("; ")
-            label += r"\\[-1pt]{\scriptsize\color{moved}" + what + r"}\\[-1pt]{\scriptsize\color{moved}" + since + "}"
-        cells = [r"\shortstack[l]{" + label + "}"]
+    for cp in attached:
+        cells = [r"\shortstack[l]{" + _letter_label(cp, decompose(cp)) + "}"]
         for s in STYLES:
-            glyph = f'{STYLE_TEX[s]}\\char"{cp:04X}\\relax'
-            cells += [f"{{\\LARGE{{\\color{{dim}}\\Released{glyph}}}\\,{{\\normalsize$\\to$}}\\,{{{glyph}}}}}" if s in r else "", ""]
+            released, patched = fonts[s]
+            if cp not in released.cmap or cp not in patched.cmap:
+                cells += ["", ""]
+                continue
+            same = same_drawing(released, patched, chr(cp))
+            cells += [_tex_arrow(cp, s), r"\footnotesize\textcolor{" + ("dim}{same" if same else "moved}{changed") + "}"]
         rows.append(" & ".join(cells) + r"\\[12pt]")
     return _tex_table(rows)
 
 
-def write_sheet(results, attached, letters, changes):
+def write_sheet(results, attached, letters):
+    from .precomposed_before_after import moves as measure   # it imports this module
+    fonts = {s: (Style(s, released=True), Style(s)) for s in STYLES}
+    moves = {cp: {s: measure(*fonts[s], cp, letters[cp]) for s in per} for cp, per in results.items()}
     flat, stacked = _ranked(results)
     over = sum(1 for _, r in flat if _size(r) >= THRESHOLD)
     still = sum(1 for cp, r in flat if _open(cp, r) >= OPEN_REACH)
@@ -813,6 +849,9 @@ def write_sheet(results, attached, letters, changes):
         for rule in {rule for rule, _ in _changes(cp, per)}:
             count[rule] = count.get(rule, 0) + 1
 
+    off = max((max(abs(dx), abs(dy)) for cp, per in results.items() if cp not in FINE for s, r in per.items() if not r.split
+               for _, side, dx, dy, _ in r.rows if s in _moves(chr(cp), side)[0]), default=0)
+
     head = r"""% Generated by run_precomposed_redraw_report.py; do not edit.
 \documentclass[10pt]{article}
 \usepackage{fontspec}\usepackage{geometry}\usepackage{xcolor}\usepackage{array}\usepackage{longtable}\usepackage{booktabs}
@@ -828,63 +867,80 @@ def write_sheet(results, attached, letters, changes):
 """
     unmatched = "listed near the end, unless the font splits the letter" if problems else "only in letters that the font splits"
     intro = f"""\\newpage\\section{{Introduction: how to read the tables}}
-HarfBuzz substitutes the precomposed glyph wherever there is one, so where its accent is away from the place the patched anchors give, letters with and without a precomposed form disagree. Sections 2 and 3 show every letter: those with one accent per side, and the stacks (two accents on one side), which are apart because the designer's own cannot be reconstructed by anchoring. The letters with a difference that is still open come first in both. In each table, the composed form on the right is what a redraw would give; it is left out where the accents are side by side or nested on purpose. Of the {len(flat)} letters with one accent per side, {over} are {THRESHOLD} or more units off in some style, and {still} have an open difference of {OPEN_REACH} or more.
+HarfBuzz substitutes the precomposed glyph wherever there is one, so where its accent is away from the place the patched anchors give, letters with and without a precomposed form disagree. Sections 2 and 3 show every letter: those with at most one accent above and one below, and the stacks (two accents above), which are apart because the designer's own cannot be reconstructed by anchoring. The letters with a difference that is still open come first. Once a letter has nothing open, its table shows \\textbf{{the designer's glyph $\\to$ the patched one}}. Of the {len(flat)} letters that are not stacks, {over} are {THRESHOLD} or more units off in some style, and {still} have an open difference of {OPEN_REACH} or more.
 
-\\textbf{{What the patch has already moved.}} The patched fonts are measured, so these changes are in the numbers. The letters are marked \\textcolor{{moved}}{{in blue}} in the tables, with the styles where it is not all four, and listed by letter in \\texttt{{data/precomposed\\_redraw.py}}:
+\\textbf{{What the patch has already moved.}} The main strategy is \\textbf{{snapping to the anchors}}: the accent of the precomposed letter is put where the patched anchors put the combining mark, so that both forms of the letter agree. The letters are marked \\textcolor{{moved}}{{in blue}} in the tables, with the styles where it is not all four, and listed by letter in \\texttt{{data/precomposed\\_redraw.py}}:
 \\begin{{itemize}}\\itemsep0pt
-\\item \\textcolor{{moved}}{{redrawn}} ({count['PLACE']} letters, the last section): the accent is replaced by the combining mark where the patched anchors put it, so dx and dy are 0.
-\\item \\textcolor{{moved}}{{moved sideways}} ({count['SHIFT']} letters): the designer's accent, moved to the anchor's dx only; its height stays, so dy need not be 0. In the romans ì and ȉ go by the circumflex of î, not by their own accent.
-\\item \\textcolor{{moved}}{{height set}} (above: {count['FOOT']} letters, the dot, the hook, the macron and ȉ; below: {count['TOP']}, the dot, the diaeresis, the macron and the comma): the edge of the designer's accent that faces the letter is set at a fixed height, along the slant; its horizontal place stays the designer's, so dx still varies from letter to letter.
-\\item \\textcolor{{moved}}{{level with}} ({count['LEVEL']} letters: Ů Ÿ Ẅ): the accent stands level with that of another capital; dx stays.
+\\item \\textcolor{{moved}}{{snapped}} ({count['SNAP']} letters): the designer's accent, its drawing kept, is moved to the anchor. Sideways it goes exactly there. Its height, where it was out of line, is set to that of the combining mark, along the slant, one height per accent and style; where it already agreed it is left. What remains between accent and anchor is at most {off}. Six letters count as snapped because they are measured within {MEASURED} of the anchor in every style, though another rule put them there: ḃ ḋ ḣ ỵ, only set in height (the dot anchors take their place sideways from these letters, so there the agreement is no independent check), and Ÿ Ẅ, whose diaeresis is replaced by the capital form, level with Ü's. On ĩ ī ĭ ȋ the accent is at the anchor, but the designer drew it about 10\\% narrower than the combining mark, in every style, and the patch keeps that: a letter with a CGJ before the accent has the wider one. The heights set are, above, those of the dot, hook, macron, double grave, diaeresis and the ring of å ẘ ẙ ů, and of some circumflexes, acutes, graves, tildes and carons; below, those of the dot, diaeresis, macron, comma, circumflex and tilde, and of the breve in semibold.
+\\item \\textcolor{{moved}}{{redrawn}} ({count['PLACE']} letters: ĥ ȟ ḧ ḱ ǩ, explained in the last section): snapped too, but the accent is replaced by the combining mark, so it is exactly at the anchor.
+\\item \\textcolor{{moved}}{{moved sideways}} ({count['SIDEWAYS']} letters): not fully snapped, on purpose. In the romans ì moves only as far as î, and À Ȁ as far as Â, because the anchor would put the grave further right than the comparison fonts have it; Ȁ also has its \\textcolor{{moved}}{{height set}}, as the other double graves. The lower accent of Ẫ Ễ Ỗ Ẵ Ẳ keeps a height that leaves room for the upper one. Ů is \\textcolor{{moved}}{{level with}} Û's accent.
 \\item \\textcolor{{moved}}{{dot resized, centred}} ({count['NESTED_DOT']} letters: Ṥ Ṧ ṥ ṧ): the second accent only.
-\\item \\textcolor{{moved}}{{split}} ({count['split']} letters, all with two accents): the font does not use the designer's glyph but stacks the accents itself (\\texttt{{ccmp}}), so they are shown apart, at the end of the section on stacks, with the designer's glyph for comparison and no numbers.
+\\item \\textcolor{{moved}}{{split}} ({count['split']} letters, all with two accents): the font does not use the designer's glyph but stacks the accents itself (\\texttt{{ccmp}}), so they are shown apart, at the end of the section on stacks, measured as the glyphs that make the stack.
 \\end{{itemize}}
 
-\\textbf{{Method.}} Each precomposed Latin letter (U+00C0--U+024F, U+1E00--U+1EFF, U+2C60--U+2C7F, U+A720--U+A7FF) is decomposed canonically, one level at a time, but an attached accent (horn, cedilla, ogonek) is never split off: Ữ is Ư + tilde, Ḉ is Ç + acute, as HarfBuzz composes them. The cedilla of Ģ Ķ ķ Ļ ļ Ņ ņ Ŗ ŗ Ḑ ḑ is drawn as a comma, and is read as U+0326. The decomposition is shaped with HarfBuzz in the patched font, with a CGJ after the letter so that it is not recomposed: ccmp still gives the dotless i and j and the \\texttt{{.cap}} accents, and both mark lookups (the main one and the dot lookup) apply. Each shaped glyph's outline is then found in the precomposed glyph (contours matched by translation, within 1 unit; the other form of an accent, \\texttt{{.cap}} or not, where the precomposed glyph uses it). Where the letter is not an exact copy it is located by stage 9's ink fit (\\texttt{{fit\\_base}}); where the accent is not, it is taken as the contours wholly beyond the letter on its side. Both are marked $\\approx$: less exact, and an accent drawn differently from the combining one (scaled, redrawn) shows its drawing difference too.
+\\textbf{{Comparison with the anchors}} (what is open). Each precomposed Latin letter (U+00C0--U+024F, U+1E00--U+1EFF, U+2C60--U+2C7F, U+A720--U+A7FF) is decomposed canonically, one level at a time, but an attached accent (horn, cedilla, ogonek) is never split off: Ữ is Ư + tilde, Ḉ is Ç + acute, as HarfBuzz composes them. The cedilla of Ģ Ķ ķ Ļ ļ Ņ ņ Ŗ ŗ Ḑ ḑ is drawn as a comma, and is read as U+0326. The decomposition is shaped with HarfBuzz in the patched font, with a CGJ after the letter so that it is not recomposed: ccmp still gives the dotless i and j and the \\texttt{{.cap}} accents, and both mark lookups (the main one and the dot lookup) apply. Each shaped glyph's outline is then found in the precomposed glyph (contours matched by translation, within 1 unit; the other form of an accent, \\texttt{{.cap}} or not, where the precomposed glyph uses it). Where the letter is not an exact copy it is located by stage 9's ink fit (\\texttt{{fit\\_base}}); where the accent is not, it is taken as the contours wholly above or below the letter. Both are marked $\\approx$: less exact, and an accent drawn differently from the combining one (scaled, redrawn) shows its drawing difference too.
 
-\\textbf{{Reading the tables.}} Each style shows the precomposed glyph (left) and the composed letter + CGJ + accent (right). \\textbf{{dx, dy = composed $-$ precomposed}}: how far the precomposed accent would move to match the patch, one pair per side with an accent, in decomposition order. dx is at the middle of the accent's outline box, across the slant in the italics; dy is at its inner edge (bottom above, top below), so +dy above is a looser gap and +dy below a tighter one. \\textcolor{{dim}}{{?}}: an accent that could not be matched ({unmatched}); ---: nothing compared in that style. Under each code point: the letter and its accents.
+\\textbf{{Reading the tables.}} \\textcolor{{dim}}{{Gray}} $\\to$ black: the designer's glyph (the released font), then what the patched font shows. \\textbf{{dx, dy = how far the patch moved the accent}}, measured from the letter, positive to the right and up; one pair for each accent, in decomposition order. dx is at the middle of the accent's outline box, across the slant in the italics, so an accent that moves along the slant has dx 0; dy is at the edge next to the letter (bottom above, top below). \\textcolor{{dim}}{{0, 0}}: not moved. $\\approx$: the accent or the letter is also drawn differently (heavier, rounder, replaced), so the numbers include that. \\textcolor{{dim}}{{---}}: not measurable, because the designer's accent is joined to the letter or to the other accent, or drawn in more parts. In gray under the letter, an accent that stays some distance from the anchor on purpose.
+
+\\textbf{{Open letters}}, if there are any, are shown differently: the precomposed glyph and beside it the composed letter + CGJ + accent, what a redraw would give, with dx, dy = composed $-$ precomposed, how far the accent would still have to move. \\textcolor{{dim}}{{?}}: an accent that could not be matched ({unmatched}). Under each code point: the letter and its accents.
 """
     body = [head, intro]
 
-    body.append(f"\\newpage\\section{{Letters with one accent per side ({len(flat)})}}\n" + ORDER)
+    def by_move(entry):
+        return -_move_size(moves[entry[0]]), entry[0]
+
+    still_open = any(_open(cp, r) for cp, r in flat)
+    body.append(f"\\newpage\\section{{One accent above, below or both ({len(flat)})}}\n"
+                + (ORDER if still_open else "Every letter with at most one accent above and one below, the largest moves first.\n"))
     for title, text, chosen in _groups(flat):
+        if not chosen:
+            continue
         body.append(f"\n\\subsection{{{title} ({len(chosen)})}}\n{text}\n\n")
-        body.append(_tex_table(_tex_rows(chosen, letters)))
-    body.append(_fine_section())
+        body.append(_before_after_table(sorted(chosen, key=by_move), letters, moves) if title == DONE
+                    else _tex_table(_tex_rows(chosen, letters)))
+    body.append(_fine_section(results, letters, moves))
 
     records = beside_checks.load()
     beside = [(cp, r) for cp, r in stacked if chr(cp) in BESIDE_LETTERS and not _is_split(r)]
     drawn = [(cp, r) for cp, r in stacked if chr(cp) not in BESIDE_LETTERS and not _is_split(r)]
-    body.append(f"\n\\newpage\\section{{Stacks: two accents on one side ({len(stacked)})}}\n"
-                "Only the first accent, the one next to the letter, is compared (dx, dy); the order is that of the last section, with the letters whose accents are side by side or nested on purpose after the open ones, and last those that the font splits. In gray, the glyph's gap from the first accent to the second and the second accent's horizontal offset from the first. "
-                "The second accent of the letters that are not split is the designer's composition; it is not compared, since the patch's own rule for stacks (stage 9d) would set it otherwise on purpose.\n")
+    body.append(f"\n\\newpage\\section{{Stacks: two accents above ({len(stacked)})}}\n"
+                "The designer's glyph, then the patch, with the move of the first accent (the one next to the letter) and below it that of the second. Any letters with an open difference come first, then those whose accents are side by side or nested on purpose, and last those that the font splits. "
+                "Only the first accent is compared with the anchors. The second one, where the letter is not split, is the designer's composition, which the patch's rule for stacks (stage 9d) would set otherwise.\n"
+                + ("In the tables of open letters, in gray: the gap from the first accent to the second, and the second's horizontal offset from the first.\n" if any(_open(cp, r) for cp, r in drawn) else ""))
     split = [(cp, r) for cp, r in stacked if _is_split(r)]
+    how = {char: (f"designer: {what}", f"stacked since {day}") for chars, what, day in UNSTACKED for char in chars}
     changed = [(cp, r) for cp, r in split if any(chr(cp) in chars for chars, *_ in UNSTACKED)]
     count = _beside_states(beside, records)
-    legend = CHECK_LEGEND.format(to_check=count[TO_CHECK], set=count[SET], checked=count[CHECKED], changed=count[CHANGED], same=beside_checks.SAME)
+    legend = (f"The clearance between the two accents was checked by eye in every letter and style ({count[CHECKED]}, with the nested ones), and they stand as they did then; if one moves, its clearance is shown here in red. "
+              if count[CHECKED] == sum(count.values()) else "") or CHECK_LEGEND.format(to_check=count[TO_CHECK], set=count[SET], checked=count[CHECKED], changed=count[CHANGED], same=beside_checks.SAME)
     for title, text, chosen in _groups(drawn):
-        if title == "Nothing open":
+        done = title == DONE
+        if done:
             body.append(_beside_section(
                 "Side by side on purpose",
-                "The second accent next to the first, by decision (\\texttt{data/precomposed\\_beside.py}). Only the letter as it is is shown, not the stack that the anchors would give, and the height of the first accent is no open difference. " + legend + "Decided:",
-                BESIDE, beside, letters, records))
+                "The second accent next to the first, by decision (\\texttt{data/precomposed\\_beside.py}). The stack that the anchors would give is not shown, and the height of the first accent is no open difference. " + legend + "Decided:",
+                BESIDE, beside, letters, records, moves))
             body.append(_beside_section(
                 "Nested on purpose",
-                "The second accent between the parts of the first or in its bowl, by decision (the same file), shown and checked as in the last section. Decided:",
-                NESTED, beside, letters, records))
+                "The second accent between the parts of the first or in its bowl, by decision (the same file), checked as in the last section. Decided:",
+                NESTED, beside, letters, records, moves))
+            title = "Stacked by the designer, and kept"
+            text = "Nothing is open: the first accent is at the anchor or decided. The font uses these glyphs, with the second accent above the first as the designer composed it; it does not split them, as it does those of the next two sections."
+        if not chosen:
+            continue
         body.append(f"\n\\subsection{{{title} ({len(chosen)})}}\n{text}\n\n")
-        if chosen:
-            body.append(_tex_table(_tex_rows(chosen, letters, stacks=True)))
+        body.append(_before_after_table(sorted(chosen, key=by_move), letters, moves) if done
+                    else _tex_table(_tex_rows(chosen, letters, stacks=True)))
     body.append(f"\n\\subsection{{Changed to stacked ({len(changed)})}}\n"
-                "A reminder: the designer had these side by side or nested, and the patch stacks them, by decision (\\texttt{UNSTACKED} in \\texttt{data/precomposed\\_beside.py}). In gray the designer's glyph, then what the font shows: the letter with its first accent (Ē for Ḗ) and a combining mark, stacked by the patch's rule (split in \\texttt{ccmp}). Nothing is left to do.\n\n"
-                + _split_table(changed, letters))
+                "A reminder: the designer had these side by side or nested, and the patch stacks them, by decision (\\texttt{UNSTACKED} in \\texttt{data/precomposed\\_beside.py}). The patch shows the letter with its first accent (Ē for Ḗ) and a combining mark, stacked by the patch's rule (split in \\texttt{ccmp}). Nothing is left to do.\n\n"
+                + _before_after_table(sorted(changed, key=by_move), letters, moves, notes=how, changes=False))
     body.append(f"\n\\subsection{{Stacked by the designer too, now by the font ({len(split) - len(changed)})}}\n"
-                "Split in the same way, so that they agree with the letters that have no precomposed form: the designer had the second accent above the first, but unevenly, or joined to the first (Ǖ Ǟ Ȫ in semibold italic, Ǻ). In gray the designer's glyph, then what the font shows. Nothing is left to do.\n\n"
-                + _split_table([e for e in split if e not in changed], letters))
+                "Split in the same way, so that they agree with the letters that have no precomposed form: the designer had the second accent above the first, but unevenly, or joined to the first (Ǖ Ǟ Ȫ in semibold italic, Ǻ). Nothing is left to do.\n\n"
+                + _before_after_table(sorted((e for e in split if e not in changed), key=by_move), letters, moves, changes=False))
 
     if missing:
         body.append(f"\n\\newpage\\section{{Letters without an anchor ({len(missing)})}}\n"
-                "The letter has no anchor for the accent's side in the patched font, so the composed accent is not placed and the comparison says nothing about the precomposed glyph. A gap in the anchors, to fill.\n\n\\begin{itemize}\\itemsep0pt\n")
+                "The letter has no above or below anchor for the accent in the patched font, so the composed accent is not placed and the comparison says nothing about the precomposed glyph. A gap in the anchors, to fill.\n\n\\begin{itemize}\\itemsep0pt\n")
     for (base, side), per in sorted(missing.items()):
         uses = "; ".join(f"{STYLE_LABEL[s]}: {' '.join(sorted(cs))}" for s, cs in per.items())
         body.append(f"\\item {base} U+{ord(base):04X} {side}, used by {uses}\n")
@@ -892,7 +948,7 @@ HarfBuzz substitutes the precomposed glyph wherever there is one, so where its a
         body.append("\\end{itemize}\n")
 
     body.append(f"\n\\newpage\\section{{Only attached accents ({len(attached)})}}\n"
-                "In " + " ".join(chr(cp) for cp in attached if chr(cp) != "ģ") + " the cedilla, ogonek or horn is part of the letter's drawing, not placed by the above or below anchor, so there is no dx or dy to give. "
+                "In " + " ".join(chr(cp) for cp in attached if chr(cp) != "ģ") + " the cedilla, ogonek or horn is part of the letter's drawing, not placed by the above or below anchor, so there is no dx or dy to give; the table says whether the patch changed the drawing (a move of the whole letter or a new width is not counted). "
                 "They were reviewed separately (\\texttt{attached\\_test\\_sheet.pdf}, \\texttt{horn\\_caron\\_test\\_sheet.pdf}), and nothing is open here.\n\n"
                 "\\textbf{In the patch} these letters keep the designer's cedilla, ogonek and horn, and text shows these glyphs, also when the mark is typed separately. The exceptions:\n"
                 "\\begin{itemize}\\itemsep0pt\n"
@@ -905,7 +961,8 @@ HarfBuzz substitutes the precomposed glyph wherever there is one, so where its a
                 "The patch's new cedilla and ogonek anchors (stage 9a2) serve the letters that have no precomposed form, such as ɔ̨ and o̧. "
                 "An above or below accent added to a letter of this section (Ḉ, ớ, ǭ) is compared in the sections before.\n\n"
                 "Also not compared: ģ, whose cedilla is drawn as a turned comma above the letter, so the below anchor does not place it. In the semibold styles the patch makes this comma as heavy as the others. "
-                "The other letters that have a cedilla in Unicode and a comma in the font (Ģ Ķ ķ Ļ ļ Ņ ņ Ŗ ŗ Ḑ ḑ) are compared as letter + U+0326, with the letters of one accent per side.\n")
+                "The other letters that have a cedilla in Unicode and a comma in the font (Ģ Ķ ķ Ļ ļ Ņ ņ Ŗ ŗ Ḑ ḑ) are compared as letter + U+0326, in the section on single accents.\n\n"
+                + _attached_table(attached, fonts) + "\n")
 
     if problems:   # none since the joined accents were separated (JOINED, 2026-12-30)
         body.append(f"\n\\section{{Not compared ({len(problems)} letter-styles)}}\n"
@@ -915,7 +972,7 @@ HarfBuzz substitutes the precomposed glyph wherever there is one, so where its a
         for cp, s, problem in problems:
             body.append(f"{chr(cp)} U+{cp:04X} & {STYLE_LABEL[s]} & {_tex_escape(problem)}\\\\\n")
         body.append("\\bottomrule\\end{longtable}}\n")
-    body.append("\n\\newpage\n" + _redraw_section(changes) + "\\end{document}\n")
+    body.append("\n\\newpage\n" + _redraw_section() + "\\end{document}\n")
     TEX_PATH.write_text("".join(body), encoding="utf-8")
     return flat, stacked, over
 
@@ -927,9 +984,8 @@ def write_report(checked=(), styles=STYLES, note=""):
     if checked:
         measured = {(chr(cp), s): r.beside for cp, per in results.items() for s, r in per.items()}
         print("\n".join(beside_checks.record(measured, checked, styles, note)))
-    from .font_patching_accents import changes_from_released   # it imports this module
-    flat, stacked, over = write_sheet(results, attached, letters, changes_from_released())
-    print(f"{len(results)} letters compared: {len(flat)} with one accent per side "
+    flat, stacked, over = write_sheet(results, attached, letters)
+    print(f"{len(results)} letters compared: {len(flat)} that are not stacks "
           f"({over} reach {THRESHOLD}), {len(stacked)} stacks")
     count = _beside_states([(cp, r) for cp, r in stacked if chr(cp) in BESIDE_LETTERS], beside_checks.load())
     print("side by side, clearance: " + ", ".join(f"{n} {state}" for state, n in count.items()) + " (letter-styles)")

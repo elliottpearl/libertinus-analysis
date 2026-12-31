@@ -242,6 +242,12 @@ anchors = {
         },
     },
     "marks": {
+        0x0301: { # acute
+            0: (-190, 688),  # 2026-12-30: at the height of the drawn acute of é í ó (tex/accent_level_test_sheet.pdf), 6 lower, along the slant; was (-191, 682)
+        },
+        0x0341: { # acute tone mark
+            0: (-190, 688),  # 2026-12-30: at the height of the drawn acute (tex/accent_level_test_sheet.pdf), as U+0301; was (-191, 682)
+        },
         0x0308: { # diaeresis
             0: (-247, 651),  # 2026-12-30: at the height of the drawn diaeresis, one per style (tex/diaeresis_test_sheet.pdf); X on the mark's axis
         },
@@ -325,7 +331,7 @@ anchors = {
         # offset from the axis; checked against the precomposed glyphs
         # (median distance of the mark from them, before -> after).
         0x0309: { # hook above
-            0: (-142, 765), # was (-160, 765); precomposed 26 -> 8 (5 glyphs)
+            0: (-141, 769), # 2026-12-30: at the height of the drawn hook (tex/accent_level_test_sheet.pdf), 4 lower along the slant, in every style; was (-142, 765); before, (-160, 765); precomposed 26 -> 8 (5 glyphs)
         },
         0x0311: { # inverted breve
             0: (-226, 645), # 2026-11-12: X on the mark's axis, mark-axis rule at threshold 0, was -223; was (-205, 645); precomposed 19 -> 3 (5 glyphs)

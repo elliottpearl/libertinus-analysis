@@ -96,10 +96,6 @@ anchors = {
                   # not the candidate's midpoint (402) (2026-12-25)
             2: (428, -110),
         },
-        0x0105: { # ą: above as a's (219, 645), plus the shift of ą's upper part (+12: bowl +9..+15) (2026-11-07);
-                  # the designer redrew ą, so stage 9's fit is weak (69%), but it is still an a with an ogonek
-            0: (231, 645),
-        },
         0x0071: { # q: below at the descender, on the stem's axis, as in regular and italic (2026-11-18); was the candidate
                   # (273, -319), the bbox midpoint, 117 left of the stem
             2: (390, -319),
@@ -214,6 +210,9 @@ anchors = {
     },
 
     "marks": {
+        0x0302: { # circumflex
+            0: (-128, 696),  # 2026-12-30: at the height of the drawn circumflex (tex/accent_level_test_sheet.pdf), 4 higher; was 700
+        },
         0x0326: { # comma below
             2: (-235, -81),  # 20 left of the designer's place in every style, where the comparison fonts have the comma of ș ț (tex/accent_last_test_sheet.pdf, 2026-12-30); its top at -54 in every style, as on the letters drawn with a comma (TOP in data/precomposed_redraw.py; tex/accent_heights_test_sheet.pdf, 2026-12-30)
         },
@@ -243,13 +242,13 @@ anchors = {
             0: (-168, 658), # 2026-12-29: the dot's foot level with i's, as on the precomposed letters (tex/dot_reconcile_test_sheet.pdf), instead of the same clearance in every style; was (-168, 661); 2026-11-12: mark-zone consistency across styles: dot above at +30 relative to the style's above marks (the precomposed dots are loose in regular, tight in the other styles); was (-168, 678); 2026-11-12: X on the mark's axis, mark-axis rule at threshold 0, was -169; was (-169, 699); Delta y -21 (ċ ė ġ ż ȧ ȯ ṁ ṅ …, -20 to -23)
         },
         0x030B: { # double acute
-            0: (-204, 733), # 2026-12-29: X by the feet rule, feet evenly about the anchor, as the capital forms (tex/double_grave_test_sheet.pdf), was -197 (the designer's)
+            0: (-204, 725), # 2026-12-30: at the height of the drawn ő ű (tex/accent_level_test_sheet.pdf), 8 higher; was 733. 2026-12-29: X by the feet rule, feet evenly about the anchor, as the capital forms (tex/double_grave_test_sheet.pdf), was -197 (the designer's)
         },
         0x030F: { # double grave
             0: (-106, 744), # 2026-12-29: X by the feet rule, feet evenly about the anchor, as the capital forms (tex/double_grave_test_sheet.pdf), was -127; was (-127, 758); Delta y -14 (ȁ ȅ ȍ ȑ ȕ, -7 to -15; ȉ -41) (2026-12-03)
         },
         0x0309: { # hook above
-            0: (-162, 765), # 2026-12-01: 13 higher on the page, as in the other styles (492-661 on o) and 4 above the precomposed letters as there; was (-162, 778), from the top_punkt merge (682 + 96), which put it 9 below the precomposed letters
+            0: (-162, 769), # 2026-12-30: at the height of the drawn hook (tex/accent_level_test_sheet.pdf), 4 lower, in every style; was 765. 2026-12-01: 13 higher on the page, as in the other styles (492-661 on o) and 4 above the precomposed letters as there; was (-162, 778), from the top_punkt merge (682 + 96), which put it 9 below the precomposed letters
         },
 
         # Half rings above (2026-11-08): the designer's anchors were class 1 (top_punkt, y 547, 549), raised 96 by

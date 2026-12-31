@@ -218,6 +218,34 @@ def nested_k_caron(ttfont):
 """
 
 
+# The Vietnamese letters whose second accent stands beside or in the first, or (the tilde) in a drawing of its own above it
+VIETNAMESE_PAIRS = "ẤẦẨẪẾỀỂỄỐỒỔỖẮẰẲẴấầẩẫếềểễốồổỗắằẳẵ"
+
+
+def stacked_accents(ttfont):
+    """cv02 (2026-12-31): the two accents of VIETNAMESE_PAIRS stacked, as the same accents are on other letters (î́ ĭ́), for texts
+    in other languages. Each letter is split into the letter with its first accent and a mark, as ccmp does with ḗ (ccmp_split_lowercase).
+    The lookup comes after ccmp's, so a capital gets the flat form of the mark here, but not of the hook, as in
+    ccmp_capital_forms. Only for a patched font."""
+    from .font_patching_stacking import CAP_FORMS
+
+    if NESTED not in ttfont.getGlyphOrder():
+        return ""
+    cmap, rules = ttfont.getBestCmap(), []
+    for char in VIETNAMESE_PAIRS:
+        first, mark = unicodedata.normalize("NFD", char)[:2], ord(unicodedata.normalize("NFD", char)[2])
+        second = CAP_FORMS[mark] if char.isupper() and mark != 0x309 else cmap[mark]
+        rules.append(f"  sub {cmap[ord(char)]} by {cmap[ord(unicodedata.normalize('NFC', first))]} {second};   # {char}")
+    characters = "\n".join(f"    Character 0x{ord(c):04X};" for c in VIETNAMESE_PAIRS)
+    return f"""feature cv02 {{
+  cvParameters {{
+    FeatUILabelNameID {{ name "Stacked accents"; }};
+    FeatUITooltipTextNameID {{ name "Circumflex or breve with a second accent above it, not the Vietnamese form"; }};
+{characters}
+  }};
+""" + "\n".join(rules) + "\n} cv02;\n"
+
+
 def gsub_feature_text(ttfont, font_key, ccmp_path=None):
     """The whole GSUB of `font_key` as feature text; `ccmp_path` replaces
     upstream's ccmp.fea (None: upstream's own, to rebuild the release's GSUB).
@@ -232,5 +260,5 @@ def gsub_feature_text(ttfont, font_key, ccmp_path=None):
         slot = out.index(_LIGATURE_MARK_SLOT)
         out[slot] = _ligatures_before_marks(ttfont, out[:slot])
     small_caps = small_cap_accents(ttfont, out) if after else ""
-    variants = nested_k_caron(ttfont) if after else ""   # after sc.fea, so that small capitals win
+    variants = nested_k_caron(ttfont) + stacked_accents(ttfont) if after else ""   # after sc.fea, so that small capitals win
     return "\n".join(out) + "\n" + small_caps + "\n" + variants + "\n" + _line_feature(ttfont) + "\n"

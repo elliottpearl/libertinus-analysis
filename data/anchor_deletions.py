@@ -154,6 +154,26 @@ DELETE = {
         "s": {0: ((206, 645), OFF_CENTRE)},  # s
         "u": {2: ((239, -110), OFF_CENTRE)},  # u
         "z": {2: ((207, -110), OFF_CENTRE)},  # z
+        # the plain letter's anchor has moved, and the designer's stayed 6 to 32 off it (2026-12-31)
+        "ograve": {2: ((243, -110), INHERITED)},  # ò
+        "oacute": {2: ((243, -110), INHERITED)},  # ó
+        "ocircumflex": {2: ((243, -110), INHERITED)},  # ô
+        "otilde": {2: ((243, -110), INHERITED)},  # õ
+        "odieresis": {2: ((243, -110), INHERITED)},  # ö
+        "amacron": {2: ((196, -108), INHERITED)},  # ā
+        "aogonek": {0: ((209, 645), INHERITED)},  # ą
+        "omacron": {2: ((243, -110), INHERITED)},  # ō
+        "obreve": {2: ((243, -110), INHERITED)},  # ŏ
+        "ohungarumlaut": {2: ((243, -110), INHERITED)},  # ő
+        "umacron": {2: ((239, -110), INHERITED)},  # ū
+        "ohorn": {2: ((243, -110), INHERITED)},  # ơ
+        "uni020D": {2: ((243, -110), INHERITED)},  # ȍ
+        "uni020F": {2: ((243, -110), INHERITED)},  # ȏ
+        "uni022B": {2: ((243, -110), INHERITED)},  # ȫ
+        "uni022D": {2: ((243, -110), INHERITED)},  # ȭ
+        "uni022F": {2: ((243, -110), INHERITED)},  # ȯ
+        "uni0231": {2: ((243, -110), INHERITED)},  # ȱ
+        "uni1E73": {0: ((255, 645), INHERITED)},  # ṳ
     },
     "italic": {
         "H": {2: ((320, -107), OFF_CENTRE)},  # H
@@ -224,6 +244,21 @@ DELETE = {
         "u": {2: ((226, -111), OFF_CENTRE)},  # u
         "y": {0: ((367, 644), OFF_CENTRE)},  # y
         "X": {0: ((482, 850), OFF_CENTRE)},  # X
+        # the plain letter's anchor has moved, and the designer's stayed 6 to 32 off it (2026-12-31)
+        "ograve": {2: ((186, -107), INHERITED)},  # ò
+        "oacute": {2: ((186, -107), INHERITED)},  # ó
+        "ocircumflex": {2: ((186, -107), INHERITED)},  # ô
+        "otilde": {2: ((186, -107), INHERITED)},  # õ
+        "odieresis": {2: ((186, -107), INHERITED)},  # ö
+        "omacron": {2: ((186, -107), INHERITED)},  # ō
+        "obreve": {2: ((186, -107), INHERITED)},  # ŏ
+        "ohungarumlaut": {2: ((186, -107), INHERITED)},  # ő
+        "uni020D": {2: ((186, -107), INHERITED)},  # ȍ
+        "uni020F": {2: ((186, -107), INHERITED)},  # ȏ
+        "uni022B": {2: ((186, -107), INHERITED)},  # ȫ
+        "uni022D": {2: ((186, -107), INHERITED)},  # ȭ
+        "uni022F": {2: ((186, -107), INHERITED)},  # ȯ
+        "uni0231": {2: ((186, -107), INHERITED)},  # ȱ
     },
     "semibold": {
         "W": {2: ((470, -107), OFF_VERTEX)},  # W
@@ -336,6 +371,24 @@ DELETE = {
         "z": {2: ((207, -110), REGULAR_COPY)},  # z
         "X": {0: ((332, 850), REGULAR_COPY)},  # X
         "v": {0: ((256, 646), REGULAR_COPY)},  # v
+        # the plain letter's anchor has moved, and the designer's stayed 6 to 32 off it (2026-12-31)
+        "Ograve": {2: ((350, -110), INHERITED)},  # Ò
+        "Oacute": {2: ((350, -110), INHERITED)},  # Ó
+        "Ocircumflex": {2: ((350, -110), INHERITED)},  # Ô
+        "Otilde": {2: ((350, -110), INHERITED)},  # Õ
+        "Odieresis": {2: ((350, -110), INHERITED)},  # Ö
+        "ccircumflex": {2: ((236, -110), INHERITED)},  # ĉ
+        "cdotaccent": {2: ((236, -110), INHERITED)},  # ċ
+        "ccaron": {2: ((236, -110), INHERITED)},  # č
+        "Omacron": {2: ((350, -110), INHERITED)},  # Ō
+        "Obreve": {2: ((350, -110), INHERITED)},  # Ŏ
+        "Ohorn": {2: ((350, -110), INHERITED)},  # Ơ
+        "uni020C": {2: ((350, -110), INHERITED)},  # Ȍ
+        "uni020E": {2: ((350, -110), INHERITED)},  # Ȏ
+        "uni022C": {2: ((350, -110), INHERITED)},  # Ȭ
+        "uni022E": {2: ((350, -110), INHERITED)},  # Ȯ
+        "uni0230": {2: ((350, -110), INHERITED)},  # Ȱ
+        "uni1E73": {0: ((255, 645), INHERITED)},  # ṳ
     },
 }
 

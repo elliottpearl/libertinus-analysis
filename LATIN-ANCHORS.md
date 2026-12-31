@@ -13,7 +13,7 @@ Overridden 2026-12-17 by the rounded letter rule above (halfway rule for c e and
 
 Rejected: the designer's o anchors (left of the middle; regular also tilted with o's humanist axis, above left of below); for c e the bbox middle (the metric candidate: c 30, e 26 toward the closed side in regular). Findings 2026-12-05: the extreme points (the bowl's top and bottom arc extrema) land at about m = 10 in roman (regular c −6 / −13, e −11), not in italic (e +3 / −25).
 
-The acute of ó is at o's anchor in every style since 2026-12-30 (stage 9-, `tex/accent_snap_test_sheet.pdf`); ò stays as drawn.
+The acute of ó is snapped to o's anchor in every style since 2026-12-30 (stage 9-, `tex/accent_snap_test_sheet.pdf`); ò stays as drawn.
 
 <!-- BEGIN GENERATED: round -->
 
@@ -71,7 +71,7 @@ The acute of ó is at o's anchor in every style since 2026-12-30 (stage 9-, `tex
 
 - above, all styles: rounded letter rule, or the peak rule for O C G Q and U below (stage 7c). X by the rounded letter rule
   - regular (246, 885)
-  - italic (423, 890)
+  - italic (422, 890)
   - semibold (250, 885)
   - semibold italic (287, 890)
 - below, all styles: rounded letter rule, or the peak rule for O C G Q and U below (stage 7c). X by the rounded letter rule
@@ -97,7 +97,7 @@ The acute of ó is at o's anchor in every style since 2026-12-30 (stage 9-, `tex
 
 - above, all styles: rounded letter rule, or the peak rule for O C G Q and U below (stage 7c). X by the rounded letter rule
   - regular (253, 645)
-  - italic (383, 645)
+  - italic (382, 645)
   - semibold (260, 645)
   - semibold italic (244, 645)
 - below, regular, semibold italic: metric candidate (stage 6). The designer's was deleted: under neither the stem nor the letter's middle
@@ -112,7 +112,7 @@ The acute of ó is at o's anchor in every style since 2026-12-30 (stage 9-, `tex
 
 - above, all styles: rounded letter rule, or the peak rule for O C G Q and U below (stage 7c). X by the rounded letter rule
   - regular (252, 645)
-  - italic (385, 645)
+  - italic (384, 645)
   - semibold (261, 645)
   - semibold italic (255, 645)
 - below, regular: curated (stage 7). Below at the descender, on the stem's axis (385.5)
@@ -247,7 +247,7 @@ u above: halfway between the two stems (`tex/a_u_above_test_sheet.pdf`), approve
 
 - above, all styles: rounded letter rule, or the peak rule for O C G Q and U below (stage 7c). X by the rounded letter rule
   - regular (265, 645)
-  - italic (399, 645)
+  - italic (398, 645)
   - semibold (274, 645)
   - semibold italic (261, 645)
 - below, regular, italic, semibold: metric candidate (stage 6). The designer's was deleted: off the letter's centre
@@ -261,9 +261,9 @@ u above: halfway between the two stems (`tex/a_u_above_test_sheet.pdf`), approve
 
 ## Stems: i j l f t
 
-The designer's ì í î … have their accents moved sideways to ı's anchor in every style, and ĺ to l's in semibold italic (2026-12-27, stage 9-; `tex/accent_shift_test_sheet.pdf`).
+The designer's ì í î … have their accents snapped to ı's anchor in every style (ì in the roman styles only as far as î), and ĺ to l's (2026-12-27, ĺ outside semibold italic 2026-12-30, stage 9-; `tex/accent_shift_test_sheet.pdf`).
 
-- i j l: the stem-axis rule (stage 7b, `CENTRAL_STEM` in `font_patching_stemaxis.py`; j above only): X on the stem's axis, over designer and curated anchors. In the italics dotted i and j take the centre of the dot (`DOT_CENTRED`), and the below anchors of i ı l go under the middle of the curled foot (`CURL_FOOT`, 2026-12-27), as do those of ł ɫ ɬ ƚ ɨ; the accents of ị ḭ ḷ ḹ ḻ ḽ moved there (stage 9-).
+- i j l: the stem-axis rule (stage 7b, `CENTRAL_STEM` in `font_patching_stemaxis.py`; j above only): X on the stem's axis, over designer and curated anchors. In the italics dotted i and j take the centre of the dot (`DOT_CENTRED`), and the below anchors of i ı l go under the middle of the curled foot (`CURL_FOOT`, 2026-12-27), as do those of ł ɫ ɬ ƚ ɨ; the accents of ị ḭ ḷ ḹ ḻ ḽ are snapped to it (stage 9-).
 - f above: the counter apex, the highest point of the underside of the upper arch, right of the stem (2026-12-03, `tex/f_anchor_test_sheet.pdf`).
 - f below: in roman, the stem's midline; in the italics, where f descends into a hook, the counter apex, the lowest point of the hook's upper edge, carried at the slant (2026-12-03). Why: the counter apex is the bottom of the cup the hook forms, 3–25 units from the hook's lowest ink point, so a mark there is centred under the lowest part of the letter, as a mark below o is centred under the bottom of the bowl; the stem's axis is about 80 to the right and the hook's tip about 90 to the left, so a mark centred on either would hang off one side of the hook. Every below mark goes there, the dot included (reconfirmed 2026-12-22, `tex/f_dot_below_test_sheet.pdf`).
 - ſ below in the italics: f's anchor (curated at its own counter apex, 13 and 18, 2026-12-22); ẜ ẝ inherit from ſ (stage 8). Its descender is f's; it had the metric candidate, 69 and 105 right of f.
@@ -544,7 +544,7 @@ Not yet written.
 
 P (2026-12-29, `tex/cap_anchors_test_sheet.pdf`): below at the middle of the foot; above at the centroid of the upper ink, as semibold B (`ANCHOR-MODEL-HISTORY.md`, "V W P F below, A P above").
 
-No bowl-capital rule (an upper-ink-centroid rule for B D P R was declined on 2026-11-06); curated one by one (`TODO.md`). Semibold D below: 27 left of the middle, as regular's (curated, 2026-12-26; `ANCHOR-MODEL-HISTORY.md`, "U, Y and semibold D below"). R kept on the far-anchor sheet (2026-11-18). R below (2026-12-27, `tex/feet_below_test_sheet.pdf`): regular curated 25 left of the middle of the feet; the italics keep their anchors, along the slant and not straight below the feet; Ṟ in regular and the italics and Ṛ Ṝ in regular and semibold italic have their accent moved to them (stage 9-).
+No bowl-capital rule (an upper-ink-centroid rule for B D P R was declined on 2026-11-06); curated one by one (`TODO.md`). Semibold D below: 27 left of the middle, as regular's (curated, 2026-12-26; `ANCHOR-MODEL-HISTORY.md`, "U, Y and semibold D below"). R kept on the far-anchor sheet (2026-11-18). R below (2026-12-27, `tex/feet_below_test_sheet.pdf`): regular curated 25 left of the middle of the feet; the italics keep their anchors, along the slant and not straight below the feet; Ṟ in regular and the italics and Ṛ Ṝ in regular and semibold italic have their accent snapped to them (stage 9-).
 
 <!-- BEGIN GENERATED: bowl capitals -->
 
@@ -621,13 +621,13 @@ No bowl-capital rule (an upper-ink-centroid rule for B D P R was declined on 202
 
 ## Stem capitals: E F H I J L T
 
-F below at the middle of the foot, as P (2026-12-29, `tex/cap_anchors_test_sheet.pdf`); above at the middle of the letter, with Ḟ's dot moved to it (2026-12-29, `tex/cap_above_test_sheet.pdf`; `ANCHOR-MODEL-HISTORY.md`, "W F above").
+F below at the middle of the foot, as P (2026-12-29, `tex/cap_anchors_test_sheet.pdf`); above at the middle of the letter, with Ḟ's dot snapped to it (2026-12-29, `tex/cap_above_test_sheet.pdf`; `ANCHOR-MODEL-HISTORY.md`, "W F above").
 
-The designer's Ì Í Î … Ị Ḭ have their accents moved sideways to I's anchors in every style (2026-12-27, stage 9-; `tex/accent_shift_test_sheet.pdf`).
+The designer's Ì Í Î … Ị Ḭ have their accents snapped to I's anchors in every style (2026-12-27, stage 9-; `tex/accent_shift_test_sheet.pdf`).
 
 I T: the stem-axis rule (stage 7b). L below: under the middle of the whole bottom stroke, foot serif to tip, which is the middle of the letter: the metric candidate in every style but regular, whose designer anchor is within 2 of it (decided 2026-12-26; evidence in `TODO-ARCHIVE.md`, "L's below anchor in the italic styles"). The rest not yet written.
 
-E above: the metric candidate in every style but regular, whose designer anchor puts the mark 10 right of the middle; the accents of its precomposed letters moved to the anchor (2026-12-30, `tex/accent_snap_test_sheet.pdf`).
+E above: the metric candidate in every style but regular, whose designer anchor puts the mark 10 right of the middle; the accents of its precomposed letters are snapped to the anchor (2026-12-30, `tex/accent_snap_test_sheet.pdf`).
 
 <!-- BEGIN GENERATED: stem capitals -->
 
@@ -746,9 +746,9 @@ E above: the metric candidate in every style but regular, whose designer anchor 
 ## Diagonal capitals: A K M N V W X Y Z
 
 - N above, italic: the metric candidate (`tex/italic_a_test_sheet.pdf`), approved 2026-12-29 and in the patch; the designer's anchor was 38 left of the middle between the stems.
-V below at the vertex, W below between its two vertices, A above at the apex, in every style (2026-12-29, `tex/cap_anchors_test_sheet.pdf`; `ANCHOR-MODEL-HISTORY.md`, "V W P F below, A P above"). W above at the middle of the letter, with the accents of Ŵ Ẅ Ẇ Ẃ Ẁ moved to it (2026-12-29, `tex/cap_above_test_sheet.pdf`; the same file, "W F above").
+V below at the vertex, W below between its two vertices, A above at the apex, in every style (2026-12-29, `tex/cap_anchors_test_sheet.pdf`; `ANCHOR-MODEL-HISTORY.md`, "V W P F below, A P above"). W above at the middle of the letter, with the accents of Ŵ Ẅ Ẇ Ẃ Ẁ snapped to it (Ẅ sideways; its height is level with Ü's) (2026-12-29, `tex/cap_above_test_sheet.pdf`; the same file, "W F above").
 
-Y below: on its stem (stem-axis rule, stage 7b, approved 2026-12-26; `ANCHOR-MODEL-HISTORY.md`, "U, Y and semibold D below"). N below in the italics: at the middle between its two stems, with the accents of Ṇ Ṉ, and italic Ṋ, moved to it (stage 9-); semibold X below: at the middle, the metric candidate (both 2026-12-27, `tex/feet_below_test_sheet.pdf`; `ANCHOR-MODEL-HISTORY.md`, "R and other letters on two feet, below"). The rest is not yet written.
+Y below: on its stem (stem-axis rule, stage 7b, approved 2026-12-26; `ANCHOR-MODEL-HISTORY.md`, "U, Y and semibold D below"). N below in the italics: at the middle between its two stems, with the accents of Ṇ Ṉ, and italic Ṋ, snapped to it (stage 9-); semibold X below: at the middle, the metric candidate (both 2026-12-27, `tex/feet_below_test_sheet.pdf`; `ANCHOR-MODEL-HISTORY.md`, "R and other letters on two feet, below"). The rest is not yet written.
 
 <!-- BEGIN GENERATED: diagonal capitals -->
 

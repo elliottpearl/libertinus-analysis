@@ -4,15 +4,15 @@ This file keeps the detail behind the report's anchor model sections (`tex/liber
 
 ## What has authority (direction set 2026-12-29)
 
-The project began by trusting the designer's sane anchors and precomposed letters: candidates filled the gaps, and a mark anchor was right if the composed letter matched the precomposed one. It has moved step by step to geometric models: the mark-axis rule (2026-11-09), the stem-axis rule (2026-11-12), the rounded letter rule and the peak rule (2026-12-17), and, from 2026-12-26, precomposed accents moved to the patched anchors (stage 9-). The direction is now stated: the model decides, other well-designed fonts guide it where it leaves a choice, and the precomposed letters are snapped to the anchors. The order is in `ANCHOR-HEURISTICS.md`, "What decides an anchor".
+The project began by trusting the designer's sane anchors and precomposed letters: candidates filled the gaps, and a mark anchor was right if the composed letter matched the precomposed one. It has moved step by step to geometric models: the mark-axis rule (2026-11-09), the stem-axis rule (2026-11-12), the rounded letter rule and the peak rule (2026-12-17), and, from 2026-12-26, precomposed accents snapped to the patched anchors (stage 9-). The direction is now stated: the model decides, other well-designed fonts guide it where it leaves a choice, and the accents of the precomposed letters are snapped to the anchors: put where the anchors put the combining mark, sideways (`SHIFT`) and, where it was off, in height (`FOOT`, `TOP`). The entries below that name only `SHIFT` are about the sideways part. The order is in `ANCHOR-HEURISTICS.md`, "What decides an anchor".
 
 Entries below that argue "because the precomposed letters have it there" are the record of how a decision was made, not a rule for new ones. Settled decisions stand until they are looked at again.
 
-**Softened the same day.** "The model decides" made every agreement with the designer look like work left over. Elliott wants to keep some continuity with the designer's precomposed letters, so the model is the default, and a consistent convention of the designer's may be kept as a recorded choice, if the accents it is taken from are not then moved to it (`ANCHOR-HEURISTICS.md`, "What decides an anchor", 4).
+**Softened the same day.** "The model decides" made every agreement with the designer look like work left over. Elliott wants to keep some continuity with the designer's precomposed letters, so the model is the default, and a consistent convention of the designer's may be kept as a recorded choice, if the accents it is taken from are not then snapped to it (`ANCHOR-HEURISTICS.md`, "What decides an anchor", 4).
 
-**Fitted to the designer's precomposed letters** (list corrected 2026-12-29). The reasoning is circular only where stage 9- also moves those accents to the anchors. The patch itself is stable in any case: the fits read the released accents, before stage 9- moves them. What is lost is the agreement as evidence.
+**Fitted to the designer's precomposed letters** (list corrected 2026-12-29). The reasoning is circular only where stage 9- also snaps those accents to the anchors. The patch itself is stable in any case: the fits read the released accents, before stage 9- moves them. What is lost is the agreement as evidence.
 
-- Circular in part, until it was changed the same day ("Stage 4: capital forms"): X of the capital grave, acute, double acute and double grave (stage 4; curated in italic, and semibold italic `acute.cap`). Á Í Ṕ Ẃ, for example, are among the 17 capitals that place the acute, and stage 9- moves them to it. Stage 4 also measured from the middle of the advance lane, though many capitals now have their anchor on a stem, apex or bowl (regular Ĺ counted as 110 left, but is 2 right of L's anchor). The doubles now depend on no precomposed letter; the acute and grave on one median over the four styles.
+- Circular in part, until it was changed the same day ("Stage 4: capital forms"): X of the capital grave, acute, double acute and double grave (stage 4; curated in italic, and semibold italic `acute.cap`). Á Í Ṕ Ẃ, for example, are among the 17 capitals that place the acute, and stage 9- snaps them to it. Stage 4 also measured from the middle of the advance lane, though many capitals now have their anchor on a stem, apex or bowl (regular Ĺ counted as 110 left, but is 2 right of L's anchor). The doubles now depend on no precomposed letter; the acute and grave on one median over the four styles.
 - Above, italic U and Y (medians of their precomposed letters): the metric candidate since the same day ("U Y V above in the italic styles"). Italic a, that median until then: the rounded letter rule ("a and N above in the italic styles"). Semibold a (7 from the earlier anchor): left.
 - Not circular, continuity kept by decision:
   - The dot lookup's X for b d h above and y below, and its `MIN_GAP`: ḃ ḋ ḣ ỵ are not in `SHIFT`, so their dots stay where the designer has them sideways.
@@ -41,7 +41,7 @@ Six capitals whose anchor disagreed between the styles (`tex/cap_anchors_test_sh
 - **P above**, the centroid of the ink above y 330, as semibold B: 0 / −9 / −13 / +28, now 0 / −5 / +1 / −4. It is 16 / 19 / 13 / 16 right of the middle of the ink. Not a rule for B D P R (declined 2026-11-06): D is 12 to 30 off it.
 - **P F below**, the middle of the foot: P +86 / +19 / +113 / +97, F +62 / +19 / +106 / +56, now 0. Brill, Noto Serif and STIX Two have the mark there (within 14); Gentium Plus and Pagella have it under the middle of the letter, not chosen. Ƥ Ᵽ Ƒ inherit; Ƒ's marks come nearer its hook.
 
-The metric candidate is used where it is within 6 of the line, else the anchor is curated. The accents of Ṿ Ẉ Ṕ Ṗ and of A (Á … Ả, Ấ … Ặ) moved to the anchors in every style (`SHIFT`); in the roman styles À and Ȁ move with Â, as ì with î. Not done: Ạ Ḁ in the italics (11 to 21).
+The metric candidate is used where it is within 6 of the line, else the anchor is curated. The accents of Ṿ Ẉ Ṕ Ṗ and of A (Á … Ả, Ấ … Ặ) were snapped to the anchors in every style (`SHIFT`); in the roman styles À and Ȁ move with Â, as ì with î. Not done: Ạ Ḁ in the italics (11 to 21).
 
 ### W F above (approved 2026-12-29)
 
@@ -52,7 +52,7 @@ The marks stand at the middle of the letter's ink, across the slant, in every st
 
 An anchor within 6 of the middle was left. The others are the metric candidate, except semibold italic W, curated: its candidate (492) is 16 right of the middle.
 
-The accents of Ŵ Ẅ Ẇ Ẃ Ẁ Ḟ moved to the anchors (`SHIFT`), by up to 64 (semibold Ẁ). Ẁ goes to its own anchor and not by Ŵ's amount, as À goes by Â's: that would have left its grave 60 (regular) and 76 (semibold) left, further than in any comparison font. Ẅ is in `LEVEL` too, which runs after `SHIFT` and keeps the middle that it set.
+The accents of Ŵ Ẅ Ẇ Ẃ Ẁ Ḟ were snapped to the anchors (`SHIFT`), by up to 64 (semibold Ẁ). Ẁ goes to its own anchor and not by Ŵ's amount, as À goes by Â's: that would have left its grave 60 (regular) and 76 (semibold) left, further than in any comparison font. Ẅ is in `LEVEL` too, which runs after `SHIFT` and keeps the middle that it set.
 
 ### U Y V above in the italic styles (approved 2026-12-29)
 
@@ -61,7 +61,7 @@ The accents of Ŵ Ẅ Ẇ Ẃ Ẁ Ḟ moved to the anchors (`SHIFT`), by up to 6
 - These letters are symmetric enough at the top that the middle of the advance lane, along the slant, is the middle between their stems or arms: symmetric marks land within 5 of it (7 for italic V), and within 4 on regular and semibold Y and V.
 - Y and V stood on the bisector of the arms, carried up to the anchor (2026-11-07; italic Y on the median of its precomposed letters). The arms do not lean evenly, so the bisector is 12 to 24 left of the letter's middle there. Semibold italic Y was further left than any comparison font usually has it.
 - Below, these letters keep their own rules (the vertex of V, the stem of Y, U's bowl): the foot is not symmetric with the top.
-- The accents of their precomposed letters moved to the anchors in both italic styles (`SHIFT`), at most 62 (italic Ý); so did those of semibold italic Ő Ű Ȅ Ȍ Ȑ Ȕ (48, 38, −30, 42, 15, 31). Ů followed later the same day (its ring was 13 and 9 right).
+- The accents of their precomposed letters were snapped to the anchors in both italic styles (`SHIFT`), at most 62 (italic Ý); so were those of semibold italic Ő Ű Ȅ Ȍ Ȑ Ȕ (48, 38, −30, 42, 15, 31). Ů followed later the same day (its ring was 13 and 9 right).
 
 ### Ordinary double grave and double acute (approved 2026-12-29)
 
@@ -70,7 +70,7 @@ The accents of Ŵ Ẅ Ẇ Ẃ Ẁ Ḟ moved to the anchors (`SHIFT`), by up to 6
 - Before, the double grave's ink was 28 26 26 10 left (regular, italic, semibold, semibold italic) and its feet 20 21 21 35 right; the double acute's ink 50 34 40 56 right, its feet within 12.
 - Giving only semibold italic the distance of the other styles (−27) was the smaller answer, not chosen: the feet would have stayed about 20 right everywhere.
 - Evidence: the feet are within about 12 of the middle in Brill, Gentium Plus and most of Noto Serif (Pagella's and Junicode's semibold italics 43 and 68 right); the designer's regular ȅ ȍ ȕ and semibold ȅ ȕ were within 3.
-- The accents of ȁ ȅ ȉ ȍ ȑ ȕ ő ű moved to the anchors (`SHIFT`), at most 51. ȉ in the roman styles no longer goes by î's amount (`SHIFT_AS`), which made up for a double grave too far right; it moved 4 and 1, not the 19 and 21 left that the sheet says.
+- The accents of ȁ ȅ ȉ ȍ ȑ ȕ ő ű were snapped to the anchors (`SHIFT`), at most 51. ȉ in the roman styles no longer goes by î's amount (`SHIFT_AS`), which made up for a double grave too far right; it moved 4 and 1, not the 19 and 21 left that the sheet says.
 
 ### Acute and grave are not mirrored (decided 2026-12-29)
 
@@ -81,6 +81,18 @@ The grave is not to be redrawn or placed as the acute's mirror image, though mos
 - **Place, composed:** the acute 32 to 37 right, the grave 14 to 18 left in the four styles; capitals 12 and 31 in all.
 - **Place, designer's precomposed letters** (from the letter's symmetric accents, a e o u w y and capitals, medians by style): lowercase acute 33 13 38 26, grave −34 −16 −27 −22 (all together 30 and −24); capitals 18 9 16 6 and −42 −32 −43 −34. So the capitals' lean to the left is the designer's in every style; the lowercase grave stands about 7 nearer the anchor than the designer's, less than the letters differ among themselves (8 to 18).
 
+### One height per accent (approved 2026-12-30)
+
+`tex/accent_level_test_sheet.pdf`: what was still 4 to 9 off in height. In each style an accent has one height on lowercase and one on capitals, drawn and combining, as in the comparison fonts (Junicode's vary by up to 4, 6 on italic ṕ; Noto's Ǵ is 13 higher). A few drawn accents out of line move to the rest; where the combining mark was off, it moves to the drawn ones, along the slant.
+
+- **Circumflex, italic:** 510 and 696, the designer's on â ê î ô û and Â Ê Î Ô Û; the other letters stood at 501–504 and 690–691, as the marks did (502, 691). The other way, the common letters down to regular's 503 and 690, was not proposed: 510 is level with italic's grave and acute (510, 511). Ŝ was 7 high in every style. Semibold's U+0302 rises 4.
+- **Acute:** italic á é ó ú stood at 506, ý 507, í 520, the rest and U+0301 at 511, regular's height. Semibold italic: drawn 501–506, U+0301 510, now 504 (semibold 505). ĺ stays: l takes `acute.cap`.
+- **Tilde:** Ẽ 9 low in every style; italic Ã 4 high, ã 5 low; U+0303 rises 4 in regular and italic.
+- **Others:** ȁ 7 low, ǧ ǰ 6 to 7 high; semibold's U+030B 8 low; U+0309 4 high in every style (the 4 that 2026-12-01 had left); italic À Á; semibold ḫ Ḫ to U+032E, whose height is that of the other styles (2026-11-12).
+- **Side effect:** the circumflex is the gauge of stage 7c, so the anchors above italic b p q u, and the accents on u p, went 1 left by rounding.
+
+Left on purpose: Ẫ Ễ Ỗ Ẵ and semibold italic Ẳ (`LEFT`), Ů, Å, Ṥ, and differences of 3 or less.
+
 ### The last letters with one accent per side (approved 2026-12-30)
 
 `tex/accent_final_test_sheet.pdf`: every accent still 5 or more off sideways goes to its anchor (55 accents, by at most 19), and those 10 or more off in height are levelled: the double grave of the capitals at 680/681 (Ȅ Ȍ's), the tilde below, ĺ, semibold italic ǿ, italic Â. Of 220 accents that the comparison fonts also have, 47 were outside their range and 14 are. Five base anchors were what was off:
@@ -89,7 +101,7 @@ The grave is not to be redrawn or placed as the acute's mirror image, though mos
 - **N above, regular** 346 → 353 and **H below, italic** 320 → 313: the metric candidate.
 - **æ above** in italic 480 → 493, semibold 355 → 368, semibold italic 350 → 358: the middle of the letter's top quarter, the best of seven rules (9 off in the romans, 4.5 in the italics); regular's designer anchor is within 1.
 
-What is left is in height, 5 to 9: the circumflex in italic, the acute in semibold italic, semibold's double acute. It comes from the combining marks.
+What was left was in height, 5 to 9 (settled the same day, "One height per accent").
 
 ### The diaeresis, ë and Š (approved 2026-12-30)
 
@@ -138,11 +150,11 @@ U+0306 raised 7 (regular, italic, semibold italic) and 10 (semibold), to y 674 i
 | u, romans | halfway between the stems 5 | 5 (upper centroid) | 7 |
 | u, italics | halfway between the stems 7 (counter 6) | 8 | 18 |
 
-So roman a takes the rounded letter rule as italic a does (regular 209 → 233, semibold 226 → 242), and u the middle between its stems in every style (255 → 265, 386 → 399, 264 → 274, 255 → 261). 33 accents listed with them; of 132 accents that the comparison fonts also have, 45 were outside their range and 3 are now. Semibold a had been curated on 2026-12-03 on the median of the designer's accents, which now move to the anchor.
+So roman a takes the rounded letter rule as italic a does (regular 209 → 233, semibold 226 → 242), and u the middle between its stems in every style (255 → 265, 386 → 399, 264 → 274, 255 → 261). 33 accents listed with them; of 132 accents that the comparison fonts also have, 45 were outside their range and 3 are now. Semibold a had been curated on 2026-12-03 on the median of the designer's accents, which are now snapped to the anchor.
 
 ### Common letters with a small difference (approved 2026-12-30)
 
-`tex/accent_common_test_sheet.pdf`: 24 accents, 5 to 19 units off, moved sideways to the anchor. Chosen where the anchor has a geometric rule (rounded letter rule, metric candidate, or within 3 of the candidate) and the letter or one of its family is in 20 or more LangSci books. Of 96 accents that the comparison fonts also have, 35 were outside their range and 11 are now. ć in the italic styles and italic ẹ move away from the fonts' median, within or at the edge of the range. Not moved: è (as ò), and the letters whose base anchor is still to be settled (`TODO.md`).
+`tex/accent_common_test_sheet.pdf`: 24 accents, 5 to 19 units off, snapped sideways to the anchor. Chosen where the anchor has a geometric rule (rounded letter rule, metric candidate, or within 3 of the candidate) and the letter or one of its family is in 20 or more LangSci books. Of 96 accents that the comparison fonts also have, 35 were outside their range and 11 are now. ć in the italic styles and italic ẹ move away from the fonts' median, within or at the edge of the range. Not moved: è (as ò), and the letters whose base anchor is still to be settled (`TODO.md`).
 
 ### The grave beside the circumflex (approved 2026-12-30)
 
@@ -158,6 +170,53 @@ Order of the marks: a + U+0302 + U+0300 is canonically ầ and gets this glyph; 
 ### Joined accents: italic Ấ ấ Ẳ, semibold italic ế (approved 2026-12-30)
 
 `tex/joined_accents_test_sheet.pdf`. The designer's two accents ran into each other as one outline. The decision of 2026-12-28 on touching accents (a gap of at least 14) had missed them, because it moves one of two outlines. Now separate, with gaps of 15, 28, 14 and 21; no Vietnamese letter with two accents above has them joined in any style. The acute of semibold italic ế reaches 26 further right, so its kerning before T (−24) and V W Y (−5) goes.
+
+### The second accent beside the first (approved 2026-12-30)
+
+`tex/beside_test_sheet.pdf`. The first accent of the 20 letters was already where the single accent stands. Three things about the second were not consistent:
+
+- **The dot of Ṥ ṥ** had another height in each style: its middle against the acute's −17, +14, +6, −14 on Ṥ and −1, +38, +40, +36 on ṥ (regular, italic, semibold, semibold italic), as in the release. Now it has the height it has alone (Ṡ ṡ), with a gap of 30 to the acute (it was 14 to 61). Brill, STIX Two and Gentium have the dot of ṥ higher; Noto Serif is nearest.
+- **The small acute and grave of the semibold capitals** (Ấ Ế Ố Ầ Ề Ồ Ắ Ằ) were hardly heavier than in regular and italic. The designer's small accents are the full-size ones at 70 × 80% beside a circumflex and 77 × 88% in a breve; the change of 2026-12-28 (stage 3c) found only the full-size ones. Now they have the same share of the full-size accent's ink as in the light styles (0.56, 0.68).
+- **Sister letters.** Seen without the letter, the two accents of Ấ Ế Ố should look the same. Italic Ầ is set by Ề, semibold italic ố by ấ, Ể by Ổ, and Ấ Ố by Ế (168 right, 77 up). The sheet had Ố by Ấ; at the approval Elliott saw that Ố stood out from Ế: Ấ and Ố both had the acute 9 higher and 15 nearer. Ế is nearest to the other styles.
+
+### Second accents: one place on a, e and o (approved 2026-12-30)
+
+`tex/sisters_test_sheet.pdf`. Elliott's question after the sheet above: do the two accents, seen without the letter, look the same on sister letters? Where a letter was 8 or more off, the whole group now goes by one letter. Offsets are the second accent's middle from the first's, across the slant.
+
+- **Side by side,** before: regular ố 146 (ấ 164, ế 158), ồ −168 (ầ −154, ề −150); italic ầ −177, ồ −164, ề −152; italic Ố 143 and 9 higher (Ấ Ế 153); regular and semibold Ổ 150 (Ẩ Ể 158 to 161); semibold italic Ẩ 140 (Ể Ổ 159). Semibold italic ẩ ể ổ had 111, 131, 144, no model among them, and go by semibold ẩ: 124, as in the other styles (123 to 127).
+- **Tilde above the circumflex,** semibold italic: Ễ −16, Ỗ −6 go by Ẫ (+1); ễ −22, ỗ −9 by ẫ (−2). Sideways only: the height is the letter's own.
+- **Nested,** where no sister letter decides, by the other styles: the acute of semibold italic Ắ from +1 to +29, as semibold; the dot of regular ṧ 18 higher, its gap to the caron 37 (was 23), as in italic and semibold.
+- **Left:** groups that agree within 7; italic Ắ, whose acute (+57) mirrors the grave of italic Ằ (−53); the gap of 25 of semibold italic ṧ; the tilde's offset, which varies between styles (Ẫ −17 in italic, +18 in semibold).
+
+### Second accents on the slant axis (approved 2026-12-31)
+
+`tex/nested_test_sheet.pdf`: every nested pair, and the tilde above breve and circumflex, on every letter and in every style; the sheet before it had shown only Ắ and ṧ. Nested accents follow the slant as stacked ones do; there is no upright convention for them (hook in the breve: within 10 of the axis in Noto Serif, Junicode and Pagella). They rise only about 90 to 105, so the slant shows less, and the acute and grave are beside the axis on purpose. Distances are from the first accent's middle, across the slant.
+
+- **Acute and grave in the breve:** italic Ắ from 57 to 28, Ằ ằ from −53 and −46 to −27 and −31, semibold italic Ằ from −53 to −26; the others were at 21 to 29 and −26 to −32. This replaces the reason given on 2026-12-30 for leaving italic Ắ.
+- **The dot of Ṧ ṧ in the italics** was 7 to 13 right of the axis: `NESTED_DOT` (2026-12-27) centres it by the caron's upright box. Measured from the caron's notch it is off by the same amount. Brill, Junicode and Noto Serif have it on the axis or up to 18 left. Now 0. Italic ṧ also 12 lower, as deep between the caron's arms as semibold's (15; it was 3).
+- **The tilde of Ẵ Ẫ Ễ Ỗ and lowercase** was between −25 and +20, though the single breve, circumflex and tilde share one axis. Now 0.
+- **The tilde's drawing on Ẵ Ẫ Ễ Ỗ** was the designer's own, about 10% wider and 5% flatter than on Ã Ñ Õ and the lowercase; now that of Ã. It ends within 4 of the breve's ends, as on ẵ (before, 15 to 19 outside).
+- **Heights:** Ễ Ỗ as Ẫ, ễ ỗ as ẫ. The gap between circumflex and tilde differed by 2 to 6 between the letters; now it is equal in each style and case (capitals 20, 27, 17, 21; lowercase 39, 50, 40, 48).
+- **Left:** ắ (21 to 29), the hook of Ẳ ẳ (0 to 8), Ṧ in the romans.
+
+### The first accent as high as alone (approved 2026-12-31)
+
+In 74 precomposed letters with two marks above and 66 composed combinations, in four styles, the first mark stood as high as alone, within 3, except the circumflex of Ẫ Ễ Ỗ (26 lower, italic 32), the breve of Ẵ (19), and in semibold italic the breve of Ẳ (19) and the acute of Ṥ (7 higher). The lower ones are the designer's, to save height, and were left on 2026-12-26 for that reason. Reversed: the circumflex stood 18 to 19 from the E of Ễ (nearest distance) against 44 to 51 on Ê, and other stacks of the fonts are taller anyway (921 to 980). Both accents went up together, so their gap stays; Ẫ now reaches 926, 927, 940, 937. Gentium, Noto Serif and Pagella do not lower the first accent, Brill and STIX Two by 5 to 17, Junicode by up to 28. Rule: `BESIDE_FIRST`; test sheet: `tex/first_accent_test_sheet.pdf`.
+
+### Gaps of stacked accents: macron and diaeresis in regular (approved 2026-12-31)
+
+The second mark's anchor is a fixed distance over the first mark's top, so the gap depends on how far the second mark hangs from its own anchor. Regular's macron hangs 17 to 20 lower than in the other styles (ȱ 43 against 60 to 63, Ȱ 63 against 80 to 83), its capital diaeresis 14 to 19 higher (Ṻ 50 against 34 to 36). As second marks they now stand 18 higher and 16 lower (`SECOND_RAISE`): ȱ 61, Ȱ 81, Ṻ 34, Ṏ 37. The single macron and diaeresis are unchanged. Test sheet: `tex/second_marks_test_sheet.pdf`.
+
+### The same two accents on other letters (2026-12-31)
+
+Counted in the TeX sources (`../raw_texfiles`, 330 books, accent macros converted): where the accents of a precomposed letter are side by side or nested, does the same pair occur on a letter that can only stack it?
+
+- **Breve and acute or grave:** yes. Book 74 has ắ 30 and ằ 51 times and the same marks on ĭ ŭ ɪ̆ ʊ̆ ɛ̆ ɔ̆ ə̆ ŏ ĕ 274 times, in one tone notation (*gbáŋắsá*, *fúrŭ́sí*). Also 123 and 97. So the note of 2026-12-24 that the stacks of ă are Vietnamese only is wrong.
+- **Circumflex and acute:** 517 has ế with î́ û́, as 624 has (Hewramî, above). 463 has only î́ û́; ɪ̂̀ ʋ̂̀ in 245.
+- **Circumflex and hook, acute and dot, caron and dot:** on no other letter. ṧ is in one book (270), Ṥ ṥ in none.
+- Every other book with these letters has only the Vietnamese pairs on a e o ă.
+
+Decided: the default stays Vietnamese (as on 2026-12-24), and an opt-in feature, `cv02`, stacks the 32 letters with circumflex or breve and a second accent, with the same result as a CGJ between the two marks. `ss01` to `ss08` are Libertinus's own, so it stands next to `cv01`. Not Ṥ ṥ Ṧ ṧ, whose pairs occur on no other letter.
 
 ### ǻ, and the circumflex below (approved 2026-12-30)
 
@@ -198,15 +257,15 @@ Order of the marks: a + U+0302 + U+0300 is canonically ầ and gets this glyph; 
 
 ### 29 base anchors, and the accents still off (approved 2026-12-30)
 
-`tex/accent_rest_test_sheet.pdf`. Before 124 accents were moved to the anchors, each anchor was measured against the comparison fonts: the middle of a symmetric mark from the middle of the letter's ink.
+`tex/accent_rest_test_sheet.pdf`. Before 124 accents were snapped to the anchors, each anchor was measured against the comparison fonts: the middle of a symmetric mark from the middle of the letter's ink.
 
 - **Metric candidate** instead of the designer's anchor. Above: K M s in regular and italic, y Z in italic. Below: K Z z n u in regular, u in italic, n u in semibold, S z in semibold italic. They put a mark 5 to 32 off the middle; the candidate is nearer the comparison fonts' median in nearly all.
   - Z below in regular (22 left) had been kept by eye; the comparison fonts are between −8 and +5.
   - u and n below in the roman styles (up to 32 left): the designer's own ụ ṳ ṵ ṷ ṉ agreed with those anchors, a consistent convention. It was given up because no comparison font has it, nor semibold italic since its own correction.
-- **Italic Ʒ above:** the curated 430 had been fitted to the caron of Ǯ (circular); the candidate, 485, and the caron moved to it.
+- **Italic Ʒ above:** the curated 430 had been fitted to the caron of Ǯ (circular); the candidate, 485, and the caron is snapped to it.
 - **Curated**, where the middle of the letter is not where the comparison fonts have the mark: semibold D and R above (27 and 32 left), roman g above (14 left, the ear) and a below (20 left, the tail), roman t below (12 right), italic z above (the middle of the top stroke).
 - **Result:** of 487 accents that the comparison fonts have too, 172 were outside those fonts' range before and 54 after, most by a few units.
-- Not settled here: a and u above in regular (`TODO.md`, "Audit the above anchors of the vowels").
+- Not settled here: a and u above in regular (settled 2026-12-30 by the rounded letter rule; `TODO-ARCHIVE.md`, "Audit of the above anchors of the vowels").
 
 ### Macron heights, E above, ó (approved 2026-12-30)
 
@@ -222,7 +281,7 @@ Order of the marks: a + U+0302 + U+0300 is canonically ầ and gets this glyph; 
 
 - **a, both italic styles:** the rounded letter rule (closed: ink centroid in o's band), as ɑ d q: italic 356 → 383, semibold italic 251 → 262. Italic a has one storey, a bowl and a stem; it had been left out of the rule. The designer centred the accents on the bowl's opening and ignored the stem; all the comparison fonts but Noto Serif set them 9 to 49 right of the opening's middle, as the rule does. The first proposal, the metric candidate (380 in italic), was dropped for the rule.
 - **N, italic only:** the designer's anchor was 38 left of the middle between the stems; the metric candidate (476 → 514) is on it. The other styles are within 4 of the candidate.
-- The accents of the precomposed letters on a, of italic Ń Ǹ Ň Ñ, and the ring of Ů moved to the anchors (`SHIFT`), at most 58 (italic á, semibold italic ȁ). ấ, whose italic acute is drawn apart from the combining mark, goes by ầ's amount (`SHIFT_UNFOUND`).
+- The accents of the precomposed letters on a, of italic Ń Ǹ Ň Ñ, and the ring of Ů were snapped to the anchors (`SHIFT`), at most 58 (italic á, semibold italic ȁ). ấ, whose italic acute is drawn apart from the combining mark, goes by ầ's amount (`SHIFT_UNFOUND`).
 - á à ȁ were first to wait for a review of the ordinary acute and grave. Not needed: from the anchor the acute stands 32 32 36 37 right and the grave 17 16 18 14 left (regular, italic, semibold, semibold italic), alike in every style and inside the range of the comparison fonts. Only semibold italic's double grave differs (10 left, against 26 to 28).
 - Italic a's outline, whose bowl runs into a flat stem top, is not an error: Linux Libertine 5.1.6 has the same points on the curve, less one on the flat top.
 
@@ -232,7 +291,7 @@ Left out of the stem-axis rule on 2026-11-12, because the curled foot pulls the 
 
 - The middle of the foot is right of the stem (carried down at the declared slant) by 30 (i) and 36 (l) in italic, 31 and 31 in semibold italic. The anchors were 1 to 8 right. Brill, STIX Two and Noto Serif (except ị) have the dot 32 to 80 right; the designer's own ị in semibold italic was already within 1 of the middle of the foot.
 - X: i ı 115 to 143 and l 99 to 132 in italic; i 153 to 177, ı 153 to 179, l 138 to 162 in semibold italic. ɨ ł ŀ ɫ ɬ ƚ ⱡ ɩ go under their own foot; stage 8's stem midline shift had put semibold italic ɫ ɬ ƚ 32 right of it. ɭ and ȴ, with a tail for a foot, keep their earlier anchors, now curated.
-- The accents of ị ḭ ḷ ḹ ḻ ḽ moved to it (italic +15 +38 +39 +39 +24 +23, semibold italic −1 +10 +17 +17 +11 +9), with kerns in italic for ị ḷ ḹ before j and ḭ before f g.
+- The accents of ị ḭ ḷ ḹ ḻ ḽ were snapped to it (italic +15 +38 +39 +39 +24 +23, semibold italic −1 +10 +17 +17 +11 +9), with kerns in italic for ị ḷ ḹ before j and ḭ before f g.
 
 Declared or attested slant: at the stems' own angles the marks of I i l would be 3 to 4 off in italic and 7 to 9 in semibold italic; the declared slant is kept (decided 2026-12-25).
 

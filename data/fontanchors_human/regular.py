@@ -315,6 +315,12 @@ anchors = {
     },
 
     "marks": {
+        0x0303: { # tilde
+            0: (-149, 693),  # 2026-12-30: at the height of the drawn tilde (tex/accent_level_test_sheet.pdf), 4 higher; was 697
+        },
+        0x0309: { # hook above
+            0: (-160, 769),  # 2026-12-30: at the height of the drawn hook (tex/accent_level_test_sheet.pdf), 4 lower, in every style; was 765
+        },
         0x0308: { # diaeresis
             0: (-210, 643),  # 2026-12-30: at the height of the drawn diaeresis, one per style (tex/diaeresis_test_sheet.pdf); X on the mark's axis
         },

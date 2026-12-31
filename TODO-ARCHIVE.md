@@ -4,6 +4,58 @@ Closed sections and decided items moved out of `TODO.md` (first on 2026-12-26), 
 
 # Closed sections
 
+## Tilde of ỡ and of semibold italic ữ (opened and closed 2026-12-31)
+
+- [x] **Tilde of ỡ, and of semibold italic ữ** (found 2026-12-31): the designer's narrower and taller tilde. ỡ: 250 × 116, 265 × 106, 260 × 130, 266 × 126 (regular, italic, semibold, semibold italic) against 278 × 106, 295 × 96, 289 × 118, 295 × 114 on õ; probably to make room for the horn, so perhaps to be left. Semibold italic ữ has it too, though ữ of the other styles has the tilde of ũ; give it that (`HORNED_DRAWING`)?
+  - Decided: ữ gets the tilde of ũ; ỡ stays, since with the tilde of õ it would have to stand 9 to 24 further left, off the middle of the o.
+
+## Tilde of semibold italic Ỡ (opened and closed 2026-12-31)
+
+- [x] **Tilde of semibold italic Ỡ** (found 2026-12-31): 266 × 126 with its foot at 683, against 295 × 114 at 687 to 691 on the other capitals. Give it the drawing of Õ?
+  - Decided: the drawing and height of Õ's (`HORNED_DRAWING`), 4 further left than on Õ, to stay 30 from the horn.
+
+## First accent lower than alone (opened and closed 2026-12-31)
+
+- [x] **First accent lower than alone** (found 2026-12-31; approved the same day from `tex/first_accent_test_sheet.pdf`, `run_first_accent_sheet.py`; it reopens the decision of 2026-12-26 to leave them, `LEFT`): in letters with two accents the first stands where it does alone, except the circumflex of Ẫ Ễ Ỗ (26 lower; italic 32), the breve of Ẵ (19) and, in semibold italic only, the breve of Ẳ (19). The designer's, to save height: Ẫ keeps 6 between the letter and the circumflex, against 32 on Â (italic 38). Raise both accents, so that the first is as on Â Ă? Also the acute of semibold italic Ṥ, 7 higher than on Ś.
+  - Decided: raise both accents, so that the first is as on Â Ê Ô Ă; the acute of Ṥ as on Ś (`BESIDE_FIRST`).
+
+## Gaps of the stacked accents (opened and closed 2026-12-31)
+
+- [x] **Gaps of the stacked accents** (opened 2026-12-31; approved the same day from `tex/second_marks_test_sheet.pdf`, `run_second_marks_sheet.py`): "Stacked by the designer too" and "Changed to stacked" (`tex/precomposed_redraw_sheet.pdf`) are set by the stacking rule and had not been compared between styles. Gap between the two marks, regular, italic, semibold, semibold italic:
+  - Macron second: ȱ ȭ ǟ ȫ ǡ ǖ 43, 63, 60, 61; Ȱ Ȭ Ǟ Ȫ Ǡ Ǖ 63, 83, 80, 81. Regular's macron hangs lower from its anchor, as it does over a letter. The same after other letters (ɔ̇̄). Proposed: raise it in regular as a second mark only, by 17 to 20.
+  - Diaeresis second: ṻ ṏ 53 to 55, 52, 43 to 46, 43; Ṻ Ṏ 50 to 53, 36, 34 to 37, 35: regular's capital form is 14 to 19 higher.
+  - Acute, grave and caron second: within 10 or so between the styles; nothing proposed.
+  - Decided: in regular, as second marks only, the macron 18 higher and the capital diaeresis 16 lower (`SECOND_RAISE`, stage 9d).
+
+## Clearance of accents side by side and nested (opened 2026-12-30, closed 2026-12-31)
+
+- [x] All 28 letters in the four styles recorded as checked (`data/beside_checked.json`), after `tex/beside_test_sheet.pdf`, `tex/sisters_test_sheet.pdf` and `tex/nested_test_sheet.pdf`.
+
+## Audit of the above anchors of the vowels (opened 2026-11-07, closed 2026-12-31)
+
+- [x] The audit asked where the vowels' anchors disagreed with the designer's precomposed accents. Those accents have since been snapped to the anchors, so they are no evidence any more, and most of the anchors come from a rule: the metric candidate, the stem-axis rule or the rounded letter rule (o O e a u). Those set by hand or kept from the designer are within 15 of the metric candidate on A E U Y; Æ Œ æ œ Ɔ Ə ɨ ʉ are further off, most of them curated. What is still marked "not reviewed" in `LATIN-ANCHORS.md` belongs to "Check the curated anchors". Measured again (`run_measure_two_marks.py`): two marks on a vowel are within 15 of their places alone in 5032 of 5040 combinations; the other 8 were ā ū in regular (next item).
+- [x] **The anchor on the other side of precomposed letters.** Regular ā ū ò ó ô … ơ, italic ò ó ô …, semibold italic Ò Ó Ô … Ơ and ĉ ċ č kept the designer's below anchor, 9 to 32 off the plain letter's, which had moved; so did ṳ above (regular 10, semibold italic 6). Stage 9 fills gaps only, so the designer's are deleted (`DELETE`, `INHERITED`). The dots of regular ợ and semibold italic Ợ moved with them, 10 and 13 right. Now within 15 in all 5040. ą above inherits from a too: in regular the designer's anchor is deleted (24 left); in semibold, where ą is redrawn, a's anchor plus 12, its upper part's shift (the curated anchor was a's old one plus 12, 23 left by now).
+
+## Stacked accents as a font feature, and the report on CGJ (opened and closed 2026-12-31)
+
+- [x] `cv02` stacks the two accents of the 32 Vietnamese letters with circumflex or breve, off by default (`libertinus_features.stacked_accents`); the report has a section on it, and "Combining grapheme joiner" and "When to use CGJ with two marks" are revised: level marks and ǘ no longer need a CGJ. `ANCHOR-MODEL-HISTORY.md`, "The same two accents on other letters".
+
+## Second accents on the slant axis (proposed and closed 2026-12-31)
+
+- [x] Every nested pair and the tilde above breve and circumflex, in every style: Ắ Ằ ằ, the dot of Ṧ ṧ, and the place, drawing and heights of the tilde of Ẵ Ẫ Ễ Ỗ and lowercase. Approved on `tex/nested_test_sheet.pdf`, all six parts, and in the patch; `ANCHOR-MODEL-HISTORY.md`, same title.
+
+## Second accents: one place on a, e and o (proposed and closed 2026-12-30)
+
+- [x] The groups of sister letters where one was 8 or more off, the tilde of semibold italic Ễ Ỗ ễ ỗ, and nested Ắ (semibold italic) and ṧ (regular). Approved on `tex/sisters_test_sheet.pdf` and in the patch (`BESIDE_AS`, `BESIDE_OVER`, `BESIDE_RISE`); `ANCHOR-MODEL-HISTORY.md`, same title.
+
+## The second accent beside the first (proposed and closed 2026-12-30)
+
+`tex/beside_test_sheet.pdf`: the dot of Ṥ ṥ, the weight of the small acute and grave on the semibold capitals, and Ấ Ố ố Ể (semibold italic) and Ầ (italic) by their sisters. In the patch (`font_patching_besideaccents.py`); see `ANCHOR-MODEL-HISTORY.md`, same title.
+
+## One height per accent (proposed and closed 2026-12-30)
+
+- [x] The last height differences of the Latin letters, 4 to 9: drawn accents out of line (italic í, Ĉ ĉ …, Ẽ, ȁ, ǧ ǰ, Ŝ) and combining marks (circumflex and tilde in italic, acute in semibold italic, semibold's double acute, the hook). Approved on `tex/accent_level_test_sheet.pdf` and in the patch (stage 9-, `FOOT` and `TOP`; curated marks); evidence in `ANCHOR-MODEL-HISTORY.md`, "One height per accent".
+
 ## The last letters with one accent per side (proposed and closed 2026-12-30)
 
 - [x] 55 accents to the anchors, uneven heights levelled (stage 9-), and five base anchors: v y above in the romans between the arms (stage 7c), N above in regular and H below in italic the metric candidate, æ above curated in three styles. Approved on `tex/accent_final_test_sheet.pdf`; evidence in `ANCHOR-MODEL-HISTORY.md`, "The last letters with one accent per side".
@@ -18,7 +70,7 @@ Closed sections and decided items moved out of `TODO.md` (first on 2026-12-26), 
 
 ## The accents of ź ž ẑ (proposed and closed 2026-12-30)
 
-- [x] At z's above anchor, which stays (stage 9-, `SHIFT`). Approved on `tex/z_above_test_sheet.pdf`; evidence in `ANCHOR-MODEL-HISTORY.md`, "Above z, and the accents of ź ž ẑ".
+- [x] Snapped to z's above anchor, which stays (stage 9-, `SHIFT`). Approved on `tex/z_above_test_sheet.pdf`; evidence in `ANCHOR-MODEL-HISTORY.md`, "Above z, and the accents of ź ž ẑ".
 
 ## The height of the breve above (found and closed 2026-12-30)
 
@@ -26,33 +78,33 @@ Closed sections and decided items moved out of `TODO.md` (first on 2026-12-26), 
 
 ## Below s, and the dots of ṣ ṩ ṭ Ṭ (proposed and closed 2026-12-30)
 
-- [x] s below on its ink centroid in every style (stage 7c); the dots at the anchors (stage 9-, `SHIFT`); t's anchors stay. Approved on `tex/s_t_below_test_sheet.pdf`; evidence in `ANCHOR-MODEL-HISTORY.md`, "Below s, and the dots of ṣ ṭ".
+- [x] s below on its ink centroid in every style (stage 7c); the dots snapped to the anchors (stage 9-, `SHIFT`); t's anchors stay. Approved on `tex/s_t_below_test_sheet.pdf`; evidence in `ANCHOR-MODEL-HISTORY.md`, "Below s, and the dots of ṣ ṭ".
 
 ## The height of the ring above (proposed and closed 2026-12-30)
 
 - [x] Its foot at 500 on å ů ẘ ẙ ǻ and for U+030A in every style (stage 9-, `FOOT`; curated marks). Approved on `tex/ring_height_test_sheet.pdf`; evidence in `ANCHOR-MODEL-HISTORY.md`, "The height of the ring above".
 
-## The commas of Ģ Ķ ķ Ļ ļ Ņ ņ Ŗ ŗ Ḑ ḑ, sideways (found and closed 2026-12-30)
+## The commas of Ģ Ķ ķ Ļ ļ Ņ ņ Ŗ ŗ Ḑ ḑ, snapped sideways (found and closed 2026-12-30)
 
-- [x] To the below anchors, as Ș ș Ț ț, by up to 95 (italic Ŗ; Ņ 91). Approved on `tex/comma_test_sheet.pdf` and in the patch (stage 9-, `SHIFT`); evidence in `ANCHOR-MODEL-HISTORY.md`, "The commas that Unicode calls cedillas".
+- [x] Snapped to the below anchors, as Ș ș Ț ț, by up to 95 (italic Ŗ; Ņ 91). Approved on `tex/comma_test_sheet.pdf` and in the patch (stage 9-, `SHIFT`); evidence in `ANCHOR-MODEL-HISTORY.md`, "The commas that Unicode calls cedillas".
 
 ## Above n, with its accents (proposed and closed 2026-12-30)
 
-- [x] Halfway between its stems in every style, as u (stage 7c); ñ ń ň with it (stage 9-, `SHIFT`). Approved on `tex/n_above_test_sheet.pdf`; evidence in `ANCHOR-MODEL-HISTORY.md`, "Above n".
+- [x] Halfway between its stems in every style, as u (stage 7c); ñ ń ň snapped to it (stage 9-, `SHIFT`). Approved on `tex/n_above_test_sheet.pdf`; evidence in `ANCHOR-MODEL-HISTORY.md`, "Above n".
 
 ## Above a and u, with their accents (proposed and closed 2026-12-30)
 
-- [x] a in the romans at the ink centroid, u halfway between its stems in every style (stage 7c); 33 accents moved with them (stage 9-, `SHIFT`). Approved on `tex/a_u_above_test_sheet.pdf`; evidence in `ANCHOR-MODEL-HISTORY.md`, "Above a and u".
+- [x] a in the romans at the ink centroid, u halfway between its stems in every style (stage 7c); 33 accents snapped to them (stage 9-, `SHIFT`). Approved on `tex/a_u_above_test_sheet.pdf`; evidence in `ANCHOR-MODEL-HISTORY.md`, "Above a and u".
 
 ## Common letters 5 to 19 off an anchor with a geometric rule (proposed and closed 2026-12-30)
 
-- [x] 24 accents moved sideways to the anchors: š ć ě ē ĕ ǒ ŏ ȏ Ö Ô Ǒ Ŏ Ȏ Ố Ồ Ổ Ỗ Ộ above and ẹ ệ ṇ below in every style, ň in all but regular, ž in regular, ḥ in the romans. Approved on `tex/accent_common_test_sheet.pdf` and in the patch (stage 9-, `SHIFT`).
+- [x] 24 accents snapped sideways to the anchors: š ć ě ē ĕ ǒ ŏ ȏ Ö Ô Ǒ Ŏ Ȏ Ố Ồ Ổ Ỗ Ộ above and ẹ ệ ṇ below in every style, ň in all but regular, ž in regular, ḥ in the romans. Approved on `tex/accent_common_test_sheet.pdf` and in the patch (stage 9-, `SHIFT`).
 - [x] è stays, as ò (`LEFT`): the comparison fonts have the grave left of the middle.
 
 ## Italic Ǣ, and the letters "not compared" (found and closed 2026-12-30)
 
 - [x] **Italic Ǣ** had an Æ of its own, 41 wider than that of Æ and Ǽ (advance 873, not 829). Rebuilt in stage 2b (`REBUILD`) from Æ, its macron at the patched anchor.
-- [x] **Ǣ in the semibold styles:** the macron 15 and 18 left, to the anchor (stage 9-, `SHIFT`). Regular is within 3.
+- [x] **Ǣ in the semibold styles:** the macron snapped to the anchor, 15 and 18 left (stage 9-, `SHIFT`). Regular was within 3; snapped too on 2026-12-31, with Ḳ (2 to 4 off), the last open differences on `tex/precomposed_redraw_sheet.pdf`.
 - [x] **`tex/precomposed_redraw_sheet.pdf`, "Not compared":** no longer lists the letters that `ccmp` splits (Ǖ Ṍ Ṓ …), whose own glyph is not used. Left there: Ấ ấ Ẳ in italic and ế in semibold italic, whose two accents are one outline; the lower one is within 1 of the anchor sideways. Since separated (below, "Joined accents").
 
 ## Joined accents of italic Ấ ấ Ẳ and semibold italic ế (found and closed 2026-12-30)
@@ -97,8 +149,8 @@ Approved on `tex/accent_heights_test_sheet.pdf` and in the patch (stages 7 and 9
 
 Approved on `tex/accent_last_test_sheet.pdf` and in the patch (stages 1, 6, 7 and 9-); evidence in `ANCHOR-MODEL-HISTORY.md`, "The last accents, and the comma below".
 
-- [x] **Accents:** 40 moved sideways (`SHIFT`): the last 30 letters, the rest of U's in the roman styles, and ș. This includes Ḁ in the italics.
-- [x] **ẗ:** the diaeresis redrawn at t's anchor (`PLACE`).
+- [x] **Accents:** 40 snapped sideways (`SHIFT`): the last 30 letters, the rest of U's in the roman styles, and ș. This includes Ḁ in the italics.
+- [x] **ẗ:** the diaeresis redrawn at t's anchor (`PLACE`). Since 2026-12-31 snapped there with the designer's own diaeresis (`SHIFT` + `FOOT`).
 - [x] **Comma below U+0326:** 20 to the left in every style.
 - [x] **Base anchors:** U above in semibold curated; X above in both italic styles and v above in semibold italic, the metric candidate.
 
@@ -111,7 +163,7 @@ Approved on `tex/accent_last_test_sheet.pdf` and in the patch (stages 1, 6, 7 an
 Approved on `tex/accent_rest_test_sheet.pdf` and in the patch (stages 1, 6, 7 and 9-); evidence in `ANCHOR-MODEL-HISTORY.md`, "29 base anchors, and the accents still off".
 
 - [x] **Base anchors:** the metric candidate for 19 (K M s y Z z Ʒ above, K n S u Z z below, in some styles), curated for 10 (D g R z above, a t below).
-- [x] **Accents:** 124 moved sideways in every style (`SHIFT`): dot below, acute, circumflex, caron, macron, macron below, grave, and ṳ ṵ ṷ ḁ ț ỹ ẙ ỷ ğ, whose letter's anchor moved.
+- [x] **Accents:** 124 snapped sideways in every style (`SHIFT`): dot below, acute, circumflex, caron, macron, macron below, grave, and ṳ ṵ ṷ ḁ ț ỹ ẙ ỷ ğ, whose letter's anchor moved.
 - Left as drawn: ò; the nested accents of Ṥ ṥ.
 
 ## Macron heights, E above, ó (proposed and closed 2026-12-30)
@@ -119,12 +171,12 @@ Approved on `tex/accent_rest_test_sheet.pdf` and in the patch (stages 1, 6, 7 an
 Approved on `tex/accent_snap_test_sheet.pdf` and in the patch (stages 1, 6 and 9-); evidence in `ANCHOR-MODEL-HISTORY.md`, "Macron heights, E above, ó".
 
 - [x] **Macron:** one foot for the capitals (723, 743, 740, 741) and one for the lowercase (518, 538, 535, 536) in each style, that of the combining macron (`FOOT`). Not ḹ.
-- [x] **E above** in the italic styles: the metric candidate; in every style the accents of E, and of Ế Ề Ể Ễ Ệ, moved to the anchor (`SHIFT`).
-- [x] **ó:** the acute moved to o's anchor in every style. ò stays.
+- [x] **E above** in the italic styles: the metric candidate; in every style the accents of E, and of Ế Ề Ể Ễ Ệ, snapped to the anchor (`SHIFT`).
+- [x] **ó:** the acute snapped to o's anchor in every style. ò stays.
 
 ## Anchors fitted to the precomposed letters (opened 2026-12-29, closed 2026-12-30)
 
-Where an anchor was fitted to the designer's accents and stage 9- then moved those accents to it. The list is in `ANCHOR-MODEL-HISTORY.md`, "What has authority".
+Where an anchor was fitted to the designer's accents and stage 9- then snapped those accents to it. The list is in `ANCHOR-MODEL-HISTORY.md`, "What has authority".
 
 - [x] **Changed:** the capital acute, grave and their doubles; the ordinary double acute and double grave; the italic letters a N U V Y (sections below).
 - **Kept by decision:** the dots of b d h y, the height of the capital accents, semibold a. The ordinary acute and grave are alike in every style and stay.
@@ -161,13 +213,13 @@ Every accent of the precomposed Latin letters was compared with its combining ma
 
 ## Above marks on italic U Y V, and semibold italic Ő Ű Ȅ Ȍ Ȑ Ȕ (closed 2026-12-29)
 
-- [x] U (italic), Y and V (both italic styles) at the metric candidate, and the accents of their precomposed letters moved to the anchors. Approved on `tex/italic_above_test_sheet.pdf`; `ANCHOR-MODEL-HISTORY.md`, "U Y V above in the italic styles".
-- [x] The accents of semibold italic Ő Ű Ȅ Ȍ Ȑ Ȕ moved to the anchors (same sheet).
+- [x] U (italic), Y and V (both italic styles) at the metric candidate, and the accents of their precomposed letters snapped to the anchors. Approved on `tex/italic_above_test_sheet.pdf`; `ANCHOR-MODEL-HISTORY.md`, "U Y V above in the italic styles".
+- [x] The accents of semibold italic Ő Ű Ȅ Ȍ Ȑ Ȕ snapped to the anchors (same sheet).
 - [x] Italic's capital circumflex, breve, inverted breve and caron on their own axis (same sheet; `ANCHOR-MODEL-HISTORY.md`, "Stage 4: capital forms").
 
 ## Ordinary double grave and double acute (closed 2026-12-29)
 
-- [x] Both marks by the feet rule in every style, and the accents of ȁ ȅ ȉ ȍ ȑ ȕ ő ű moved to match. Approved on `tex/double_grave_test_sheet.pdf`; `ANCHOR-MODEL-HISTORY.md`, "Ordinary double grave and double acute".
+- [x] Both marks by the feet rule in every style, and the accents of ȁ ȅ ȉ ȍ ȑ ȕ ő ű snapped to the anchors. Approved on `tex/double_grave_test_sheet.pdf`; `ANCHOR-MODEL-HISTORY.md`, "Ordinary double grave and double acute".
 - [x] Space after f, ff, ʃ, ʄ before a vowel, r or z with the double grave (stage 9e2). Left: T V W Y (`TODO.md`).
 
 ## Above marks on italic a and N, and the ring of Ů (closed 2026-12-29)
@@ -184,7 +236,7 @@ Approved on `tex/dot_reconcile_test_sheet.pdf`, all four parts, with ḟ ẛ Ḃ
 
 - [x] **Shape:** in the italic styles every dot above and below, and every diaeresis, is round (stage 2, `round_dots`).
 - [x] **Height:** U+0307 on lowercase is level with i's dot (curated mark anchors), as the precomposed letters are (stage 9-, `FOOT`).
-- [x] **Sideways:** the dots of the precomposed letters are where the anchors put U+0307 (stage 9-, `SHIFT`); Ṥ Ṧ ṥ ṧ keep their own places.
+- [x] **Sideways:** the dots of the precomposed letters are snapped to where the anchors put U+0307 (stage 9-, `SHIFT`); Ṥ Ṧ ṥ ṧ keep their own places.
 - [x] **Semibold į ɨ ʝ і ј:** the dot 19 to 21 up, level with i's (stage 2, `STEM_DOTS`).
 - Left: the dots of the punctuation, which are leaning ovals in the italics; the larger diaeresis dots of italic Ǖ Ǘ Ǚ Ǜ Ǟ Ȫ (94 and 96 wide) and the small ones of Ṻ (82), all round; semibold's dots of 124 against i's and j's 120, and regular's capital dots of 104 against 100.
 
@@ -286,7 +338,7 @@ Approved on `tex/capital_ring_test_sheet.pdf` (`font_patching_accents.py`, stage
 - Å keeps the ring merged with its apex (`data/precomposed_fine.py`).
 - No kerning or width changed. Left: where the accents of Y and W stand sideways in semibold italic (`TODO.md`, "Snap the other precomposed letters to the anchors").
 
-## Accents moved sideways (proposed 2026-12-26, closed 2026-12-27)
+## Accents snapped sideways (proposed 2026-12-26, closed 2026-12-27)
 
 Approved on `tex/accent_shift_test_sheet.pdf`, sections 1 to 4: Ḛ Ỵ Ṭ Ẓ Ụ Ự and ĺ in semibold italic; I above and below, i above and ḓ in every style; Ḓ in the roman styles (`font_patching_accents.py`, stage 9-). Only sideways: the designer's drawing and height stay (Ī level with Ā Ē Ō Ū). The comparison fonts centre I's accents on the stem; the designer's accents on i in the roman styles were 12 to 23 left of it.
 - The anchors for a second above mark (stage 9a) follow the moved accents.
@@ -298,9 +350,9 @@ Approved on `tex/accent_shift_test_sheet.pdf`, sections 1 to 4: Ḛ Ỵ Ṭ Ẓ 
 
 Approved on `tex/feet_below_test_sheet.pdf`; evidence in `ANCHOR-MODEL-HISTORY.md`, "R and other letters on two feet, below".
 - The italic styles keep their below anchors for R K A h k n, along the slant; the marks are not put straight below the feet.
-- Ṟ in italic (46 left) and Ṛ Ṝ Ṟ in semibold italic (44, 44, 49 left): the designer's accent below moved to the patched anchor, drawing and height kept (`SHIFT` in `data/precomposed_redraw.py`). Regular Ṛ Ṝ (17 left) and Ṟ (40 left) followed the same day, to R's new anchor.
+- Ṟ in italic (46 left) and Ṛ Ṝ Ṟ in semibold italic (44, 44, 49 left): the designer's accent below snapped sideways to the patched anchor, drawing and height kept (`SHIFT` in `data/precomposed_redraw.py`). Regular Ṛ Ṝ (17 left) and Ṟ (40 left) followed the same day, to R's new anchor.
 - Regular R below: curated, X 301 to 276.
-- N below in the italics, at the middle between its two stems: italic X 328 to 310 (the designer's deleted, the metric candidate), semibold italic 348 to 375 (curated; the candidate is 361). The accents of Ṇ Ṉ moved to it (`SHIFT`): italic 21 and 24 left, semibold italic Ṇ 17 right, Ṉ 1 or 2. Italic Ṋ followed the same day, 27 left; semibold italic's is redrawn there (stage 11b).
+- N below in the italics, at the middle between its two stems: italic X 328 to 310 (the designer's deleted, the metric candidate), semibold italic 348 to 375 (curated; the candidate is 361). The accents of Ṇ Ṉ snapped to it (`SHIFT`): italic 21 and 24 left, semibold italic Ṇ 17 right, Ṉ 1 or 2. Italic Ṋ followed the same day, 27 left; semibold italic's is redrawn there (stage 11b).
 - X below in semibold: 318 to 354, the middle (the designer's deleted, the metric candidate).
 
 ## Below anchors of U, Y and semibold D (opened and closed 2026-12-26)
@@ -323,6 +375,8 @@ A fault of the release in all four styles, in P R and the letters built on them 
 - Both groups are listed in `data/precomposed_fine.py`, which keeps them out of the measurements of `tex/precomposed_redraw_sheet.pdf`; they are shown there under "Fine as they are".
 
 ## Redraw Ḓ Ḙ Ḽ Ṋ Ṱ Ṷ and Ḍ in semibold italic (closed 2026-12-26)
+
+Since 2026-12-31 the seven letters are snapped like the rest, with the designer's own accent (`SHIFT` + `TOP`, no longer `PLACE`): the result is the same within 1 unit, and Ḍ's dot is at −70 like the others.
 
 Done in stage 11b (since 2026-12-27 stage 9-), in this style only: the accent below moves to where the patched below anchors put it (`data/precomposed_redraw.py`; `tex/precomposed_redraw_sheet.pdf`, "Accents below"). The letters and their widths stay, and the kerning (9e) and the space after overhangs (9c) are the same with the new accents.
 

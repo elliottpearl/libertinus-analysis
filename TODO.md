@@ -7,7 +7,8 @@ Every revision of this file updates both the section it concerns (the details) a
 ## At a glance
 
 Waiting for Elliott (a review or a decision):
-- **Curated anchors:** `tex/curated_part2_test_sheet.pdf`, part C: a check by eye of the 74 anchors that stay curated ("Check the curated anchors").
+- **Rules for the remaining hand-set base anchors** (Æ R ʀ S g t ʒ Ʒ ɮ …), and B P above to choose: `tex/anchor_rules_sheet.pdf` ("Check the curated anchors").
+- **Anchors kept by hand** (g t ʀ ɽ ʐ Æ, Ƣ ƣ ƴ): agreed? (the same section)
 - **References in the SFDs for copied letters:** which to use: exact copies (recommended: all), near copies, letters drawn differently in some styles, and semibold italic's widths ("Copies that could be references").
 - **Tone letters ˥–˩:** separate bars only, or joined contours too ("Add/reconcile Langscitinus changes").
 - **Missing glyphs:** the fat serifs of semibold ɑ ɒ ʊ ʠ (deferred) ("Missing glyphs, phase 2").
@@ -64,8 +65,16 @@ Curated anchors were made style by style and at different times, and some disagr
 
 ### Test sheet of the curated anchors (opened 2026-12-31)
 
-147 of the 283 curated anchors became rules (`ANCHOR-MODEL-HISTORY.md`, "Curated anchors made into rules"). The rest were on `tex/curated_check_test_sheet.pdf`; its part 1 is approved and in the patch (18 of 19 proposals; ʐ withdrawn), and parts A and B of `tex/curated_part2_test_sheet.pdf` since 2027-01-01, which leaves 74.
-- [ ] `tex/curated_part2_test_sheet.pdf`, part C, 74 anchors that stay curated: not yet examined by eye. The sheet's test fonts (`*-curatedpart2.otf`) can go once this is done.
+147 of the 283 curated anchors became rules (`ANCHOR-MODEL-HISTORY.md`, "Curated anchors made into rules"). The rest were on `tex/curated_check_test_sheet.pdf`; its part 1 is approved and in the patch (18 of 19 proposals; ʐ withdrawn), and since 2027-01-01 parts A and B of `tex/curated_part2_test_sheet.pdf` and section 1 of `tex/curated_part3_test_sheet.pdf` (not D above), which leaves 40.
+- [ ] `tex/anchor_rules_sheet.pdf` (redone 2027-01-01: each rule as "which part, which centre", and tested on the outlines of six other fonts). Nothing of it is in the patch. If all is approved, 17 of the 40 curated base anchors stay. No rule is to cut a letter at a fixed fraction.
+  - At most 12: ʀ above as R; Z ʐ above as z; g above, balance point; S above, storey halfway; t below, its foot; S below, middle of the ink.
+  - Visible: Æ above, upper part (regular 10 left, the others 17 to 22 right); R above, upper storey, and below, balance point (italics); B below, middle of the ink; g ʒ Ʒ ɮ below, halfway to the lowest point (ɮ replaces the rule approved the same day); x X y below, the designer's anchors deleted for the metric rule.
+  - To choose, B P above: the upper storey as R (recommended, for continuity), or the middle of the letter, which the other fonts have.
+  - Italic Ʒ below and ɖ ʔ ʕ above: the height by a script. Nothing moves.
+  - By hand: D; ɽ ƴ above; Ƣ ƣ below. ɽ italic is 28 right of the middle, where the other fonts are not: look at it next.
+- [ ] The test fonts of part 2 and part 3 (`*-curatedpart2.otf`, `*-curatedpart3.otf`) are no longer needed: delete them once the sheets, PDFs and fonts are committed.
+- [ ] `intervals` (`font_patching_inherit.py`) and `_crossings` (`font_patching_derivedanchors.py`) miss a stroke where the line passes exactly through a node (`< 0` instead of a half-open test). Not fixed, because the fix moves inherited anchors: regular Ƙ above 22 left (339 → 317, off the middle of the ink, where semibold Ƙ is on it), semibold italic ɲ below 24 right (224 → 248) and above +3, +6; regular ȡ ɕ, semibold Ƥ, semibold italic Ƶ by 1. Decide Ƙ and ɲ first (tested 2027-01-01).
+- [ ] ɀ has no anchors, and no glyph in semibold.
 - [ ] Mark anchors (112 curated, not checked): many comments give a fixed height of the mark's foot or top; a table of heights with the mark-axis rule might replace them.
 
 ### Letters the stem-axis rule leaves to a human

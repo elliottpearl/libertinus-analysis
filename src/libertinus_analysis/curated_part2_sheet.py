@@ -1,7 +1,7 @@
 # curated_part2_sheet.py
 """
 Parts A and B approved 2027-01-01 and in the patch; a record. Run again, it would compare the patch with itself.
-Part C is a list for a check by eye, still to be done on the PDF.
+Part C is continued, with more detail, by curated_part3_sheet.py.
 
 Test sheet: before and after for part 2 of the check of the curated anchors (part 1: curated_check_sheet.py, a record).
 

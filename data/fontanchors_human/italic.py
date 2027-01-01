@@ -3,21 +3,11 @@
 
 anchors = {
     "bases": {
-        0x00E6: {  # æ
-            0: (493, 645),  # above: over the middle of the letter's top quarter, as regular's designer anchor and nearly the comparison fonts (tex/accent_final_test_sheet.pdf, 2026-12-30)
-        },
         0x0053: {  # S
             0: (390, 850),  # above: over the middle of the letter's upper half, 13 left of the whole letter's, where semibold italic's has it (tex/diaeresis_test_sheet.pdf, 2026-12-30)
         },
-        0x007A: {  # z
-            0: (346, 645),  # above: on the middle of the top stroke, as the comparison fonts nearly do; the candidate is the middle of the whole letter (tex/accent_rest_test_sheet.pdf, 2026-12-30)
-        },
         0x0044: { # D
             0: (471, 850),  # above: 23 left of the letter's middle, as the other styles (30, 26, 26), in the comparison fonts' range (tex/curated_check_test_sheet.pdf, 2026-12-31); set 2026-11-07
-        },
-        0x0048: { # H: above on the midline between the stems (2026-11-07). The designer's (481, 850), the same as V's,
-                  # puts marks 23 left of it; the candidate (517) 13 right. Ĥ and Ḣ put theirs at 502-504
-            0: (504, 850),
         },
         0x0256: {  # ɖ: above Y = 890 + 9 (ascender 707, d 698); X is the rounded letter rule's (its own ink centroid,
                    # set after stage 8, which cannot fit d inside the italic ɖ; 2026-12-17)
@@ -46,26 +36,8 @@ anchors = {
         0x0290: { # ʐ: above on the midline of the top bar (63..371); the hook does not count
             0: (354, 645),
         },
-        0x0188: { # ƈ c with hook: c's halfway rule on ƈ without its hook, over the bowl; the hook turns away from the
-                  # marks, so Y is the x-height reference (tex/hook_decisions_sheet.pdf, 2026-12-28)
-            0: (358, 645),
-            2: (198, -110),  # below: the same rule (ƈ is slanted roman ƈ, not italic c)
-        },
-        0x025D: { # ɝ reversed open e with hook: above, ɜ's X (over the bowl, not the hook), as ɚ; Y just clears the hook,
-                  # which stands over the axis: the common above marks keep o's gap (tex/hook_decisions_sheet.pdf, 2026-12-28)
-            0: (341, 690),
-        },
-        0x025A: { # ɚ schwa with hook
-            0: (362, 645),  # above over the bowl: the centre of ɚ without its hook, which turns away from the marks (tex/hook_decisions_sheet.pdf, 2026-12-28)
-        },
-        0x026E: { # ɮ: below ʒ's below anchor (130) + the shift of the ezh (+77 at its bowl; redrawn, 77-106), as regular (2026-11-07)
-            2: (207, -319),
-        },
         0x0280: { # ʀ: above as R: R's patched offset from the centre of its upper ink, scaled by the widths, regular's method (2026-11-07)
             0: (346, 645),
-        },
-        0x028C: { # ʌ: below centre of the gap between the feet, as regular (2026-11-07)
-            2: (210, -110),
         },
         0x0294: { # glottal stop, top 672: above the capline
             0: (376, 867), # 850 + 27 - 10 (bowl overshoot); x = W/2 + Y tan 12

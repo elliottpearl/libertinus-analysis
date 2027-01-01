@@ -48,6 +48,15 @@ The other 136, and scripted anchors that disagree with them, were on `tex/curate
 - **A cost, in the italics:** β's wide marks come nearer its stem. Gap in italic and semibold italic: diaeresis below 50 to 17 and 32 to 11, tilde below 41 to 8 and 42 to 21, inverted double arch 21 to 0 in both. The upright styles were already there, and the narrow marks keep o's gap (35 to 39).
 - A rule from the top bar was tried for z and fails in italic.
 
+**Part 3 (part C), section 1 approved 2027-01-01 and in the patch, except D above** (`tex/curated_part3_test_sheet.pdf`, before and after): 34 curated anchors to rules; 40 stay curated.
+
+- **Stroke axes** (new): A below 7 left in italic, 22 and 15 left in the semibold styles, which had the middle of the ink; U above up to 6 left; ʌ below within 9. The models of a two-stroke letter's centre (middle of the box, of the axes, of the counter, centre of gravity) give one line only if both strokes are equally thick; the axes agree best with the curated anchors.
+- **Top quarter** (new): A H æ z above, within 6. Approved for these and not for D, where it depends on the height of the cut (−51 at 15 %, −5 at 40 %): an accident. **Replaced the same day**, since a fixed fraction fits only by luck: A by its apex, H by its stroke axes, æ z by their upper part (`tex/anchor_rules_sheet.pdf`); nothing moves more than 4. The part first ended where the strokes join; since later that day it ends at the first extreme on each side (Elliott's formulation: find the part, then the middle of its tight box), which gives the same within 1 and names the features that the eye uses: ball terminal and bowl, serif and end of the bar. "Metric rule" stays reserved for the whole letter's box (roman) and advance width (italic).
+- **Ʊ** to the ink rule, 17 to 23 left above in three styles; **a** below to the rounded letter rule in the upright styles, 7 and 8 right; ɚ above 4 to 12 left.
+- **Inherited:** ƈ ɚ ɝ (`derived_y`), ɮ below from ʒ, and new anchors on ȿ from s, 5 right and 25 higher below in regular.
+- **Withdrawn before the approval:** g above (the rounded letter rule misses semibold italic by 18, and g has the same shape in every style).
+- **Open** on `tex/anchor_rules_sheet.pdf`: the remaining proposals. Each rule was tried on the outlines of six other fonts. It supports the upper part rule for Æ Z ʐ, the upper storey for R but not for B and P (the others centre those), and not the shared stroke of Œ ɶ (kept all the same). Its section 6 lists the anchors where two or more rules agree: symmetrical letters (no evidence for a rule), one stroke under two names, and a few where two features coincide (e above, C ə ǝ below, a above, æ below). On Æ above no record gives an orthographic reason; the recorded one is the shape (the empty top left of A) and the accents of Ǣ Ǽ.
+
 Italic D above was averaged from accents since snapped to it, so its reason is circular, but the place is in the comparison fonts' range and agrees with the upright styles.
 
 

@@ -11,10 +11,15 @@ A rule gives X, across the slant and carried at the style's declared slant to th
     stem           the axis of the letter's stem, as in stage 7b, where the stem stands at the side and is what the mark
                    belongs to: below ɼ ʃ ɿ, above L ʟ ɹ ɺ ɻ
     middle stem    the same, of the stem nearest the middle: ɰ
-    stems          halfway between the two outer stems at half the letter's height (stem_middle, stage 7c): ŋ Ŋ, upright ʌ below, semibold U
-                   above, semibold italic N below and ʉ
+    stems          halfway between the two outer stems at half the letter's height (stem_middle, stage 7c): ŋ Ŋ, semibold italic
+                   N below and ʉ
     foot           the middle of what stands on the baseline (y 6 to 30): P below, ʎ
-    ink            the middle of the ink's box: the superscript letters, Ʋ, ʍ below, W above, ȴ ɭ below (with curl or tail)
+    stroke axes    the line halfway between the axes of a letter's two strokes, followed to its top or foot: A ʌ below, H U above
+    apex           the middle of the one stroke at the top, down to where it splits into two: A above
+    upper part     the rule "ink" on the letter's upper part alone: from the top down to the first extreme of the outline on
+                   each side, whichever is lower. TABLE says which letters have such a part: æ z above
+    from ʒ         ʒ's anchor, moved by the fit of ʒ inside the letter (fit_base): ɮ below
+    ink            the middle of the ink's box: the superscript letters, Ʋ Ʊ, ʍ below, W above, ȴ ɭ below (with curl or tail)
     shared stroke  the middle of the stroke that the two letters of a digraph share: Æ below, Œ œ ɶ, æ below
     outer feet     halfway between the outermost strokes at the baseline: W below; V's one vertex
     vertex         the middle of the leftmost stroke at the baseline, where the arms meet: italic y below (not the tail)
@@ -45,7 +50,9 @@ from data.derived_letters import tail_y
 from .font_patching_inherit import (
     ensure_base_record_for_glyph,
     find_mark_to_base_subtables,
+    fit_base,
     get_anchor_from_baserec,
+    get_base_record_for_glyph,
     glyph_segments,
     intervals,
     set_anchor_in_baserec,
@@ -77,13 +84,11 @@ TABLE = [
     ("Ŋ", ABOVE, "stems", "cap", ALL),
     ("ŋ", ABOVE, "stems", "xh", ALL),
     ("Ŋŋ", BELOW, "stems", "desc", ALL),
-    ("U", ABOVE, "stems", "cap", (B,)),
     ("N", BELOW, "stems", "base", (BI,)),
     ("ʉ", ABOVE, "stems", "xh", (BI,)),
     ("ʉ", BELOW, "stems", "base", (BI,)),
 
     # Approved 2026-12-31 (tex/curated_check_test_sheet.pdf)
-    ("ʌ", BELOW, "stems", "base", (R, B)),             # v turned, which has the same rule above (stage 7c); the italics are curated
     ("Ʋ", ABOVE, "ink", "cap", ALL),
     ("Ʋʍ", BELOW, "ink", "base", ALL),
     ("Ɔ", ABOVE, "peak, open to the left", "cap", ALL),
@@ -100,6 +105,16 @@ TABLE = [
     ("VW", BELOW, "outer feet", "base", ALL),
     ("y", BELOW, "vertex", "desc", ITALICS),
     ("W", ABOVE, "ink", "cap", ALL),
+
+    # Approved 2027-01-01 (tex/curated_part3_test_sheet.pdf)
+    # (until later that day by the top quarter of the height, an arbitrary cut; tex/anchor_rules_sheet.pdf)
+    ("A", ABOVE, "apex", "cap", ALL),
+    ("æz", ABOVE, "upper part", "xh", ALL),
+    ("Aʌ", BELOW, "stroke axes", "base", ALL),
+    ("HU", ABOVE, "stroke axes", "cap", ALL),
+    ("Ʊ", ABOVE, "ink", "cap", ALL),
+    ("Ʊ", BELOW, "ink", "base", ALL),
+    ("ɮ", BELOW, "from ʒ", "desc", ALL),
 
     ("P", BELOW, "foot", "base", ALL),
     ("ʎ", ABOVE, "foot", "asc", ALL),
@@ -196,13 +211,63 @@ def lower_bowl(segs, slope):
     return (median(row[0][1] for row in rows) + max(row[-1][1] for row in rows)) / 2 if rows else None
 
 
+def stroke_axes(segs, slope, low, high, at_top, over_bowl=False):
+    """The line halfway between the axes of a letter's two strokes, followed to its top or foot. Fitted where a height
+    crosses exactly two strokes, off the ends (serifs, apex); over_bowl: only above the bowl that joins them (U)."""
+    first, last = (45, 90) if over_bowl else (12, 88)
+    rows = []
+    for percent in range(first, last):
+        y = low + (high - low) * percent / 100 + 0.3
+        strokes = intervals(segs, slope, y)
+        if len(strokes) == 2 and max(b - a for a, b in strokes) < 0.45 * (high - low):
+            rows.append((y, (sum(strokes[0]) + sum(strokes[1])) / 4))
+    if len(rows) < 10:
+        return None
+    middle_y, middle_x = (sum(v) / len(rows) for v in zip(*rows))
+    lean = sum((y - middle_y) * (x - middle_x) for y, x in rows) / sum((y - middle_y) ** 2 for y, _ in rows)
+    return middle_x + lean * ((high if at_top else low) - middle_y)
+
+
+def first_split(segs, slope, low, high):
+    """The height where the one stroke at the top of the letter becomes two. None if it never does."""
+    return next((y + 1 for y in range(int(high) - 7, int(low), -1) if len(intervals(segs, slope, y + 0.5)) > 1), None)
+
+
+TURNED = 2     # units: a side has turned back when it is this much further in than its outermost point
+
+
+def first_extremes(segs, slope, low, high):
+    """
+    (left, right, bottom) of the upper part of a letter: going down from the top, the first extreme of the outline on
+    each side, across the slant, and the height of the lower of the two. None if a side does not turn back.
+    """
+    found = []
+    for sign in (-1, 1):
+        best = at = None
+        for row in range(int(high) - 1, int(low), -1):
+            y = row + 0.501       # not exactly on a node, where intervals() misses a stroke
+            strokes = intervals(segs, slope, y)
+            if not strokes:
+                continue
+            x = sign * (strokes[0][0] if sign < 0 else strokes[-1][1])
+            if best is None or x > best:
+                best, at = x, y
+            elif x < best - TURNED:
+                found.append((sign * best, at))
+                break
+        else:
+            return None
+    (left, y_left), (right, y_right) = found
+    return left, right, min(y_left, y_right)
+
+
 def _ink_middle(glyphset, glyph_name, slope):
     """The middle of the ink's box, across the slant."""
     _, ymin, _, ymax = _bounds(glyphset, glyph_name)
     return sum(_upright_box(glyph_segments(glyphset, glyph_name), slope, ymin, ymax - 1)) / 2
 
 
-def _outline_x(ttfont, font_key, glyph_name, rule):
+def _outline_x(ttfont, font_key, glyph_name, rule, anchor_class):
     """The X, sheared to the baseline, of the rules that read strokes or the ink's middle. None if not found."""
     glyphset, slope = ttfont.getGlyphSet(), SLOPE[font_key]
     segs = glyph_segments(glyphset, glyph_name)
@@ -213,6 +278,17 @@ def _outline_x(ttfont, font_key, glyph_name, rule):
     if rule == "shared stroke":
         _, ymin, _, ymax = _bounds(glyphset, glyph_name)
         return shared_stroke(segs, slope, ymin, ymax)
+    if rule == "stroke axes":
+        _, ymin, _, ymax = _bounds(glyphset, glyph_name)
+        return stroke_axes(segs, slope, ymin, ymax, anchor_class == ABOVE, glyph_name == ttfont.getBestCmap()[ord("U")])
+    if rule == "upper part":
+        _, ymin, _, ymax = _bounds(glyphset, glyph_name)
+        part = first_extremes(segs, slope, ymin, ymax)
+        return part and (part[0] + part[1]) / 2
+    if rule == "apex":
+        _, ymin, _, ymax = _bounds(glyphset, glyph_name)
+        end = first_split(segs, slope, ymin, ymax)
+        return end and sum(_upright_box(segs, slope, end, ymax - 1)) / 2
     if rule == "outer feet":
         strokes = intervals(segs, slope, 10.5)
         return (sum(strokes[0]) + sum(strokes[-1])) / 4 if strokes else None
@@ -234,7 +310,7 @@ def superscript_y(top):
     return SUPERSCRIPT_X_Y if lo <= top <= hi else round(top + SUPERSCRIPT_CLEARANCE)
 
 
-def rule_anchor(ttfont, font_key, cp, anchor_class):
+def rule_anchor(ttfont, font_key, cp, anchor_class, lookup_index):
     """The (x, y) that the letter's rule gives. Raises ValueError if the outline has no such feature."""
     rule, y = RULES[(cp, anchor_class, font_key)]
     glyphset, glyph_name = ttfont.getGlyphSet(), ttfont.getBestCmap()[cp]
@@ -259,10 +335,14 @@ def rule_anchor(ttfont, font_key, cp, anchor_class):
     elif rule in ("stems", "halfway with O", "peak, open to the left"):
         upright = stem_middle(ttfont, font_key, glyph_name) if rule == "stems" else _with_o(ttfont, font_key, glyph_name, anchor_class, rule)
         x = upright + (y - _frame(ttfont, font_key)[1]) * slope - k
+    elif rule == "from ʒ":
+        base = ttfont.getBestCmap()[ord("ʒ")]
+        xy = get_anchor_from_baserec(get_base_record_for_glyph(find_mark_to_base_subtables(ttfont, lookup_index)[0], base)[0], anchor_class)
+        x = xy[0] + fit_base(ttfont, font_key, glyph_name, base, anchor_class, xy)[0] + (y - xy[1]) * slope
     elif rule == "advance":
         x = ttfont["hmtx"][glyph_name][0] / 2 + y * slope - k
     else:
-        x = _outline_x(ttfont, font_key, glyph_name, rule)
+        x = _outline_x(ttfont, font_key, glyph_name, rule, anchor_class)
         x = x and x + y * slope - k
     if x is None:
         raise ValueError(f"{font_key} {glyph_name}: no {rule} found")
@@ -282,7 +362,7 @@ def patch_letter_rules(ttfont, font_key, lookup_index, touched=None):
         if cp not in cmap:
             report.append(f"{name}: not in the font; SKIPPED")
             continue
-        x, y = rule_anchor(ttfont, font_key, cp, anchor_class)
+        x, y = rule_anchor(ttfont, font_key, cp, anchor_class, lookup_index)
         record, _ = ensure_base_record_for_glyph(sub, cmap[cp])
         was = get_anchor_from_baserec(record, anchor_class)
         set_anchor_in_baserec(record, anchor_class, x, y)

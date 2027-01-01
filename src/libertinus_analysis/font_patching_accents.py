@@ -182,7 +182,8 @@ def shift_accent(style, char, side, dx, ttfont=None, name=None):
     # from the font written to: the accent on the other side may have moved already (Ậ ộ Ṝ)
     glyphset = (ttfont or style.ttfont).getGlyphSet()
     contours = [(c, _contour_bounds([c])) for c in _contours(glyphset, name)]
-    move = [b[1] >= high - 8 if side == "above" else b[3] <= low + 8 for _, b in contours]
+    # 12 as in split_accent: the ring of regular Ů dips 9 below the top of U, its counter does not
+    move = [b[1] >= high - 12 if side == "above" else b[3] <= low + 8 for _, b in contours]
     if not any(move):
         raise ValueError(f"{style.key} {char}: no accent {side}")
 

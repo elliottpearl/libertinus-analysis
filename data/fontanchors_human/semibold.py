@@ -6,9 +6,6 @@ anchors = {
         0x0280: { # ʀ
             0: (223, 645),  # above: 12 left of the letter's middle, as the other styles (12, 15, 11); the candidate is on it (tex/curated_check_test_sheet.pdf, 2026-12-31)
         },
-        0x00E6: {  # æ
-            0: (368, 645),  # above: over the middle of the letter's top quarter, as regular's designer anchor and nearly the comparison fonts (tex/accent_final_test_sheet.pdf, 2026-12-30)
-        },
         0x0074: {  # t
             2: (180, -110),  # below: 12 right of the letter's middle, nearer the foot, as the comparison fonts (medians 17 and 11 right) (tex/accent_rest_test_sheet.pdf, 2026-12-30)
         },
@@ -34,9 +31,6 @@ anchors = {
             0: (291, 850),  # above: the centroid of the ink above y 330, as B; no designer anchor, and the candidate (278) takes in
                             # the open side; regular's designer anchor is on it, and the candidate within 5 in the italics
         },
-        0x0061: {  # a
-            2: (235, -110),  # below: 20 left of the letter's middle, as the comparison fonts' roman a (medians 19 left); the tail widens the letter to the right (tex/accent_rest_test_sheet.pdf, 2026-12-30)
-        },
         0x00C6: { # Æ: above between the macron of Ǣ and the acute of Ǽ, which the designer's (510, 850) misses
             0: (555, 850),
         },
@@ -49,27 +43,9 @@ anchors = {
                   # edge and the descending stem; no mark collides (test sheet tex/gha_anchor_test_sheet.pdf)
             2: (265, -110),
         },
-        0x01B1: { # Upsilon
-            0: (361, 850), # xm above
-            2: (333, -110), # ymin
-        },
-        0x0188: { # ƈ c with hook: c's halfway rule on ƈ without its hook, over the bowl; the hook turns away from the
-                  # marks, so Y is the x-height reference (tex/hook_decisions_sheet.pdf, 2026-12-28)
-            0: (242, 645),
-        },
-        0x025D: { # ɝ reversed open e with hook: above, ɜ's X (over the bowl, not the hook), as ɚ; Y just clears the hook,
-                  # which stands over the axis: the common above marks keep o's gap (tex/hook_decisions_sheet.pdf, 2026-12-28)
-            0: (217, 731),
-        },
         0x01B4: { # ƴ y with hook: above, y's X at the x-height reference, as in the other styles; the hook turns away from
                   # the marks, which keep o's gap (tex/hook_decisions_sheet.pdf, 2026-12-28)
             0: (265, 645),
-        },
-        0x025A: { # ɚ schwa with hook
-            0: (226, 645),  # above over the bowl: the centre of ɚ without its hook, which turns away from the marks (tex/hook_decisions_sheet.pdf, 2026-12-28)
-        },
-        0x026E: { # ɮ: below ʒ's below anchor (193) + the shift of the ezh (+90), as regular (2026-11-07)
-            2: (283, -319),
         },
     },
 

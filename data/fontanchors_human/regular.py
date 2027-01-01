@@ -21,15 +21,6 @@ anchors = {
         0x0067: {  # g
             0: (242, 645),  # above: 14 left of the letter's middle, over the bowl, as the comparison fonts' roman g; the ear widens the letter to the right (tex/accent_rest_test_sheet.pdf, 2026-12-30)
         },
-        0x0061: {  # a
-            2: (226, -110),  # below: 20 left of the letter's middle, as the comparison fonts' roman a (medians 19 left); the tail widens the letter to the right (tex/accent_rest_test_sheet.pdf, 2026-12-30)
-        },
-        0x0041: {  # A
-            0: (361, 850),  # above the centre of the cut apex (x 334..389); the designer's 354 is left of it, the candidate 346 further left.
-                            # Only regular needs curation: its apex is cut at an angle; the others' is symmetric, and the
-                            # candidate is on it (within 6; tex/cap_anchors_test_sheet.pdf, 2026-12-29)
-            2: (339, -110), # centre between the serif feet, 115.5 and 562.5; Ạ has 338; the designer's 308 is left of it
-        },
         0x0052: {  # R
             2: (276, -110),  # 25 left of the middle of the feet, as the comparison fonts' roman R (20 to 48 left, but Noto Serif 2) and our
                              # semibold's (28 left); the candidate is at the middle (tex/feet_below_test_sheet.pdf, 2026-12-27)
@@ -47,23 +38,6 @@ anchors = {
         0x01A3: { # ƣ gha: as in Gentium Plus and Charis SIL (2026-11-18): below at the baseline, midway between the bowl's left
                   # edge and the descending stem; no mark collides (test sheet tex/gha_anchor_test_sheet.pdf)
             2: (295, -110),
-        },
-        0x023F: {  # ȿ s-swash-tail
-            2: (196, -283),  # ymin + meanline anchor
-        },
-        0x0188: { # ƈ c with hook: c's halfway rule on ƈ without its hook, over the bowl; the hook turns away from the
-                  # marks, so Y is the x-height reference (tex/hook_decisions_sheet.pdf, 2026-12-28)
-            0: (233, 645),
-        },
-        0x025D: { # ɝ reversed open e with hook: above, ɜ's X (over the bowl, not the hook), as ɚ; Y just clears the hook,
-                  # which stands over the axis: the common above marks keep o's gap (tex/hook_decisions_sheet.pdf, 2026-12-28)
-            0: (194, 798),
-        },
-        0x025A: { # ɚ schwa with hook
-            0: (212, 645),  # above over the bowl: the centre of ɚ without its hook, which turns away from the marks (tex/hook_decisions_sheet.pdf, 2026-12-28)
-        },
-        0x026E: {  # ɮ lezh
-            2: (275, -319),  # below ezh anchor
         },
         0x0280: { # ʀ: above as R's: R's (269, 850) is 3 left of the centre of its upper ink (y > 330); ʀ's centre (y > 215) is 228,
                   # and 3 scaled by the widths (473/587) is 2 (2026-11-07; the designer's was a's (209, 645))

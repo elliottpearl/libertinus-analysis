@@ -143,9 +143,9 @@ The rest is not yet written.
   - italic (383, 645)
   - semibold (242, 645)
   - semibold italic (262, 645): the designer's was deleted: set with the slant, without K
-- below, regular, semibold: curated (stage 7)
-  - regular (226, -110): below: 20 left of the letter's middle, as the comparison fonts' roman a (medians 19 left); the tail widens the letter to the right (tex/accent_rest_test_sheet.pdf, 2026-12-30)
-  - semibold (235, -110): below: 20 left of the letter's middle, as the comparison fonts' roman a (medians 19 left); the tail widens the letter to the right (tex/accent_rest_test_sheet.pdf, 2026-12-30)
+- below, regular, semibold: rounded letter rule, or the peak rule for O C G Q and U below (stage 7c). X by the rounded letter rule
+  - regular (233, -110)
+  - semibold (243, -110)
 - below, italic: metric candidate (stage 6). The designer's was deleted: under the bowl, not between the bowl and the stem
   - italic (220, -110)
 - below, semibold italic: metric candidate (stage 6). The designer's was deleted: regular's anchor, copied
@@ -434,13 +434,11 @@ k above: the metric candidate at the ascender reference, confirmed 2026-12-19 ag
 
 **z**
 
-- above, regular: designer, Y snapped to the reference (stage 5). Not reviewed
-  - regular (220, 645)
-- above, italic, semibold italic: curated (stage 7)
-  - italic (346, 645): above: on the middle of the top stroke, as the comparison fonts nearly do; the candidate is the middle of the whole letter (tex/accent_rest_test_sheet.pdf, 2026-12-30)
-  - semibold italic (201, 645): above: on the middle of the top stroke, as the comparison fonts nearly do; the candidate is the middle of the whole letter (tex/accent_rest_test_sheet.pdf, 2026-12-30)
-- above, semibold: metric candidate (stage 6). No designer anchor
-  - semibold (222, 645)
+- above, all styles: letter rule (stage 7b2). X by the letter rule: upper part
+  - regular (219, 645)
+  - italic (342, 645)
+  - semibold (225, 645)
+  - semibold italic (196, 645)
 - below, regular: metric candidate (stage 6). The designer's was deleted: off the letter's centre
   - regular (220, -110)
 - below, italic: designer, Y snapped to the reference (stage 5). Not reviewed
@@ -666,14 +664,11 @@ E above: the metric candidate in every style but regular, whose designer anchor 
 
 **H**
 
-- above, regular: designer. Not reviewed
-  - regular (361, 850)
-- above, italic: curated (stage 7). Above on the midline between the stems (2026-11-07). The designer's (481, 850), the same as V's, puts marks 23 left of it; the candidate (517) 13 right. Ĥ and Ḣ put theirs at 502-504
-  - italic (504, 850)
-- above, semibold: metric candidate (stage 6). No designer anchor
+- above, all styles: letter rule (stage 7b2). X by the letter rule: stroke axes
+  - regular (362, 850)
+  - italic (505, 850)
   - semibold (362, 850)
-- above, semibold italic: metric candidate (stage 6). The designer's was deleted: regular's anchor, copied
-  - semibold italic (396, 850)
+  - semibold italic (394, 850): the designer's was deleted: regular's anchor, copied
 - below, regular, semibold, semibold italic: designer. Not reviewed
   - regular (362, -110)
   - semibold (362, -110)
@@ -745,7 +740,7 @@ E above: the metric candidate in every style but regular, whose designer anchor 
 ## Diagonal capitals: A K M N V W X Y Z
 
 - N above, italic: the metric candidate (`tex/italic_a_test_sheet.pdf`), approved 2026-12-29 and in the patch; the designer's anchor was 38 left of the middle between the stems.
-V below at the vertex, W below between its two vertices, A above at the apex, in every style (2026-12-29, `tex/cap_anchors_test_sheet.pdf`; `ANCHOR-MODEL-HISTORY.md`, "V W P F below, A P above"); V W below and W above are computed since 2027-01-01 (stage 7b2, outer feet and ink; `tex/curated_part2_test_sheet.pdf`). W above at the middle of the letter, with the accents of Ŵ Ẅ Ẇ Ẃ Ẁ snapped to it (Ẅ sideways; its height is level with Ü's) (2026-12-29, `tex/cap_above_test_sheet.pdf`; the same file, "W F above").
+V below at the vertex, W below between its two vertices, A above at the apex, in every style (2026-12-29, `tex/cap_anchors_test_sheet.pdf`; `ANCHOR-MODEL-HISTORY.md`, "V W P F below, A P above"); V W below and W above are computed since 2027-01-01 (stage 7b2, outer feet and ink; `tex/curated_part2_test_sheet.pdf`), and the same day A below (stroke axes; 22 and 15 left in the semibold styles), A above (apex), H U above (stroke axes), æ z above (the upper part, to where the strokes join) and roman a below (rounded letter rule) (`tex/curated_part3_test_sheet.pdf`). W above at the middle of the letter, with the accents of Ŵ Ẅ Ẇ Ẃ Ẁ snapped to it (Ẅ sideways; its height is level with Ü's) (2026-12-29, `tex/cap_above_test_sheet.pdf`; the same file, "W F above").
 
 Y below: on its stem (stem-axis rule, stage 7b, approved 2026-12-26; `ANCHOR-MODEL-HISTORY.md`, "U, Y and semibold D below"). N below in the italics: at the middle between its two stems, with the accents of Ṇ Ṉ, and italic Ṋ, snapped to it (stage 9-); semibold X below: at the middle, the metric candidate (both 2026-12-27, `tex/feet_below_test_sheet.pdf`; `ANCHOR-MODEL-HISTORY.md`, "R and other letters on two feet, below"). The rest is not yet written.
 
@@ -753,22 +748,16 @@ Y below: on its stem (stem-axis rule, stage 7b, approved 2026-12-26; `ANCHOR-MOD
 
 **A**
 
-- above, regular: curated (stage 7)
-  - regular (361, 850): above the centre of the cut apex (x 334..389); the designer's 354 is left of it, the candidate 346 further left. Only regular needs curation: its apex is cut at an angle; the others' is symmetric, and the candidate is on it (within 6; tex/cap_anchors_test_sheet.pdf, 2026-12-29)
-- above, italic: metric candidate (stage 6). The designer's was deleted: off the letter's vertex (V), the middle between its two (W) or its apex (A)
-  - italic (514, 850)
-- above, semibold: metric candidate (stage 6). No designer anchor
-  - semibold (350, 850)
-- above, semibold italic: metric candidate (stage 6). The designer's was deleted: regular's anchor, copied
-  - semibold italic (382, 850)
-- below, regular: curated (stage 7)
-  - regular (339, -110): centre between the serif feet, 115.5 and 562.5; Ạ has 338; the designer's 308 is left of it
-- below, italic: designer, Y snapped to the reference (stage 5). The designer's, kept: at the middle of the feet, along the slant, as in the comparison fonts
-  - italic (308, -110)
-- below, semibold: metric candidate (stage 6). No designer anchor
-  - semibold (350, -110)
-- below, semibold italic: metric candidate (stage 6). The designer's was deleted: regular's anchor, copied
-  - semibold italic (349, -110)
+- above, all styles: letter rule (stage 7b2). X by the letter rule: apex
+  - regular (362, 850)
+  - italic (515, 850): the designer's was deleted: off the letter's vertex (V), the middle between its two (W) or its apex (A)
+  - semibold (353, 850)
+  - semibold italic (380, 850): the designer's was deleted: regular's anchor, copied
+- below, all styles: letter rule (stage 7b2). X by the letter rule: stroke axes
+  - regular (338, -110)
+  - italic (301, -110)
+  - semibold (328, -110)
+  - semibold italic (334, -110): the designer's was deleted: regular's anchor, copied
 
 **K**
 
@@ -928,14 +917,11 @@ U below: the peak rule, halfway between the letter's middle and its lowest point
 
 **U**
 
-- above, regular: designer. Not reviewed
-  - regular (346, 850)
-- above, italic: metric candidate (stage 6). The designer's was deleted: off the letter's centre
-  - italic (498, 850)
-- above, semibold: letter rule (stage 7b2). X by the letter rule: stems
+- above, all styles: letter rule (stage 7b2). X by the letter rule: stroke axes
+  - regular (340, 850)
+  - italic (495, 850): the designer's was deleted: off the letter's centre
   - semibold (352, 850)
-- above, semibold italic: curated (stage 7). Above on the letter's axis, as italic V (2026-11-07): marks shaped with dot, macron, circumflex land on it (the midline between the stems); the designer's (346, 850), regular's, put them 30 left
-  - semibold italic (376, 850)
+  - semibold italic (375, 850)
 - below, all styles: rounded letter rule, or the peak rule for O C G Q and U below (stage 7c). X by the peak rule
   - regular (326, -110)
   - italic (284, -110)

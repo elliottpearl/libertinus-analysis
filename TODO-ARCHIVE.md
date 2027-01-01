@@ -4,6 +4,14 @@ Closed sections and decided items moved out of `TODO.md` (first on 2026-12-26), 
 
 # Closed sections
 
+## The top quarter rule (opened and closed 2027-01-01)
+
+- [x] No rule is to cut a letter at a fixed fraction. In the patch: A above by its apex, H above by its stroke axes, æ z above by their upper part, down to the first extreme on each side. Nothing moved by more than 3. `ANCHOR-MODEL-HISTORY.md`, "Curated anchors made into rules".
+
+## Curated anchors, section 1 of the third sheet (closed 2027-01-01)
+
+- [x] A H æ z U Ʊ ɝ ɚ ƈ above, a A ʌ ƈ ɮ Ʊ below, and anchors for ȿ: by rules, as proposed (`tex/curated_part3_test_sheet.pdf`). Not D above. `ANCHOR-MODEL-HISTORY.md`, "Curated anchors made into rules".
+
 ## Curated anchors, parts A and B of the second sheet (closed 2027-01-01)
 
 - [x] Part A, visible changes: ȴ ɭ æ β below, ʗ above, regular t above.

@@ -73,7 +73,7 @@ Calculate Y first: in italic styles X depends on the anchor's own height (aspect
 
 One rule for the letters drawn from o's bowl, with a method for each kind, measured across the slant (de-slanted about half the x-height) and carried at the slant; the same in every style, above and below alike (no lean):
 
-- **Closed** (o, b d p q, ɑ ꭤ ɒ, and a above: in the italic styles, where it has one storey, since 2026-12-29, in the romans since 2026-12-30; only on the bowl's side: b d below, p q above): X is the **ink centroid** of the letter cut to o's band (o's bbox bottom to top, overshoots included). s below takes its ink centroid too (2026-12-30), though it has no bowl of o's.
+- **Closed** (o, b d p q, ɑ ꭤ ɒ, and a above: in the italic styles, where it has one storey, since 2026-12-29, in the romans since 2026-12-30, there also below since 2027-01-01; only on the bowl's side: b d below, p q above): X is the **ink centroid** of the letter cut to o's band (o's bbox bottom to top, overshoots included). s below takes its ink centroid too (2026-12-30), though it has no bowl of o's.
 - **Open** (c e ɔ ə ǝ ɘ): the **halfway rule**: X halfway between o's middle (a copy of o set against the letter's bowl side, edge to edge) and the letter's bbox middle, i.e. o's middle moved m = (W_o − W)/4 toward the bowl.
 
 **Two stems** (n and u above, 2026-12-30, same stage): X halfway between the middles of the letter's two stems at half its height, across the slant. The serifs, which lie on opposite sides at the top and the bottom, do not count. In the roman styles v and y take the same rule (2026-12-30), between their two arms at half the height above the baseline: 7 to 14 right of the letter's middle, since the left arm is the heavier. Not w, nor the italics, whose left arm is curved.
@@ -84,7 +84,7 @@ It replaces the round rule (decided 2026-12-04, never in the patch) and the coun
 
 X only, measured across the slant (de-slanted about half the cap height) and carried at the slant: halfway between O's middle and the letter's peak, its highest outline point for the above anchor, its lowest for the below anchor (in the patch, the mean x of the on-curve points within 2 units of that extreme; the sheet measures it on the outline, within 1–5 units of it, 8 at G's flat bottom). O's middle is O's bbox middle; in C and G, the middle of a copy of O set against the letter's left edge. Q takes O's X (its lowest point is the tail). The peak carries the designer's humanist stress (O's top lies left of its middle, C's and G's tops rise toward the terminal); halving it keeps that stress from tipping the marks. Not O's counter peaks, which slant further and fit the designer's placements worse.
 
-U takes the rule for its below anchor (approved 2026-12-26), with its own bbox middle in the place of O's: X 326 / 284 / 336 / 336 (regular / italic / semibold / semibold italic). Above, U keeps its designer and curated anchors.
+U takes the rule for its below anchor (approved 2026-12-26), with its own bbox middle in the place of O's: X 326 / 284 / 336 / 336 (regular / italic / semibold / semibold italic). Above, U has the stroke axes (stage 7b2).
 
 ### Roman (regular, semibold)
 
@@ -166,9 +166,13 @@ Anchors that were curated one by one for the same reason. X is a feature of the 
 | middle stem | the same, of the stem nearest the middle | ɰ below |
 | peak, open to the left | C's peak rule mirrored: O set against the letter's right edge | Ɔ |
 | halfway with O | ə's halfway rule with O in o's place | Ə above |
-| stems | halfway between the outer stems at half the letter's height | ŋ Ŋ; semibold U above; semibold italic N below, ʉ |
+| stems | halfway between the outer stems at half the letter's height | ŋ Ŋ; semibold italic N below, ʉ |
+| stroke axes | the line halfway between the axes of the letter's two strokes, fitted where a height crosses exactly two (12 to 88 % of the height; U 45 to 90 %), followed to the letter's top or foot. Only at the open end; at the point (A above, V below) the mark goes to the point | A ʌ below, H U above |
+| apex | the middle of the one stroke at the top, down to the height where it splits into two | A above |
+| upper part | two steps. (1) Find the part: from the top down to the first extreme of the outline on each side (swelled out, then back by more than 2 units; across the slant), whichever is lower. That the letter has such a part, and that it is not the whole letter, is a label in the table, not found by the script. (2) Centre on it with the "ink" rule: the middle of the part's tight box, slanted in the italics. This is not the metric rule, which in italic takes the advance width. Never a fixed fraction of the height | æ z above |
+| from ʒ | ʒ's anchor, moved by the fit of ʒ inside the letter (`fit_base`) | ɮ below |
 | foot | the middle of the ink at y 6–30 | P below, ʎ |
-| ink | the middle of the ink's box | regular's superscript letters, above; Ʋ; ʍ below; W above; ȴ ɭ below (with the curl or tail) |
+| ink | the middle of the ink's box | regular's superscript letters, above; Ʋ Ʊ; ʍ below; W above; ȴ ɭ below (with the curl or tail) |
 | shared stroke | the middle of the stroke that the two letters of a digraph share, the second from the left where a height crosses three or more (the median over 15 to 85 % of the height) | Œ œ ɶ above and below, Æ æ below |
 | outer feet | halfway between the outermost strokes at the baseline (V: its one vertex) | V W below |
 | vertex | the middle of the leftmost stroke at the baseline, where the arms meet; the tail does not count | italic y below |
@@ -176,7 +180,7 @@ Anchors that were curated one by one for the same reason. X is a feature of the 
 | as c | as far from the middle of the ink as the halfway rule puts c's | ʗ above |
 | advance | the middle of the advance width | the no-break space |
 
-Y that is not a reference: ʝ ƒ below take the metric candidate's own Y (their hooks end above the descender line), and so do ȴ ɭ, but semibold ɭ has its fixed Y (`tail_y`); the superscripts have 175 above the letter's top, and one height, 805, for those without an ascender. Styles that a rule does not cover (regular L; ɻ in the semibold styles; U N ʉ elsewhere) have another stage's anchor, within 8 of the rule.
+Y that is not a reference: ʝ ƒ below take the metric candidate's own Y (their hooks end above the descender line), and so do ȴ ɭ, but semibold ɭ has its fixed Y (`tail_y`); the superscripts have 175 above the letter's top, and one height, 805, for those without an ascender. Styles that a rule does not cover (regular L; ɻ in the semibold styles; N ʉ elsewhere) have another stage's anchor, within 8 of the rule.
 
 ### Dots: the dot lookup
 
@@ -272,20 +276,20 @@ The stages that compute candidates. The outline rules, the inheritance and the s
 - **Patch, stage 7c:** `font_patching_roundedletters.py`, the rounded letter rule and the peak rule, X only, in the same way.
 - **Fontmetrics tables:** `get_anchor_candidate` in `fontmetrics_helpers.py` gives the candidate (X, Y) for the a? and b? rows: Y from `get_aya` / `get_bya`, X from section 3 at that Y (bbox midpoint in roman, `W/2 + Y tan θ − K` in italic styles). The marks tables show each mark's anchor in the original and in the patched font, and no candidate.
 
-## 6. Possible second pass (not implemented)
+## 6. The second pass: which part, which centre
 
-Mostly superseded: the outline rules (stem axis, rounded letter rule, counter apex, peak rule) do what this was meant to do, from the contours instead of tags. Kept as a record.
+The metric candidate is the first pass: it knows only the box (roman) or the advance width (italic). The second pass corrects it where the shape says otherwise. It is implemented by the outline rules of section 3 (stages 7b, 7b2, 7c). Each rule is two labels per anchor, above and below separately:
 
-An earlier design, never implemented and never validated, would shift X from the geometric centre by an amount depending on each glyph's horizontal visual weight:
+1. **The part of the letter that the mark belongs to.** A person's judgement, kept in the tables of those stages: the whole letter; the upper part (to the first extreme on each side: æ z); a point or foot (A above, V W P below); one stem; two strokes; one bowl (β, the counter apex letters); the stroke that two letters share; another letter inside this one.
+2. **The centre of that part.** Computed from the outline: the middle of its box, its centre of gravity, a stem's or stroke's axis, or halfway to the highest or lowest point.
 
-`anchor_x = centre + dx_norm × outline_width`
+The idea is that of `data/fontsemantics/SCHEMA.md` (deleted 2026-12-31, in git before `ca5dba4`): a label for each anchor, decided once by a person, with the midpoint types bbox, stem, bowl and vertex. What was missing there was how to compute the midpoint.
 
-`dx_norm` would be set by boolean tags. The extractor already computes the tags (`has_left_weight`, `has_right_weight`, `is_symmetric`, `has_overhang_right`; see `data/fontmetrics/SCHEMA.md`). Nothing reads them yet. The proposed values were: symmetric 0, left weight −0.08, right weight +0.06, overhang right −0.20 added. They predate the lane model and would need re-measuring against it.
+- **Lower part.** The mirror image of the upper part rule was tried below S B g ʒ Ʒ z Z s E (2027-01-01): it gives the middle of the letter, because the lower part is the widest, or fits other fonts less well. The parts that matter below are feet, points, stems and bowls.
+- **Test of a rule.** Apply it to the outlines of other fonts and compare with where they put the mark (`place` and `misses` in `anchor_rules_sheet.py`). This is better evidence than comparing offsets, since each font draws its letters differently. The middle of the letter is the rule to beat.
+- **Open:** `tex/anchor_rules_sheet.pdf`.
 
-Other ideas from that design:
-- attach counter-dominant glyphs (b d p q k y) by the counter and stem-dominant glyphs (f g j l t) by the stem (done otherwise for b d p q, f, j, l);
-- for diagonal-stress glyphs (v w y ʋ ɯ ɰ), use a centre that depends on height;
-- use the counter centroid or stem centre as an X candidate.
+An older design, never implemented, shifted X by a fixed share of the letter's width set by tags (`has_left_weight`, `has_right_weight`, `is_symmetric`, `has_overhang_right`). The extractor still computes the tags; nothing reads them.
 
 ## Small capitals (2026-12-24, stage 9g)
 

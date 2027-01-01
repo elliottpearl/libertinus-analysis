@@ -32,7 +32,7 @@ _ROMAN_ONLY_ABOVE = {
 }
 
 derived = {
-    # ɮ lezh < l: above over the l (regular's curated "centre of l", 2026-11-07); below is the ezh's, curated
+    # ɮ lezh < l: above over the l (regular's curated "centre of l", 2026-11-07); below is the ezh's (stage 7b2)
     0x026E: (0x006C, (0,)),
     # --- bar or stroke ---
     0x00D0: (0x0044, (0, 2)),  # Ð eth < D
@@ -114,7 +114,7 @@ derived = {
     0x01B3: (0x0059, (0, 2)),  # Ƴ Y with hook < Y (stem_axis)
     0x01B4: (0x0079, (0, 2)),  # ƴ y with hook < y
     0x0199: (0x006B, (0, 2)),  # ƙ k with hook < k
-    0x0188: (0x0063, (0, 2)),  # ƈ c with hook < c
+    # ƈ U+0188: see derived_y
     0x1E9A: (0x0061, (0, 2)),  # ẚ a with right half ring < a: the ring stays out of the mark's zone
     0xAB52: (0x0075, (0, 2)),  # ꭒ u with left hook < u (regular only)
     0x01AC: (0x0054, (0, 2)),  # Ƭ T with hook < T (stem_axis: the hook at the bar's end spoils the fit above)
@@ -144,6 +144,7 @@ derived = {
                                  # (the tail rule here would read the original outline's fontmetrics)
     0x027D: (0x0072, (0, 2)),    # ɽ r with tail < r
     0x0282: (0x0073, (0, 2)),    # ʂ s with hook < s
+    0x023F: (0x0073, (0, 2)),    # ȿ s with swash tail < s (2027-01-01, tex/curated_part3_test_sheet.pdf)
     0x0286: (0x0283, (0, 2)),    # ʆ esh with curl < ʃ
     0x0288: (0x0074, (0, 2)),    # ʈ t with retroflex hook < t
     0x0290: (0x007A, (0, 2)),    # ʐ z with retroflex hook < z
@@ -180,7 +181,7 @@ derived = {
 
 bottom_tail = {
     0x0191, 0x019D, 0x0255, 0x0256, 0x026D, 0x0271, 0x0272, 0x0273,
-    0x027B, 0x027D, 0x0282, 0x0285, 0x0286, 0x0288, 0x0290, 0x0291, 0x0293,
+    0x027B, 0x027D, 0x0282, 0x023F, 0x0285, 0x0286, 0x0288, 0x0290, 0x0291, 0x0293,
     # Group 4, 2026-11-11
     0x01AB, 0x01AE, 0x0221, 0x0234, 0x0235, 0x0236, 0x2C64, 0x2C67, 0x2C68,
     0x2C69, 0x2C6A, 0x2C6E, 0x1EFF,
@@ -217,6 +218,12 @@ stem_axis = {0x026B, 0x026C, 0x0269, 0x019A, 0x2C61, 0x2C62,
 # derived codepoint -> (base codepoint, {class: {style: Y}})
 
 derived_y = {
+    # ƈ ɚ ɝ: the letter without its hook, which turns away from the mark; Y is the base letter's reference (ɝ: just clears the
+    # hook). Curated until 2027-01-01 (tex/curated_part3_test_sheet.pdf). ɚ ɝ below: derived
+    0x0188: (0x0063, {0: {"regular": 645, "italic": 645, "semibold": 645, "semibold_italic": 645},
+                      2: {"regular": -110, "italic": -110, "semibold": -110, "semibold_italic": -110}}),  # ƈ < c
+    0x025A: (0x0259, {0: {"regular": 645, "italic": 645, "semibold": 645, "semibold_italic": 645}}),  # ɚ < ə
+    0x025D: (0x025C, {0: {"regular": 798, "italic": 690, "semibold": 731, "semibold_italic": 710}}),  # ɝ < ɜ
     # ɓ b with hook < b: above and below at b's Y, X b's plus the outline shift, whatever the match (2026-11-07):
     # the whole-outline match is 42-90% because of the hook, but the counters of b and ɓ agree within 6 in every style
     0x0253: (0x0062, {0: {"regular": 885, "italic": 890, "semibold": 885, "semibold_italic": 890},

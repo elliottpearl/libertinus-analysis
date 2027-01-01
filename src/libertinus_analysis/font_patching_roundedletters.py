@@ -7,7 +7,7 @@ One rule for the letters drawn from o's bowl, with a method for each kind. Posit
 slant: the letter is sheared upright about half the x-height by the style's declared slant (SLOPE), and the
 anchor is carried back at the slant to its own height. Y is not touched.
 
-    closed  (o, b d p q, ɑ ꭤ ɒ; a above, s below): the ink centroid of the letter cut to o's band (o's bbox, bottom to top,
+    closed  (o, b d p q, ɑ ꭤ ɒ; a above, in the romans also below, s below): the ink centroid of the letter cut to o's band (o's bbox, bottom to top,
             overshoots included);
     open    (c e ɔ ə ǝ ɘ): the halfway rule, halfway between o's middle (a copy of o set against the letter's
             bowl side, edge to edge; the bowl side is the side where o covers more of the letter's ink) and
@@ -71,9 +71,10 @@ CLOSED = {
 ITALIC_CLOSED = {
     0x0061: (0,),    # a
 }
-# The same in the roman styles, where a has two storeys (approved 2026-12-30, tex/a_u_above_test_sheet.pdf).
+# The same in the roman styles, where a has two storeys (above approved 2026-12-30, tex/a_u_above_test_sheet.pdf;
+# below 2027-01-01, tex/curated_part3_test_sheet.pdf; italic a below keeps the metric candidate).
 ROMAN_CLOSED = {
-    0x0061: (0,),    # a
+    0x0061: (0, 2),  # a
 }
 # The middle between the two stems, at half the letter's height (approved 2026-12-30, tex/a_u_above_test_sheet.pdf;
 # n tex/n_above_test_sheet.pdf).

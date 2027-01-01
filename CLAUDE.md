@@ -93,7 +93,7 @@ Stages, in order (modules are `font_patching_*.py` unless named in full). Each o
 | 6 | `heuristicanchors` | Metric candidate for each Latin/IPA base without an anchor, and the letters in `EXTRA_BASES`; fills gaps only |
 | 7 | (`data/fontanchors_human/{style}.py`) | Human-curated anchors; overwrite or create |
 | 7b | `stemaxis` | X on the stem's axis (i ı j l m I T Y …; below only, the one-foot letters r ɾ F and upright f) |
-| 7b2 | `letterrules` | X and Y of letters whose place a feature of the outline gives: counter apex (j ȷ f ſ ƒ ʄ …), stem (L ʟ ɹ ɺ ɼ ʃ …), between the stems (ŋ Ŋ …), foot (P ʎ), shared stroke of digraphs (Æ œ …), vertices (V W), superscripts, no-break space |
+| 7b2 | `letterrules` | X and Y of letters whose place a feature of the outline gives: counter apex (j ȷ f ſ ƒ ʄ …), stem (L ʟ ɹ ɺ ɼ ʃ …), between the stems (ŋ Ŋ …), foot (P ʎ), shared stroke of digraphs (Æ œ …), vertices (V W), stroke axes (A ʌ below, H U above), apex (A above), upper part (æ z above), superscripts, no-break space |
 | 7c | `roundedletters` | X of rounded letters (o b d p q c e …, a above, s below), of n u above and roman v y (between the stems), and round capitals (peak rule: O C G Q, U below) |
 | 7d, 7e | `corneranchors`, `aboveright` | U+031A (no audible release) after the stops and m n ŋ, like ʰ; U+0315 on consonants and U+0358 on O o |
 | 8 | `derivedanchors` | Letters in `data/derived_letters.py` inherit their base letter's final anchor; never over a curated one |

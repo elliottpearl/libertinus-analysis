@@ -1,0 +1,5762 @@
+letter	codepoint	side	mark	books	n	sample	source
+A	0041	above	*	179	5949	Àɗùpà	98
+A	0041	above	0301	91	966	Árápííʝí	98
+A	0041	above	0308	67	2644	Äpfel	532
+A	0041	above	0300	53	644	Àɗùpà	98
+A	0041	above	0304	33	305	尀琀攀砀琀椀琀笀搀Ā爁ⴀ紀	307
+A	0041	above	030A	30	1109	Åfarli	532
+A	0041	above	0302	15	30	Â	98
+A	0041	above	0303	8	225	Ãaa	245
+A	0041	above	0306	4	13	Ă	553
+A	0041	above	**	2	4	A᷉aa	245
+A	0041	above	030C	1	6	SǍSEDKA-TA	481
+A	0041	above	1DC9	1	3	A᷉aa	245
+A	0041	above	0307	1	2	fôǠDǠDe	73
+A	0041	above	030B	1	1	A̋	530
+A	0041	above	030F	1	1	Ȁ	530
+A	0041	below	*	2	3	ERACỊẠṢ	483
+A	0041	below	**	1	2	A̰	182
+A	0041	below	0330	1	2	A̰	182
+A	0041	below	0323	1	1	ERACỊẠṢ	483
+C	0043	above	*	73	610	FanselowĆavar2002	532
+C	0043	above	030C	66	569	Čia	307
+C	0043	above	0301	12	35	FanselowĆavar2002	532
+C	0043	above	0307	2	4	DoveĊera	307
+C	0043	above	**	1	2	C̄C	19
+C	0043	above	0304	1	2	C̄C	19
+C	0043	below	*	6	8	C̩	74
+C	0043	below	**	6	8	C̩	74
+C	0043	below	0325	4	6	C̥	495
+C	0043	below	0323	1	1	C̣hoók	82
+C	0043	below	0329	1	1	C̩	74
+D	0044	above	*	3	18	Ďurčo	249
+D	0044	above	030C	2	4	Ďurčo	249
+D	0044	above	**	1	14	D́	151
+D	0044	above	0304	1	9	D̄	151
+D	0044	above	0301	1	5	D́	151
+D	0044	below	*	1	2	tayšaḌ	235
+D	0044	below	0323	1	2	tayšaḌ	235
+E	0045	above	*	137	3537	Éé	98
+E	0045	above	0301	118	2294	Éé	98
+E	0045	above	0300	28	996	È	89
+E	0045	above	0302	9	157	Être	241
+E	0045	above	0304	9	26	Ē-wa	307
+E	0045	above	0307	8	45	Ėnxbold	495
+E	0045	above	0308	4	10	Ën	284
+E	0045	above	0303	4	7	Ẽ	120
+E	0045	above	**	1	1	E̋	530
+E	0045	above	0306	1	1	Ĕ	97
+E	0045	above	030B	1	1	E̋	530
+E	0045	below	*	5	25	DE̱H	398
+E	0045	below	0323	4	23	Ẹ	120
+E	0045	below	**	2	2	DE̱H	398
+E	0045	below	0329	1	1	E̩mowha	120
+E	0045	below	0331	1	1	DE̱H	398
+F	0046	above	*	1	1	F̄	151
+F	0046	above	**	1	1	F̄	151
+F	0046	above	0304	1	1	F̄	151
+G	0047	above	*	10	58	Ǵoséppi	258
+G	0047	above	0307	3	10	Ġonšu-m-un	504
+G	0047	above	030C	3	4	vaǦD	73
+G	0047	above	**	2	36	G̃oxorsabapa	167
+G	0047	above	0306	2	5	Ğarzan	385
+G	0047	above	0303	1	32	G̃oxorsabapa	167
+G	0047	above	0308	1	4	G̈	182
+G	0047	above	0301	1	2	Ǵoséppi	258
+G	0047	above	0304	1	1	Ḡala	385
+H	0048	above	*	2	10	H́	446
+H	0048	above	**	1	7	H́	446
+H	0048	above	0301	1	6	H́	446
+H	0048	above	0307	1	3	Ḣhamar	182
+H	0048	above	0300	1	1	LH̀	446
+H	0048	below	*	11	239	Al-Ḥarām	326
+H	0048	below	0323	10	223	Al-Ḥarām	326
+H	0048	below	032E	3	16	Ḫānsāri	235
+I	0049	above	*	76	6378	Ì	98
+I	0049	above	0301	52	4470	Í	98
+I	0049	above	0307	15	49	İ	25
+I	0049	above	0300	12	1766	Ì	98
+I	0049	above	0302	9	36	Î	98
+I	0049	above	0304	5	50	Īyi	312
+I	0049	above	0306	1	5	-Ĭl	174
+I	0049	above	0303	1	1	Ĩ	369
+I	0049	above	0308	1	1	KuÏ	307
+I	0049	below	*	6	48	Ḭ̀	530
+I	0049	below	0323	5	27	Ịjọ	94
+I	0049	below	0330	1	21	Ḭ̀	530
+J	004A	above	*	2	4	J̌ermanc	536
+J	004A	above	**	2	4	J̌ermanc	536
+J	004A	above	030C	2	4	J̌ermanc	536
+K	004B	above	*	1	1	sUK̇	106
+K	004B	above	**	1	1	sUK̇	106
+K	004B	above	0307	1	1	sUK̇	106
+K	004B	below	*	3	15	Ḵ	312
+K	004B	below	0331	3	9	Ḵ	312
+K	004B	below	**	1	6	K̠	439
+K	004B	below	0320	1	6	K̠	439
+L	004C	above	*	4	25	Ľubomír	560
+L	004C	above	030C	2	22	Ľubomír	560
+L	004C	above	0301	1	2	LĹ	446
+L	004C	above	**	1	1	L̂	324
+L	004C	above	0302	1	1	L̂	324
+L	004C	below	*	1	3	bvōL̥	363
+L	004C	below	**	1	3	bvōL̥	363
+L	004C	below	0325	1	3	bvōL̥	363
+M	004D	above	*	8	19	M̀-kà	312
+M	004D	above	**	7	17	M̀-kà	312
+M	004D	above	0300	6	16	M̀-kà	312
+M	004D	above	0301	2	2	Ḿfédà	121
+M	004D	above	033F	1	1	M̿-form	228
+M	004D	below	*	1	2	M̩-pel-e	226
+M	004D	below	**	1	2	M̩-pel-e	226
+M	004D	below	0329	1	2	M̩-pel-e	226
+N	004E	above	*	27	355	Ńtɛ́ɛ́nɔ́ɔ́	98
+N	004E	above	0303	13	172	Ñuflo	400
+N	004E	above	0301	12	83	Ńtɛ́ɛ́nɔ́ɔ́	98
+N	004E	above	0300	9	100	Ǹ	245
+N	004E	below	*	1	1	N̩goosi	141
+N	004E	below	**	1	1	N̩goosi	141
+N	004E	below	0329	1	1	N̩goosi	141
+O	004F	above	*	160	2776	Òŋòrìàw	98
+O	004F	above	0308	117	1083	Özdemir	98
+O	004F	above	0301	47	780	Óríɓò	98
+O	004F	above	0300	21	687	Òŋòrìàw	98
+O	004F	above	0304	15	140	Ōtea	124
+O	004F	above	0302	7	53	Ông	312
+O	004F	above	0303	4	14	áyɔÕÅ	245
+O	004F	above	**	4	9	bjO̍	73
+O	004F	above	030D	2	3	bjO̍	73
+O	004F	above	030C	1	5	Ǒ	530
+O	004F	above	0364	1	5	Oͤhen	431
+O	004F	above	030F	1	3	Ȍnda	339
+O	004F	above	0305	1	1	O̅	293
+O	004F	above	0306	1	1	Ŏ	97
+O	004F	above	0311	1	1	Ȏn	339
+O	004F	below	*	5	56	Ọmọruyi1988	174
+O	004F	below	0323	5	54	Ọmọruyi1988	174
+O	004F	below	**	1	2	O̩deegnu	120
+O	004F	below	0329	1	2	O̩deegnu	120
+P	0050	above	*	2	16	Ṕ	151
+P	0050	above	0301	1	11	Ṕ	151
+P	0050	above	**	1	5	P̂	275
+P	0050	above	0302	1	5	P̂	275
+R	0052	above	*	8	24	Říkávává	573
+R	0052	above	030C	7	22	Říkávává	573
+R	0052	above	0311	1	2	Ȓs	516
+R	0052	below	*	8	46	R̥gveda	66
+R	0052	below	**	5	23	R̥gveda	66
+R	0052	below	0325	5	23	R̥gveda	66
+R	0052	below	0323	3	23	Ṛgveda	151
+S	0053	above	*	92	989	Šabbat	307
+S	0053	above	030C	81	855	Šabbat	307
+S	0053	above	0301	24	111	Śembə-ń	307
+S	0053	above	**	4	23	S̄	91
+S	0053	above	0306	3	4	S̆tekauer	560
+S	0053	above	0304	1	19	S̄	91
+S	0053	below	*	9	67	Ṣafi	439
+S	0053	below	0323	7	60	Ṣafi	439
+S	0053	below	0326	2	7	Șluț	519
+T	0054	above	*	2	18	VOLAŤ	453
+T	0054	above	030C	1	16	VOLAŤ	453
+T	0054	above	**	1	2	T̃chingou	445
+T	0054	above	0303	1	2	T̃chingou	445
+T	0054	below	*	8	132	Ṯuaṭu	312
+T	0054	below	0323	5	128	Ṭem	495
+T	0054	below	0331	3	4	Ṯuaṭu	312
+U	0055	above	*	105	8570	Úrù	98
+U	0055	above	0308	78	8337	Übel-s	532
+U	0055	above	0301	24	155	Úrù	98
+U	0055	above	0300	11	42	Ù	530
+U	0055	above	0302	5	28	Ûû	463
+U	0055	above	0304	4	6	Ūwu	312
+U	0055	above	0303	1	1	ŨIPIE	263
+U	0055	above	030B	1	1	Űrhegyi	399
+U	0055	below	*	1	6	Ụlọ̀	293
+U	0055	below	0323	1	6	Ụlọ̀	293
+V	0056	above	*	37	304	V̆	74
+V	0056	above	**	29	229	V̆	74
+V	0056	above	0301	25	151	V́	74
+V	0056	above	0303	13	75	Ṽ	74
+V	0056	above	0300	12	34	V̀	74
+V	0056	above	0304	8	26	V̄	74
+V	0056	above	0306	3	8	V̆	74
+V	0056	above	0302	3	4	V̂l	291
+V	0056	above	030C	2	2	V̌	491
+V	0056	above	0366	1	2	Vͦlrich	431
+V	0056	above	030B	1	1	V̋	491
+V	0056	above	030F	1	1	V̏	74
+V	0056	below	*	13	62	V̥	526
+V	0056	below	**	13	62	V̥	526
+V	0056	below	0330	7	15	V̰	495
+V	0056	below	0325	6	19	V̥	526
+V	0056	below	032F	3	18	VV̯	400
+V	0056	below	0324	2	7	CV̤	415
+V	0056	below	031D	1	2	V̝	415
+V	0056	below	031F	1	1	V̟	228
+W	0057	above	*	1	2	VẂ	460
+W	0057	above	0301	1	2	VẂ	460
+W	0057	below	*	1	1	kW̥sWRi	178
+W	0057	below	**	1	1	kW̥sWRi	178
+W	0057	below	0325	1	1	kW̥sWRi	178
+X	0058	above	*	3	82	X́	151
+X	0058	above	**	3	43	X́	151
+X	0058	above	0301	1	40	X́	151
+X	0058	above	0308	1	39	Ẍˊ	134
+X	0058	above	0311	1	2	X̑ˊ	134
+X	0058	above	0302	1	1	X̂	275
+X	0058	below	*	1	1	X̣	434
+X	0058	below	**	1	1	X̣	434
+X	0058	below	0323	1	1	X̣	434
+Y	0059	above	*	1	39	Ý	151
+Y	0059	above	0301	1	39	Ý	151
+Y	0059	below	*	1	29	XiY̯aZ-ti	271
+Y	0059	below	**	1	29	XiY̯aZ-ti	271
+Y	0059	below	032F	1	29	XiY̯aZ-ti	271
+Z	005A	above	*	61	262	Željko	532
+Z	005A	above	030C	53	221	Željko	532
+Z	005A	above	0307	14	38	Ż	25
+Z	005A	above	0301	1	3	Ź	151
+a	0061	above	*	321	409843	abáŋ	98
+a	0061	above	0301	277	139999	abáŋ	98
+a	0061	above	0308	268	113722	Bär	532
+a	0061	above	0300	238	78244	dzàƙ	98
+a	0061	above	0302	171	9606	ámákɔrɔ́ɓâd	98
+a	0061	above	0304	154	19305	jār	532
+a	0061	above	0303	139	34314	João	532
+a	0061	above	030A	94	9225	sådan	532
+a	0061	above	0306	93	2793	Iordăchioaia2020	532
+a	0061	above	030C	58	1215	ánǎŋ	245
+a	0061	above	**	20	1006	da᷈akuolo	245
+a	0061	above	030F	15	246	wȁʊ̏	74
+a	0061	above	030B	11	195	N-a̋-i̋-lyì-í-à	312
+a	0061	above	0307	8	44	ȧ	553
+a	0061	above	0309	7	99	phải	307
+a	0061	above	0311	4	25	svȃst	560
+a	0061	above	030D	3	15	ma̍le	339
+a	0061	above	0364	2	7	aͤ	431
+a	0061	above	1DC7	2	3	ba᷇	495
+a	0061	above	1DC9	1	660	abɛka᷉a	245
+a	0061	above	1DC8	1	100	da᷈akuolo	245
+a	0061	above	1DC6	1	10	k-u̯a᷆	491
+a	0061	above	0313	1	4	ta̓a̓n	430
+a	0061	above	0342	1	4	a͂qʼˤwa	216
+a	0061	above	0305	1	3	-ta̅kɛ̅	439
+a	0061	above	036E	1	3	fraͮwe	431
+a	0061	above	0365	1	1	aͥ	431
+a	0061	above	0366	1	1	aͦ	486
+a	0061	below	*	59	4022	baṭṭạːnija	603
+a	0061	below	**	44	3539	a̙ː	553
+a	0061	below	0330	25	600	a̰	249
+a	0061	below	0323	21	449	baṭṭạːnija	603
+a	0061	below	0331	13	2245	da̱heˀ	398
+a	0061	below	0325	12	34	iˈʃkʷinḁ	603
+a	0061	below	0324	7	46	a̤	295
+a	0061	below	032F	6	14	dæ-dʑi-a̯məmoŋ	495
+a	0061	below	0332	3	581	węˀnóhsa̲	398
+a	0061	below	0318	2	14	a̘	427
+a	0061	below	031C	2	14	má̜zeíe	439
+a	0061	below	0320	2	5	a̠	447
+a	0061	below	0319	1	9	a̙ː	553
+a	0061	below	0326	1	5	ja̧á̦	237
+a	0061	below	0339	1	4	la̹a̹	152
+a	0061	below	031F	1	1	naˈmna̟ˑçː	228
+a	0061	below	0329	1	1	a-rri̩á̩	491
+b	0062	above	*	7	8	ḃuːb	603
+b	0062	above	**	6	6	b̃ula	439
+b	0062	above	0301	2	2	bʉb́ʉ	167
+b	0062	above	0303	2	2	b̃ula	439
+b	0062	above	0307	1	2	ḃuːb	603
+b	0062	above	0300	1	1	kàríb̀ʊ̀	491
+b	0062	above	0304	1	1	b̄	461
+b	0062	below	*	24	254	han-nəḇīʾîm	307
+b	0062	below	**	13	111	kob̥e	526
+b	0062	below	0325	12	36	kob̥e	526
+b	0062	below	0323	10	37	ḅ	526
+b	0062	below	0331	5	106	han-nəḇīʾîm	307
+b	0062	below	0329	3	58	b̩	331
+b	0062	below	0348	2	10	b͈ẹ	331
+b	0062	below	0353	1	6	b͓ruk	363
+b	0062	below	0324	1	1	b̤ʰẹ	331
+c	0063	above	*	185	15588	Bošković2004	532
+c	0063	above	030C	156	12122	Mel’čuk	241
+c	0063	above	0301	106	2684	Bošković2004	532
+c	0063	above	0307	13	158	ċ	312
+c	0063	above	0302	7	606	ĉ	83
+c	0063	above	**	7	18	čumuc̄-ie-je	439
+c	0063	above	0304	3	5	čumuc̄-ie-je	439
+c	0063	above	0310	1	5	c̐ìnili	339
+c	0063	above	0313	1	4	c̓éw-ət	315
+c	0063	above	0306	1	2	quc̆i-be	254
+c	0063	above	0308	1	1	nc̈ha	237
+c	0063	above	0311	1	1	-uc̑a-	121
+c	0063	below	*	14	260	č̣ʼale-m	312
+c	0063	below	**	14	260	č̣ʼale-m	312
+c	0063	below	0323	10	256	č̣ʼale-m	312
+c	0063	below	031C	2	2	franc̜ois	253
+c	0063	below	031F	1	1	ç̟	331
+c	0063	below	032D	1	1	č̭ənnək̭ɛ́rət	123
+d	0064	above	*	20	178	d̀endèŋé	245
+d	0064	above	030C	14	165	ď	307
+d	0064	above	**	5	12	d̀endèŋé	245
+d	0064	above	0300	3	8	d̀endèŋé	245
+d	0064	above	0303	1	2	did-d̃əd-	123
+d	0064	above	0350	1	2	d͐n̥	331
+d	0064	above	0307	1	1	ḋ	22
+d	0064	below	*	62	1635	ītʃétôd̻	98
+d	0064	below	0323	44	1022	ʕarḍa	603
+d	0064	below	**	30	394	ītʃétôd̻	98
+d	0064	below	0331	19	219	ŋaṉḏi-wal	307
+d	0064	below	032A	16	147	d̪͡t̪	307
+d	0064	below	0325	7	41	lɛçd̥n̩	331
+d	0064	below	0329	5	123	š̩d̩ị̄	331
+d	0064	below	0320	4	36	d̠	249
+d	0064	below	0348	2	29	nɑ̣xd͈ʰ	331
+d	0064	below	0324	2	2	ɑ̣d̤lɑ̣ẹ	331
+d	0064	below	033B	1	9	ītʃétôd̻	98
+d	0064	below	0353	1	3	d͓͓	363
+d	0064	below	032F	1	1	d̯-	190
+d	0064	below	0332	1	1	d̲	563
+d	0064	below	0333	1	1	d̳	526
+d	0064	below	0339	1	1	rə-d̹	275
+e	0065	above	*	317	270275	abér	98
+e	0065	above	0301	312	179231	abér	98
+e	0065	above	0300	230	38596	béúrètòn	98
+e	0065	above	0302	188	33551	ámêd	98
+e	0065	above	0308	134	4474	Henriëtte	532
+e	0065	above	0304	128	8118	einēn	532
+e	0065	above	030C	74	1813	bě	245
+e	0065	above	0303	66	2242	ɲìnĩ̀ẽ́	74
+e	0065	above	0307	37	1156	nėra	307
+e	0065	above	0306	36	280	bìlĕ̀sì	74
+e	0065	above	**	15	666	babe᷉e	245
+e	0065	above	030F	9	125	rȅȅ	74
+e	0065	above	030B	8	40	ye̋e̋	530
+e	0065	above	0311	6	15	mȇler	151
+e	0065	above	0342	4	27	he͂	173
+e	0065	above	0309	2	8	hẻht	420
+e	0065	above	1DC9	1	558	babe᷉e	245
+e	0065	above	1DC8	1	31	dabe᷈e	245
+e	0065	above	030A	1	6	óre̊e̊	245
+e	0065	above	0364	1	2	eͤ	431
+e	0065	above	030D	1	1	ye̍	152
+e	0065	above	033D	1	1	ne̽	16
+e	0065	below	*	55	3209	e̞	553
+e	0065	below	**	38	2566	e̞	553
+e	0065	below	0323	24	543	ẹ	385
+e	0065	below	0330	11	100	ḛ	249
+e	0065	below	0331	9	1546	de̱ˀá	398
+e	0065	below	0325	9	41	ˈviɁe̥	124
+e	0065	below	031E	6	114	e̞	553
+e	0065	below	0324	5	50	e̤	331
+e	0065	below	032E	5	23	Śet-e̮	495
+e	0065	below	032F	4	61	e̯ɑ	385
+e	0065	below	031C	4	45	wié̜x	331
+e	0065	below	0326	3	264	agbe̦r	403
+e	0065	below	0332	3	248	é̲	495
+e	0065	below	031D	3	14	e̝	228
+e	0065	below	0339	2	151	agbe̹r	403
+e	0065	below	0354	1	5	He͔iši	331
+e	0065	below	0348	1	4	e͈	331
+f	0066	below	*	7	24	tf̩	249
+f	0066	below	**	7	24	tf̩	249
+f	0066	below	0323	4	7	ˈʔɔf̣ən	596
+f	0066	below	0329	3	8	tf̩	249
+f	0066	below	0353	1	9	s̩ôͅαf͓ə	363
+g	0067	above	*	88	1467	básɪ́g̀	74
+g	0067	above	0306	42	420	değil	307
+g	0067	above	0307	34	326	ġayr	307
+g	0067	above	030C	25	427	ǧeir	307
+g	0067	above	**	10	207	básɪ́g̀	74
+g	0067	above	0304	8	29	bəḡāḏênû	307
+g	0067	above	0301	7	42	bɔ̀ǵ	74
+g	0067	above	0302	5	16	ĝelt	331
+g	0067	above	0303	3	42	Git-me-yeceg̃-	259
+g	0067	above	0300	2	23	básɪ́g̀	74
+g	0067	above	0311	1	127	g̑erh	551
+g	0067	above	030D	1	10	g̍	137
+g	0067	above	030A	1	2	d͡ʎ̝og̊o	526
+g	0067	above	0366	1	2	lagͦ	327
+g	0067	above	0308	1	1	g̈	124
+g	0067	below	*	9	24	g̱ešem	307
+g	0067	below	**	9	24	g̱ešem	307
+g	0067	below	0331	4	19	g̱ešem	307
+g	0067	below	0323	3	3	g̣utt-la	439
+g	0067	below	0325	1	1	rɪg̥	292
+g	0067	below	0332	1	1	ng̲̲e̲t	372
+h	0068	above	*	12	321	ȟ	249
+h	0068	above	**	6	88	h̃	563
+h	0068	above	030C	4	228	ȟ	249
+h	0068	above	0303	3	76	h̃	563
+h	0068	above	036F	1	10	joͅhͯα	363
+h	0068	above	0308	1	4	ḧekyat	235
+h	0068	above	0300	1	1	kuh̀kē	19
+h	0068	above	0302	1	1	ĥwòcú	552
+h	0068	above	0304	1	1	h̄	461
+h	0068	below	*	41	2294	ṣafḥa	74
+h	0068	below	0323	35	1466	ṣafḥa	74
+h	0068	below	032E	9	795	ḫr	307
+h	0068	below	**	6	15	ʔah̬ii	312
+h	0068	below	0331	5	18	bi-yẖattat	312
+h	0068	below	0330	2	10	h̰Ṽ	513
+h	0068	below	032C	2	2	ʔah̬ii	312
+h	0068	below	0329	1	2	ettefâh̩	237
+h	0068	below	0324	1	1	h̤amalā	261
+i	0069	above	*	287	152262	abérí-	98
+i	0069	above	0301	255	88506	abérí-	98
+i	0069	above	0300	147	24497	-búbìk	98
+i	0069	above	0302	143	19111	bîb	98
+i	0069	above	0308	133	8952	d’oïl	241
+i	0069	above	0304	116	6953	ītʃétôd̻	98
+i	0069	above	0303	83	2987	amĩõ	74
+i	0069	above	030C	48	557	bǐŋkʊ̃́ɔ̃́	245
+i	0069	above	0306	34	322	bĭ́ré	74
+i	0069	above	**	21	257	bóɗi᷄boɗú	98
+i	0069	above	030B	11	78	ői̋	74
+i	0069	above	030F	10	87	dȉȉ	74
+i	0069	above	0311	5	23	chi-tsȋme	312
+i	0069	above	0342	4	24	ái͂	173
+i	0069	above	0309	3	10	chỉ	481
+i	0069	above	0307	3	6	i̇̃	120
+i	0069	above	1DC9	1	111	ayɔpo᷉i᷉	245
+i	0069	above	1DC8	1	16	pi᷈i	245
+i	0069	above	030A	1	12	fóli̊nfǒórí	245
+i	0069	above	1DC5	1	3	i᷅-hú	491
+i	0069	above	1DC6	1	2	ɓi᷆	491
+i	0069	above	FE20	1	2	kuprii︠anova2002	473
+i	0069	above	0364	1	1	iͤ	431
+i	0069	above	036E	1	1	iͮ	431
+i	0069	above	1DC4	1	1	bóɗi᷄boɗú	98
+i	0069	below	*	71	2945	i̩n	241
+i	0069	below	**	54	2520	i̩n	241
+i	0069	below	032F	26	1313	ˈpi̯e	400
+i	0069	below	0323	22	231	tị-wa	307
+i	0069	below	0330	17	194	ḭ	249
+i	0069	below	0331	8	624	ękǫ́ˀji̱hneˀ	398
+i	0069	below	0325	8	41	i̥	249
+i	0069	below	0324	6	19	i̤	331
+i	0069	below	0329	6	11	i̩n	241
+i	0069	below	031C	5	67	xɑi̜st	331
+i	0069	below	0339	4	8	i̹-	120
+i	0069	below	0332	2	370	í̲	495
+i	0069	below	032D	2	19	Žívi̭la	339
+i	0069	below	032E	2	14	i̮	174
+i	0069	below	0320	2	5	øi̠	331
+i	0069	below	0319	2	2	keokedi̙hsho̙	439
+i	0069	below	031D	1	9	i̝	415
+i	0069	below	032C	1	4	i-yi̬k	191
+i	0069	below	033B	1	4	i̻	415
+i	0069	below	0348	1	3	i͈	331
+i	0069	below	0354	1	3	si͔	331
+i	0069	below	031F	1	2	i̟	415
+i	0069	below	0326	1	1	hĩ̦	403
+i	0069	below	033C	1	1	i̼s	282
+j	006A	above	*	31	1080	líísíj́e	74
+j	006A	above	030C	21	1016	ałǰik	307
+j	006A	above	**	10	58	líísíj́e	74
+j	006A	above	0301	6	10	líísíj́e	74
+j	006A	above	0302	4	6	Bāĵaɫānī	517
+j	006A	above	0303	3	42	j̃ãw̃ã́ã	495
+j	006A	above	030A	2	4	naˑˈmnaˑsj̊	228
+j	006A	above	0300	1	1	j̀	491
+j	006A	above	030D	1	1	tj̍	137
+j	006A	below	*	11	53	j̥	295
+j	006A	below	**	11	53	j̥	295
+j	006A	below	0325	6	26	j̥	295
+j	006A	below	032A	2	10	j̪	121
+j	006A	below	0331	1	11	pa̱j̱nian	308
+j	006A	below	0323	1	3	j̣akuyo	420
+j	006A	below	0330	1	2	j̰	415
+j	006A	below	0324	1	1	j̤	415
+k	006B	above	*	24	122	bɪ̀ntùḱ	74
+k	006B	above	0301	15	88	bɪ̀ntùḱ	74
+k	006B	above	**	9	23	k̓iyemti	307
+k	006B	above	0313	3	14	k̓iyemti	307
+k	006B	above	0300	2	3	kə̀-ɲàk̀ʊ̀m-àː-ɲàkʊ́m	491
+k	006B	above	0304	2	2	uk̄ɪ̄kɨn-na	254
+k	006B	above	030C	1	11	ǩǩeed	173
+k	006B	above	030A	1	3	vakīl-ek̊̊	261
+k	006B	above	0308	1	1	bɨrtʃɨk̈o	293
+k	006B	below	*	31	399	meleḵ	307
+k	006B	below	0323	18	138	ḳurs	307
+k	006B	below	**	12	109	tk̩	249
+k	006B	below	0331	10	152	meleḵ	307
+k	006B	below	031F	3	13	k̟	331
+k	006B	below	0353	2	35	k͓ʰǫe	331
+k	006B	below	0320	2	11	k̠uk̠u	249
+k	006B	below	0329	2	5	tk̩	249
+k	006B	below	032D	2	2	k̭	395
+k	006B	below	0332	1	24	bak̲	323
+k	006B	below	0330	1	15	k̰	415
+k	006B	below	0326	1	3	osk̦	19
+k	006B	below	031D	1	1	ʔink̝̝’éʔ	413
+l	006C	above	*	25	431	bɛ̀ĺ	74
+l	006C	above	**	11	118	bɔ́l̀	74
+l	006C	above	030C	10	175	morɑ-ľəń	307
+l	006C	above	0301	9	138	bɛ̀ĺ	74
+l	006C	above	0304	3	6	ɓól̄	491
+l	006C	above	0302	3	4	baɖiimutél̩̂le	495
+l	006C	above	0303	3	4	l̃	249
+l	006C	above	0300	1	81	bɔ́l̀	74
+l	006C	above	0311	1	19	ộb̩v̩l̥̑	363
+l	006C	above	030A	1	3	lál̊èé	245
+l	006C	above	0305	1	1	fęl̅x	331
+l	006C	below	*	53	611	ḻuka-nha-	307
+l	006C	below	**	42	416	mpl̩	553
+l	006C	below	0323	24	164	awaḷ	312
+l	006C	below	0325	21	220	il̥ʼсamanʼ	312
+l	006C	below	0329	18	105	mpl̩	553
+l	006C	below	032A	7	67	l̪	249
+l	006C	below	0331	3	26	ḻuka-nha-	307
+l	006C	below	0326	3	6	bo̦el̦ŋ	403
+l	006C	below	0320	1	14	jal̠g	439
+l	006C	below	032D	1	5	aḽ	459
+l	006C	below	0324	1	1	l̤	415
+l	006C	below	0330	1	1	l̰	415
+l	006C	below	0332	1	1	yal̲giwa-nʸji-	315
+l	006C	below	033B	1	1	l̻	228
+m	006D	above	*	49	974	ɲɛ́mɨɛ́ḿɓɛ̀	98
+m	006D	above	**	39	766	m̀m̀	74
+m	006D	above	0301	25	200	ɲɛ́mɨɛ́ḿɓɛ̀	98
+m	006D	above	0300	23	527	m̀m̀	74
+m	006D	above	0304	16	91	ɡȕpm̄	249
+m	006D	above	0303	5	32	m̃inix	312
+m	006D	above	0307	5	8	kutthuṁbharī	415
+m	006D	above	030B	3	28	m̋	191
+m	006D	above	0310	2	12	ákratam̐	151
+m	006D	above	0302	2	7	m̂	495
+m	006D	above	030A	1	62	m̊	261
+m	006D	above	0342	1	3	sm͂ma	551
+m	006D	above	0305	1	2	m̅	182
+m	006D	above	0309	1	1	m̉	327
+m	006D	above	030C	1	1	m̀m̌	430
+m	006D	below	*	51	965	m̩̀m̩̀	74
+m	006D	below	**	41	675	m̩̀m̩̀	74
+m	006D	below	0329	28	510	m̩̀m̩̀	74
+m	006D	below	0323	18	290	rāmaṃ	312
+m	006D	below	0325	18	158	m̥	249
+m	006D	below	0324	2	3	m̤	415
+m	006D	below	0330	1	2	m̰	415
+m	006D	below	0320	1	1	m̠ép	552
+m	006D	below	0331	1	1	rinam̱paq	83
+n	006E	above	*	198	10900	ńtí-	98
+n	006E	above	0303	160	6723	Muñoz2019	532
+n	006E	above	0301	82	2155	ńtí-	98
+n	006E	above	0300	32	1571	ǹdò	98
+n	006E	above	030C	28	114	PouplierBeňuš2011	249
+n	006E	above	**	27	233	n̄	74
+n	006E	above	0304	16	172	n̄	74
+n	006E	above	0307	13	104	ṅ	526
+n	006E	above	0302	3	18	hn̂	495
+n	006E	above	030A	2	27	n̊	293
+n	006E	above	0306	2	2	Biţun̆a	235
+n	006E	above	030F	1	3	n̏ʨȕ	190
+n	006E	above	0342	1	3	man͂e	152
+n	006E	above	0308	1	2	zun̈achst	340
+n	006E	above	0311	1	2	amun̑caḥ	270
+n	006E	above	0309	1	1	n̉	327
+n	006E	above	030B	1	1	n̋	191
+n	006E	above	030D	1	1	sin̍lototo	439
+n	006E	above	1DC6	1	1	hn᷆	495
+n	006E	below	*	79	3264	n̻	98
+n	006E	below	**	58	2117	n̻	98
+n	006E	below	0323	47	1129	ṇ	241
+n	006E	below	0329	34	1488	ǹ̩	74
+n	006E	below	0325	21	447	n̥	249
+n	006E	below	032A	17	150	taḷarn̪n̪u	312
+n	006E	below	0331	4	18	ŋaṉḏi-wal	307
+n	006E	below	0330	4	9	ka-n̰ãʔ	415
+n	006E	below	0320	3	7	n̠	249
+n	006E	below	0324	2	8	n̤	415
+n	006E	below	0318	1	3	nasalization̘1	251
+n	006E	below	033B	1	3	n̻	98
+n	006E	below	0326	1	1	iɣvn̦	19
+n	006E	below	0332	1	1	n̲	563
+o	006F	above	*	325	130615	ɲòt	98
+o	006F	above	0308	295	41079	König	98
+o	006F	above	0301	264	50388	lánón	98
+o	006F	above	0302	154	5465	Ɓetsʼoniicétôd	98
+o	006F	above	0300	149	18537	ɲòt	98
+o	006F	above	0304	118	7724	blōd-e	532
+o	006F	above	0303	86	5541	õa	532
+o	006F	above	030C	48	701	wǒ	241
+o	006F	above	0306	34	376	kákádŏ̀rò	74
+o	006F	above	030B	26	136	LekakouSzendrői2012	532
+o	006F	above	**	12	535	ko᷉ɔ	245
+o	006F	above	030F	10	100	nȍȍ	74
+o	006F	above	0307	7	8	ȯ	563
+o	006F	above	0309	4	15	cỏ	312
+o	006F	above	0364	3	28	doͤn	536
+o	006F	above	030D	3	4	počinọ̍ti	339
+o	006F	above	0342	2	11	moko͂	152
+o	006F	above	0311	2	10	-bȏ	324
+o	006F	above	1DC9	1	452	ko᷉ɔ	245
+o	006F	above	036E	1	16	moͮter	431
+o	006F	above	1DC8	1	12	deɛlɛɛpo᷈o᷈	245
+o	006F	above	030A	1	6	ko̊bò	245
+o	006F	above	0305	1	1	vo̅lk	332
+o	006F	above	0313	1	1	mɛ̀o̓	430
+o	006F	above	0366	1	1	oͦ	486
+o	006F	above	0367	1	1	oͧ	431
+o	006F	above	1DC4	1	1	bo᷄	513
+o	006F	above	1DC7	1	1	yo᷇	495
+o	006F	below	*	54	2695	một	312
+o	006F	below	**	38	2063	o̰	249
+o	006F	below	0323	29	632	một	312
+o	006F	below	0330	13	92	o̰	249
+o	006F	below	0331	12	1297	agékdǫ̱hneˀ	398
+o	006F	below	0324	5	13	bʱo̤ːla	82
+o	006F	below	031C	4	93	tcö̜ö̜’v	331
+o	006F	below	032F	4	30	ˈvɛo̯	400
+o	006F	below	0325	4	16	o̥	563
+o	006F	below	0329	4	7	ó̩yi	121
+o	006F	below	0332	3	90	ó̲	495
+o	006F	below	0320	3	5	mo̠ma	439
+o	006F	below	0339	2	132	lo̹mthibul	403
+o	006F	below	031E	2	42	o̞	400
+o	006F	below	031D	2	4	so̝ːm	445
+o	006F	below	0326	1	236	lo̦mthibul	403
+o	006F	below	0319	1	3	só̙ba	439
+o	006F	below	031F	1	1	ilo̟	237
+o	006F	below	032A	1	1	ao̪	400
+o	006F	below	033C	1	1	syno̼rsig	165
+p	0070	above	*	17	62	kṕagá	74
+p	0070	above	**	8	38	kpǎŋkpǎŋkp̃́ɛ̃́	245
+p	0070	above	0301	7	12	kṕagá	74
+p	0070	above	0307	5	12	ṗwaḍ	235
+p	0070	above	0304	4	29	ʾap̄	307
+p	0070	above	0302	2	6	pɛ̀kp̂oŋ	245
+p	0070	above	0303	2	2	kpǎŋkpǎŋkp̃́ɛ̃́	245
+p	0070	above	030B	1	1	p̋	216
+p	0070	below	*	10	38	gulp̠	98
+p	0070	below	**	10	38	gulp̠	98
+p	0070	below	0323	4	9	ˈhap̣ən	596
+p	0070	below	0353	2	4	p͓ẹ	331
+p	0070	below	0330	1	14	p̰	415
+p	0070	below	0331	1	4	yôsēp̱	307
+p	0070	below	032A	1	3	kap̪ʃon	249
+p	0070	below	0320	1	2	gulp̠	98
+p	0070	below	0326	1	1	Thamp̦l	403
+p	0070	below	032C	1	1	p̬	363
+q	0071	above	*	6	20	eq̄ečʼ-na	439
+q	0071	above	**	6	20	eq̄ečʼ-na	439
+q	0071	above	0303	2	6	aq̃waz-nawa	225
+q	0071	above	0307	1	5	kueq̇anay	514
+q	0071	above	0304	1	4	eq̄ečʼ-na	439
+q	0071	above	0301	1	2	yǔq́i	439
+q	0071	above	0367	1	2	Quaqͧiha	528
+q	0071	above	0313	1	1	q̓emiˀ	237
+r	0072	above	*	71	3483	lā̀r̃àbā	74
+r	0072	above	030C	43	3156	Jindřich	25
+r	0072	above	**	25	115	lā̀r̃àbā	74
+r	0072	above	0301	22	185	dɪ̆́ŕː	74
+r	0072	above	0303	13	40	lā̀r̃àbā	74
+r	0072	above	0300	11	37	bʊ́mbʊ́r̀	74
+r	0072	above	0307	6	26	heṙaxos	307
+r	0072	above	0304	6	16	bár̄	74
+r	0072	above	0302	1	19	-r̂e	552
+r	0072	above	0306	1	3	kómbr̆om	504
+r	0072	above	030F	1	1	pȑs-a	260
+r	0072	below	*	53	1674	-ŋarṛa	307
+r	0072	below	**	35	826	hyar̥ta	526
+r	0072	below	0323	29	838	-ŋarṛa	307
+r	0072	below	0325	25	626	hyar̥ta	526
+r	0072	below	0329	18	182	ɦr̩d̪aya	526
+r	0072	below	031D	1	12	r̝	415
+r	0072	below	0331	1	10	ṟi-nʸji	315
+r	0072	below	0320	1	3	wair̠i	439
+r	0072	below	031E	1	1	r̞	415
+r	0072	below	0324	1	1	r̤	415
+r	0072	below	032A	1	1	r̪	469
+s	0073	above	*	185	18121	Bošković2004	532
+s	0073	above	030C	170	16054	Bošković2004	532
+s	0073	above	0301	72	1912	ʿēśeḇ	307
+s	0073	above	**	19	82	nés̄e	74
+s	0073	above	0307	8	39	ṡ	385
+s	0073	above	0302	8	34	pŝaŝe-m	312
+s	0073	above	0306	6	34	bîrûs̆ālayim	307
+s	0073	above	0300	6	16	vààs̀ɪ	74
+s	0073	above	0304	5	9	nés̄e	74
+s	0073	above	0303	4	5	s̃icher	97
+s	0073	above	030A	2	7	qaṣ̊d	250
+s	0073	above	0342	2	4	s͂	415
+s	0073	above	0311	1	7	nakt͡s̑í	563
+s	0073	below	*	86	4349	ṣafḥa	74
+s	0073	below	0323	65	3689	ṣafḥa	74
+s	0073	below	**	18	229	t̪s̪	526
+s	0073	below	0326	17	431	oraș	307
+s	0073	below	0329	9	98	ps̩	249
+s	0073	below	032A	7	72	t̪s̪	526
+s	0073	below	0348	2	18	dəs͈į	331
+s	0073	below	0330	2	9	s̰	415
+s	0073	below	0331	2	6	aks̱aran	235
+s	0073	below	0320	1	24	s̠	332
+s	0073	below	0333	1	1	s̳	526
+s	0073	below	0353	1	1	inds͓dọ̄	363
+t	0074	above	*	27	402	ɲúzɪ̃́ɪ̃́t́ɪ̄ɪ̄nā	74
+t	0074	above	**	14	36	ɲúzɪ̃́ɪ̃́t́ɪ̄ɪ̄nā	74
+t	0074	above	030C	13	362	ťɑ-	307
+t	0074	above	0301	7	13	ɲúzɪ̃́ɪ̃́t́ɪ̄ɪ̄nā	74
+t	0074	above	0300	2	7	t̀ɪ̀᷉ɪ̀᷉dà	245
+t	0074	above	0350	2	4	t͐n̥	331
+t	0074	above	0303	2	3	št̃̃	363
+t	0074	above	0304	1	6	-t̄u	19
+t	0074	above	0308	1	4	iṭlālaẗ	296
+t	0074	above	030A	1	3	salāmat̊	261
+t	0074	below	*	88	3134	t̻	98
+t	0074	below	0323	52	1928	aṭaːʕa	603
+t	0074	below	**	41	846	t̻	98
+t	0074	below	032A	29	703	d̪͡t̪	307
+t	0074	below	0326	19	153	mulți	307
+t	0074	below	0331	16	202	ʾeṯ	307
+t	0074	below	0329	6	40	bet̩ī	173
+t	0074	below	0320	5	18	t̠	249
+t	0074	below	0330	3	23	t̰	415
+t	0074	below	0325	3	13	t̥sβæ	363
+t	0074	below	0353	2	37	t͓	331
+t	0074	below	032D	2	5	ṱ-ile	395
+t	0074	below	033B	1	3	t̻	98
+t	0074	below	033C	1	3	t̼	191
+t	0074	below	0324	1	2	ʌt̤	174
+t	0074	below	0332	1	2	t̲	563
+t	0074	below	033A	1	1	ˈd̥ʀɔˑxt̺nɐ	363
+t	0074	below	0348	1	1	t͈	363
+u	0075	above	*	309	149543	abûb	98
+u	0075	above	0308	283	79210	Gemüse	532
+u	0075	above	0301	222	33244	abúbà-	98
+u	0075	above	0300	151	19835	aɗúŋkúù-	98
+u	0075	above	0302	123	9595	abûb	98
+u	0075	above	0304	114	4006	kʼūcūr	98
+u	0075	above	0303	76	2010	bũũ	74
+u	0075	above	030C	44	274	tʃèsǔ	74
+u	0075	above	0306	34	467	fùlŭ̀mì	74
+u	0075	above	030A	34	326	bʋ́nsúů̀ráà	245
+u	0075	above	030B	15	72	Szűcs	312
+u	0075	above	030F	10	86	vílímȕȕ	74
+u	0075	above	**	8	388	biku᷉u	245
+u	0075	above	0309	5	27	rủa-sả	439
+u	0075	above	0364	3	11	vnkuͤscheyt	536
+u	0075	above	0366	2	38	zuͦ	431
+u	0075	above	0342	2	26	hau͂	152
+u	0075	above	030D	2	16	ku-jogu̍	152
+u	0075	above	0365	2	4	fuͥres	536
+u	0075	above	0311	2	3	dȗnda	339
+u	0075	above	0307	2	2	kȯrdu̇ŋ	174
+u	0075	above	1DC9	1	240	biku᷉u	245
+u	0075	above	1DC8	1	51	kɔndazugovu᷈u᷈	245
+u	0075	below	*	59	2277	u̥	526
+u	0075	below	**	46	1829	u̥	526
+u	0075	below	032F	27	1453	u̯	400
+u	0075	below	0330	15	245	ṵ	249
+u	0075	below	0323	13	194	ŋwụ	295
+u	0075	below	0325	9	40	u̥	526
+u	0075	below	0331	8	209	agatnu̱ˀtsóhaeˀ	398
+u	0075	below	0324	4	8	ṳ	415
+u	0075	below	0320	3	5	u̠	415
+u	0075	below	0332	2	75	ú̲	495
+u	0075	below	031C	2	25	lü̜xt	331
+u	0075	below	0354	2	9	su͔	331
+u	0075	below	0329	2	4	bu̩αx̩	331
+u	0075	below	031D	1	3	u̝	415
+u	0075	below	031F	1	2	u̟	415
+u	0075	below	0318	1	1	u̘o	385
+u	0075	below	032C	1	1	nji-ku̬ákù-y-a	383
+u	0075	below	032D	1	1	ṷ	270
+u	0075	below	0339	1	1	ɣaːju̹	445
+u	0075	below	0348	1	1	u͈	331
+v	0076	above	*	21	331	v̏	74
+v	0076	above	**	19	232	v̏	74
+v	0076	above	0301	13	77	vàlìnv́áà	245
+v	0076	above	0300	8	17	v̀à	245
+v	0076	above	0302	4	12	nv̂	291
+v	0076	above	030C	3	19	dv̌	291
+v	0076	above	0303	2	99	hṽ̩⁵³	513
+v	0076	above	030B	2	37	kv̋	291
+v	0076	above	0366	2	34	chvͦmt	536
+v	0076	above	0364	1	13	fvͤr	431
+v	0076	above	0365	1	11	vͥ	431
+v	0076	above	0313	1	6	dv̓	431
+v	0076	above	030D	1	3	beidv̍	431
+v	0076	above	030F	1	2	v̏	74
+v	0076	above	0308	1	1	v̈e	275
+v	0076	below	*	13	4091	mv̩	295
+v	0076	below	**	11	4089	mv̩	295
+v	0076	below	0329	8	4063	mv̩	295
+v	0076	below	0325	2	6	karɪv̥	415
+v	0076	below	0323	2	2	ṿ	235
+v	0076	below	0348	1	17	šuͅb͈v͈α	363
+v	0076	below	0331	1	2	v̱	191
+v	0076	below	0332	1	1	cv̲	351
+w	0077	above	*	32	288	ŵ	307
+w	0077	above	**	15	109	j̃ãw̃ã́ã	495
+w	0077	above	0302	13	128	ŵ	307
+w	0077	above	0303	13	105	j̃ãw̃ã́ã	495
+w	0077	above	0300	5	21	ẁawà	403
+w	0077	above	0301	5	17	fwífwífẃi	85
+w	0077	above	0308	2	13	dẅi	403
+w	0077	above	0304	1	2	áw̄	223
+w	0077	above	036E	1	2	huſvrowͮe	431
+w	0077	below	*	11	38	oːw̹	553
+w	0077	below	**	11	38	oːw̹	553
+w	0077	below	0325	10	26	w̥	249
+w	0077	below	0324	2	5	w̤	415
+w	0077	below	0330	2	4	w̰	415
+w	0077	below	0339	1	2	oːw̹	553
+w	0077	below	0331	1	1	gw̱aˀ-toh	398
+x	0078	above	*	18	316	x́	74
+x	0078	above	**	13	85	x́	74
+x	0078	above	0302	6	37	x̂i	439
+x	0078	above	0301	5	31	x́	74
+x	0078	above	0304	4	10	x̄	74
+x	0078	above	0308	3	221	ẍ	235
+x	0078	above	0307	2	10	ẋ	331
+x	0078	above	0300	2	2	x̀	74
+x	0078	above	030C	1	3	dix̌	19
+x	0078	above	0306	1	1	x̆	74
+x	0078	above	030F	1	1	x̏	74
+x	0078	below	*	11	87	x̟	331
+x	0078	below	**	11	87	x̟	331
+x	0078	below	0323	5	40	ˈzax̣ə	596
+x	0078	below	0329	2	11	nɑ̣x̩th	331
+x	0078	below	0320	2	4	bax̠	439
+x	0078	below	0331	1	18	Bax̱	323
+x	0078	below	031F	1	8	x̟	331
+x	0078	below	031E	1	2	x̞	446
+x	0078	below	032F	1	2	ix̯a	327
+x	0078	below	0353	1	2	bạx͓	363
+y	0079	above	*	95	7153	ÿēš	307
+y	0079	above	0301	69	1027	hýparxis	307
+y	0079	above	0303	14	57	Kaỹn	403
+y	0079	above	0308	11	5932	ÿēš	307
+y	0079	above	0304	10	35	wȳǝš	331
+y	0079	above	0300	8	73	djwỳ	291
+y	0079	above	0302	5	20	dŷ	483
+y	0079	above	**	4	6	ʃy̌	415
+y	0079	above	0305	1	2	y̅	363
+y	0079	above	0306	1	2	øy̆	332
+y	0079	above	0309	1	2	ỷ	327
+y	0079	above	0307	1	1	aẏ	431
+y	0079	above	030C	1	1	ʃy̌	415
+y	0079	above	0313	1	1	θey̓	237
+y	0079	below	*	2	5	recently̠	98
+y	0079	below	**	2	5	recently̠	98
+y	0079	below	031F	1	2	y̟	415
+y	0079	below	0320	1	2	recently̠	98
+y	0079	below	031D	1	1	y̝	415
+z	007A	above	*	132	7541	Blažek1997	603
+z	007A	above	030C	119	5662	Blažek1997	603
+z	007A	above	0307	44	1331	zażenowany	312
+z	007A	above	0301	39	526	iź	307
+z	007A	above	**	7	14	z̀lùńg	245
+z	007A	above	0300	3	6	z̀lùńg	245
+z	007A	above	030D	2	4	z̍	513
+z	007A	above	0302	1	8	ja-ne-ẑ	395
+z	007A	above	0303	1	1	z̃	415
+z	007A	above	0308	1	1	z̈	327
+z	007A	above	0342	1	1	z͂	415
+z	007A	above	0346	1	1	uˈʃ̪͆apuz̪͆ɐpɐˈɲaɾɐ̃w̃ɐʒ̪͆ˈmoʃ̪͆kɐʃ̪	358
+z	007A	below	*	28	253	rayyiẓ	307
+z	007A	below	0323	16	159	rayyiẓ	307
+z	007A	below	**	13	93	zz̩̀	249
+z	007A	below	0329	8	39	zz̩̀	249
+z	007A	below	032A	3	13	d̪͡z̪	249
+z	007A	below	0320	2	29	z̠	415
+z	007A	below	0325	2	7	z̥ər	292
+z	007A	below	0339	2	2	z̹̍	513
+z	007A	below	031E	1	2	z̞	415
+z	007A	below	0319	1	1	z̙	415
+z	007A	below	0331	1	1	taɣẕia-šinās	235
+ª	00AA	letter		6	74	dÌªÍ	307
+²	00B2	letter		19	175	iba¹²ŋ	526
+³	00B3	letter		11	275	colgÃ³	307
+µ	00B5	letter		15	134	µ	307
+¹	00B9	letter		11	217	iba¹²ŋ	526
+º	00BA	letter		16	301	iÅº	307
+¼	00BC	letter		4	11	5¼	97
+½	00BD	letter		18	52	2½	74
+¾	00BE	letter		6	96	É¾	307
+Æ	00C6	letter		18	314	Æjgáda	495
+Ð	00D0	letter		7	17	Ða	436
+Ø	00D8	letter		110	2650	Ø	98
+Þ	00DE	letter		32	343	Þjóðin	307
+ß	00DF	below	*	1	11	ß̞	307
+ß	00DF	below	**	1	11	ß̞	307
+ß	00DF	below	031E	1	6	ß̞	307
+ß	00DF	below	0323	1	5	ajmaß̣e	307
+ß	00DF	letter		158	16662	groß-er	532
+æ	00E6	above	*	34	757	æ̃	249
+æ	00E6	above	**	20	283	æ̃	249
+æ	00E6	above	0304	13	248	ǣ̰d	495
+æ	00E6	above	0301	12	226	ˈBǽ	495
+æ	00E6	above	0303	12	195	æ̃	249
+æ	00E6	above	0302	7	34	ʁjæ̂-	295
+æ	00E6	above	030C	6	33	ˈndæ̌n	495
+æ	00E6	above	0300	4	17	cæ̀w̃	415
+æ	00E6	above	0306	1	2	rŏ͜æ̆hkiː	415
+æ	00E6	above	0308	1	2	saˈrːæ̈	560
+æ	00E6	below	*	6	97	æ̞	553
+æ	00E6	below	**	6	97	æ̞	553
+æ	00E6	below	0330	4	88	ǣ̰d	495
+æ	00E6	below	0323	1	3	æ̣	182
+æ	00E6	below	031D	1	2	æ̝	553
+æ	00E6	below	031E	1	2	æ̞	553
+æ	00E6	below	032F	1	2	møæ̯n	504
+æ	00E6	letter		159	10601	svært	532
+ð	00F0	below	*	6	255	ð̩anna	603
+ð	00F0	below	**	6	255	ð̩anna	603
+ð	00F0	below	031E	3	172	ð̞	249
+ð	00F0	below	0323	3	81	ħað̣ara	603
+ð	00F0	below	0329	1	2	ð̩anna	603
+ð	00F0	letter		122	4554	SigurðssonWood2020	532
+ø	00F8	above	*	10	34	álʊ̄kǿjɛ́	118
+ø	00F8	above	**	6	17	dvmø̀	295
+ø	00F8	above	0301	4	17	álʊ̄kǿjɛ́	118
+ø	00F8	above	0304	3	13	lø̄šǝ	331
+ø	00F8	above	0303	2	2	ø̃	483
+ø	00F8	above	0300	1	2	dvmø̀	295
+ø	00F8	below	*	2	7	nø̜̄χtə	331
+ø	00F8	below	**	2	7	nø̜̄χtə	331
+ø	00F8	below	031C	1	6	nø̜̄χtə	331
+ø	00F8	below	032F	1	1	isʲyø̯	504
+ø	00F8	letter		156	4083	Bjørn	532
+þ	00FE	above	*	1	95	þ̇er	346
+þ	00FE	above	**	1	95	þ̇er	346
+þ	00FE	above	0307	1	95	þ̇er	346
+þ	00FE	letter		53	2790	þessum	307
+Đ	0110	letter		13	38	Đorđić1975	495
+đ	0111	letter		58	2082	Jeđud	249
+Ħ	0126	letter		1	8	MĦADED	182
+ħ	0127	letter		49	3318	al-mutaħammis-ūna	241
+ı	0131	above	*	12	177	ı͗wn	307
+ı	0131	above	**	12	177	ı͗wn	307
+ı	0131	above	0301	3	57	ʔı̰́ı̰̀	495
+ı	0131	above	0300	3	40	ʔı̰́ı̰̀	495
+ı	0131	above	0303	3	5	ı̰̃	249
+ı	0131	above	0304	2	17	ı̄sd	363
+ı	0131	above	0306	2	8	jı̆s	212
+ı	0131	above	030B	1	24	nı̰̋	530
+ı	0131	above	0364	1	10	ıͤv	431
+ı	0131	above	0308	1	7	hôı̈sər	363
+ı	0131	above	036E	1	3	ıͮ	431
+ı	0131	above	0302	1	2	Bı̂lbı̂ie	259
+ı	0131	above	030F	1	2	mı̰̏ɛ̰̏	530
+ı	0131	above	0357	1	1	ı͗wn	307
+ı	0131	above	1DC7	1	1	byāı᷇	191
+ı	0131	below	*	3	117	ı̰̃	249
+ı	0131	below	**	3	117	ı̰̃	249
+ı	0131	below	0330	3	117	ı̰̃	249
+ı	0131	letter		90	1433	ı	98
+Ĳ	0132	letter		1	1	Ĳ	176
+Ł	0141	letter		26	244	Łukasiewicz	241
+ł	0142	letter		78	5721	Paweł	532
+Ŋ	014A	above	*	4	5	Ŋ́kaleesó	98
+Ŋ	014A	above	**	4	5	Ŋ́kaleesó	98
+Ŋ	014A	above	0301	2	3	Ŋ́kaleesó	98
+Ŋ	014A	above	0300	2	2	Ŋ̀kók	403
+Ŋ	014A	letter		16	847	Ŋƙáƙóídà	98
+ŋ	014B	above	*	37	1301	ɲámucúŋ́ƙà	98
+ŋ	014B	above	**	37	1301	ɲámucúŋ́ƙà	98
+ŋ	014B	above	0301	26	365	ɲámucúŋ́ƙà	98
+ŋ	014B	above	0300	16	818	ŋ̀kᵃ	98
+ŋ	014B	above	0304	9	86	tɪ́ɛ́ŋ̄	74
+ŋ	014B	above	030A	4	12	ŋ̊	415
+ŋ	014B	above	030D	2	14	bɑgŋ̍	331
+ŋ	014B	above	030F	2	4	cŋ̏	315
+ŋ	014B	above	0307	2	2	ŋ̇	563
+ŋ	014B	below	*	19	156	ŋ̩̀	74
+ŋ	014B	below	**	19	156	ŋ̩̀	74
+ŋ	014B	below	0329	10	89	ŋ̩̀	74
+ŋ	014B	below	0325	8	43	ŋ̥ǀ’	249
+ŋ	014B	below	0323	3	20	ʊŋ̣əl	596
+ŋ	014B	below	032C	1	4	ŋ̬̍	332
+ŋ	014B	letter		163	82133	abáŋ	98
+Œ	0152	letter		5	8	Œuvres	241
+œ	0153	above	*	15	67	vœ́ɾ	385
+œ	0153	above	**	15	67	vœ́ɾ	385
+œ	0153	above	0303	10	37	pɑʀfœ̃ː	331
+œ	0153	above	0304	2	10	zœ̄x	331
+œ	0153	above	0302	2	2	zœ̂	331
+œ	0153	above	0301	1	10	vœ́ɾ	385
+œ	0153	above	0308	1	7	jœ̈s	179
+œ	0153	above	0300	1	1	bœ̀	491
+œ	0153	below	*	2	7	œ̥	249
+œ	0153	below	**	2	7	œ̥	249
+œ	0153	below	032F	1	4	ʏ̯øœ̯	332
+œ	0153	below	0325	1	3	œ̥	249
+œ	0153	letter		72	1743	cœur	241
+Ŧ	0166	letter		1	1	SENĆOŦEN	469
+ŧ	0167	letter		2	17	ka-ŧemp	495
+ſ	017F	letter		11	817	pro-nun-ſha-	553
+ƀ	0180	letter		7	92	šrị̄ƀən	331
+Ɓ	0181	letter		4	29	Ɓèlèkw	98
+ƃ	0183	letter		1	13	ƃ	120
+Ɔ	0186	above	*	7	45	Ɔ́pʉs	98
+Ɔ	0186	above	**	7	45	Ɔ́pʉs	98
+Ɔ	0186	above	0301	4	39	Ɔ́pʉs	98
+Ɔ	0186	above	0300	1	4	Ɔ̀màǹpànyíń	121
+Ɔ	0186	above	0303	1	1	ƆRƆ̃GO	263
+Ɔ	0186	above	030F	1	1	Ɔ̏	530
+Ɔ	0186	letter		10	101	Ɔrɔ́m	98
+ƈ	0188	letter		2	23	njaaƈ	226
+Ɖ	0189	letter		2	4	Ɖamilaːb	603
+Ɗ	018A	letter		4	45	Ɗàsòƙ	98
+Ǝ	018E	letter		1	4	Ǝx	538
+Ə	018F	letter		6	17	Ə	118
+Ɛ	0190	above	*	3	19	Ɛ́kɨ̀tɛ̀là	98
+Ɛ	0190	above	**	3	19	Ɛ́kɨ̀tɛ̀là	98
+Ɛ	0190	above	0301	3	15	Ɛ́kɨ̀tɛ̀là	98
+Ɛ	0190	above	0300	1	2	Ɛ̀	530
+Ɛ	0190	above	030F	1	2	Ɛ̏	530
+Ɛ	0190	letter		12	98	Ɛ́kɨ̀tɛ̀là	98
+Ƒ	0191	letter		1	3	Ƒu	293
+ƒ	0192	letter		7	13	nye-mé-ƒo	312
+ƕ	0195	letter		3	20	ƕas	174
+Ɩ	0196	letter		1	1	Ɩnaa	284
+Ɨ	0197	letter		3	68	Ɨ	98
+Ƙ	0198	letter		1	22	Ƙ	98
+ƙ	0199	letter		7	4074	dzàƙ	98
+ƚ	019A	letter		2	6	fjȫƚomsómmarn	73
+ƛ	019B	below	*	1	2	eƛ̱’-iri	261
+ƛ	019B	below	**	1	2	eƛ̱’-iri	261
+ƛ	019B	below	0331	1	2	eƛ̱’-iri	261
+ƛ	019B	letter		7	119	ƛéł	307
+Ɲ	019D	above	*	1	1	Ɲ́ci	98
+Ɲ	019D	above	**	1	1	Ɲ́ci	98
+Ɲ	019D	above	0301	1	1	Ɲ́ci	98
+Ɲ	019D	letter		3	146	Ɲákuʝí	98
+ƞ	019E	letter		4	73	ƞ	213
+Ɵ	019F	letter		2	13	Ɵмнэкэн-ньун	562
+ƥ	01A5	letter		6	61	ƥ	530
+Ʃ	01A9	letter		1	26	ƩP	226
+ƭ	01AD	letter		4	7	ƭ	530
+Ʊ	01B1	letter		1	3	Ʊjʊk	284
+Ʋ	01B2	letter		2	4	Ʋ	121
+ƴ	01B4	letter		2	4	bõ-ƴén	191
+Ƶ	01B5	letter		1	2	Ƶem	399
+ƶ	01B6	letter		2	350	ƶwēne	431
+Ʒ	01B7	above	*	1	1	Ǯōk-či	307
+Ʒ	01B7	above	030C	1	1	Ǯōk-či	307
+Ʒ	01B7	letter		3	23	Ʒ	98
+ƿ	01BF	letter		4	138	ƿ	553
+ǀ	01C0	below	*	1	5	ⁿǀ̥	351
+ǀ	01C0	below	**	1	5	ⁿǀ̥	351
+ǀ	01C0	below	0325	1	5	ⁿǀ̥	351
+ǀ	01C0	letter		15	377	ǀ	603
+ǁ	01C1	letter		15	215	ǁ	526
+ǂ	01C2	letter		10	42	ǁǂǀǃʘ	415
+ǃ	01C3	below	*	1	1	kǃ͓ʰ	176
+ǃ	01C3	below	**	1	1	kǃ͓ʰ	176
+ǃ	01C3	below	0353	1	1	kǃ͓ʰ	176
+ǃ	01C3	letter		20	321	wowǃ	98
+ǋ	01CB	letter		1	1	ǋ	176
+ǌ	01CC	letter		1	1	coǌugaisons	409
+ǝ	01DD	above	*	5	34	ǝ̑	307
+ǝ	01DD	above	**	5	34	ǝ̑	307
+ǝ	01DD	above	0301	2	14	kǝ́ŋkǝ́ŋ	403
+ǝ	01DD	above	0300	2	8	hɛ́thtǝ̀l	403
+ǝ	01DD	above	030C	1	6	ǝ̌h-ǎn	291
+ǝ	01DD	above	0311	1	5	ǝ̑	307
+ǝ	01DD	above	0304	1	1	mǝ̄ṇg	461
+ǝ	01DD	letter		58	1478	ʒǝs	241
+ǥ	01E5	letter		1	3	ǥ	331
+ǳ	01F3	letter		2	6	ɐˌvawnmjɐǳˈdeː	308
+Ƿ	01F7	letter		1	1	Ƿestsǣ	346
+ȝ	021D	above	*	1	1	horwȝ̇	346
+ȝ	021D	above	**	1	1	horwȝ̇	346
+ȝ	021D	above	0307	1	1	horwȝ̇	346
+ȝ	021D	below	*	1	1	dǭȝ̣	363
+ȝ	021D	below	**	1	1	dǭȝ̣	363
+ȝ	021D	below	0323	1	1	dǭȝ̣	363
+ȝ	021D	letter		7	54	wḫȝ	173
+ȣ	0223	letter		1	4	ȣ	399
+ȥ	0225	letter		2	11	ȥ	81
+ȵ	0235	letter		2	59	ȵi	174
+ȷ	0237	above	*	1	10	rā́ȷ́a-ti	551
+ȷ	0237	above	**	1	10	rā́ȷ́a-ti	551
+ȷ	0237	above	0301	1	10	rā́ȷ́a-ti	551
+ȷ	0237	letter		10	541	ȷin	312
+ȼ	023C	letter		1	1	š-Ø-buȼ’-van	258
+ȿ	023F	letter		2	19	tȿɯ-ni	174
+Ɂ	0241	letter		28	903	Ɂarsíː	603
+ɂ	0242	letter		1	3	aɂa	403
+Ʉ	0244	above	*	1	5	Ʉ́zɛ̀t	98
+Ʉ	0244	above	**	1	5	Ʉ́zɛ̀t	98
+Ʉ	0244	above	0301	1	5	Ʉ́zɛ̀t	98
+Ʉ	0244	letter		1	10	Ʉ́zɛ̀t	98
+ɇ	0247	letter		1	12	ɇ	307
+ɉ	0249	letter		5	37	ŋarmu-ɉ	495
+ɍ	024D	letter		2	36	Maaɍìyaa	284
+ɐ	0250	above	*	12	56	fqɐ́-nŋət	295
+ɐ	0250	above	**	12	56	fqɐ́-nŋət	295
+ɐ	0250	above	0303	5	15	h̃ɐ̃ˈlɔ	413
+ɐ	0250	above	0301	3	9	fqɐ́-nŋət	295
+ɐ	0250	above	0302	2	8	kəvɐ̂s	295
+ɐ	0250	above	0300	2	4	xʷà-ʔʷəs-xɐ̀	552
+ɐ	0250	above	0342	1	17	deɐ͂	134
+ɐ	0250	above	030C	1	2	wɐ̌	315
+ɐ	0250	above	0306	1	1	ˌpɐwˈmaˑkɐ̥̆	228
+ɐ	0250	below	*	3	11	ɐ̞ː	553
+ɐ	0250	below	**	3	11	ɐ̞ː	553
+ɐ	0250	below	0324	1	3	a̰nɐ̤ˈanɐ̤	228
+ɐ	0250	below	0330	1	3	nanɐ̰	228
+ɐ	0250	below	031E	1	2	ɐ̞ː	553
+ɐ	0250	below	032F	1	2	ʔɛɐ̯ˈfaːʁʊŋk	305
+ɐ	0250	below	0325	1	1	ˌpɐwˈmaˑkɐ̥̆	228
+ɐ	0250	letter		72	5193	utɐɣ	307
+ɑ	0251	above	*	37	1248	atɑ̃d	241
+ɑ	0251	above	**	37	1248	atɑ̃d	241
+ɑ	0251	above	0303	22	305	atɑ̃d	241
+ɑ	0251	above	0301	15	626	ɑbɑ́	307
+ɑ	0251	above	0300	10	81	ɑ̀	245
+ɑ	0251	above	0304	8	143	ɑ̄	307
+ɑ	0251	above	0308	4	19	ɑ̈	331
+ɑ	0251	above	0302	3	11	lmɑ̂t	295
+ɑ	0251	above	0306	2	2	wɑ̆n⁵³	295
+ɑ	0251	above	030A	1	41	ɑ̊̄	331
+ɑ	0251	above	0307	1	14	ɑ̇	331
+ɑ	0251	above	030C	1	4	zɑ̌ʶ	415
+ɑ	0251	above	0342	1	2	ɑ͂ː	331
+ɑ	0251	below	*	8	255	ɑ̹	553
+ɑ	0251	below	**	8	255	ɑ̹	553
+ɑ	0251	below	0354	2	6	Hɑ͔isi	331
+ɑ	0251	below	031F	1	169	ɑ̟	272
+ɑ	0251	below	0323	1	56	id̩lɑ̣į	331
+ɑ	0251	below	031E	1	5	jo̞ikkʷɑ̞	272
+ɑ	0251	below	031C	1	4	bɑ̜ọx	331
+ɑ	0251	below	0325	1	4	ɑ̥	563
+ɑ	0251	below	0329	1	4	dɑ̩x	331
+ɑ	0251	below	0316	1	2	sxɑ̖̄ͅp	331
+ɑ	0251	below	0324	1	1	v̩ɑ̤ẹ	331
+ɑ	0251	below	032F	1	1	pɑrɑ̯u	385
+ɑ	0251	below	0330	1	1	-ˌqɑ̰ʦxeˈnax	413
+ɑ	0251	below	0331	1	1	ɑ̱̀	191
+ɑ	0251	below	0339	1	1	ɑ̹	553
+ɑ	0251	letter		103	15668	ɑ	74
+ɒ	0252	above	*	2	3	ˋwɒ́ŋ	190
+ɒ	0252	above	**	2	3	ˋwɒ́ŋ	190
+ɒ	0252	above	0300	1	2	mbɒ̀ɒ̀	96
+ɒ	0252	above	0301	1	1	ˋwɒ́ŋ	190
+ɒ	0252	below	*	2	2	oɒ̯mp	504
+ɒ	0252	below	**	2	2	oɒ̯mp	504
+ɒ	0252	below	0324	1	1	tōŋɒ̤	363
+ɒ	0252	below	032F	1	1	oɒ̯mp	504
+ɒ	0252	letter		37	1776	ɒʊ	553
+ɓ	0253	below	*	5	26	aɓ̥̚	563
+ɓ	0253	below	**	5	26	aɓ̥̚	563
+ɓ	0253	below	0325	5	26	aɓ̥̚	563
+ɓ	0253	letter		36	4795	tsʉɓɛtɛ́s	98
+ɔ	0254	above	*	74	32543	ábʉ̀bʉ̀ƙɔ̀n	98
+ɔ	0254	above	**	74	32543	ábʉ̀bʉ̀ƙɔ̀n	98
+ɔ	0254	above	0301	50	17320	nɔ́-	98
+ɔ	0254	above	0300	44	11836	ábʉ̀bʉ̀ƙɔ̀n	98
+ɔ	0254	above	0303	38	1918	aɲɔ̃	74
+ɔ	0254	above	0302	23	570	dɔ̂b	98
+ɔ	0254	above	0304	22	464	tɔ̄ʊ̀	74
+ɔ	0254	above	030C	18	191	ɔ̌ŋ-sɔ́ɔ́rɪ́	245
+ɔ	0254	above	030F	7	51	zɔ̰̏	530
+ɔ	0254	above	0308	6	12	ˈɣɔ̈ʔɓa	526
+ɔ	0254	above	0306	4	21	dɔ́ɣɔ̆́tà	74
+ɔ	0254	above	030B	3	16	gɔ̋ɛɛ	121
+ɔ	0254	above	030A	2	4	ɔ̌ŋ-sɔ̊́ɔ́rɪ́	245
+ɔ	0254	above	1DC9	1	140	kôɔ᷉	245
+ɔ	0254	below	*	18	515	bàá-kɔ̰̀	495
+ɔ	0254	below	**	18	515	bàá-kɔ̰̀	495
+ɔ	0254	below	0330	12	213	bàá-kɔ̰̀	495
+ɔ	0254	below	031E	3	267	ˈtɔ̞ŋ	78
+ɔ	0254	below	0324	3	9	ɔ̤	415
+ɔ	0254	below	032F	2	6	aɔ̯̆	228
+ɔ	0254	below	0331	1	14	ɔ̱	191
+ɔ	0254	below	031D	1	2	ɔ̝ˈnʊːs	228
+ɔ	0254	below	031F	1	2	bɔ̟͡ɐːht̪ən	415
+ɔ	0254	below	0326	1	2	hɔ̦	403
+ɔ	0254	letter		151	106507	ábʉ̀bʉ̀ƙɔ̀n	98
+ɕ	0255	letter		43	10262	tɕ	307
+ɖ	0256	letter		53	5988	kʷiɖa	603
+ɗ	0257	below	*	3	12	ɗ̪	249
+ɗ	0257	below	**	3	12	ɗ̪	249
+ɗ	0257	below	0325	2	10	ʔimaːɠ̊isiˈɗ̥ah	413
+ɗ	0257	below	032A	1	2	ɗ̪	249
+ɗ	0257	letter		36	7662	aɗáɗá	98
+ɘ	0258	above	*	3	48	vɘ̀ndʒə́	415
+ɘ	0258	above	**	3	48	vɘ̀ndʒə́	415
+ɘ	0258	above	0300	2	6	vɘ̀ndʒə́	415
+ɘ	0258	above	0301	1	26	lɘ́	415
+ɘ	0258	above	0304	1	14	ɘ̄	191
+ɘ	0258	above	030C	1	2	nɘ̌	415
+ɘ	0258	below	*	1	16	ɘ̟	332
+ɘ	0258	below	**	1	16	ɘ̟	332
+ɘ	0258	below	031F	1	16	ɘ̟	332
+ɘ	0258	letter		19	154	ɘ	249
+ə	0259	above	*	55	3523	báátə̀rbɪ́ɪ́	74
+ə	0259	above	**	55	3523	báátə̀rbɪ́ɪ́	74
+ə	0259	above	0301	39	1614	kʊ́ŋkɔ́lə́bɪ̄ɪ̄	74
+ə	0259	above	0300	27	1113	báátə̀rbɪ́ɪ́	74
+ə	0259	above	0304	22	261	bákə̄tì	74
+ə	0259	above	0303	14	40	Ɂə̃xə̃	495
+ə	0259	above	0302	9	61	jdə̂	295
+ə	0259	above	0306	7	399	bírə̆gè	74
+ə	0259	above	030C	6	27	nʲæmə̌	513
+ə	0259	above	030F	3	6	də̏nḭ̋	293
+ə	0259	above	030B	1	1	gyə̋ra̋	121
+ə	0259	above	0342	1	1	hə͂s	216
+ə	0259	below	*	21	281	mə̩̀lìy	307
+ə	0259	below	**	21	281	mə̩̀lìy	307
+ə	0259	below	032F	8	114	ɑə̯	385
+ə	0259	below	0330	6	17	ə̰	249
+ə	0259	below	0325	4	12	bɑ-hɑŋu̥ə̥lu	439
+ə	0259	below	031F	2	96	ə̟	385
+ə	0259	below	0331	2	7	lə̱ˠm	415
+ə	0259	below	0329	2	3	mə̩̀lìy	307
+ə	0259	below	031E	1	17	ə̞	385
+ə	0259	below	0318	1	6	ə̘	249
+ə	0259	below	0320	1	3	lmə̠ˠ	415
+ə	0259	below	031C	1	2	ə̜kxa	439
+ə	0259	below	0323	1	1	būαwə̣ͅ	363
+ə	0259	below	0324	1	1	tə̤i̤ʔ	415
+ə	0259	below	032A	1	1	wə̪	228
+ə	0259	below	032C	1	1	ə̬r	174
+ə	0259	letter		176	51889	ʒəs	532
+ɚ	025A	above	*	2	2	ɚ̃	513
+ɚ	025A	above	**	2	2	ɚ̃	513
+ɚ	025A	above	0303	2	2	ɚ̃	513
+ɚ	025A	letter		14	34	hɚ	553
+ɛ	025B	above	*	80	34450	àbɛ̀t	98
+ɛ	025B	above	**	80	34450	àbɛ̀t	98
+ɛ	025B	above	0301	54	20343	ábʉbʉƙɛ́s	98
+ɛ	025B	above	0300	41	10655	àbɛ̀t	98
+ɛ	025B	above	0303	35	1392	bɔnɪ̃ɛ̃	74
+ɛ	025B	above	0304	28	700	tɪ̄ɛ̄ŋ	74
+ɛ	025B	above	0302	21	879	áƙwɛ̂d	98
+ɛ	025B	above	030C	13	163	bɛ̀bɛ̌grɪ̀	245
+ɛ	025B	above	030F	6	79	wɔ̀lɛ̏ɛ̏	74
+ɛ	025B	above	030B	5	58	kpɛ̋	530
+ɛ	025B	above	0306	4	52	báɣɛ̆́ná	74
+ɛ	025B	above	0305	2	4	dsɛ̅ə	331
+ɛ	025B	above	0308	2	2	fɛ̈	228
+ɛ	025B	above	1DC9	1	90	bonkyêɛ᷉	245
+ɛ	025B	above	0342	1	22	karɛ͂xu	167
+ɛ	025B	above	1DC8	1	6	dɔɔda᷈a᷈nɛ᷈ɛ᷈	245
+ɛ	025B	above	030A	1	3	zɛ̊grʊ́ŋ	245
+ɛ	025B	above	0313	1	2	nyìɛ̓	430
+ɛ	025B	below	*	18	661	bɛ̰nì	312
+ɛ	025B	below	**	18	661	bɛ̰nì	312
+ɛ	025B	below	0330	12	176	bɛ̰nì	312
+ɛ	025B	below	031D	4	7	ˈlɛ̝k	415
+ɛ	025B	below	031E	3	458	ɛ̞	78
+ɛ	025B	below	0324	3	8	ɛ̤	415
+ɛ	025B	below	0325	2	2	ɛ̥	495
+ɛ	025B	below	032F	1	5	iɛ̯	400
+ɛ	025B	below	0331	1	5	ɛ̱	191
+ɛ	025B	letter		171	136830	àbɛ̀t	98
+ɜ	025C	above	*	1	2	ˈnhaˑkɜ̥̆	228
+ɜ	025C	above	**	1	2	ˈnhaˑkɜ̥̆	228
+ɜ	025C	above	0306	1	2	ˈnhaˑkɜ̥̆	228
+ɜ	025C	below	*	2	3	ˈnhaˑkɜ̥̆	228
+ɜ	025C	below	**	2	3	ˈnhaˑkɜ̥̆	228
+ɜ	025C	below	031F	1	1	ɜ̟	210
+ɜ	025C	below	0325	1	1	ˈnhaˑkɜ̥̆	228
+ɜ	025C	below	032F	1	1	naˈlɔˑlɜ̯̆	228
+ɜ	025C	letter		31	122	vɜ	312
+ɝ	025D	above	*	1	2	bìpɝ́rɛ́	403
+ɝ	025D	above	**	1	2	bìpɝ́rɛ́	403
+ɝ	025D	above	0301	1	2	bìpɝ́rɛ́	403
+ɝ	025D	letter		4	17	bìpɝ́rɛ́	403
+ɞ	025E	above	*	1	38	kɞ̆mⁿdʒo	212
+ɞ	025E	above	**	1	38	kɞ̆mⁿdʒo	212
+ɞ	025E	above	0306	1	38	kɞ̆mⁿdʒo	212
+ɞ	025E	below	*	1	6	ᵐbɞ̯ɾ	212
+ɞ	025E	below	**	1	6	ᵐbɞ̯ɾ	212
+ɞ	025E	below	032F	1	6	ᵐbɞ̯ɾ	212
+ɞ	025E	letter		5	49	vdɞ	295
+ɟ	025F	above	*	1	2	ɟ̇i-	174
+ɟ	025F	above	**	1	2	ɟ̇i-	174
+ɟ	025F	above	0307	1	2	ɟ̇i-	174
+ɟ	025F	letter		55	3071	d̪ɟ	526
+ɠ	0260	above	*	1	6	ʔimaːɠ̊isiˈɗ̥ah	413
+ɠ	0260	above	**	1	6	ʔimaːɠ̊isiˈɗ̥ah	413
+ɠ	0260	above	030A	1	6	ʔimaːɠ̊isiˈɗ̥ah	413
+ɠ	0260	letter		11	43	ɠ	98
+ɡ	0261	above	*	4	10	ɡ̇	563
+ɡ	0261	above	**	4	10	ɡ̇	563
+ɡ	0261	above	030A	3	9	ɡ̊	415
+ɡ	0261	above	0307	1	1	ɡ̇	563
+ɡ	0261	below	*	4	53	s̩ɡ̩v̩iə	331
+ɡ	0261	below	**	4	53	s̩ɡ̩v̩iə	331
+ɡ	0261	below	0325	3	3	̣̂ɡ̥	363
+ɡ	0261	below	0329	2	33	s̩ɡ̩v̩iə	331
+ɡ	0261	below	0348	1	17	vṳrɡ͈ʰ	363
+ɡ	0261	letter		86	9197	áɡɨrɨkácà	98
+ɢ	0262	letter		19	525	ɢ	249
+ɣ	0263	above	*	2	8	qaŋvaɣ̇	174
+ɣ	0263	above	**	2	8	qaŋvaɣ̇	174
+ɣ	0263	above	0301	1	6	-ɣ́	190
+ɣ	0263	above	0307	1	2	qaŋvaɣ̇	174
+ɣ	0263	below	*	3	4	ɣ̞	249
+ɣ	0263	below	**	3	4	ɣ̞	249
+ɣ	0263	below	031E	3	4	ɣ̞	249
+ɣ	0263	letter		92	9230	bádʒɔ̀ɣʊ̀bàɣənà	74
+ɤ	0264	above	*	8	325	kɤ́-	295
+ɤ	0264	above	**	8	325	kɤ́-	295
+ɤ	0264	above	0301	4	298	kɤ́-	295
+ɤ	0264	above	0302	2	12	-bɤ̂n-maʔ	495
+ɤ	0264	above	0303	1	12	tsɤ̃	530
+ɤ	0264	above	0300	1	1	sɤ̞̀ppaʔɤ̞́n	443
+ɤ	0264	above	0304	1	1	ŋ́-kxɰɤ̄ʔ	152
+ɤ	0264	above	0308	1	1	ɤ̈	228
+ɤ	0264	below	*	1	273	kagaˈjanɤ̞n	443
+ɤ	0264	below	**	1	273	kagaˈjanɤ̞n	443
+ɤ	0264	below	031E	1	273	kagaˈjanɤ̞n	443
+ɤ	0264	letter		37	18150	pɤʔ	307
+ɥ	0265	above	*	1	1	ɥ́	191
+ɥ	0265	above	**	1	1	ɥ́	191
+ɥ	0265	above	0301	1	1	ɥ́	191
+ɥ	0265	letter		20	142	ɥìì	74
+ɦ	0266	above	*	1	2	ɦ̃ĩʔ	446
+ɦ	0266	above	**	1	2	ɦ̃ĩʔ	446
+ɦ	0266	above	0303	1	2	ɦ̃ĩʔ	446
+ɦ	0266	letter		34	401	ɦyɔ̀àm	98
+ɧ	0267	letter		2	13	šɧīp	331
+ɨ	0268	above	*	28	6795	ɨ̀	98
+ɨ	0268	above	**	28	6795	ɨ̀	98
+ɨ	0268	above	0301	24	4652	-báŋɨ́n	98
+ɨ	0268	above	0300	13	1783	ɨ̀	98
+ɨ	0268	above	0303	9	273	hɨ̃ɰ̃ã́	495
+ɨ	0268	above	0302	7	34	ʝɨʝɨ̂d	98
+ɨ	0268	above	0304	5	24	tɨ̄	312
+ɨ	0268	above	030C	4	27	kɨ̌ty	495
+ɨ	0268	above	0306	1	2	-n’ɨ̆h	237
+ɨ	0268	below	*	7	11	ɨ̰	249
+ɨ	0268	below	**	7	11	ɨ̰	249
+ɨ	0268	below	0330	3	5	ɨ̰	249
+ɨ	0268	below	032F	2	3	ˈsaɨ̯	400
+ɨ	0268	below	031E	1	2	ɨ̞ːt͡ɕi	272
+ɨ	0268	below	033B	1	1	ɨ̻	292
+ɨ	0268	letter		90	24557	áɡɨrɨkácà	98
+ɩ	0269	above	*	4	106	fɛ́yɩ́	226
+ɩ	0269	above	**	4	106	fɛ́yɩ́	226
+ɩ	0269	above	0301	3	53	fɛ́yɩ́	226
+ɩ	0269	above	0300	3	47	ɩ̀	191
+ɩ	0269	above	0304	1	4	ɩ̄	191
+ɩ	0269	above	0302	1	1	ɩ̰̂	191
+ɩ	0269	above	030B	1	1	ɩ̰̋	191
+ɩ	0269	below	*	2	8	ɩ̣	331
+ɩ	0269	below	**	2	8	ɩ̣	331
+ɩ	0269	below	0323	1	4	ɩ̣	331
+ɩ	0269	below	0330	1	4	ɩ̰̋	191
+ɩ	0269	letter		19	518	ɩ	603
+ɪ	026A	above	*	38	30865	tʃɪ́ɛ́ŋɪ̃̀	74
+ɪ	026A	above	**	38	30865	tʃɪ́ɛ́ŋɪ̃̀	74
+ɪ	026A	above	0301	27	14808	tʃɪ́ɛ́ŋɪ̃̀	74
+ɪ	026A	above	0300	22	13304	bálɪ̀ɛ̀	74
+ɪ	026A	above	0303	13	1486	tʃɪ́ɛ́ŋɪ̃̀	74
+ɪ	026A	above	0304	6	1048	nɪ̄	74
+ɪ	026A	above	0302	6	68	ɪ̂ntùkpàláà	245
+ɪ	026A	above	030C	4	58	bʊ̀dáásɪ̌nsɔ́ɔ́rɪ́	245
+ɪ	026A	above	0306	1	64	ʔàlɪ̆̀bárákà	74
+ɪ	026A	above	030A	1	9	bɪ̀rɪ̀sɪ̊̀	245
+ɪ	026A	above	1DC9	1	9	zɪ᷉̀ɛ᷉	245
+ɪ	026A	above	030F	1	5	kāālɪ̏ɪ̏	74
+ɪ	026A	above	030B	1	4	ɪ̋	191
+ɪ	026A	above	1DC8	1	2	dɔɔda᷈a᷈nɪ᷈	245
+ɪ	026A	below	*	16	104	kaːɪ̜f	331
+ɪ	026A	below	**	16	104	kaːɪ̜f	331
+ɪ	026A	below	032F	8	80	ʊɪ̯	250
+ɪ	026A	below	0325	5	11	ɪ̥	563
+ɪ	026A	below	0331	1	8	glli̱lló̱ɪ̱́	18
+ɪ	026A	below	0330	1	3	ʔɪ̰n	228
+ɪ	026A	below	031C	1	1	kaːɪ̜f	331
+ɪ	026A	below	0320	1	1	ɪ̠	279
+ɪ	026A	letter		141	47030	ɪ	98
+ɫ	026B	below	*	3	14	ɫ̣	563
+ɫ	026B	below	**	3	14	ɫ̣	563
+ɫ	026B	below	0323	2	2	ɫ̣	563
+ɫ	026B	below	0325	1	12	mạ̄lͅαdɫ̥	363
+ɫ	026B	letter		31	3173	ɫ	526
+ɬ	026C	below	*	2	72	ɬ̪	249
+ɬ	026C	below	**	2	72	ɬ̪	249
+ɬ	026C	below	0329	1	69	ɬ̩	413
+ɬ	026C	below	032A	1	3	ɬ̪	249
+ɬ	026C	letter		50	4272	ʔɪ́ɬ	74
+ɭ	026D	letter		24	296	pogaaɭɛɛ	245
+ɮ	026E	letter		15	655	tsəɮar	118
+ɯ	026F	above	*	12	619	-tɯ́	295
+ɯ	026F	above	**	12	619	-tɯ́	295
+ɯ	026F	above	0301	8	544	-tɯ́	295
+ɯ	026F	above	0300	5	21	nɯ̀	295
+ɯ	026F	above	030C	3	20	rɯ̌ɯ	439
+ɯ	026F	above	0302	3	16	ɟɯ̂ŋ	495
+ɯ	026F	above	0303	3	8	aˈmɯ̃ʔ	413
+ɯ	026F	above	1DC4	1	8	ɯ᷄	190
+ɯ	026F	above	0304	1	1	ɯ̄	191
+ɯ	026F	above	030B	1	1	ɯ̋	191
+ɯ	026F	below	*	2	4	ɯ̥	249
+ɯ	026F	below	**	2	4	ɯ̥	249
+ɯ	026F	below	0325	2	4	ɯ̥	249
+ɯ	026F	letter		37	32504	mɯ	307
+ɰ	0270	above	*	1	1	hɨ̃ɰ̃ã́	495
+ɰ	0270	above	**	1	1	hɨ̃ɰ̃ã́	495
+ɰ	0270	above	0303	1	1	hɨ̃ɰ̃ã́	495
+ɰ	0270	below	*	1	4	ɰ̟	249
+ɰ	0270	below	**	1	4	ɰ̟	249
+ɰ	0270	below	031F	1	4	ɰ̟	249
+ɰ	0270	letter		22	111	ɰ	249
+ɱ	0271	above	*	1	1	á-ɱ́-	120
+ɱ	0271	above	**	1	1	á-ɱ́-	120
+ɱ	0271	above	0301	1	1	á-ɱ́-	120
+ɱ	0271	letter		12	35	ɱ	249
+ɲ	0272	above	*	10	103	ɲ́cìè	98
+ɲ	0272	above	**	10	103	ɲ́cìè	98
+ɲ	0272	above	0300	5	12	ɲ̀	284
+ɲ	0272	above	0301	4	69	ɲ́cìè	98
+ɲ	0272	above	030A	3	18	ɲ̊	415
+ɲ	0272	above	030D	1	3	mɛlɟɲ̍	331
+ɲ	0272	above	030B	1	1	ɲ̋	191
+ɲ	0272	below	*	4	14	ɲ̥	563
+ɲ	0272	below	**	4	14	ɲ̥	563
+ɲ	0272	below	0325	3	7	ɲ̥	563
+ɲ	0272	below	0324	1	4	ɲ̤	415
+ɲ	0272	below	0330	1	2	ɲ̰	415
+ɲ	0272	below	0329	1	1	ɲ̩	415
+ɲ	0272	letter		97	12911	ɲòt	98
+ɳ	0273	letter		27	474	koɳ	245
+ɴ	0274	above	*	1	1	ɴ̊	415
+ɴ	0274	above	**	1	1	ɴ̊	415
+ɴ	0274	above	030A	1	1	ɴ̊	415
+ɴ	0274	letter		11	298	t͡ʃoɴ	249
+ɵ	0275	above	*	5	37	dɵ̄kso-ŋu-l-ba-ni	484
+ɵ	0275	above	**	5	37	dɵ̄kso-ŋu-l-ba-ni	484
+ɵ	0275	above	0304	3	33	dɵ̄kso-ŋu-l-ba-ni	484
+ɵ	0275	above	0300	1	3	ɵ̀	191
+ɵ	0275	above	0303	1	1	yɵ̃	292
+ɵ	0275	below	*	1	3	əwaɵ̯	415
+ɵ	0275	below	**	1	3	əwaɵ̯	415
+ɵ	0275	below	032F	1	2	əwaɵ̯	415
+ɵ	0275	below	0319	1	1	vɵ̙	415
+ɵ	0275	letter		26	1422	rɵd	553
+ɶ	0276	letter		7	20	ɶ	563
+ɷ	0277	above	*	2	4	fjɷ̄jjo	73
+ɷ	0277	above	**	2	4	fjɷ̄jjo	73
+ɷ	0277	above	0304	1	3	fjɷ̄jjo	73
+ɷ	0277	above	0303	1	1	ɷ̃	191
+ɷ	0277	letter		4	24	nɷ	73
+ɸ	0278	letter		37	1881	ɸ	553
+ɹ	0279	above	*	2	5	əlɹ̩́t	151
+ɹ	0279	above	**	2	5	əlɹ̩́t	151
+ɹ	0279	above	0307	1	4	əɹ̇	305
+ɹ	0279	above	0301	1	1	əlɹ̩́t	151
+ɹ	0279	below	*	7	28	ɹ̝	553
+ɹ	0279	below	**	7	28	ɹ̝	553
+ɹ	0279	below	0329	4	9	dɹ̩	403
+ɹ	0279	below	031D	2	9	ɹ̝	553
+ɹ	0279	below	0325	2	3	ɹ̥	398
+ɹ	0279	below	033A	1	6	ɹ̺	415
+ɹ	0279	below	031E	1	1	ɹ̞	415
+ɹ	0279	letter		51	681	kɑɹt	553
+ɺ	027A	letter		6	35	tafuːɺ	249
+ɻ	027B	above	*	3	260	ɻ̩̃	513
+ɻ	027B	above	**	3	260	ɻ̩̃	513
+ɻ	027B	above	030D	1	226	ɻ̍̃	109
+ɻ	027B	above	0303	1	33	ɻ̩̃	513
+ɻ	027B	above	030A	1	1	ɻ̊ʈ	415
+ɻ	027B	below	*	2	242	ɻ̩̃	513
+ɻ	027B	below	**	2	242	ɻ̩̃	513
+ɻ	027B	below	0329	2	242	ɻ̩̃	513
+ɻ	027B	letter		25	2228	ɻ	553
+ɽ	027D	above	*	1	1	ɽ̃	292
+ɽ	027D	above	**	1	1	ɽ̃	292
+ɽ	027D	above	0303	1	1	ɽ̃	292
+ɽ	027D	letter		29	348	bɔɽɔ	307
+ɾ	027E	above	*	1	1	siɾ́-i-	385
+ɾ	027E	above	**	1	1	siɾ́-i-	385
+ɾ	027E	above	0301	1	1	siɾ́-i-	385
+ɾ	027E	below	*	9	12	ɾ̪	249
+ɾ	027E	below	**	9	12	ɾ̪	249
+ɾ	027E	below	0325	7	9	putɾ̥	82
+ɾ	027E	below	032A	1	2	ɾ̪	249
+ɾ	027E	below	031E	1	1	nsiɾ̞i	228
+ɾ	027E	letter		95	9173	ɾ	98
+ɿ	027F	below	*	1	1	kˢɿ̥nʊ	415
+ɿ	027F	below	**	1	1	kˢɿ̥nʊ	415
+ɿ	027F	below	0325	1	1	kˢɿ̥nʊ	415
+ɿ	027F	letter		9	59	tsɿ	530
+ʀ	0280	above	*	1	1	ʀ̆	167
+ʀ	0280	above	**	1	1	ʀ̆	167
+ʀ	0280	above	0306	1	1	ʀ̆	167
+ʀ	0280	below	*	1	1	tœçtʀ̩	331
+ʀ	0280	below	**	1	1	tœçtʀ̩	331
+ʀ	0280	below	0329	1	1	tœçtʀ̩	331
+ʀ	0280	letter		28	783	ʀ	553
+ʁ	0281	below	*	1	1	ʁ̝	495
+ʁ	0281	below	**	1	1	ʁ̝	495
+ʁ	0281	below	031D	1	1	ʁ̝	495
+ʁ	0281	letter		80	7603	ʁ	241
+ʂ	0282	letter		37	2450	pʂt͡ʃʔáːw	249
+ʃ	0283	above	*	3	30	ʃ̃ʊ̃́ɛ̃̀ɛ̃̀	74
+ʃ	0283	above	**	3	30	ʃ̃ʊ̃́ɛ̃̀ɛ̃̀	74
+ʃ	0283	above	030C	1	23	vlaʃ̌n	363
+ʃ	0283	above	0346	1	4	ˈlifuʃ̪͆	358
+ʃ	0283	above	0303	1	3	ʃ̃ʊ̃́ɛ̃̀ɛ̃̀	74
+ʃ	0283	below	*	4	16	ʃ̣	596
+ʃ	0283	below	**	4	16	ʃ̣	596
+ʃ	0283	below	0353	1	7	ɡâͅnt͓ʃ͓n̥	363
+ʃ	0283	below	0323	1	4	ʃ̣	596
+ʃ	0283	below	032A	1	4	ˈlifuʃ̪͆	358
+ʃ	0283	below	0329	1	1	ʃ̩	413
+ʃ	0283	letter		167	24917	ītʃétôd̻	98
+ʄ	0284	below	*	1	1	ʄ̥	176
+ʄ	0284	below	**	1	1	ʄ̥	176
+ʄ	0284	below	0325	1	1	ʄ̥	176
+ʄ	0284	letter		11	83	ʄ	98
+ʅ	0285	letter		5	49	tʂʰʅ	530
+ʆ	0286	letter		1	5	ʆ	331
+ʇ	0287	letter		2	3	ʇ	85
+ʈ	0288	letter		41	2805	baʈakʷ	603
+ʉ	0289	above	*	11	2439	ábʉ̀bʉ̀ƙɔ̀n	98
+ʉ	0289	above	**	11	2439	ábʉ̀bʉ̀ƙɔ̀n	98
+ʉ	0289	above	0301	9	1974	aƙʉ́ƙʉ́rɔ̀n	98
+ʉ	0289	above	0300	7	391	ábʉ̀bʉ̀ƙɔ̀n	98
+ʉ	0289	above	0302	5	13	tsʼʉ̂b	98
+ʉ	0289	above	0303	2	49	Mʉ̃tẽã	563
+ʉ	0289	above	030C	2	11	bvʉ̌	415
+ʉ	0289	above	0304	1	1	mʉ̄ʔshɨ̄	293
+ʉ	0289	below	*	3	8	ʉ̯	415
+ʉ	0289	below	**	3	8	ʉ̯	415
+ʉ	0289	below	033B	2	3	ʉ̻	415
+ʉ	0289	below	031F	1	2	ˈpʰʉ̟ː	415
+ʉ	0289	below	032F	1	2	ʉ̯	415
+ʉ	0289	below	031E	1	1	ˈpiʉ̞t	228
+ʉ	0289	letter		43	6460	ábʉbʉƙɛ́s	98
+ʊ	028A	above	*	34	15087	bʊ̃́ʊ̃́ná	74
+ʊ	028A	above	**	34	15087	bʊ̃́ʊ̃́ná	74
+ʊ	028A	above	0301	29	7094	ʊ́	74
+ʊ	028A	above	0300	26	5751	ʊ̀	74
+ʊ	028A	above	0304	8	474	wàʊ̄	74
+ʊ	028A	above	0303	7	1503	bʊ̃́ʊ̃́ná	74
+ʊ	028A	above	0302	7	114	bʊ̂nzàá	245
+ʊ	028A	above	030C	3	69	bʊ̌mbàrɪ̀	245
+ʊ	028A	above	0306	2	23	bʊ̀mʊ̆̀sɪ̀	74
+ʊ	028A	above	030F	2	7	wȁʊ̏	74
+ʊ	028A	above	030B	2	3	bʊ̋	491
+ʊ	028A	above	030A	1	30	bʊ̀rʊ̀tʊ̊	245
+ʊ	028A	above	1DC9	1	18	deɛlɛɛpʊ᷉ʊ	245
+ʊ	028A	above	0308	1	1	ʊ̈	563
+ʊ	028A	below	*	9	37	hʊ̰́ó̰	439
+ʊ	028A	below	**	9	37	hʊ̰́ó̰	439
+ʊ	028A	below	032F	4	13	aʊ̯kʊn	250
+ʊ	028A	below	0325	3	4	gllto-ryam-ʊ̥̀	18
+ʊ	028A	below	0330	2	17	hʊ̰́ó̰	439
+ʊ	028A	below	0331	1	3	ʊ̱	191
+ʊ	028A	letter		113	26611	ʊ	98
+ʋ	028B	above	*	3	1119	àláákosɪ́bárʋ́ʊ́	245
+ʋ	028B	above	**	3	1119	àláákosɪ́bárʋ́ʊ́	245
+ʋ	028B	above	0301	2	862	àláákosɪ́bárʋ́ʊ́	245
+ʋ	028B	above	0300	2	237	ándzʋ̀ɔ̀sʋ́	245
+ʋ	028B	above	0302	1	6	bɔ̀gɪ̀sʋ̂ŋ	245
+ʋ	028B	above	030C	1	6	bʋ̌mbàrɪ̀	245
+ʋ	028B	above	0303	1	3	tɪ́kʋ̃́ɔ́	245
+ʋ	028B	above	1DC9	1	3	a᷉ʋ᷉̀	245
+ʋ	028B	above	030B	1	2	ʋ̋	191
+ʋ	028B	below	*	3	7	ʋ̩	513
+ʋ	028B	below	**	3	7	ʋ̩	513
+ʋ	028B	below	0329	3	7	ʋ̩	513
+ʋ	028B	letter		42	1512	àláákosɪ́bárʋ́ʊ́	245
+ʌ	028C	above	*	17	264	ʌ́	307
+ʌ	028C	above	**	17	264	ʌ́	307
+ʌ	028C	above	0300	8	38	nʌ̀	495
+ʌ	028C	above	0301	7	136	ʌ́	307
+ʌ	028C	above	0302	4	58	ʔʌ̂w	495
+ʌ	028C	above	0303	3	6	ʌ̃	398
+ʌ	028C	above	0308	2	6	bʌ̈ðə	179
+ʌ	028C	above	030C	1	12	mʌ̌t	190
+ʌ	028C	above	0304	1	8	mʌ̄t	190
+ʌ	028C	below	*	2	4	ɣʌ̰̀	190
+ʌ	028C	below	**	2	4	ɣʌ̰̀	190
+ʌ	028C	below	031E	1	2	formʌ̞̈	305
+ʌ	028C	below	0330	1	2	ɣʌ̰̀	190
+ʌ	028C	letter		80	1691	ʌ	74
+ʍ	028D	above	*	2	4	ʍ̃	413
+ʍ	028D	above	**	2	4	ʍ̃	413
+ʍ	028D	above	0303	2	4	ʍ̃	413
+ʍ	028D	letter		13	153	ʍ	553
+ʎ	028E	below	*	3	44	d͡ʎ̝	526
+ʎ	028E	below	**	3	44	d͡ʎ̝	526
+ʎ	028E	below	0325	2	13	t͡ʎ̥	249
+ʎ	028E	below	031D	1	31	d͡ʎ̝	526
+ʎ	028E	letter		37	453	iŋka-ʎ	312
+ʏ	028F	above	*	4	24	ʏz-ʏ́-	385
+ʏ	028F	above	**	4	24	ʏz-ʏ́-	385
+ʏ	028F	above	0303	2	6	ʏʏ̃n	149
+ʏ	028F	above	0301	1	17	ʏz-ʏ́-	385
+ʏ	028F	above	030C	1	1	nʏ̌	415
+ʏ	028F	below	*	2	6	ɔʏ̯	116
+ʏ	028F	below	**	2	6	ɔʏ̯	116
+ʏ	028F	below	032F	2	6	ɔʏ̯	116
+ʏ	028F	letter		36	838	ʏ	249
+ʐ	0290	above	*	2	7	ɖʐʐ̍	513
+ʐ	0290	above	**	2	7	ɖʐʐ̍	513
+ʐ	0290	above	030D	2	7	ɖʐʐ̍	513
+ʐ	0290	below	*	3	7	ʐ̩	513
+ʐ	0290	below	**	3	7	ʐ̩	513
+ʐ	0290	below	0329	2	4	ʐ̩	513
+ʐ	0290	below	0339	2	2	ʐ̹̍	513
+ʐ	0290	below	0319	1	1	ʐ̙	415
+ʐ	0290	letter		29	1567	kaʐuṯa	312
+ʑ	0291	above	*	2	6	dʑ̍	513
+ʑ	0291	above	**	2	6	dʑ̍	513
+ʑ	0291	above	030D	2	6	dʑ̍	513
+ʑ	0291	letter		30	4797	dʑ	526
+ʒ	0292	above	*	18	204	eeǯǝ	307
+ʒ	0292	above	030C	14	180	eeǯǝ	307
+ʒ	0292	above	**	4	24	ʒ̐e	339
+ʒ	0292	above	0307	1	20	laʒ̇ed	346
+ʒ	0292	above	0301	1	2	ad’ʒ́-	315
+ʒ	0292	above	0310	1	1	ʒ̐e	339
+ʒ	0292	above	0346	1	1	uˈʃ̪͆apuz̪͆ɐpɐˈɲaɾɐ̃w̃ɐʒ̪͆ˈmoʃ̪͆kɐʃ̪͆	358
+ʒ	0292	below	*	3	5	ʒ̩	249
+ʒ	0292	below	**	3	5	ʒ̩	249
+ʒ	0292	below	0329	2	4	ʒ̩	249
+ʒ	0292	below	032A	1	1	uˈʃ̪͆apuz̪͆ɐpɐˈɲaɾɐ̃w̃ɐʒ̪͆ˈmoʃ̪͆kɐʃ̪͆	358
+ʒ	0292	letter		119	4154	ɡáʒàd	98
+ʓ	0293	letter		2	46	dʓɪɓ	118
+ʔ	0294	below	*	1	1	ʔ̩ˈsaɔ	228
+ʔ	0294	below	**	1	1	ʔ̩ˈsaɔ	228
+ʔ	0294	below	0329	1	1	ʔ̩ˈsaɔ	228
+ʔ	0294	letter		131	47279	ʔã́ã́	74
+ʕ	0295	letter		57	3283	junaðʕimu	241
+ʖ	0296	letter		1	1	ʖ	176
+ʗ	0297	letter		1	1	ʗ	176
+ʘ	0298	letter		5	9	ʘ	85
+ʙ	0299	below	*	2	6	ʙ̩	513
+ʙ	0299	below	**	2	6	ʙ̩	513
+ʙ	0299	below	0329	2	6	ʙ̩	513
+ʙ	0299	letter		6	18	ʙ̩	513
+ʛ	029B	below	*	1	6	ʛ̥	469
+ʛ	029B	below	**	1	6	ʛ̥	469
+ʛ	029B	below	0325	1	6	ʛ̥	469
+ʛ	029B	letter		5	17	tuʛʛuur-ay	316
+ʜ	029C	letter		8	110	ʜ	249
+ʝ	029D	below	*	1	1	ˈnlʊːlʝ̥	228
+ʝ	029D	below	**	1	1	ˈnlʊːlʝ̥	228
+ʝ	029D	below	0325	1	1	ˈnlʊːlʝ̥	228
+ʝ	029D	letter		28	3059	kíʝá	98
+ʞ	029E	letter		1	3	ʞ	495
+ʟ	029F	below	*	2	2	ʟ̥	96
+ʟ	029F	below	**	2	2	ʟ̥	96
+ʟ	029F	below	0325	2	2	ʟ̥	96
+ʟ	029F	letter		7	88	ʟ	249
+ʠ	02A0	letter		1	2	ʠ	176
+ʡ	02A1	letter		7	878	ʡamda-c’iⁿ	495
+ʢ	02A2	letter		4	29	ʢ	249
+ʣ	02A3	below	*	1	1	ʣ̻	98
+ʣ	02A3	below	**	1	1	ʣ̻	98
+ʣ	02A3	below	033B	1	1	ʣ̻	98
+ʣ	02A3	letter		20	116	ʣ̻	98
+ʤ	02A4	letter		40	4208	ʤ	98
+ʥ	02A5	letter		9	185	ʥ	526
+ʦ	02A6	above	*	1	4	įʦ̑ámnusmnùzana	563
+ʦ	02A6	above	**	1	4	įʦ̑ámnusmnùzana	563
+ʦ	02A6	above	0311	1	4	įʦ̑ámnusmnùzana	563
+ʦ	02A6	letter		29	506	ʦ	98
+ʧ	02A7	letter		49	2855	ʧiwiːʧ	603
+ʨ	02A8	letter		12	3025	ʨ	82
+ʩ	02A9	letter		1	1	ʩ	176
+ʮ	02AE	letter		4	9	ʮ	513
+ʯ	02AF	letter		3	6	ʯ	513
+ʰ	02B0	above	*	1	1	ɡʰ̈īən̥	363
+ʰ	02B0	above	**	1	1	ɡʰ̈īən̥	363
+ʰ	02B0	above	0308	1	1	ɡʰ̈īən̥	363
+ʰ	02B0	letter		81	22958	kʰæʔ	74
+ʱ	02B1	letter		4	7	ʱ	82
+ʲ	02B2	letter		60	3479	ɦʲ	98
+ʳ	02B3	letter		2	3	lęʳχ	331
+ʴ	02B4	letter		2	5	ɑ-fəʴ	439
+ʶ	02B6	letter		2	140	iʶ	415
+ʷ	02B7	letter		74	14581	bʷɔŋ	74
+ʸ	02B8	letter		13	166	tsʸ	526
+ʹ	02B9	letter		27	397	Melʹčuk	241
+ʺ	02BA	letter		2	3	pʺjatydesjat-ych	409
+ʻ	02BB	letter		15	277	čʻ	307
+ʼ	02BC	letter		45	2665	akátsʼɛ́a	98
+ʽ	02BD	letter		10	227	ʽdelete	258
+ʾ	02BE	above	*	1	1	ʾ̃əd-	123
+ʾ	02BE	above	**	1	1	ʾ̃əd-	123
+ʾ	02BE	above	0303	1	1	ʾ̃əd-	123
+ʾ	02BE	letter		12	802	lōʾ	307
+ʿ	02BF	letter		18	414	wə-ʿattâ	307
+ˀ	02C0	letter		28	29895	ˀmayˀ	307
+ˁ	02C1	letter		13	1678	ðˁill	603
+ˆ	02C6	letter		5	18	mˆeme	439
+ˇ	02C7	letter		3	12	ˇ	553
+ˈ	02C8	letter		120	29788	aˈhaː	603
+ˉ	02C9	letter		5	9	ˉ	553
+ˊ	02CA	letter		8	1564	ˊ	118
+ˋ	02CB	letter		7	29	thiefˋ	118
+ˌ	02CC	letter		38	1025	ˌu	312
+ˍ	02CD	letter		1	5	ˍ	173
+ː	02D0	below	*	1	1	tiʃabibneː̩t	603
+ː	02D0	below	**	1	1	tiʃabibneː̩t	603
+ː	02D0	below	0329	1	1	tiʃabibneː̩t	603
+ː	02D0	letter		124	81075	bùtérː	74
+ˑ	02D1	letter		28	396	kiṭaiˑyaatu	307
+ˠ	02E0	letter		9	204	kɾˠiː	526
+ˡ	02E1	letter		1	2	kawɪ́lˡi	443
+ˢ	02E2	letter		5	23	kˢ	398
+ˣ	02E3	letter		4	125	ⁱˣ	385
+ˤ	02E4	letter		24	917	junazˤimu	241
+ˮ	02EE	letter		2	213	differencesˮ	331
+ͻ	037B	above	*	2	21	bùrͻ́	403
+ͻ	037B	above	**	2	21	bùrͻ́	403
+ͻ	037B	above	0301	2	3	bùrͻ́	403
+ͻ	037B	above	0300	1	18	bͻ̀kón	403
+ͻ	037B	letter		4	48	bùrͻ́	403
+Α	0391	above	*	5	189	Ἀττικoὶ	253
+Α	0391	above	0313	4	173	Ἀττικoὶ	253
+Α	0391	above	0314	2	5	Ἁμοιβίχου	270
+Α	0391	above	0301	1	11	Άγιος	184
+Α	0391	letter		11	294	Ἀττικoὶ	253
+Β	0392	letter		7	53	Βάκχῳ	270
+Γ	0393	letter		11	84	Γινώσκειν	253
+Δ	0394	letter		24	593	Δεν	307
+Ε	0395	above	*	9	101	Ἕλληνoς	253
+Ε	0395	above	0314	6	48	Ἕλληνoς	253
+Ε	0395	above	0313	5	38	Ἔστι	253
+Ε	0395	above	0301	2	15	Έκκληση	202
+Ε	0395	letter		12	198	Ἕλληνoς	253
+Ζ	0396	letter		5	38	Ζαν	202
+Η	0397	above	*	4	23	Ἡσίoδoς	253
+Η	0397	above	0314	4	19	Ἡσίoδoς	253
+Η	0397	above	0313	1	4	Ἢν	461
+Η	0397	letter		8	50	Ἡσίoδoς	253
+Θ	0398	letter		7	44	Θεὸς	253
+Ι	0399	above	*	3	35	Ἰώνων	253
+Ι	0399	above	0313	3	32	Ἰώνων	253
+Ι	0399	above	0314	2	3	Ἱπποκράτηϲ	270
+Ι	0399	letter		8	74	Ἰώνων	253
+Κ	039A	letter		9	123	Κυριακές	307
+Λ	039B	letter		7	108	Λ	165
+Μ	039C	letter		9	96	Μελισσανίδης	202
+Ν	039D	letter		8	97	Να	202
+Ξ	039E	letter		3	15	Ξoῦθός	253
+Ο	039F	above	*	5	34	Ὁμήρoυ	253
+Ο	039F	above	0314	4	11	Ὁμήρoυ	253
+Ο	039F	above	0313	1	22	Ὀρέϲτεϲ	270
+Ο	039F	above	0301	1	1	ΝΌΜΟΣ	345
+Ο	039F	letter		11	94	Οι	307
+Π	03A0	letter		11	225	Πολωνια	307
+Ρ	03A1	above	*	2	7	Ῥωμαϊκoῦ	253
+Ρ	03A1	above	0314	2	7	Ῥωμαϊκoῦ	253
+Ρ	03A1	letter		4	62	Ῥωμαϊκoῦ	253
+Σ	03A3	letter		30	224	Στην	307
+Τ	03A4	letter		10	111	Το	202
+Υ	03A5	above	*	3	3	Ὑπατόδωροϲ	270
+Υ	03A5	above	0314	3	3	Ὑπατόδωροϲ	270
+Υ	03A5	letter		5	13	Υπουργός	202
+Φ	03A6	letter		9	142	Φ	291
+Χ	03A7	letter		3	40	Χείρων	270
+Ψ	03A8	letter		1	9	Ψάπφ	270
+Ω	03A9	above	*	1	5	Ὠκεανὸν	270
+Ω	03A9	above	0313	1	5	Ὠκεανὸν	270
+Ω	03A9	letter		7	21	Ω	241
+α	03B1	above	*	31	6238	σὰρξ	98
+α	03B1	above	0301	25	2331	τάξις	241
+α	03B1	above	0313	12	2919	ἂν	253
+α	03B1	above	0300	11	569	σὰρξ	98
+α	03B1	above	0342	6	183	πᾶσαν	253
+α	03B1	above	0314	5	205	ἁπασῶν	253
+α	03B1	above	0304	2	15	δια-βᾱ́ς	551
+α	03B1	above	0306	2	5	πλᾰθ-	551
+α	03B1	above	**	1	11	bỗα̃	363
+α	03B1	above	0303	1	10	bỗα̃	363
+α	03B1	above	0302	1	1	šdêα̂nα	363
+α	03B1	below	*	1	22	s̩oͅα̣n	363
+α	03B1	below	**	1	22	s̩oͅα̣n	363
+α	03B1	below	0323	1	21	s̩oͅα̣n	363
+α	03B1	below	0329	1	1	kʰuαxα̩	363
+α	03B1	letter		90	17686	σὰρξ	98
+β	03B2	below	*	10	68	β̞	553
+β	03B2	below	**	10	68	β̞	553
+β	03B2	below	031E	10	60	β̞	553
+β	03B2	below	0329	2	6	β̩a	324
+β	03B2	below	0330	1	2	ɬasˈβ̰an	413
+β	03B2	letter		114	7503	β	532
+γ	03B3	letter		59	2693	λόγος	98
+δ	03B4	letter		36	3246	δ	532
+ε	03B5	above	*	41	5341	ἐγένετο	98
+ε	03B5	above	0301	35	2740	ἐγένετο	98
+ε	03B5	above	0300	14	419	μὲν	253
+ε	03B5	above	0313	13	2014	ἐγένετο	98
+ε	03B5	above	0314	8	157	ἑβδoμήκoντα	253
+ε	03B5	above	**	3	11	yε̄	226
+ε	03B5	above	0303	3	8	ε̃́	226
+ε	03B5	above	0304	1	3	yε̄	226
+ε	03B5	letter		72	13797	ἐγένετο	98
+ζ	03B6	letter		10	298	ἐπoνoμάζων	253
+η	03B7	above	*	29	2321	γραμματικὴ	241
+η	03B7	above	0301	20	802	βοήθεια	307
+η	03B7	above	0314	10	270	ἡ	253
+η	03B7	above	0342	9	493	τῆ	295
+η	03B7	above	0300	8	430	γραμματικὴ	241
+η	03B7	above	0313	5	325	ἢ	253
+η	03B7	above	**	1	1	gʹη̄ɑ̇̄χt	331
+η	03B7	above	0304	1	1	gʹη̄ɑ̇̄χt	331
+η	03B7	letter		33	4861	γραμματικὴ	241
+θ	03B8	letter		96	3429	ʔaθθar	603
+ι	03B9	above	*	32	6228	συγγενείς	307
+ι	03B9	above	0301	27	2918	συγγενείς	307
+ι	03B9	above	0313	12	1012	οἰκοδομέω	295
+ι	03B9	above	0342	10	1022	τoῖς	253
+ι	03B9	above	0300	9	780	Ἀττικoὶ	253
+ι	03B9	above	0314	5	444	oἱ	253
+ι	03B9	above	0308	4	27	Ῥωμαϊκoῦ	253
+ι	03B9	above	0304	1	19	κλῑ́νω	551
+ι	03B9	above	0306	1	5	φθῐ́νω	551
+ι	03B9	above	**	1	1	γλυκει̃α	551
+ι	03B9	above	0303	1	1	γλυκει̃α	551
+ι	03B9	letter		47	14120	γραμματικὴ	241
+κ	03BA	letter		30	4496	γραμματικὴ	241
+λ	03BB	below	*	2	7	λ̣ə-m	395
+λ	03BB	below	**	2	7	λ̣ə-m	395
+λ	03BB	below	0331	1	5	hu-λ̱-e	261
+λ	03BB	below	0323	1	2	λ̣ə-m	395
+λ	03BB	letter		61	5074	λόγος	98
+μ	03BC	letter		45	5250	γραμματικὴ	241
+ν	03BD	letter		28	11610	ἐγένετο	98
+ξ	03BE	letter		15	472	σὰρξ	98
+ο	03BF	above	*	25	3428	ὁ	98
+ο	03BF	above	0301	21	1935	λόγος	98
+ο	03BF	above	0300	10	650	τὸ	253
+ο	03BF	above	0314	8	608	ὁ	98
+ο	03BF	above	0313	7	235	ὀρθοέπεια	553
+ο	03BF	letter		35	12388	ὁ	98
+π	03C0	letter		37	4928	τόπος	241
+ρ	03C1	above	*	6	65	ῥῶ	253
+ρ	03C1	above	0314	6	64	ῥῶ	253
+ρ	03C1	above	0313	1	1	Γόμοῤῥα	458
+ρ	03C1	letter		37	5045	σὰρξ	98
+ς	03C2	letter		31	1625	λόγος	98
+σ	03C3	above	*	2	19	-σ́σ	228
+σ	03C3	above	**	2	19	-σ́σ	228
+σ	03C3	above	0301	2	8	-σ́σ	228
+σ	03C3	above	0300	1	11	σ̀	226
+σ	03C3	letter		67	3199	σὰρξ	98
+τ	03C4	letter		39	8417	ἐγένετο	98
+υ	03C5	above	*	19	3287	απαγορεύεται	307
+υ	03C5	above	0301	16	1066	απαγορεύεται	307
+υ	03C5	above	0342	9	570	δεῦρο	295
+υ	03C5	above	0313	8	1092	αὐτὰς	253
+υ	03C5	above	0314	8	340	ὑπoδιαιρέσεις	253
+υ	03C5	above	0300	6	162	τoὺς	253
+υ	03C5	above	0304	1	53	κῡριεία	551
+υ	03C5	above	0306	1	2	-ῠν-i̯ω	551
+υ	03C5	above	0308	1	2	προϋπόθεση	461
+υ	03C5	letter		32	5550	συν	241
+φ	03C6	letter		45	2301	φ	532
+χ	03C7	below	*	1	2	ˈlaχ̣ən	596
+χ	03C7	below	**	1	2	ˈlaχ̣ən	596
+χ	03C7	below	0323	1	2	ˈlaχ̣ən	596
+χ	03C7	letter		103	8432	τέχνη	241
+ψ	03C8	letter		10	213	ψυχῇ	253
+ω	03C9	above	*	20	1950	δώσουν	307
+ω	03C9	above	0301	15	432	δώσουν	307
+ω	03C9	above	0342	8	875	Δῶρός	253
+ω	03C9	above	0300	7	128	ἀναλαβὼν	253
+ω	03C9	above	0314	4	374	ὥσπερ	253
+ω	03C9	above	0313	3	141	ὤμω	270
+ω	03C9	letter		37	4646	δώσουν	307
+ϑ	03D1	letter		2	2	aϑrəm	276
+ϕ	03D5	letter		11	633	ϕ	481
+ϛ	03DB	letter		1	3	τρεῖϛ	449
+Ϝ	03DC	letter		1	1	Ϝ	286
+ϝ	03DD	letter		3	41	ϝιδ	97
+ϣ	03E3	above	*	1	1	ϣ̄	461
+ϣ	03E3	above	**	1	1	ϣ̄	461
+ϣ	03E3	above	0304	1	1	ϣ̄	461
+ϣ	03E3	letter		1	16	ϣⲕ̄ⲅⲟⲩⲗⲁ	461
+ϥ	03E5	above	*	1	1	ϥ̄	461
+ϥ	03E5	above	**	1	1	ϥ̄	461
+ϥ	03E5	above	0304	1	1	ϥ̄	461
+ϥ	03E5	letter		1	26	ⲉⲛⲧ-ⲁϥ-ⲧⲁⲟⲩⲟ-ⲉ᷍ⲓ	461
+ϩ	03E9	above	*	1	1	ϩ̄	461
+ϩ	03E9	above	**	1	1	ϩ̄	461
+ϩ	03E9	above	0304	1	1	ϩ̄	461
+ϩ	03E9	letter		1	38	ϫⲉⲉⲕⲉⲙⲉⲣⲉⲡⲉⲧϩⲓⲧⲟⲩⲱⲕ	461
+ϫ	03EB	letter		1	43	ϫⲉⲉⲕⲉⲙⲉⲣⲉⲡⲉⲧϩⲓⲧⲟⲩⲱⲕ	461
+ϭ	03ED	letter		1	19	ⲉⲧⲃⲉⲡⲁⲓ̈ϭⲉ	461
+ϯ	03EF	letter		1	9	ⲉϥⲛⲁϯⲥⲟ	461
+ϰ	03F0	letter		1	1	ϰoɩνή	134
+ϲ	03F2	letter		2	6147	αλ-Ναϲβα	235
+ϳ	03F3	letter		1	2	ἀνοϲίϳα	270
+ϸ	03F8	letter		1	6	ϸeir	347
+Є	0404	letter		1	32	Є	443
+І	0406	letter		1	2	І	399
+Ћ	040B	letter		1	1	Ћ	399
+А	0410	letter		15	513	Аз	495
+Б	0411	letter		14	226	Бог	530
+В	0412	letter		17	406	Въобще	495
+Г	0413	letter		12	109	Гъси	495
+Д	0414	letter		14	196	Да	495
+Е	0415	above	*	1	1	Ёё	612
+Е	0415	above	0308	1	1	Ёё	612
+Е	0415	letter		10	207	Ела	495
+Ж	0416	letter		7	33	Жан-Клод	202
+З	0417	letter		11	113	За	495
+И	0418	above	*	3	3	Йугудин	484
+И	0418	above	0306	3	3	Йугудин	484
+И	0418	letter		16	403	eaИскам	495
+К	041A	above	*	1	1	Ќe	530
+К	041A	above	0301	1	1	Ќe	530
+К	041A	letter		18	299	Казах	495
+Л	041B	letter		12	80	Люсьен	177
+М	041C	letter		17	269	Мисля	495
+Н	041D	letter		16	444	Не	495
+О	041E	letter		18	281	Основы	177
+П	041F	letter		19	309	Пишеш	495
+Р	0420	letter		13	162	Райко	495
+С	0421	above	*	1	8	С̇тефан	495
+С	0421	above	**	1	8	С̇тефан	495
+С	0421	above	0307	1	8	С̇тефан	495
+С	0421	letter		15	292	С̇тефан	495
+Т	0422	letter		22	663	Тичай	495
+У	0423	above	*	1	4	У̅чаки	562
+У	0423	above	**	1	4	У̅чаки	562
+У	0423	above	0305	1	4	У̅чаки	562
+У	0423	letter		8	104	У	304
+Ф	0424	letter		6	15	Фомичкыли	562
+Х	0425	letter		10	63	Хайде	495
+Ц	0426	letter		5	11	Целыми	562
+Ч	0427	letter		9	108	Чувам	495
+Ш	0428	letter		9	56	Шаал	484
+Щ	0429	letter		6	16	Ще	495
+Ъ	042A	letter		4	29	ПРЕГРЪЩА	474
+Ы	042B	letter		4	17	Ы	97
+Ь	042C	letter		1	1	Ьь	612
+Э	042D	above	*	1	1	Э̅ӈ	562
+Э	042D	above	**	1	1	Э̅ӈ	562
+Э	042D	above	0305	1	1	Э̅ӈ	562
+Э	042D	letter		6	166	Этюды	385
+Ю	042E	letter		8	11	Юнкер	202
+Я	042F	letter		8	104	Я	173
+а	0430	above	*	1	27	hа̄ӈникан	562
+а	0430	above	**	1	27	hа̄ӈникан	562
+а	0430	above	0304	1	27	hа̄ӈникан	562
+а	0430	letter		50	15404	съществувам	307
+б	0431	letter		27	2998	себе	295
+в	0432	letter		42	5630	съществувам	307
+г	0433	letter		35	2638	Стига	495
+д	0434	letter		42	5589	сердце	526
+е	0435	above	*	25	591	ё	495
+е	0435	above	0308	22	585	ё	495
+е	0435	above	0300	1	4	ѐn	190
+е	0435	above	**	1	1	Пе̄ннэ	173
+е	0435	above	0304	1	1	Пе̄ннэ	173
+е	0435	above	0306	1	1	ӗ	358
+е	0435	letter		56	9083	съществувам	307
+ж	0436	letter		28	849	приближих	495
+з	0437	letter		28	1812	празни	495
+и	0438	above	*	33	1759	дойдат	495
+и	0438	above	0306	33	1580	дойдат	495
+и	0438	above	0304	1	170	тӣк-дэ	562
+и	0438	above	0300	1	5	ѝ	474
+и	0438	above	0308	1	3	хай-рӥ	484
+и	0438	above	**	1	1	хи́лъў	459
+и	0438	above	0301	1	1	хи́лъў	459
+и	0438	letter		44	12961	мор-фо-син-так-си-чес-ких	295
+к	043A	above	*	1	1	ќ	318
+к	043A	above	0301	1	1	ќ	318
+к	043A	letter		42	5973	мор-фо-син-так-си-чес-ких	295
+л	043B	letter		38	6247	млеко	495
+м	043C	letter		36	5666	съществувам	307
+н	043D	letter		42	9751	мор-фо-син-так-си-чес-ких	295
+о	043E	above	*	3	28	пӧрт	259
+о	043E	above	0308	2	17	пӧрт	259
+о	043E	above	**	1	11	о̄н-гол	562
+о	043E	above	0304	1	11	о̄н-гол	562
+о	043E	letter		53	11165	мор-фо-син-так-си-чес-ких	295
+п	043F	letter		35	2977	празни	495
+р	0440	letter		43	6831	сердце	526
+с	0441	letter		48	5927	съществувам	307
+т	0442	letter		45	9493	съществувам	307
+у	0443	above	*	4	65	ӯ	173
+у	0443	above	0304	2	60	ӯ	173
+у	0443	above	**	2	4	Бу́итıбагıчуишв	459
+у	0443	above	0300	1	2	-у̀	399
+у	0443	above	0301	1	1	Бу́итıбагıчуишв	459
+у	0443	above	0303	1	1	навту̃	459
+у	0443	above	0306	1	1	хи́лъў	459
+у	0443	letter		37	4963	съществувам	307
+ф	0444	letter		20	209	мор-фо-син-так-си-чес-ких	295
+х	0445	letter		30	1026	мор-фо-син-так-си-чес-ких	295
+ц	0446	letter		26	435	сердце	526
+ч	0447	letter		35	3043	мор-фо-син-так-си-чес-ких	295
+ш	0448	letter		29	1482	тичаше	495
+щ	0449	letter		24	332	съществувам	307
+ъ	044A	letter		35	973	съществувам	307
+ы	044B	above	*	1	1	столы̀	399
+ы	044B	above	**	1	1	столы̀	399
+ы	044B	above	0300	1	1	столы̀	399
+ы	044B	letter		30	3116	ы	495
+ь	044C	letter		40	2388	имамь	495
+э	044D	above	*	2	171	тоннӭ	173
+э	044D	above	**	1	170	бичэ̄дьин	562
+э	044D	above	0304	1	170	бичэ̄дьин	562
+э	044D	above	0308	1	1	тоннӭ	173
+э	044D	letter		16	3933	э	495
+ю	044E	above	*	1	1	-ю̀	399
+ю	044E	above	**	1	1	-ю̀	399
+ю	044E	above	0300	1	1	-ю̀	399
+ю	044E	letter		26	652	люби	495
+я	044F	letter		35	2795	себя	295
+ѕ	0455	letter		1	1	νοсеѕ	176
+і	0456	above	*	4	12	Baraїn	307
+і	0456	above	0308	4	12	Baraїn	307
+і	0456	letter		6	31	Baraїn	307
+ј	0458	letter		2	2	јoш	439
+љ	0459	letter		1	1	Жеља	399
+њ	045A	letter		1	3	баа-ха-њи	484
+ћ	045B	letter		1	2	ћ	399
+Ѣ	0462	letter		1	1	Ѣхавъ	399
+ѣ	0463	letter		3	21	имѣти	495
+ѥ	0465	letter		1	2	дѣѥши	495
+ѧ	0467	letter		1	2	волѧ	399
+ѫ	046B	letter		1	4	могѫ	495
+ѭ	046D	letter		1	2	дѣѭ	495
+ѵ	0475	letter		2	2	ѵ	118
+Ҍ	048C	letter		1	1	Ҍ	399
+ҍ	048D	letter		2	5	Изслҍдованіе	385
+ҕ	0495	letter		2	3	Маҕилги	484
+Қ	049A	letter		1	1	Қоч	562
+қ	049B	letter		1	87	тарықым	562
+ң	04A3	letter		1	39	Куңарапи	562
+ҥ	04A5	letter		1	1	эҥин	484
+ҫ	04AB	letter		3	71	ҫ	331
+ү	04AF	letter		2	71	ү	495
+ҳ	04B3	letter		1	11	Puҳto	514
+Һ	04BA	letter		1	46	Һатлав	562
+Ӈ	04C7	letter		1	9	Ӈиналкаhал	562
+ӈ	04C8	letter		2	717	ӈэнэ-м	484
+ӕ	04D5	letter		3	8	ӕ	319
+ә	04D9	above	*	4	29	əә́lvà-á-rwà	307
+ә	04D9	above	**	4	29	əә́lvà-á-rwà	307
+ә	04D9	above	0301	3	3	əә́lvà-á-rwà	307
+ә	04D9	above	0303	1	26	morә̃	439
+ә	04D9	letter		22	218	əә́lvà-á-rwà	307
+ӡ	04E1	letter		1	1	ӡ	458
+Ө	04E8	letter		2	4	Өмнөговь-	495
+ө	04E9	above	*	1	209	гө̄нидьин	562
+ө	04E9	above	**	1	209	гө̄нидьин	562
+ө	04E9	above	0304	1	207	гө̄нидьин	562
+ө	04E9	above	0305	1	2	гө̅ми	562
+ө	04E9	letter		3	316	ө	495
+ӷ	04F7	letter		1	147	Ньаӷич	562
+Ԑ	0510	letter		1	1	Ԑlaboɛ	403
+ԑ	0511	letter		1	1	mԑt	284
+Ա	0531	letter		4	708	Աշխարհաբար	385
+Բ	0532	letter		2	242	Բարբառագիտութիւն	385
+Գ	0533	letter		2	214	Գրիգոր	385
+Դ	0534	letter		4	142	Դէ	385
+Ե	0535	letter		3	127	Եւդոկիոյ	385
+Զ	0536	letter		1	67	Զաւէն	385
+Է	0537	letter		2	198	Էթահյ	385
+Ը	0538	letter		2	68	Ըլավ	385
+Թ	0539	letter		2	181	Թիւրք	385
+Ժ	053A	letter		1	14	Ժէօն	385
+Ի	053B	letter		2	153	Իսքէնդէրեան	385
+Լ	053C	letter		2	79	Լալայեան	385
+Խ	053D	letter		2	136	Խառնիս	385
+Ծ	053E	letter		2	19	Ծառին	385
+Կ	053F	letter		3	230	Կօսօրէն	385
+Հ	0540	letter		3	278	Հայ	385
+Ձ	0541	letter		1	30	Ձայնախօսութիւն	385
+Ղ	0542	letter		2	60	Ղուլիենց	385
+Ճ	0543	letter		2	28	Ճօրօխը	385
+Մ	0544	letter		3	430	Մնացականեան	385
+Յ	0545	letter		2	87	Յար	385
+Ն	0546	letter		2	139	Նուխի	385
+Շ	0547	letter		1	99	Շաքի	385
+Ո	0548	letter		3	100	Ոտանաւոր	385
+Չ	0549	letter		2	109	Չէ	385
+Պ	054A	letter		3	164	ՊՊ	385
+Ջ	054B	letter		2	46	Ջրպետ	385
+Ռ	054C	letter		2	39	Ռուբինեան	385
+Ս	054D	letter		3	286	Սօնան	385
+Վ	054E	letter		3	161	Վաղարշապատ	385
+Տ	054F	letter		3	159	Տէօվլէթեան	385
+Ր	0550	letter		2	5	Րաֆայէլինն	385
+Ց	0551	letter		1	13	Ցղ	385
+Ւ	0552	letter		1	3	Ւախթըմ	385
+Փ	0553	letter		1	54	Փա̈հ	385
+Ք	0554	letter		2	140	Քիշիրվան	385
+Օ	0555	letter		1	81	Օհաննէսին	385
+Ֆ	0556	letter		2	19	Ֆուխարէ	385
+ՙ	0559	letter		1	1427	բՙ	385
+ՠ	0560	letter		1	5	ՠ	385
+ա	0561	above	*	1	1002	ա̄	385
+ա	0561	above	**	1	1002	ա̄	385
+ա	0561	above	0308	1	991	ա̈	385
+ա	0561	above	0304	1	10	ա̄	385
+ա	0561	above	030A	1	1	ա̊	385
+ա	0561	letter		4	24264	Շաքի	385
+բ	0562	letter		3	2325	բ	385
+գ	0563	letter		3	4934	գ	385
+դ	0564	letter		3	3924	դ	385
+ե	0565	letter		4	6824	Հրաչեայ	385
+զ	0566	letter		3	2183	իւզէլիմ	385
+է	0567	letter		3	11736	աբրէցունէլ	385
+ը	0568	above	*	1	3	ը̂	385
+ը	0568	above	**	1	3	ը̂	385
+ը	0568	above	0302	1	3	ը̂	385
+ը	0568	letter		3	6750	կը	385
+թ	0569	letter		2	2334	թ	385
+ժ	056A	letter		3	230	ժ	385
+ի	056B	letter		5	16103	սիրտ	526
+լ	056C	letter		4	5476	ցնել	385
+խ	056D	letter		2	2188	Նուխի	385
+ծ	056E	letter		3	1002	ծ	385
+կ	056F	letter		3	5414	կ	385
+հ	0570	letter		2	2603	Աշխարհաբար	385
+ձ	0571	letter		2	1214	ձ	385
+ղ	0572	letter		3	2256	աղուէս	385
+ճ	0573	letter		3	332	ճ	385
+մ	0574	letter		3	7273	սիրեմ	385
+յ	0575	letter		3	3907	Հայ	385
+ն	0576	letter		3	16224	Բարբառագիտութիւն	385
+շ	0577	letter		3	1479	Աշխարհաբար	385
+ո	0578	letter		3	9812	Նուխի	385
+չ	0579	letter		3	2189	չ	385
+պ	057A	letter		3	1272	պ	385
+ջ	057B	letter		2	819	ջ	385
+ռ	057C	letter		4	1788	Բարբառագիտութիւն	385
+ս	057D	letter		4	7340	սիրտ	526
+վ	057E	letter		4	3489	վ	385
+տ	057F	letter		4	4309	սիրտ	526
+ր	0580	letter		5	14807	սիրտ	526
+ց	0581	letter		3	3095	ց	385
+ւ	0582	letter		3	8836	Նուխի	385
+փ	0583	letter		3	778	փ	385
+ք	0584	letter		4	5014	ք	385
+օ	0585	above	*	1	53	էօ̀	385
+օ	0585	above	**	1	53	էօ̀	385
+օ	0585	above	0302	1	34	օ̂	385
+օ	0585	above	0300	1	18	էօ̀	385
+օ	0585	above	0301	1	1	էօ́	385
+օ	0585	letter		2	4230	օ	385
+ֆ	0586	letter		2	240	ֆ	385
+և	0587	letter		1	26	ալևոր	385
+ֈ	0588	letter		1	1	ֈ	385
+א	05D0	letter		8	472	נשאה	204
+ב	05D1	letter		8	201	ב	253
+ג	05D2	above	*	1	1	ג̇אר	123
+ג	05D2	above	**	1	1	ג̇אר	123
+ג	05D2	above	0307	1	1	ג̇אר	123
+ג	05D2	letter		5	146	חגיגת	560
+ד	05D3	letter		6	264	ד	439
+ה	05D4	letter		8	191	לברכה	530
+ו	05D5	letter		10	451	עשוי-ועלול	530
+ז	05D6	letter		7	98	זכרונה	530
+ח	05D7	letter		7	40	חגיגת	560
+ט	05D8	letter		7	215	בריטניה	204
+י	05D9	letter		10	745	עשוי-ועלול	530
+ך	05DA	letter		4	86	ך	116
+כ	05DB	letter		5	80	לברכה	530
+ל	05DC	letter		8	300	ל	253
+ם	05DD	letter		4	68	מצרים	204
+מ	05DE	letter		6	196	מצרים	204
+ן	05DF	letter		6	202	עדין	439
+נ	05E0	letter		8	195	זכרונה	530
+ס	05E1	letter		5	137	עס	116
+ע	05E2	letter		10	481	עשוי-ועלול	530
+ף	05E3	letter		3	18	רף	116
+פ	05E4	letter		4	129	פ	116
+ץ	05E5	letter		3	17	רץ	116
+צ	05E6	letter		6	48	מצרים	204
+ק	05E7	letter		4	123	מקורים	116
+ר	05E8	letter		8	419	לברכה	530
+ש	05E9	letter		8	157	עשוי-ועלול	530
+ת	05EA	letter		6	85	ונתנה	204
+װ	05F0	letter		1	4	װא	116
+ױ	05F1	letter		1	5	לױ	116
+ײ	05F2	letter		1	3	קײנמ	116
+ء	0621	letter		1	2	وحذاء	296
+ا	0627	letter		15	421	بارك	403
+ب	0628	letter		15	131	برع	307
+ة	0629	letter		10	51	ة	403
+ت	062A	letter		13	148	تعلق	241
+ث	062B	letter		4	7	ث	82
+ج	062C	letter		10	44	جن	403
+ح	062D	letter		11	47	ح	82
+خ	062E	letter		10	33	خ	82
+د	062F	letter		13	98	كلود	202
+ذ	0630	letter		4	20	ذ	82
+ر	0631	letter		15	174	برع	307
+ز	0632	letter		9	39	ز	82
+س	0633	letter		13	103	س	82
+ش	0634	letter		11	39	ش	82
+ص	0635	letter		9	26	صلى	403
+ض	0636	letter		8	17	ض	82
+ط	0637	letter		6	30	ط	82
+ظ	0638	letter		3	4	ظ	82
+ع	0639	letter		16	52	تعلق	241
+غ	063A	letter		6	15	غ	82
+ـ	0640	letter		5	34	ـش	385
+ف	0641	letter		12	74	كافر	403
+ق	0642	letter		10	83	تعلق	241
+ك	0643	letter		12	116	بارك	403
+ل	0644	letter		15	196	تعلق	241
+م	0645	letter		14	171	عمل	241
+ن	0646	letter		16	192	جن	403
+ه	0647	letter		11	99	بخواهم	385
+و	0648	letter		14	214	جونكر	202
+ى	0649	letter		7	47	صلى	403
+ي	064A	letter		10	158	اسايش	385
+ٹ	0679	letter		1	2	ٹ	82
+پ	067E	letter		5	20	پ	82
+څ	0685	letter		1	4	څ	82
+چ	0686	letter		5	9	چ	82
+ڇ	0687	letter		1	4	ڇ	82
+ڈ	0688	letter		1	2	ڈ	82
+ڑ	0691	letter		1	2	ڑ	82
+ڕ	0695	letter		1	9	كوڕەكەم	123
+ژ	0698	letter		2	3	ژ	82
+ڙ	0699	letter		1	4	ڙ	82
+ک	06A9	letter		4	16	ک	82
+گ	06AF	letter		5	12	گ	82
+ڵ	06B5	letter		1	3	خێڵە	123
+ھ	06BE	letter		1	12	ھ	82
+ہ	06C1	letter		1	4	ہ	82
+ۆ	06C6	letter		1	10	كۆرپەكەم	123
+ی	06CC	letter		6	76	ی	82
+ێ	06CE	letter		1	17	سلێمانی	123
+ے	06D2	letter		1	4	ے	82
+ە	06D5	letter		1	88	كوڕەكەم	123
+ܐ	0710	above	*	1	2	ܥ̇ܐ̈ܠܝ	123
+ܐ	0710	above	**	1	2	ܥ̇ܐ̈ܠܝ	123
+ܐ	0710	above	0304	1	1	ܐ̄ܢ	123
+ܐ	0710	above	0308	1	1	ܥ̇ܐ̈ܠܝ	123
+ܐ	0710	letter		2	224	ܐ	123
+ܒ	0712	above	*	1	5	ܒ̈ܢ	123
+ܒ	0712	above	**	1	5	ܒ̈ܢ	123
+ܒ	0712	above	0308	1	5	ܒ̈ܢ	123
+ܒ	0712	letter		1	75	ܒܫܡܗ	123
+ܓ	0713	above	*	1	1	ܓ̈ܠܝܐܐ	123
+ܓ	0713	above	**	1	1	ܓ̈ܠܝܐܐ	123
+ܓ	0713	above	0308	1	1	ܓ̈ܠܝܐܐ	123
+ܓ	0713	letter		2	25	ܓܙ	123
+ܕ	0715	above	*	1	1	ܕ̈ܪܐ	123
+ܕ	0715	above	**	1	1	ܕ̈ܪܐ	123
+ܕ	0715	above	0308	1	1	ܕ̈ܪܐ	123
+ܕ	0715	letter		2	139	ܕܝ	123
+ܖ	0716	above	*	1	1	ܠܖ̈	123
+ܖ	0716	above	**	1	1	ܠܖ̈	123
+ܖ	0716	above	0308	1	1	ܠܖ̈	123
+ܖ	0716	letter		1	4	ܐܖ	123
+ܗ	0717	above	*	1	14	ܐܒܗ̈ܝܗܘ	123
+ܗ	0717	above	**	1	14	ܐܒܗ̈ܝܗܘ	123
+ܗ	0717	above	0307	1	10	ܗ̇ܝ	123
+ܗ	0717	above	0304	1	2	ܗ̄ܘ	123
+ܗ	0717	above	0308	1	2	ܐܒܗ̈ܝܗܘ	123
+ܗ	0717	below	*	1	1	ܘܗ̣ܕܝܐ	123
+ܗ	0717	below	**	1	1	ܘܗ̣ܕܝܐ	123
+ܗ	0717	below	0323	1	1	ܘܗ̣ܕܝܐ	123
+ܗ	0717	letter		1	85	ܗ	123
+ܘ	0718	above	*	1	2	ܣܘ̈ܟܝ	123
+ܘ	0718	above	**	1	2	ܣܘ̈ܟܝ	123
+ܘ	0718	above	0308	1	2	ܣܘ̈ܟܝ	123
+ܘ	0718	letter		2	124	ܘܬ	123
+ܙ	0719	letter		1	11	ܓܙ	123
+ܚ	071A	above	*	1	2	ܘܕܚ̈ܘ	123
+ܚ	071A	above	**	1	2	ܘܕܚ̈ܘ	123
+ܚ	071A	above	0308	1	2	ܘܕܚ̈ܘ	123
+ܚ	071A	below	*	1	3	ܕܐܚ̣ܕܬ	123
+ܚ	071A	below	**	1	3	ܕܐܚ̣ܕܬ	123
+ܚ	071A	below	0323	1	3	ܕܐܚ̣ܕܬ	123
+ܚ	071A	letter		2	36	ܘܚܡ̣ܬ	123
+ܛ	071B	letter		2	9	ܕܛ	123
+ܝ	071D	above	*	1	9	ܝ̈	123
+ܝ	071D	above	**	1	9	ܝ̈	123
+ܝ	071D	above	0308	1	8	ܝ̈	123
+ܝ	071D	above	0307	1	1	ܘܢܝ̇ܚܐ	123
+ܝ	071D	letter		2	173	ܝܟ	123
+ܟ	071F	above	*	1	1	ܡܠܟ̈ܐ	514
+ܟ	071F	above	**	1	1	ܡܠܟ̈ܐ	514
+ܟ	071F	above	0308	1	1	ܡܠܟ̈ܐ	514
+ܟ	071F	letter		2	44	ܝܟ	123
+ܠ	0720	above	*	1	1	ܠ̈ܟ	123
+ܠ	0720	above	**	1	1	ܠ̈ܟ	123
+ܠ	0720	above	0308	1	1	ܠ̈ܟ	123
+ܠ	0720	letter		2	110	ܠܟ	123
+ܡ	0721	above	*	1	6	ܕܡ̈ܠܟܐ	123
+ܡ	0721	above	**	1	6	ܕܡ̈ܠܟܐ	123
+ܡ	0721	above	0308	1	6	ܕܡ̈ܠܟܐ	123
+ܡ	0721	below	*	1	3	ܘܚܡ̣ܬ	123
+ܡ	0721	below	**	1	3	ܘܚܡ̣ܬ	123
+ܡ	0721	below	0323	1	3	ܘܚܡ̣ܬ	123
+ܡ	0721	letter		2	116	ܣܡ	123
+ܢ	0722	above	*	1	4	ܒܢ̈ܝ	123
+ܢ	0722	above	**	1	4	ܒܢ̈ܝ	123
+ܢ	0722	above	0304	1	2	ܢ̄ܬ	123
+ܢ	0722	above	0308	1	2	ܒܢ̈ܝ	123
+ܢ	0722	below	*	1	1	ܢ̱ܬ	123
+ܢ	0722	below	**	1	1	ܢ̱ܬ	123
+ܢ	0722	below	0331	1	1	ܢ̱ܬ	123
+ܢ	0722	letter		2	101	ܢܘ	123
+ܣ	0723	above	*	1	1	ܘܣ̇ܓܝ	123
+ܣ	0723	above	**	1	1	ܘܣ̇ܓܝ	123
+ܣ	0723	above	0307	1	1	ܘܣ̇ܓܝ	123
+ܣ	0723	letter		2	30	ܣܡ	123
+ܤ	0724	letter		1	1	ܕܡܤܬܘܬܐ	123
+ܥ	0725	above	*	1	4	ܥ̇ܐ̈ܠܝ	123
+ܥ	0725	above	**	1	4	ܥ̇ܐ̈ܠܝ	123
+ܥ	0725	above	0307	1	2	ܥ̇ܐ̈ܠܝ	123
+ܥ	0725	above	0308	1	2	ܕܥ̈ܒ	123
+ܥ	0725	letter		1	25	ܠܥܝܢ	123
+ܦ	0726	letter		1	12	ܦ	123
+ܨ	0728	above	*	1	1	ܕܨ̈ܦܘܢܘܬܐ	123
+ܨ	0728	above	**	1	1	ܕܨ̈ܦܘܢܘܬܐ	123
+ܨ	0728	above	0308	1	1	ܕܨ̈ܦܘܢܘܬܐ	123
+ܨ	0728	letter		1	3	ܕܨ̈ܦܘܢܘܬܐ	123
+ܩ	0729	letter		1	29	ܩ	123
+ܪ	072A	above	*	1	12	ܪ̈ܝ	123
+ܪ	072A	above	**	1	12	ܪ̈ܝ	123
+ܪ	072A	above	0308	1	12	ܪ̈ܝ	123
+ܪ	072A	letter		2	76	ܪܘ	123
+ܫ	072B	above	*	1	4	ܕܕܫ̣̇ܩܝܐ	123
+ܫ	072B	above	**	1	4	ܕܕܫ̣̇ܩܝܐ	123
+ܫ	072B	above	0308	1	3	ܫ̈ܠܝ	123
+ܫ	072B	above	0307	1	1	ܕܕܫ̣̇ܩܝܐ	123
+ܫ	072B	below	*	1	1	ܕܕܫ̣̇ܩܝܐ	123
+ܫ	072B	below	**	1	1	ܕܕܫ̣̇ܩܝܐ	123
+ܫ	072B	below	0323	1	1	ܕܕܫ̣̇ܩܝܐ	123
+ܫ	072B	letter		1	53	ܒܫܡܗ	123
+ܬ	072C	above	*	1	1	ܬ̈ܒ	123
+ܬ	072C	above	**	1	1	ܬ̈ܒ	123
+ܬ	072C	above	0308	1	1	ܬ̈ܒ	123
+ܬ	072C	below	*	1	1	ܐܫܬ̣ܟܚ̣ܬ	123
+ܬ	072C	below	**	1	1	ܐܫܬ̣ܟܚ̣ܬ	123
+ܬ	072C	below	0323	1	1	ܐܫܬ̣ܟܚ̣ܬ	123
+ܬ	072C	letter		1	80	ܘܬ	123
+ݜ	075C	letter		1	4	ݜ	82
+ݨ	0768	letter		1	4	ݨ	82
+अ	0905	letter		1	2	अ	66
+ट	091F	letter		1	4	टट	66
+त	0924	letter		1	3	त	237
+द	0926	letter		2	4	दय	526
+ध	0927	letter		2	5	ध	66
+न	0928	letter		2	3	धन	66
+ब	092C	letter		1	2	यब	66
+म	092E	letter		1	1	म	483
+य	092F	letter		2	4	दय	526
+र	0930	letter		1	4	र	66
+ल	0932	letter		2	5	ल	66
+ह	0939	letter		1	2	ह	526
+ਠ	0A20	letter		1	4	smallਠ氀愀渀最甀愀最攀	307
+அ	0B85	letter		1	2	அவள	237
+ஒ	0B92	letter		1	1	ஒ	176
+ஓ	0B93	letter		1	1	ஓ	176
+த	0BA4	letter		1	1	அவளத	237
+ன	0BA9	letter		1	1	ன	176
+ள	0BB3	letter		1	3	ள	237
+வ	0BB5	letter		1	2	அவள	237
+ก	0E01	letter		2	39	กาย	420
+ข	0E02	letter		1	10	ขอ	536
+ค	0E04	letter		1	22	คน	536
+ง	0E07	letter		3	27	ง	420
+จ	0E08	letter		1	38	จ	536
+ฉ	0E09	letter		1	5	ฉ	536
+ช	0E0A	letter		1	5	ชาย	536
+ซ	0E0B	letter		2	2	ซ	536
+ญ	0E0D	letter		1	1	ใหญ	536
+ณ	0E13	letter		1	2	ณ	536
+ด	0E14	letter		2	10	ถาด	420
+ต	0E15	letter		1	11	ต	536
+ถ	0E16	letter		2	11	ถาด	420
+ท	0E17	letter		2	21	ท	420
+ธ	0E18	letter		1	3	ธรรม	536
+น	0E19	letter		3	56	าน	420
+บ	0E1A	letter		1	11	บ	536
+ป	0E1B	letter		1	9	ประช	536
+ผ	0E1C	letter		1	6	ผ	536
+ฝ	0E1D	letter		1	1	ฝน	536
+พ	0E1E	letter		1	4	พระมหากษ	536
+ฟ	0E1F	letter		1	1	ฟ	536
+ม	0E21	letter		1	24	เม	536
+ย	0E22	letter		3	32	หวาย	420
+ร	0E23	letter		2	35	ร	536
+ล	0E25	letter		2	24	หลาว	420
+ว	0E27	letter		2	32	หวาย	420
+ศ	0E28	letter		1	1	อากาศ	536
+ษ	0E29	letter		1	2	ษย	536
+ส	0E2A	letter		1	6	สอง	536
+ห	0E2B	letter		2	19	หวาย	420
+อ	0E2D	letter		1	31	อง	536
+ะ	0E30	letter		1	23	จะ	536
+า	0E32	letter		2	62	หวาย	420
+ำ	0E33	letter		1	8	ดำรง	536
+เ	0E40	letter		2	30	เม	536
+แ	0E41	letter		2	11	แก	536
+โ	0E42	letter		1	1	ปลอดโปร	536
+ใ	0E43	letter		1	15	ใน	536
+ไ	0E44	letter		1	4	ไม	536
+ཀ	0F40	letter		1	15	བཀ	295
+ཁ	0F41	letter		1	18	ཁང	295
+ག	0F42	letter		1	134	གད	295
+ང	0F44	letter		1	55	ང	295
+ཅ	0F45	letter		1	19	ཅན	295
+ཆ	0F46	letter		1	25	མཆ	295
+ཇ	0F47	letter		1	1	འཇ	295
+ཉ	0F49	letter		1	9	ཉ	295
+ཊ	0F4A	letter		1	2	ཊམ	295
+ཋ	0F4B	letter		1	1	ཋ	295
+ཌ	0F4C	letter		1	1	ཌ	295
+ཏ	0F4F	letter		1	10	གཏ	295
+ཐ	0F50	letter		1	16	མཐ	295
+ད	0F51	letter		1	79	གད	295
+ན	0F53	letter		1	36	ན	295
+པ	0F54	letter		1	37	པ	295
+ཕ	0F55	letter		1	15	འཕང	295
+བ	0F56	letter		1	72	བར	295
+མ	0F58	letter		1	80	མ	295
+ཙ	0F59	letter		1	1	འཙ	295
+ཚ	0F5A	letter		1	20	ཚང	295
+ཛ	0F5B	letter		1	1	འཛ	295
+ཝ	0F5D	letter		1	4	ཝ	295
+ཞ	0F5E	letter		1	14	གཞ	295
+ཟ	0F5F	letter		1	15	གཟ	295
+འ	0F60	letter		1	44	འཕང	295
+ཡ	0F61	letter		1	8	ཡ	295
+ར	0F62	letter		1	89	བར	295
+ལ	0F63	letter		1	34	ལ	295
+ཤ	0F64	letter		2	19	གཤ	295
+ཥ	0F65	letter		1	1	ཥ	295
+ས	0F66	letter		1	110	གསར	295
+ཧ	0F67	letter		1	3	ཧ	295
+ཨ	0F68	letter		1	6	ཨ	295
+က	1000	letter		1	9	က	420
+ဆ	1006	letter		1	9	ဆ	420
+Ⴗ	10B7	letter		1	1	Ⴗ	385
+ა	10D0	letter		2	1647	წოვათუშური	459
+ბ	10D1	letter		2	507	წოვები	459
+გ	10D2	letter		1	251	გავლენის	459
+დ	10D3	letter		2	389	დამახინჯებულ	459
+ე	10D4	letter		2	1062	ენა	459
+ვ	10D5	letter		2	437	წოვათუშური	459
+ზ	10D6	letter		1	127	ენაზედ	459
+თ	10D7	letter		2	394	წოვათუშური	459
+ი	10D8	letter		2	1511	წოვათუშური	459
+კ	10D9	letter		1	144	ლაპარაკობენ	459
+ლ	10DA	letter		2	531	ლაპარაკობენ	459
+მ	10DB	letter		2	556	დამახინჯებულ	459
+ნ	10DC	letter		2	563	ენა	459
+ო	10DD	above	*	1	2	ო̆	459
+ო	10DD	above	**	1	2	ო̆	459
+ო	10DD	above	0306	1	2	ო̆	459
+ო	10DD	letter		2	554	წოვათუშური	459
+პ	10DE	letter		2	83	ლაპარაკობენ	459
+ჟ	10DF	letter		2	4	ჟ	459
+რ	10E0	letter		2	735	წოვათუშური	459
+ს	10E1	letter		2	794	ღლიღურს	459
+ტ	10E2	letter		1	201	დისერტაციას	459
+უ	10E3	above	*	1	2	უ̆	459
+უ	10E3	above	**	1	2	უ̆	459
+უ	10E3	above	0306	1	2	უ̆	459
+უ	10E3	letter		2	492	წოვათუშური	459
+ფ	10E4	letter		2	99	ყოფნის	459
+ქ	10E5	letter		2	150	ქართული	459
+ღ	10E6	letter		2	41	ღლიღურს	459
+ყ	10E7	letter		3	72	ყ	385
+შ	10E8	letter		2	251	წოვათუშური	459
+ჩ	10E9	letter		2	46	ჩეჩნურისა	459
+ც	10EA	letter		2	149	რომელზეც	459
+ძ	10EB	letter		1	31	მძლავრ	459
+წ	10EC	letter		2	137	წოვათუშური	459
+ჭ	10ED	letter		1	4	წამოჭრილი	459
+ხ	10EE	letter		2	203	დამახინჯებულ	459
+ჯ	10EF	letter		1	16	დამახინჯებულ	459
+ჰ	10F0	letter		1	7	ჰიპოთეზების	459
+ჱ	10F1	letter		1	1	ჱ	459
+ჲ	10F2	letter		2	7	ჲე	459
+ჳ	10F3	letter		1	3	ჳ	459
+ჴ	10F4	letter		2	8	ჴ	385
+ჵ	10F5	letter		1	4	ჸჵ	459
+ჸ	10F8	letter		1	4	ამახეჸ	459
+ჼ	10FC	letter		1	2	ჼ	459
+ᄀ	1100	letter		3	50	철수가	241
+ᄁ	1101	letter		2	3	쌀씃댃댃딃봃딃꼃숃	307
+ᄂ	1102	letter		3	28	나를	241
+ᄃ	1103	letter		3	39	사랑한다고	241
+ᄄ	1104	letter		2	2	쐀뜃봃	307
+ᄅ	1105	letter		3	31	나를	241
+ᄆ	1106	letter		3	20	매우	241
+ᄇ	1107	letter		2	10	尀琀攀砀琀椀琀笀됀딃봃紃Ⰰ	307
+ᄈ	1108	letter		1	9	쐀뼃씃	307
+ᄉ	1109	letter		3	30	철수가	241
+ᄊ	110A	letter		1	19	쌀씃댃댃딃봃딃꼃쇼	307
+ᄋ	110B	letter		3	58	요	241
+ᄌ	110C	letter		3	9	의욕적인	241
+ᄎ	110E	letter		3	6	철수가	241
+ᄏ	110F	letter		1	1	그만큼은	536
+ᄑ	1111	letter		1	1	이니스프리섬으로	536
+ᄒ	1112	letter		2	13	사랑한다고	241
+ᅡ	1161	letter		3	70	철수가	241
+ᅢ	1162	letter		3	16	생각해	241
+ᅣ	1163	letter		2	3	먀넃밃뤃갃	307
+ᅤ	1164	letter		1	14	렀넃	307
+ᅥ	1165	letter		3	23	철수가	241
+ᅦ	1166	letter		3	19	국제	241
+ᅧ	1167	letter		2	6	쌀씃댃댃딃봃딃꼃숃	307
+ᅩ	1169	letter		3	29	사랑한다고	241
+ᅪ	116A	letter		2	11	쐀뼃씃	307
+ᅫ	116B	letter		1	4	尀琀攀砀琀椀琀笀됀딃봃紃Ⰰ	307
+ᅬ	116C	letter		3	11	학회를	241
+ᅭ	116D	letter		3	11	요	241
+ᅮ	116E	letter		3	21	철수가	241
+ᅯ	116F	letter		1	3	尀琀攀砀琀椀琀笀씀쀃갃섃윃줃紃	307
+ᅰ	1170	letter		1	6	尀琀攀砀琀椀琀笀씀쀃갃섃윃줃紃	307
+ᅱ	1171	letter		1	3	됀츃쌃뼃씃봃	307
+ᅳ	1173	letter		3	33	나를	241
+ᅴ	1174	letter		2	13	의욕적인	241
+ᅵ	1175	letter		3	33	의욕적인	241
+ᆨ	11A8	letter		2	12	생각해	241
+ᆪ	11AA	letter		1	13	쌀씃댃댃딃봃딃꼃숃	307
+ᆫ	11AB	letter		3	22	사랑한다고	241
+ᆬ	11AC	letter		1	4	묁紂ⴀ	307
+ᆮ	11AE	letter		2	10	ᅡᆯ씃댃댃딃봃딃꼃숃	307
+ᆯ	11AF	letter		3	23	철수가	241
+ᆲ	11B2	letter		1	19	尀琀攀砀琀椀琀笀됀딃봃紃Ⰰ	307
+ᆳ	11B3	letter		1	4	쐀뼃씃	307
+ᆶ	11B6	letter		1	13	尀琀攀砀琀椀琀笀됀딃봃紃Ⰰ	307
+ᆷ	11B7	letter		2	8	尀琀攀砀琀椀琀笀씀쀃갃섃윃줃紃	307
+ᆸ	11B8	letter		1	1	되겠습니다	536
+ᆺ	11BA	letter		2	15	쌀씃댃댃딃봃딃꼃숃	307
+ᆻ	11BB	letter		2	15	렀넃	307
+ᆼ	11BC	letter		2	8	사랑한다고	241
+ᆽ	11BD	letter		1	1	늦겠다	536
+ᆾ	11BE	letter		1	13	쐀뼃씃	307
+ᆿ	11BF	letter		1	3	눀뼃긃렃딃뤃넃	307
+ᇂ	11C2	letter		1	16	鼀뤃	307
+ለ	1208	letter		1	1	ኃይለየሱስ	120
+ሱ	1231	letter		1	1	ኃይለየሱስ	120
+ስ	1235	letter		1	1	ኃይለየሱስ	120
+ኃ	1283	letter		1	1	ኃይለየሱስ	120
+የ	12E8	letter		1	1	ኃይለየሱስ	120
+ይ	12ED	letter		1	1	ኃይለየሱስ	120
+ጀ	1300	letter		1	26	尀琀攀砀琀椀琀笀渀ጀ紁Ⰰ	307
+ጸ	1338	letter		1	12	ጸ	182
+Ꭰ	13A0	letter		1	1	ᎠᏴ	291
+Ꭱ	13A1	letter		1	1	ᎡᏙᏓ	291
+Ꭳ	13A3	letter		1	1	ᎣᏥᏍᏓᏩᏛᏒ	291
+Ꭹ	13A9	letter		1	1	ᎩᏟ	291
+Ꭺ	13AA	letter		1	2	AАΑᎪᗅᴀꓮ𐊠𝖠𝙰	176
+Ꮄ	13B4	letter		1	1	Ꮄ	291
+Ꮓ	13C3	letter		1	3	Ꮓ	291
+Ꮕ	13C5	letter		1	1	ᏦᏍᏓᏓᏅᏟ	291
+Ꮚ	13CA	letter		1	1	ᏃᏊ	291
+Ꮝ	13CD	letter		1	2	ᏦᏍᏓᏓᏅᏟ	291
+Ꮢ	13D2	letter		1	1	ᎣᏥᏍᏓᏩᏛᏒ	291
+Ꮣ	13D3	letter		1	4	ᏦᏍᏓᏓᏅᏟ	291
+Ꮩ	13D9	letter		1	1	ᎡᏙᏓ	291
+Ꮫ	13DB	letter		1	1	ᎣᏥᏍᏓᏩᏛᏒ	291
+Ꮯ	13DF	letter		1	2	ᏦᏍᏓᏓᏅᏟ	291
+Ꮵ	13E5	letter		1	1	ᎣᏥᏍᏓᏩᏛᏒ	291
+Ꮶ	13E6	letter		1	1	ᏦᏍᏓᏓᏅᏟ	291
+Ꮹ	13E9	letter		1	1	ᎣᏥᏍᏓᏩᏛᏒ	291
+Ᏼ	13F4	letter		1	1	ᎠᏴ	291
+ᐁ	1401	letter		1	4	ᐁ	420
+ᐃ	1403	letter		1	2	ᐃ	420
+ᐅ	1405	letter		1	2	ᐅ	420
+ᐊ	140A	letter		1	2	ᐊ	420
+ᐯ	142F	letter		1	1	ᐯ	420
+ᐱ	1431	letter		1	1	ᐱ	420
+ᐳ	1433	letter		1	1	ᐳ	420
+ᐸ	1438	letter		1	1	ᐸ	420
+ᑌ	144C	letter		1	1	ᑌ	420
+ᑎ	144E	letter		1	1	ᑎ	420
+ᑐ	1450	letter		1	1	ᑐ	420
+ᑕ	1455	letter		1	1	ᑕ	420
+ᑫ	146B	letter		1	2	ᑫ	420
+ᑭ	146D	letter		1	2	ᑭ	420
+ᑯ	146F	letter		1	2	ᑯ	420
+ᑲ	1472	letter		1	3	ᑲ	420
+ᒣ	14A3	letter		1	1	ᒣ	420
+ᒥ	14A5	letter		1	1	ᒥ	420
+ᒧ	14A7	letter		1	1	ᒧ	420
+ᒪ	14AA	letter		1	1	ᒪ	420
+ᓀ	14C0	letter		1	1	ᓀ	420
+ᓂ	14C2	letter		1	1	ᓂ	420
+ᓄ	14C4	letter		1	1	ᓄ	420
+ᓇ	14C7	letter		1	2	ᓇ	420
+ᗅ	15C5	letter		1	2	AАΑᎪᗅᴀꓮ𐊠𝖠𝙰	176
+ᜀ	1700	letter		1	3	尀琀攀砀琀椀琀笀渀ᜀ爁愀紀Ⰰ	307
+ᝣ	1763	letter		1	3	ᝣ	420
+ᝤ	1764	letter		1	1	ᝤ	420
+ᝪ	176A	letter		1	1	ᝪ	420
+ᝫ	176B	letter		1	1	ᝫ	420
+ᝬ	176C	letter		1	1	ᝬ	420
+ᝯ	176F	letter		1	1	ᝯ	420
+ᝰ	1770	letter		1	2	ᝰ	420
+ᤀ	1900	letter		1	19	渀漀眀㼀ᤀਠ尀攀渀搀笀砀氀椀猀琀紀尀攀渀搀笀攀砀攀紀	307
+ᤁ	1901	letter		1	2	ᤁ甠	307
+ᰀ	1C00	letter		1	3	ᰀ吠栀攀爀攀	307
+ᴀ	1D00	letter		2	5	ᴀ	307
+ᴂ	1D02	letter		1	1	ᴂ	118
+ᴄ	1D04	letter		1	1	ᴘᴛᴄᴘ	560
+ᴐ	1D10	letter		2	3	ᴐ	118
+ᴕ	1D15	letter		1	1	hᴕn	305
+ᴘ	1D18	letter		1	3	up-ᴘꜱᴛ	560
+ᴛ	1D1B	letter		1	2	up-ᴘꜱᴛ	560
+ᴟ	1D1F	letter		1	5	ᴟ	182
+ᴥ	1D25	letter		1	1	ᴥ	163
+ᴵ	1D35	letter		1	2	ᴵ	98
+ᵃ	1D43	letter		5	206	nákᵃ	98
+ᵅ	1D45	letter		1	1	ᵅmɑp	372
+ᵇ	1D47	letter		2	5	kajábᵇi	443
+ᵈ	1D48	letter		4	29	nᵈr	526
+ᵉ	1D49	letter		2	124	kɔntɨákᵉ	98
+ᵊ	1D4A	letter		9	266	ʕumᵊṛ	439
+ᵋ	1D4B	letter		1	28	ᵋ	98
+ᵍ	1D4D	letter		3	60	tallʊ́ɡᵍi	443
+ᵏ	1D4F	letter		2	35	pijákᵏi	443
+ᵐ	1D50	letter		19	268	aᵐbu	526
+ᵑ	1D51	letter		14	205	noᵑg͡bo	526
+ᵒ	1D52	letter		6	150	nòkᵒ	98
+ᵓ	1D53	letter		2	28	-ᵓ	98
+ᵖ	1D56	letter		2	4	Ɂatɤ̞́pᵖi	443
+ᵗ	1D57	letter		2	8	kað̞átᵗi	443
+ᵘ	1D58	letter		6	36	ᵘ	98
+ᵚ	1D5A	letter		1	1	al̪uŋkᵚuwaruwaʎa	469
+ᵛ	1D5B	letter		1	5	ⁱᵛ	385
+ᵬ	1D6C	letter		1	1	ᵬ	176
+ᵭ	1D6D	letter		1	1	ᵭ	176
+ᵰ	1D70	letter		1	21	ᵰ	331
+ᵱ	1D71	letter		1	1	ᵱ	176
+ᵽ	1D7D	letter		1	4	ᵽ	372
+ᶀ	1D80	letter		1	1	ᶀ	176
+ᶁ	1D81	letter		1	1	ᶁ	176
+ᶂ	1D82	letter		1	1	ᶂ	176
+ᶄ	1D84	letter		1	1	ᶄ	176
+ᶑ	1D91	letter		1	2	ᶑ	176
+ᶜ	1D9C	letter		3	9	midfaᶜ	74
+ᶣ	1DA3	letter		2	53	ᶣ	191
+ᶤ	1DA4	letter		1	13	ᶤ	98
+ᶦ	1DA6	letter		1	3	ᶦ	191
+ᶬ	1DAC	letter		1	4	ᶬ	351
+ᶮ	1DAE	letter		2	16	ᶮ	351
+ᶶ	1DB6	letter		1	9	ᶶ	98
+ᶾ	1DBE	letter		1	1	ɾᶾ	415
+⁰	2070	letter		3	18	PPh⁰	291
+ⁱ	2071	letter		7	146	ɲésukúluⁱ	98
+⁴	2074	letter		6	18	瑡整灭⁴潴	307
+⁵	2075	letter		4	95	wɑ̆n⁵³	295
+⁹	2079	letter		1	2	獡猠汯汥⁹	307
+ⁿ	207F	letter		29	2053	ⁿr	526
+₀	2080	letter		1	1	F₀	327
+₁	2081	letter		8	125	V₁C₁V₂C₂	526
+₂	2082	letter		6	102	V₁C₁V₂C₂	526
+₃	2083	letter		3	113	uk₃	526
+ℕ	2115	letter		1	2	ℕ	573
+⅓	2153	letter		6	6	⅓	513
+⅔	2154	letter		3	3	16⅔	270
+ↄ	2184	above	*	1	2	yↄ́bↄ̀	306
+ↄ	2184	above	**	1	2	yↄ́bↄ̀	306
+ↄ	2184	above	0300	1	1	yↄ́bↄ̀	306
+ↄ	2184	above	0301	1	1	yↄ́bↄ̀	306
+ↄ	2184	letter		2	24	zↄ	120
+①	2460	letter		4	11	①	259
+②	2461	letter		3	6	②	259
+③	2462	letter		1	1	③	279
+Ⰰ	2C00	letter		1	601	昀愀洀椀氀礀Ⰰ	307
+Ɫ	2C62	letter		1	2	Ɫeiɫets	413
+Ɐ	2C6F	letter		1	1	湯娠湥摯Ɐ䐠䥏	307
+ⱱ	2C71	letter		2	36	ⱱ	118
+ⲁ	2C81	above	*	1	4	ⲇⲟⲩⲁ̄ⲣⲁ	461
+ⲁ	2C81	above	**	1	4	ⲇⲟⲩⲁ̄ⲣⲁ	461
+ⲁ	2C81	above	0304	1	2	ⲇⲟⲩⲁ̄ⲣⲁ	461
+ⲁ	2C81	above	0308	1	2	ⲁ̈̄ⲙ̄ⲧⲣⲉ	461
+ⲁ	2C81	letter		1	137	ⲛⲅ̄ⲙⲉⲥⲧⲉⲡⲉⲕϫⲁϫⲉ	461
+ⲃ	2C83	above	*	1	1	ⲃ̄	461
+ⲃ	2C83	above	**	1	1	ⲃ̄	461
+ⲃ	2C83	above	0304	1	1	ⲃ̄	461
+ⲃ	2C83	letter		1	11	ⲉⲧⲃⲉⲡⲁⲓ̈ϭⲉ	461
+ⲅ	2C85	above	*	1	1	ⲛⲅ̄ⲙⲉⲥⲧⲉⲡⲉⲕϫⲁϫⲉ	461
+ⲅ	2C85	above	**	1	1	ⲛⲅ̄ⲙⲉⲥⲧⲉⲡⲉⲕϫⲁϫⲉ	461
+ⲅ	2C85	above	0304	1	1	ⲛⲅ̄ⲙⲉⲥⲧⲉⲡⲉⲕϫⲁϫⲉ	461
+ⲅ	2C85	letter		1	14	ⲛⲅ̄ⲙⲉⲥⲧⲉⲡⲉⲕϫⲁϫⲉ	461
+ⲇ	2C87	letter		1	8	ⲇⲡ̄ⲡⲟⲩ	461
+ⲉ	2C89	letter		1	207	ⲉⲓⲣⲉ	461
+ⲍ	2C8D	letter		1	1	ϩⲟⲧⲉⲍⲁⲭⲁⲣⲓⲁⲥ	461
+ⲏ	2C8F	letter		1	38	ⲛⲉⲥⲛⲏⲩ	461
+ⲑ	2C91	letter		1	2	ⲟⲩⲁⲅⲁⲑⲟⲛ	461
+ⲓ	2C93	above	*	1	3	ⲡⲁⲓ̈	461
+ⲓ	2C93	above	**	1	3	ⲡⲁⲓ̈	461
+ⲓ	2C93	above	0308	1	3	ⲡⲁⲓ̈	461
+ⲓ	2C93	letter		1	64	ⲉⲓⲣⲉ	461
+ⲕ	2C95	above	*	1	2	ϣⲕ̄ⲅⲟⲩⲗⲁ	461
+ⲕ	2C95	above	**	1	2	ϣⲕ̄ⲅⲟⲩⲗⲁ	461
+ⲕ	2C95	above	0304	1	2	ϣⲕ̄ⲅⲟⲩⲗⲁ	461
+ⲕ	2C95	letter		1	43	ϫⲉⲉⲕⲉⲙⲉⲣⲉⲡⲉⲧϩⲓⲧⲟⲩⲱⲕ	461
+ⲗ	2C97	above	*	1	1	ⲗ̄	461
+ⲗ	2C97	above	**	1	1	ⲗ̄	461
+ⲗ	2C97	above	0304	1	1	ⲗ̄	461
+ⲗ	2C97	letter		1	35	ⲟⲩⲉⲗⲗⲟ	461
+ⲙ	2C99	above	*	1	8	ⲁ̈̄ⲙ̄ⲧⲣⲉ	461
+ⲙ	2C99	above	**	1	8	ⲁ̈̄ⲙ̄ⲧⲣⲉ	461
+ⲙ	2C99	above	0304	1	6	ⲁ̈̄ⲙ̄ⲧⲣⲉ	461
+ⲙ	2C99	above	0305	1	2	ⲛⲉⲙ̅ⲡⲟⲩⲕⲁⲧⲟⲟⲧⲟⲩ	461
+ⲙ	2C99	letter		1	81	ϫⲉⲉⲕⲉⲙⲉⲣⲉⲡⲉⲧϩⲓⲧⲟⲩⲱⲕ	461
+ⲛ	2C9B	above	*	1	21	ⲉⲧⲣⲉⲛⲧⲟϭⲛ̄	461
+ⲛ	2C9B	above	**	1	21	ⲉⲧⲣⲉⲛⲧⲟϭⲛ̄	461
+ⲛ	2C9B	above	0304	1	18	ⲉⲧⲣⲉⲛⲧⲟϭⲛ̄	461
+ⲛ	2C9B	above	0305	1	3	ⲛ̅ϭⲓⲛ̅ϭⲟⲙ	461
+ⲛ	2C9B	letter		1	127	ⲛⲅ̄ⲙⲉⲥⲧⲉⲡⲉⲕϫⲁϫⲉ	461
+ⲝ	2C9D	letter		1	3	ⲁ̄ⲗⲉⲝⲁⲛⲇⲣⲉⲛ	461
+ⲟ	2C9F	letter		1	134	ϫⲉⲉⲕⲉⲙⲉⲣⲉⲡⲉⲧϩⲓⲧⲟⲩⲱⲕ	461
+ⲡ	2CA1	above	*	1	1	ⲇⲡ̄ⲡⲟⲩ	461
+ⲡ	2CA1	above	**	1	1	ⲇⲡ̄ⲡⲟⲩ	461
+ⲡ	2CA1	above	0304	1	1	ⲇⲡ̄ⲡⲟⲩ	461
+ⲡ	2CA1	letter		1	106	ϫⲉⲉⲕⲉⲙⲉⲣⲉⲡⲉⲧϩⲓⲧⲟⲩⲱⲕ	461
+ⲣ	2CA3	above	*	1	1	ⲣ̄	461
+ⲣ	2CA3	above	**	1	1	ⲣ̄	461
+ⲣ	2CA3	above	0304	1	1	ⲣ̄	461
+ⲣ	2CA3	letter		1	74	ⲉⲓⲣⲉ	461
+ⲥ	2CA5	above	*	1	2	ⲡⲉⲕⲥⲟⲡⲥ̄	461
+ⲥ	2CA5	above	**	1	2	ⲡⲉⲕⲥⲟⲡⲥ̄	461
+ⲥ	2CA5	above	0304	1	2	ⲡⲉⲕⲥⲟⲡⲥ̄	461
+ⲥ	2CA5	letter		1	70	ⲛⲅ̄ⲙⲉⲥⲧⲉⲡⲉⲕϫⲁϫⲉ	461
+ⲧ	2CA7	above	*	1	1	ⲉⲧ̄ⲧⲟⲩ	461
+ⲧ	2CA7	above	**	1	1	ⲉⲧ̄ⲧⲟⲩ	461
+ⲧ	2CA7	above	0304	1	1	ⲉⲧ̄ⲧⲟⲩ	461
+ⲧ	2CA7	letter		1	118	ϫⲉⲉⲕⲉⲙⲉⲣⲉⲡⲉⲧϩⲓⲧⲟⲩⲱⲕ	461
+ⲩ	2CA9	letter		1	76	ϫⲉⲉⲕⲉⲙⲉⲣⲉⲡⲉⲧϩⲓⲧⲟⲩⲱⲕ	461
+ⲭ	2CAD	letter		1	3	ϩⲟⲧⲉⲍⲁⲭⲁⲣⲓⲁⲥ	461
+ⲱ	2CB1	letter		1	59	ϫⲉⲉⲕⲉⲙⲉⲣⲉⲡⲉⲧϩⲓⲧⲟⲩⲱⲕ	461
+ⲵ	2CB5	letter		1	1	ⲵ	461
+ⴀ	2D00	letter		1	686	䤀渀搀漀ⴀ䔀甀爀漀瀀攀愀渀	307
+ⴁ	2D01	letter		1	8	戀夀ⴂ愀ⴁ愀洀尀尀	307
+ⴂ	2D02	letter		1	32	渀愀㴀琀茀ⴂ椀洀	307
+ⴠ	2D20	letter		1	4	ᤁⴠ紀Ⰰ	307
+ⵀ	2D40	letter		1	4	ⵀ	182
+ⵥ	2D65	letter		1	1	慍楲ⵥ慃潲楬敮倠湯絳	307
+あ	3042	letter		2	4	あに	174
+い	3044	letter		6	30	ていた	241
+う	3046	letter		5	15	そうた	241
+え	3048	letter		1	1	形態統語的境界の解釈に与える影響	461
+お	304A	letter		3	6	けおわのかしよらしよ	174
+か	304B	letter		5	24	か	312
+き	304D	letter		2	3	いきや	174
+く	304F	letter		2	4	行く	312
+け	3051	letter		3	4	けおわのかしよらしよ	174
+こ	3053	letter		2	3	この	461
+さ	3055	letter		2	6	さん	241
+し	3057	letter		6	17	通し	241
+す	3059	letter		4	11	す	241
+そ	305D	letter		4	8	そうた	241
+た	305F	letter		5	53	た	241
+っ	3063	letter		2	26	行った	312
+つ	3064	letter		2	3	いつ	174
+て	3066	letter		5	37	て	241
+と	3068	letter		3	22	と	174
+な	306A	letter		4	14	かもしれない	295
+に	306B	letter		5	20	議長は事情に通し	241
+の	306E	letter		4	23	けおわのかしよらしよ	174
+は	306F	letter		5	36	は	241
+ひ	3072	letter		1	1	およひ	461
+ふ	3075	letter		1	1	ふうに	461
+ほ	307B	letter		2	3	ほ	461
+ま	307E	letter		2	6	すま	174
+み	307F	letter		2	3	みなさんは	461
+む	3080	letter		1	1	は主に3つの問いに取り組む	461
+め	3081	letter		1	1	も手に入れるために一生懸命働かなけれは	520
+も	3082	letter		3	10	かもしれない	295
+ゃ	3083	letter		2	7	しゃ	588
+や	3084	letter		3	4	いきや	174
+ょ	3087	letter		1	1	しょう	174
+よ	3088	letter		3	5	けおわのかしよらしよ	174
+ら	3089	letter		2	2	けおわのかしよらしよ	174
+り	308A	letter		1	4	は主に3つの問いに取り組む	461
+る	308B	letter		5	11	る	241
+れ	308C	letter		4	11	かもしれない	295
+ろ	308D	letter		1	1	たろう	312
+わ	308F	letter		2	3	けおわのかしよらしよ	174
+を	3092	letter		2	6	スを用いて	461
+ん	3093	letter		3	15	さん	241
+ア	30A2	letter		5	8	ルシアン	177
+ィ	30A3	letter		1	1	コミュニティの中て	520
+イ	30A4	letter		3	5	イ	420
+ウ	30A6	letter		2	3	ソウル	312
+ェ	30A7	letter		1	1	ェットやテクノロシ	520
+エ	30A8	letter		4	11	エール	241
+オ	30AA	letter		1	1	オ	420
+カ	30AB	letter		2	3	カ	420
+キ	30AD	letter		2	4	キ	420
+ク	30AF	letter		2	4	ク	420
+ケ	30B1	letter		1	1	ケ	420
+コ	30B3	letter		3	7	コ	420
+サ	30B5	letter		2	3	サ	420
+シ	30B7	letter		7	10	ルシアン	177
+ス	30B9	letter		2	2	ス	420
+セ	30BB	letter		1	1	セ	420
+ソ	30BD	letter		2	2	ソウル	312
+タ	30BF	letter		1	1	タ	420
+チ	30C1	letter		1	1	チ	420
+ッ	30C3	letter		1	1	ェットやテクノロシ	520
+ツ	30C4	letter		1	1	ツ	420
+テ	30C6	letter		4	5	テニエール	177
+ト	30C8	letter		3	7	ト	420
+ニ	30CB	letter		3	3	テニエール	177
+ノ	30CE	letter		1	1	ェットやテクノロシ	520
+ハ	30CF	letter		1	1	SCRIPTORIUMコーハ	461
+ヒ	30D2	letter		1	8	ヒ	241
+フ	30D5	letter		3	9	コフ	461
+マ	30DE	letter		1	1	何マイルも歩いて	520
+ミ	30DF	letter		1	1	コミュニティの中て	520
+ャ	30E3	letter		1	2	キャフ	108
+ヤ	30E4	letter		1	2	ヤンク	520
+ュ	30E5	letter		1	1	コミュニティの中て	520
+ョ	30E7	letter		1	2	ション	108
+ラ	30E9	letter		1	2	ライフはとても違っていた	520
+ル	30EB	letter		5	14	エール	241
+ロ	30ED	letter		2	2	アフロ	461
+ン	30F3	letter		4	6	ルシアン	177
+ー	30FC	letter		5	13	エール	241
+ㄸ	3138	letter		1	1	ㄸ稯湥摯	307
+ㄹ	3139	letter		1	1	ㄹ	420
+ㅁ	3141	letter		1	1	ㅁ	420
+ㅂ	3142	letter		1	1	ㅂ	420
+ㅃ	3143	letter		1	1	ㅃ	420
+ㅍ	314D	letter		1	1	ㅍ	420
+ㅻ	317B	letter		1	1	畜汲ㅻ	307
+㐀	3400	letter		1	103	㐀	307
+㐴	3434	letter		1	2	㐴㐴㤹細	307
+㔀	3500	letter		1	86	㔀紀笀嘀攀猀攀氀椀渀漀瘀愀	307
+㘀	3600	letter		1	69	㘀紀	307
+㜀	3700	letter		1	57	㤀㜀㠀紀笀䌀爀攀椀猀猀攀氀猀	307
+㠀	3800	letter		1	67	㤀㜀㠀紀笀䌀爀攀椀猀猀攀氀猀	307
+㤀	3900	letter		1	155	㤀紀	307
+㤹	3939	letter		1	1	㐴㐴㤹細	307
+㨀	3A00	letter		1	207	尀猀攀挀琀爀攀昀笀猀攀挀㨀椀攀甀爀ⴀ	307
+㬀	3B00	letter		1	16	紀㬀	307
+㰀	3C00	letter		1	10	猀愀瘀瘀愀㰀愁猀	307
+㴀	3D00	letter		1	73	爁攀縀攁渀㴀椀	307
+㴁	3D01	letter		1	2	樀Ā洁攀Ā㴁椀	307
+㴂	3D02	letter		1	2	甀琀倀挂㴂夀	307
+㸀	3E00	letter		1	8	㸀	307
+㼀	3F00	letter		1	24	渀漀眀㼀ᤀਠ尀攀渀搀笀砀氀椀猀琀紀尀攀渀搀笀攀砀攀紀	307
+䀀	4000	letter		1	13	椀渀笀琀愀戀甀氀愀爀砀紀笀尀琀攀砀琀眀椀搀琀栀紀笀䀀笀紀	307
+䄀	4100	letter		1	234	䄀氀戀愀渀椀愀渀Ⰰ	307
+䄡	4121	letter		1	1	鈀䄡尀尀	307
+䈀	4200	letter		1	188	䈀愀氀琀椀挀Ⰰ	307
+䌀	4300	letter		1	169	䌀攀氀琀椀挀Ⰰ	307
+䐀	4400	letter		1	43	䐀攀猀瀀椀琀攀	307
+䐠	4420	letter		1	1	湯娠湥摯Ɐ䐠䥏	307
+䔀	4500	letter		1	139	䤀渀搀漀ⴀ䔀甀爀漀瀀攀愀渀	307
+䔭	452D	letter		1	1	湉潤䔭牵灯慥	307
+䘀	4600	letter		1	74	䘀椀渀愀氀氀礀Ⰰ	307
+䘠	4620	letter		1	1	桴獩䘠杩牵	307
+䜀	4700	letter		1	108	䜀攀爀洀愀渀椀挀Ⰰ	307
+䠀	4800	letter		1	49	㔀㐀崀笀䠀甀愀氀搀攀	307
+䤀	4900	letter		1	167	䤀渀搀漀ⴀ䔀甀爀漀瀀攀愀渀	307
+䥏	494F	letter		1	1	湯娠湥摯Ɐ䐠䥏	307
+䨀	4A00	letter		1	19	䨀攀猀瀀攀爀猀攀渀	307
+䬀	4B00	letter		1	66	尀瀀愀爀攀渀挀椀琀攀猀笀䬀愀栀爀攀氀䈀攀爀最	307
+䰀	4C00	letter		1	62	紀笀圀椀氀氀椀猀䰀甀挀愀猀	307
+䴀	4D00	letter		1	87	䴀漀搀攀爀渀	307
+一	4E00	letter		16	7581	一個士兵看見一隻老鼠大白天在街上跑來跑去	307
+丁	4E01	letter		3	16	拉丁语	177
+七	4E03	letter		2	19	七点	177
+万	4E07	letter		4	49	数十万	295
+丈	4E08	letter		2	4	姑丈	231
+三	4E09	letter		8	283	三國志	307
+上	4E0A	letter		13	1574	一個士兵看見一隻老鼠大白天在街上跑來跑去	307
+下	4E0B	letter		6	1291	天下	307
+不	4E0D	letter		13	4148	不	307
+与	4E0E	letter		7	1803	依存语法的理论与实践	241
+丑	4E11	letter		2	5	这只癞蛤蟆又大又丑	295
+专	4E13	letter		3	147	专门	295
+且	4E14	letter		3	956	词与词可以一起构成词组并且这些词组可以继而构成句子	177
+世	4E16	letter		10	124	世說新語	307
+丘	4E18	letter		1	2	一个极端的例子是克丘亚语	492
+业	4E1A	letter		2	183	农业	177
+丛	4E1B	letter		3	5	丛林	177
+东	4E1C	letter		6	44	杨东方	295
+丝	4E1D	letter		1	1	这些规则与GB理论下提出的分析没有丝毫关系	177
+丢	4E22	letter		2	24	局部选择可能会丢失	177
+两	4E24	letter		6	742	两个小队	295
+严	4E25	letter		3	93	严	295
+並	4E26	letter		1	2	此處並	307
+丧	4E27	letter		2	4	但是并没有从某个年龄开始就突然下降或者完全丧失习得语言的能力	177
+丨	4E28	letter		1	1	丨	458
+个	4E2A	letter		8	5631	两个小队	295
+中	4E2D	letter		9	6294	其中	307
+丰	4E30	letter		4	27	并且在跨语言的比较研究中取得了丰厚的成果	177
+串	4E32	letter		2	77	我现在将介绍一些可以帮助我们判断出一个词串是否是组成成分的测试方法	177
+临	4E34	letter		5	19	我们现在面临的问题是如何修改这条规则	177
+丶	4E36	letter		1	1	丶	458
+丹	4E39	letter		3	46	如丹麦语	177
+为	4E3A	letter		6	3725	为徒	295
+主	4E3B	letter		6	1037	便主动要求嫁给国王	295
+丽	4E3D	letter		3	15	大师与玛格丽特	177
+举	4E3E	letter		2	81	而不是生成枚举	177
+丿	4E3F	letter		1	1	丿	458
+乂	4E42	letter		1	1	乂	458
+久	4E45	letter		4	17	不久	295
+么	4E48	letter		6	821	一些什么	295
+义	4E49	letter		2	1275	所有的语言表达都有意义	177
+之	4E4B	letter		7	936	黃帝從而征之	307
+乌	4E4C	letter		3	11	格罗皮乌斯博物馆	177
+乍	4E4D	letter		1	4	NP的类型也许乍看起来很奇怪	177
+乎	4E4E	letter		3	162	表示句子是不合乎语法的	177
+乏	4E4F	letter		2	50	由于缺乏限制	177
+乐	4E50	letter		2	40	乐观来看	177
+乔	4E54	letter		1	36	即使是在乔姆斯基传统下发展起来的形式语言也没有无限长的句子	177
+乘	4E58	letter		2	8	人们也可以搭乘柏林运输公司的交通工具干爽地穿越这座城市	177
+乙	4E59	letter		1	2	乙	458
+乚	4E5A	letter		1	2	乚	458
+乜	4E5C	letter		1	1	乜	458
+九	4E5D	letter		2	10	节的评论认为转换语法直到上世纪九十年代都缺少形式化的研究内容	177
+也	4E5F	letter		8	1445	連宿處也	307
+习	4E60	letter		2	707	儿童通过他们能够接触到的语言输入来习得	177
+乡	4E61	letter		4	8	乡	295
+书	4E66	letter		8	633	本书在介绍新术语时	177
+买	4E70	letter		3	43	阿兰另外给我买了一部手机	295
+乱	4E71	letter		2	13	混乱	177
+乳	4E73	letter		4	5	比如说猴子和老师这两个词条的联系在于二者都指向哺乳动物	177
+了	4E86	letter		12	3655	了	307
+予	4E88	letter		2	48	这个词的书写形式与其相应的语音形式被赋予了	177
+争	4E89	letter		5	61	争先恐后	295
+事	4E8B	letter		7	524	議長は事情に通し	241
+二	4E8C	letter		6	406	二親既	307
+于	4E8E	letter		6	3147	由于天气太热	295
+亏	4E8F	letter		1	1	多亏上了辅导班	177
+云	4E91	letter		5	10	赖云帆	295
+互	4E92	letter		6	171	和交互代词einander	177
+五	4E94	letter		7	62	五帝本紀	307
+井	4E95	letter		2	5	测井	177
+亚	4E9A	letter		3	87	和加利福尼亚湾区纽昂斯	177
+些	4E9B	letter		7	1891	一些什么	295
+亟	4E9F	letter		1	1	指派只是当自然语言表达需要指派意义时亟需解决的一小部分问题	177
+亡	4EA1	letter		2	6	亡	307
+交	4EA4	letter		2	176	通过交通	177
+亥	4EA5	letter		1	1	俄亥俄州哥伦比亚的David	177
+亦	4EA6	letter		5	14	亦包括VP	177
+产	4EA7	letter		2	197	产生新的词位	177
+亩	4EA9	letter		1	2	亩	513
+享	4EAB	letter		2	103	人类语言既有共享的部分	177
+京	4EAC	letter		5	8	北京	307
+亭	4EAD	letter		1	6	公交车候车亭	177
+亮	4EAE	letter		2	16	漂亮的	177
+亲	4EB2	letter		1	62	亲爱的	177
+人	4EBA	letter		18	2078	鄭人	307
+亻	4EBB	letter		1	2	亻	458
+亼	4EBC	letter		1	2	亼	458
+亿	4EBF	letter		2	10	十亿	177
+什	4EC0	letter		7	338	有什麼蘭麝	307
+仁	4EC1	letter		3	3	和即仁	513
+仅	4EC5	letter		2	213	如果不希望语言仅仅是由一个个形式意义对儿构成的列表	177
+仆	4EC6	letter		1	4	仆人	177
+今	4ECA	letter		4	56	至今仍然难以区分屈折	177
+介	4ECB	letter		3	362	介音	295
+仍	4ECD	letter		2	153	中我们仍可将没有前置的整个词串分析为一个名词短语	177
+从	4ECE	letter		6	780	我们能够造出我们从未听过	177
+仓	4ED3	letter		1	10	谷仓	177
+仔	4ED4	letter		2	21	但是如果我们仔细看词汇规则	177
+他	4ED6	letter		9	2200	他发现水罐空了	295
+仗	4ED7	letter		1	1	仰仗	177
+付	4ED8	letter		2	7	而自由语序的语言需要在理论上付出相当多的努力来得到正确的语序	177
+仙	4ED9	letter		2	4	走到仙女们放衣服的地方	295
+代	4EE3	letter		5	536	到了他们的下一代	295
+令	4EE4	letter		4	43	这样的观点也是难以令人信服的	177
+以	4EE5	letter		7	3995	以手板批殺之	307
+仪	4EEA	letter		3	6	借助眼动仪	177
+们	4EEC	letter		8	2902	到了他们的下一代	295
+仰	4EF0	letter		3	3	仰仗	177
+件	4EF6	letter		4	304	知道這件事	307
+价	4EF7	letter		2	390	那些对语言学理论在精确和技术层面上进一步发展的价值提出过质疑的学者们都无法认识到这种方法的巨大潜力	177
+任	4EFB	letter		2	417	在德语中可以出现在任意一个论元位置上	177
+份	4EFD	letter		6	21	三月份	295
+仿	4EFF	letter		2	7	框架下的许多分析都是模仿英语的分析进行的	177
+伀	4F00	letter		1	59	伀甀爀	307
+企	4F01	letter		2	13	儺波企箇輸揶	174
+伊	4F0A	letter		3	18	米哈伊尔	177
+伎	4F0E	letter		1	1	等伎	174
+伏	4F0F	letter		2	4	起伏	165
+伐	4F10	letter		1	4	教学资料或许也要跟上步伐	492
+休	4F11	letter		3	7	休息	177
+众	4F17	letter		3	43	下面坐满了观众	295
+优	4F18	letter		2	98	以使得研究者们在看到一种分析的缺点的同时也看到它的优点	177
+伙	4F19	letter		2	8	家伙	177
+会	4F1A	letter		9	1175	开会	295
+伟	4F1F	letter		2	3	伟大	177
+传	4F20	letter		2	102	即使是在乔姆斯基传统下发展起来的形式语言也没有无限长的句子	177
+伤	4F24	letter		2	14	受到某种伤害的人	177
+伦	4F26	letter		3	51	阿伦特语	177
+伪	4F2A	letter		1	19	我们就不会遇到伪歧义	177
+伯	4F2F	letter		6	43	阿拉伯语	177
+估	4F30	letter		2	40	我们会低估	177
+伴	4F34	letter		2	12	舞伴	177
+伶	4F36	letter		2	2	陳彥伶	513
+伸	4F38	letter		2	6	那么GB理论的所有问题都会延伸到最简方案的分析中	177
+似	4F3C	letter		3	354	理论在本质上是类似的	177
+伽	4F3D	letter		1	1	嚢伽多佐例	174
+但	4F46	letter		5	1197	但是	177
+位	4F4D	letter		2	1528	移位必须由特征核查所允准这一思想导致了	177
+低	4F4E	letter		2	111	我们会低估	177
+住	4F4F	letter		2	37	我紧紧地握住了	177
+佐	4F50	letter		2	3	它恰巧可以佐证	177
+体	4F53	letter		8	786	前瞻体	295
+何	4F55	letter		8	541	何以知	307
+余	4F59	letter		2	78	剩余	177
+佛	4F5B	letter		1	1	包括哈佛	177
+作	4F5C	letter		5	1389	在一个组合操作中有一个特征被利用了	177
+佟	4F5F	letter		1	2	佟和龙	177
+你	4F60	letter		13	341	的你	295
+佣	4F63	letter		2	5	雇佣	177
+佳	4F73	letter		2	29	如果为参数设置最佳初始值的话	177
+使	4F7F	letter		3	1312	即使我们能限制句子的长度	177
+來	4F86	letter		3	11	一個士兵看見一隻老鼠大白天在街上跑來跑去	307
+例	4F8B	letter		3	1575	例如	177
+供	4F9B	letter		2	285	一个形式化的理论可以为许多问题自动提供解决方案	177
+依	4F9D	letter		6	561	依存语法的理论与实践	241
+侦	4FA6	letter		1	9	Kant去私家侦探Max	177
+侧	4FA7	letter		2	44	名词与位于右侧的作为附加语的PP补足语vom	177
+侨	4FA8	letter		1	1	黄思思在华侨大学华文教育研究院工作	177
+便	4FBF	letter		4	149	老翁便领着那两个少男女出来与耿去病见面	295
+促	4FC3	letter		4	29	这些例外应当促使我们探求概括的适用环境以及为什么能够适用的更深层	177
+俄	4FC4	letter		3	25	俄罗斯套娃	177
+俗	4FD7	letter		2	2	与构式的连接是约定俗成的	177
+保	4FDD	letter		6	322	保持	177
+信	4FE1	letter		6	670	寫這封信	307
+修	4FEE	letter		2	217	而不是被修饰名词的真实属性	177
+俱	4FF1	letter		2	7	俱乐部	177
+倀	5000	letter		1	108	倀爀攀猀攀渀琀	307
+倉	5009	letter		1	1	倉頡	458
+個	500B	letter		4	23	一個士兵看見一隻老鼠大白天在街上跑來跑去	307
+倍	500D	letter		2	10	符号的数量和规则的数量都要翻倍	177
+們	5011	letter		1	12	你們在路上會遇到一些麻煩	165
+倒	5012	letter		2	45	倒	295
+候	5019	letter		4	253	Friederike说出这句话的时候	177
+借	501F	letter		2	90	价这个术语是从化学借来的	177
+倠	5020	letter		1	1	慍楲ⵥ慃潲楬敮倠湯絳	307
+倡	5021	letter		2	7	他不提倡一致	177
+值	503C	letter		2	559	那些对语言学理论在精确和技术层面上进一步发展的价值提出过质疑的学者们都无法认识到这种方法的巨大潜力	177
+倾	503E	letter		2	54	倾向于位于其他成分的前面	177
+假	5047	letter		3	843	放假	295
+偏	504F	letter		2	48	是指那些因语义或信息结构的原因而偏离常规的句子	177
+做	505A	letter		3	406	这样做并不合适	177
+停	505C	letter		3	29	空调就停止工作了	177
+健	5065	letter		2	3	Klaus正在恢复健康	177
+偶	5076	letter		2	43	应用特征-值偶对	177
+偷	5077	letter		3	41	偷	177
+偿	507F	letter		2	3	赔偿	177
+傅	5085	letter		2	2	傅懋勣	513
+傈	5088	letter		2	2	傈僳语	513
+傍	508D	letter		1	2	傍寄名語	560
+傘	5098	letter		1	1	傘	458
+備	5099	letter		1	1	妻子和女兒說說笑笑地準備著晚飯	165
+傢	50A2	letter		2	2	齊傢	513
+储	50A8	letter		2	35	如果认为这些复杂的句子被当作一个复杂的单位储存在大脑中	177
+催	50AC	letter		2	3	这催生了DIN标准19022	177
+傲	50B2	letter		1	26	骄傲	177
+傻	50BB	letter		1	6	傻	177
+働	50CD	letter		1	1	も手に入れるために一生懸命働かなけれは	520
+像	50CF	letter		3	304	这好像不太好吧	295
+僳	50F3	letter		2	2	傈僳语	513
+僵	50F5	letter		1	1	僵化的准则还可能导致陷入困境	492
+儀	5100	letter		1	3	儀	307
+儒	5112	letter		1	2	儒林外史	307
+儘	5118	letter		1	1	也儘量不要躲在角落裡偷偷摸摸地拍攝	165
+儺	513A	letter		1	1	儺波企箇輸揶	174
+儿	513F	letter		7	285	用形式与意义的对儿来表述完整的句子	177
+兀	5140	letter		1	1	兀谁	174
+允	5141	letter		2	406	移位必须由特征核查所允准这一思想导致了	177
+元	5143	letter		6	1392	而有关论元和附加语的区别将在	177
+兄	5144	letter		1	17	兄弟结点	177
+充	5145	letter		2	218	通过对一条不可接受的结论进行精确但是不充分的建模过程	177
+先	5148	letter		4	225	争先恐后	295
+光	5149	letter		5	29	個士兵見到有隻老鼠日光日白喺條街度走黎走去	307
+克	514B	letter		6	100	尼克松	312
+免	514D	letter		2	137	而不是为了避免由特设的调整以及模糊的组成方式造成的不合格的结论	177
+兒	5152	letter		1	14	妻子和女兒說說笑笑地準備著晚飯	165
+兔	5154	letter		1	10	兔子	177
+党	515A	letter		1	13	欧洲-党代会	177
+入	5165	letter		6	663	入赘	295
+全	5168	letter		7	263	全乡	295
+八	516B	letter		3	12	晚八点	177
+公	516C	letter		6	187	三公里	295
+六	516D	letter		2	31	那么我们就需要说明德语中的六种格	177
+兰	5170	letter		4	131	阿兰另外给我买了一部手机	295
+共	5171	letter		5	237	这些短语的共性在于它们都指向动词并且与它有依存关系	177
+关	5173	letter		2	1925	而有关论元和附加语的区别将在	177
+兴	5174	letter		5	57	高兴	177
+兵	5175	letter		2	11	一個士兵看見一隻老鼠大白天在街上跑來跑去	307
+其	5176	letter		6	1421	其中	307
+具	5177	letter		3	816	課室具	307
+典	5178	letter		3	131	我们先来看两段经典的论述	177
+兹	5179	letter		3	11	提出的布尔兹欧定律	177
+养	517B	letter		2	23	多理论的背景教育以及对于后代的培养	177
+兼	517C	letter		4	73	我们也会遇到一个词兼有两种属性的情况	177
+冂	5182	letter		1	1	冂	458
+内	5185	letter		5	610	的内容中介绍基本概念	177
+冇	5187	letter		2	21	我冇買書	307
+冈	5188	letter		1	1	沃尔夫冈	177
+冉	5189	letter		2	2	冉駹	513
+冊	518A	letter		1	2	冊	312
+册	518C	letter		2	17	如果这些照片能按不同主题分类成册该有多好	177
+再	518D	letter		5	190	再	295
+冒	5192	letter		2	7	他咳嗽将感冒传染给她了	177
+冖	5196	letter		1	1	冖	458
+冗	5197	letter		2	7	其语义赋值是冗余的	177
+写	5199	letter		2	495	而后又被用于描写其他语言	177
+军	519B	letter		2	35	世界冠军	177
+农	519C	letter		1	8	农业	177
+冠	51A0	letter		2	67	DA表示定冠词	177
+冯	51AF	letter		1	1	这里还需要特别感谢的有冯志伟	177
+冰	51B0	letter		2	20	冰	295
+冲	51B2	letter		1	8	冲突的特征怎么办呢	177
+决	51B3	letter		3	492	决定留下来帮助他	295
+况	51B5	letter		4	349	些形式语法可以描述出一系列无限地包含着定式句子的情况	177
+冷	51B7	letter		2	4	世界尽头与冷酷仙境	177
+冻	51BB	letter		1	2	冻	177
+净	51C0	letter		1	3	净刺激	492
+准	51C6	letter		3	415	标准	295
+凉	51C9	letter		3	7	凉爽的	177
+减	51CF	letter		2	47	减少	177
+凑	51D1	letter		1	1	出于紧凑表征的原因	177
+凝	51DD	letter		4	4	是一种相对凝固的表达	177
+几	51E0	letter		5	199	这几篇文献	177
+凡	51E1	letter		1	5	凡是能够由代词所代替的部分也构成一个成分	177
+処	51E6	letter		1	1	何処	174
+凭	51ED	letter		3	12	凭直觉判定的理念既不能得出荒谬的结论	177
+凶	51F6	letter		1	2	全部凶手	177
+凸	51F8	letter		2	18	schlagen的凸显论元可以在它的宾语位置上	177
+出	51FA	letter		6	2571	日月出	307
+击	51FB	letter		2	52	击打	177
+函	51FD	letter		2	73	另一种用来计算标记的选择是用功能论元结构中的功能函子作为标记	177
+刀	5200	letter		4	85	刀漀洀愀渀挀攀Ⰰ	307
+分	5206	letter		10	4093	分別	307
+切	5207	letter		5	68	愀氀最切	307
+刊	520A	letter		2	11	明镜周刊	177
+刑	5211	letter		1	2	石刑	177
+划	5212	letter		4	71	类进行进一步划分	177
+列	5217	letter		2	805	这只适用于那些由有限词语序列构成的语言	177
+刘	5218	letter		3	8	刘慧勇	295
+则	5219	letter		4	1717	讲解将语流切分成一个个小单位的准则	177
+刚	521A	letter		3	29	刚才	295
+创	521B	letter		2	102	有些术语的用法发生了变化或者是创造出了新的术语	177
+初	521D	letter		4	86	z初看上去	177
+删	5220	letter		2	84	但是第一个并列成分的一部分被删除了	177
+判	5224	letter		2	68	凭直觉判定的理念既不能得出荒谬的结论	177
+別	5225	letter		5	7	分別	307
+利	5229	letter		7	241	你是为众人的利益而战	295
+别	522B	letter		6	497	而有关论元和附加语的区别将在	177
+刮	522E	letter		1	3	刮胡子	177
+到	5230	letter		10	1917	個士兵見到有隻老鼠日光日白喺條街度走黎走去	307
+制	5236	letter		2	899	在所谓的制图方法中	177
+刷	5237	letter		3	9	刷把菌	295
+刺	523A	letter		2	56	讽刺	177
+刻	523B	letter		2	26	印象深刻	177
+剂	5242	letter		1	1	Spirit指的是一种除臭剂而smell是一个动词	177
+剃	5243	letter		1	2	奥卡姆剃刀原则	177
+削	524A	letter		2	3	操作削弱了	177
+前	524D	letter		9	943	走到跟前	307
+剑	5251	letter		1	7	剑	177
+剔	5254	letter		1	1	最佳做法就是剔除产品中所包含的原产地独有的元素	492
+剖	5256	letter		1	30	中的文法来剖析或生成例	177
+剥	5265	letter		1	1	文本的意义难以与创造和使用的情境剥离开来	492
+剧	5267	letter		2	14	欧内索格剧场	177
+剩	5269	letter		3	64	剩余	177
+剪	526A	letter		2	3	奥卡姆剪刀	177
+副	526F	letter		4	133	有副词的时候	177
+割	5272	letter		2	6	語分割	461
+剽	527D	letter		1	1	剽窃	492
+力	529B	letter		6	442	量力而行	295
+劝	529D	letter		1	6	劝说	177
+办	529E	letter		5	36	办法	295
+功	529F	letter		4	492	生有顯功	307
+加	52A0	letter		5	724	而有关论元和附加语的区别将在	177
+务	52A1	letter		2	148	试想你在自己姐妹的婚礼上被安排了找照片的任务	177
+劣	52A3	letter		1	4	他认为范畴语法的一个劣势在于它只允许二叉结构	177
+动	52A8	letter		5	3177	你不该和舅舅动手	295
+助	52A9	letter		7	489	助詞	312
+努	52AA	letter		3	36	而自由语序的语言需要在理论上付出相当多的努力来得到正确的语序	177
+劫	52AB	letter		1	4	抢劫	177
+励	52B1	letter		2	10	来奖励语法G	177
+劲	52B2	letter		2	2	大部分英语母语者在处理这些句子的时候都很费劲	177
+劳	52B3	letter		2	5	帕劳语	177
+势	52BF	letter		2	41	另一个优势在于	177
+勃	52C3	letter		2	3	勃兰登堡奥德报	177
+勇	52C7	letter		4	14	刘慧勇	295
+勋	52CB	letter		1	2	龚勋	295
+勒	52D2	letter		3	10	乌特勒支的Michael	177
+動	52D5	letter		5	10	動詞	312
+募	52DF	letter		1	2	招募	177
+勣	52E3	letter		2	2	傅懋勣	513
+勿	52FF	letter		1	12	勿	307
+匀	5300	letter		1	154	匀攀渀琀攀渀琀椀愀氀	307
+包	5305	letter		3	690	有些形式语法可以描述出一系列无限地包含着定式句子的情况	177
+匈	5308	letter		3	17	这些作者通过匈牙利语中的一致现象	177
+匕	5315	letter		1	1	匕	458
+化	5316	letter		7	936	对于一个明显形式化的方法来说	177
+北	5317	letter		7	42	北京	307
+匙	5319	letter		1	4	钥匙	177
+匠	5320	letter		1	2	木匠	177
+匣	5323	letter		1	4	黑匣子	492
+匪	532A	letter		1	9	匪	307
+匮	532E	letter		1	2	资源匮乏的语言会愈加贫瘠	492
+匹	5339	letter		2	100	这个女人买了一匹马	177
+区	533A	letter		6	280	而有关论元和附加语的区别将在	177
+医	533B	letter		2	23	那位由诊所雇佣的护士接入医院的病人遇见了Jack	177
+匿	533F	letter		2	9	Nordhoff和一位匿名评论者对本书提出的评论	177
+十	5341	letter		6	136	於夏十月	307
+千	5343	letter		5	25	三千多人	295
+升	5347	letter		2	126	只有那些由werden引导的被动句中能够上升到主语位置上的成分才被看作是直接宾语	177
+午	5348	letter		2	7	在中午	177
+半	534A	letter		4	17	半路	177
+华	534E	letter		4	14	华丽	177
+协	534F	letter		2	21	在语言学协作研究中心	177
+卑	5351	letter		2	5	邀请我参加2005年在卑尔根举办的挪威博士生秋季学校	177
+卓	5353	letter		2	2	这是一部卓越的著作	177
+单	5355	letter		2	704	讲解将语流切分成一个个小单位的准则	177
+卖	5356	letter		2	9	卖十美元	177
+南	5357	letter		5	72	濟南	307
+博	535A	letter		2	17	格罗皮乌斯博物馆	177
+卜	535C	letter		2	4	卜卜一口	458
+卝	535D	letter		1	3	卝	458
+占	5360	letter		2	35	的占位规则	177
+卡	5361	letter		2	32	奥卡姆剪刀	177
+卢	5362	letter		2	2	卢达威	177
+卫	536B	letter		3	9	卫报	177
+印	5370	letter		2	67	印象深刻	177
+危	5371	letter		3	12	病人的情况是很危险	177
+即	5373	letter		4	524	即使我们能限制句子的长度	177
+却	5374	letter		2	38	但它却需要带有中间步骤的额外的移位操作	177
+卷	5377	letter		2	17	1999年第3卷	177
+卸	5378	letter		1	1	装载和卸载	177
+厂	5382	letter		1	1	厂	458
+厅	5385	letter		2	10	大厅	177
+历	5386	letter		4	48	历史	177
+厉	5389	letter		1	1	再接再厉吧	492
+压	538B	letter		2	25	如对于最主要论元的压制	177
+厌	538C	letter		1	3	讨厌	177
+厘	5398	letter		1	1	请在纸上画一个边长约10厘米的正方形	492
+厚	539A	letter		2	3	并且在跨语言的比较研究中取得了丰厚的成果	177
+原	539F	letter		5	624	原来	295
+厢	53A2	letter		1	2	包厢	177
+厨	53A8	letter		2	3	厨房	177
+厶	53B6	letter		1	1	厶	458
+去	53BB	letter		8	223	一個士兵看見一隻老鼠大白天在街上跑來跑去	307
+县	53BF	letter		3	11	县内医用大麻的栽培	177
+叀	53C0	letter		1	2	叀	458
+参	53C2	letter		4	1075	也可以参考Grewendorf	177
+參	53C3	letter		1	2	參軍見鼠白日行	307
+又	53C8	letter		7	64	老三又看见了一条鱼和一只狐狸	295
+叉	53C9	letter		1	92	那么我们就会得到一个二叉	177
+及	53CA	letter		2	923	按照动词的屈折变化以及德语的句法规则	177
+友	53CB	letter		1	12	男朋友	177
+双	53CC	letter		3	133	双	295
+反	53CD	letter		5	359	反而	295
+发	53D1	letter		5	709	发现水缸盖被推开了	295
+叔	53D4	letter		2	4	叔叔	231
+取	53D6	letter		3	545	杜登语法虽然没有取得官方的地位	177
+受	53D7	letter		3	392	我们很难轻易地说截止到哪里是我们的语言可以接受的	177
+变	53D8	letter		3	680	加之语言本身也在不断地发展变化	177
+叙	53D9	letter		2	10	或叙实动词	177
+叛	53DB	letter		1	1	图像的背叛	492
+叠	53E0	letter		3	6	论点叠着论点	177
+口	53E3	letter		5	51	虎口	295
+古	53E4	letter		4	22	古老	177
+句	53E5	letter		3	2272	递进复句	295
+另	53E6	letter		3	396	另外	295
+只	53EA	letter		6	751	老三又看见了一条鱼和一只狐狸	295
+叫	53EB	letter		4	184	也叫做语料库	177
+召	53EC	letter		2	37	罢工号召	177
+叭	53ED	letter		2	2	喇叭	295
+可	53EF	letter		6	3795	可以步行水上不	307
+台	53F0	letter		2	46	目前已经开发了很多可以编写范畴语法的平台	177
+叱	53F1	letter		1	1	叱濄	174
+史	53F2	letter		5	48	史記	307
+右	53F3	letter		4	154	非定式动词构成右边界	177
+叶	53F6	letter		3	8	叶婧婷	295
+号	53F7	letter		2	270	我们可以用方括号把它们很清楚地表示出来	177
+司	53F8	letter		5	79	柏林运输公司	177
+叹	53F9	letter		1	14	叹词	177
+吀	5400	above	*	1	1	栀吀̂	307
+吀	5400	above	**	1	1	栀吀̂	307
+吀	5400	above	0302	1	1	栀吀̂	307
+吀	5400	letter		1	512	吀栀攀	307
+吁	5401	letter		2	3	绿党呼吁在政策上进行生态社会变革	177
+吂	5402	letter		1	8	戀吀紂吂	307
+吃	5403	letter		4	142	吃到	295
+各	5404	letter		3	116	因为它们都可以各自独立地前置	177
+合	5408	letter		7	1758	合肥	307
+吉	5409	letter		2	23	百吉饼	177
+同	540C	letter		5	1452	会援引相关的术语或者区分出每一条术语的不同用法	177
+名	540D	letter		11	845	有美名	307
+后	540E	letter		6	1039	争先恐后	295
+吐	5410	letter		3	9	他吃葡萄吐了葡萄皮	177
+向	5411	letter		4	472	一向都	307
+吓	5413	letter		2	3	惊吓	177
+吕	5415	letter		4	7	斯图加特和萨尔布吕肯的LILOG项目开发的	177
+吖	5416	letter		1	1	吖	487
+吗	5417	letter		6	117	我们需要一个形式化的系统来表述这些句子的结构吗	177
+君	541B	letter		3	5	万姝君	177
+吞	541E	letter		1	31	吞	177
+吟	541F	letter		1	1	译文必须也能够朗诵或吟唱	492
+吠	5420	letter		1	3	吠敨挠捹敬	307
+否	5426	letter		5	310	我现在将介绍一些可以帮助我们判断出一个词串是否是组成成分的测试方法	177
+吧	5427	letter		4	32	这好像不太好吧	295
+含	542B	letter		2	351	的含义	177
+听	542C	letter		3	102	我们能够造出我们从未听过	177
+启	542F	letter		2	18	有关基本语序中动词位于末位的观点受到了下面数据的启发	177
+吴	5434	letter		1	1	吴	174
+吵	5435	letter		1	2	吵闹的	177
+吸	5438	letter		2	15	它吸取了BCG的观点	177
+吹	5439	letter		2	15	吹口哨	177
+吻	543B	letter		1	10	在我们展示如何允准论元与中心语要求相吻合的中心语-论元结构之前	177
+吾	543E	letter		1	1	维吾尔语和鞑靼语等低资源语言	492
+呀	5440	letter		3	12	他以为他是谁呀	177
+呆	5446	letter		1	1	书呆子	177
+呈	5448	letter		2	21	中心语-补足语构式会呈现为	177
+告	544A	letter		2	81	价告诉我们要构成一个元素需要多少个氢原子	177
+员	5458	letter		2	122	绿党成员	177
+呢	5462	letter		5	61	知道呢件事	307
+周	5468	letter		5	32	周末	177
+味	5473	letter		4	178	果酱味招来了一群苍蝇	295
+呼	547C	letter		4	16	绿党呼吁在政策上进行生态社会变革	177
+命	547D	letter		5	34	命名类词	177
+咋	548B	letter		1	2	咋的呢	174
+和	548C	letter		10	3736	老三又看见了一条鱼和一只狐狸	295
+咕	5495	letter		1	1	咕哝	177
+咖	5496	letter		2	13	卡布奇诺咖啡	177
+咗	5497	letter		1	6	我買咗書	307
+咨	54A8	letter		1	2	还可能会查阅客户公司的其他文件或咨询工程师	492
+咪	54AA	letter		2	12	拉他咪王勇	513
+咬	54AC	letter		2	3	咬不动	295
+咳	54B3	letter		1	6	咳嗽	177
+咽	54BD	letter		1	5	David昨天中午狼吞虎咽地吃光了一个三明治	177
+品	54C1	letter		3	68	动词-小品词	177
+哆	54C6	letter		1	1	哆嗦	165
+哇	54C7	letter		1	1	爪哇语	177
+哈	54C8	letter		5	23	题献给爱妻米哈	295
+响	54CD	letter		4	131	而不会影响到其所在句子的可接受性	177
+哎	54CE	letter		1	1	哎	177
+哑	54D1	letter		1	2	哑	177
+哝	54DD	letter		1	1	咕哝	177
+哥	54E5	letter		3	6	俄亥俄州哥伦比亚的David	177
+哨	54E8	letter		1	6	吹口哨	177
+哪	54EA	letter		4	163	哪有这样的道理	295
+哭	54ED	letter		1	1	随便他哭	295
+哲	54F2	letter		4	7	和哲学家皆热衷于了解人类语言习得的能力	177
+哺	54FA	letter		1	2	比如说猴子和老师这两个词条的联系在于二者都指向哺乳动物	177
+哼	54FC	letter		1	8	哼	177
+唀	5500	letter		1	5	尀琀攀砀琀戀昀笀唀欀爀愀渀椀愀渀紀	307
+唁	5501	letter		1	3	电唁	312
+唐	5510	letter		2	2	唐汪	174
+唔	5514	letter		2	12	唔	307
+唤	5524	letter		1	2	唤起读者对某个品牌的兴趣	492
+售	552E	letter		2	11	出售者	177
+唯	552F	letter		2	70	并不是唯一条件	177
+唱	5531	letter		4	55	唱歌	307
+唾	553E	letter		1	1	而机器翻译也从来都不是唾手可得的灵丹妙药	492
+商	5546	letter		3	77	商品	177
+啊	554A	letter		3	19	啊	513
+問	554F	letter		1	1	は主に3つの問いに取り組む	461
+啡	5561	letter		2	13	卡布奇诺咖啡	177
+啥	5565	letter		1	4	第三段儿话里头狒的啥	174
+啦	5566	letter		2	3	太棒啦	177
+喂	5582	letter		3	7	喂	177
+善	5584	letter		2	26	完善	177
+喇	5587	letter		3	5	喇叭	295
+喊	558A	letter		1	5	大喊	177
+喜	559C	letter		3	109	喜欢	177
+喝	559D	letter		6	29	喝到	295
+喷	55B7	letter		2	26	打喷嚏	177
+喺	55BA	letter		1	2	個士兵見到有隻老鼠日光日白喺條街度走黎走去	307
+喻	55BB	letter		2	28	来比喻语言中的嵌套现象	177
+嗝	55DD	letter		1	2	打嗝	307
+嗦	55E6	letter		1	1	哆嗦	165
+嗲	55F2	letter		1	4	嗲	307
+嗽	55FD	letter		1	6	咳嗽	177
+嘀	5600	letter		1	52	尀琀攀砀琀挀椀琀攀猀笀嘀攀猀攀氀椀渀漀瘀愀	307
+嘂	5602	letter		1	2	洀甀猀嘂吂	307
+嘅	5605	letter		1	3	講嘢嘅人	487
+嘉	5609	letter		2	5	黃嘉略	458
+嘎	560E	letter		2	10	嘎吐萨	513
+嘘	5618	letter		1	1	嘘	177
+嘛	561B	letter		2	4	嘛	174
+嘟	561F	letter		1	4	嘟囔	177
+嘢	5622	letter		1	3	講嘢嘅人	487
+嘴	5634	letter		4	8	满嘴鲜血	295
+嘻	563B	letter		1	2	嘻嘻哈哈	165
+噜	565C	letter		1	4	打呼噜	177
+器	5668	letter		2	1203	Marcus的剖析器只能剖析上下文无关的语言	177
+噪	566A	letter		1	3	因为有研究表明神经网络机器翻译对训练数据的噪声非常敏感	492
+噬	566C	letter		1	4	吞噬	177
+嚏	568F	letter		1	20	打喷嚏	177
+嚢	56A2	letter		1	1	嚢伽多佐例	174
+嚷	56B7	letter		2	4	一个尼罗河来的政客嚷道	177
+囊	56CA	letter		2	17	这个术语还囊括了规则变化的屈折形式	177
+囔	56D4	letter		1	4	嘟囔	177
+囗	56D7	letter		1	3	囗	458
+囚	56DA	letter		1	3	囚犯的射击	177
+四	56DB	letter		6	71	还有四个小盒子	177
+回	56DE	letter		3	126	我们真正需要回答的问题是	177
+因	56E0	letter		5	1483	因为特征可以被集中	177
+团	56E2	letter		4	27	最简方案社团试着通过引进侧边移位	177
+园	56ED	letter		2	24	花园	177
+困	56F0	letter		5	43	那么宾语的界定就不再困难了	177
+図	56F3	letter		1	2	白地図	272
+围	56F4	letter		4	64	词的不同形式也要纳入考察的范围	177
+固	56FA	letter		4	52	高频词语或固定搭配往往以复杂单位的形式储存在大脑中	177
+国	56FD	letter		7	224	国语	295
+图	56FE	letter		4	717	在所谓的制图方法中	177
+囿	56FF	letter		1	1	以期获得不囿于自身学派的针对理论研究的更为全面的评价	177
+圀	5700	letter		1	64	圀攀	307
+圆	5706	letter		2	4	在那里既有黄色方块和圆形的时候	177
+圈	5708	letter		2	7	是在GB的圈子中首次得到了详细的讨论	177
+國	570B	letter		2	6	三國志	307
+園	5712	letter		1	2	公園	165
+土	571F	letter		8	47	土汉族	295
+圠	5720	letter		1	1	ᰀ圠攀氀氀Ⰰ	307
+圣	5723	letter		1	4	圣诞市场	177
+在	5728	letter		10	5885	老師不在課室裡	307
+地	5730	letter		11	686	地名	312
+场	573A	letter		3	203	前场	177
+圾	573E	letter		1	17	垃圾	177
+址	5740	letter		2	7	他的系统可以在以下网址找到	177
+均	5747	letter		2	25	均为词	177
+坊	574A	letter		2	6	工作坊	177
+坎	574E	letter		2	4	苏尔坎普出版社平装书	177
+坏	574F	letter		2	40	坏	177
+坐	5750	letter		4	17	下面坐满了观众	295
+块	5757	letter		2	59	这些统计模块首先有助于检索出一个句子最有可能的解释	177
+坚	575A	letter		1	10	如果坚持SBCG特征框架并且说并非整个	177
+坛	575B	letter		4	4	坛子	513
+坝	575D	letter		3	10	北蕖坝	513
+坦	5766	letter		2	12	康斯坦茨	177
+垂	5782	letter		2	4	与垂直概括相比	177
+垃	5783	letter		1	17	垃圾	177
+型	578B	letter		3	899	型论	177
+垦	57A6	letter		1	1	开垦	295
+垫	57AB	letter		1	1	希望前文的铺垫能帮助您更好地理解这一点	492
+垮	57AE	letter		2	2	舍垮	513
+埃	57C3	letter		2	9	埃维语	177
+城	57CE	letter		5	48	城市	177
+域	57DF	letter		2	338	语言学领域里术语纷杂	177
+培	57F9	letter		2	36	多理论的背景教育以及对于后代的培养	177
+基	57FA	letter		5	931	的内容中介绍基本概念	177
+堂	5802	letter		2	12	他们的工作被记录在名人堂中	177
+堆	5806	letter		4	6	书堆着书	177
+堡	5821	letter		4	30	茶堡话	295
+堪	582A	letter		1	2	这一术语的研究历程堪称跌宕起伏	492
+堰	5830	letter		1	2	宁蒗县大兴镇堰坝村	513
+場	5834	letter		1	2	雙雙情人步入會場	165
+堵	5835	letter		1	1	别是一楼下水道又堵了	530
+塌	584C	letter		1	1	崩溃倒塌的新建筑乐队	177
+塑	5851	letter		1	1	因为塑料框盒	177
+塔	5854	letter		5	16	穆林--帕塔语	177
+塘	5858	letter		1	22	池塘	177
+塞	585E	letter		3	20	黑塞	177
+填	586B	letter		2	123	代词不能填充到kaufen	177
+境	5883	letter		4	192	我们可以通过它们出现的句法环境来判别词类	177
+墓	5893	letter		1	1	古墓沟	174
+墙	5899	letter		1	4	墙	177
+增	589E	letter		2	113	中的短语可以通过增加附加语得到扩展	177
+墨	58A8	letter		1	2	墨盒	177
+壁	58C1	letter		1	3	壁橱	177
+士	58EB	letter		4	75	一個士兵看見一隻老鼠大白天在街上跑來跑去	307
+声	58F0	letter		2	128	声称	177
+壳	58F3	letter		1	6	尽管带有空动词中心语的动词壳分析最初是由	177
+壽	58FD	letter		1	1	200多個子子孫孫前來祝壽	165
+夀	5900	letter		1	38	崀笀圀栀攀攀氀攀爀夀愀琀攀猀	307
+夂	5902	letter		1	2	山夂丰	458
+处	5904	letter		4	535	正处于习得德语定式动词	177
+备	5907	letter		2	87	句法理论的讲解作准备	177
+复	590D	letter		3	595	复杂	295
+夏	590F	letter		3	6	於夏十月	307
+夕	5915	letter		3	4	是美国宾夕法尼亚大学的Aravind	177
+外	5916	letter		8	706	儒林外史	307
+多	591A	letter		8	1338	三千多人	295
+夜	591C	letter		6	11	夜莺	295
+够	591F	letter		3	254	这样做还不够吗	177
+夢	5922	letter		2	11	紅樓夢	307
+大	5927	letter		11	895	一個士兵看見一隻老鼠大白天在街上跑來跑去	307
+天	5929	letter		9	288	天下	307
+太	592A	letter		9	79	太平廣記	307
+夫	592B	letter		3	16	一斗烟的功夫	295
+失	5931	letter		4	89	消失	177
+头	5934	letter		5	123	由于话题化只允许一个单独的成分移到句子的开头	177
+夷	5937	letter		3	4	在夏威夷克里奥尔英语	177
+夸	5938	letter		1	1	最简方案分析下一些论述的夸张表示	177
+夹	5939	letter		2	2	pp夹在两个np中间	177
+奇	5947	letter		4	51	奇怪	177
+奈	5948	letter		2	8	奥奈达语	177
+奉	5949	letter		1	1	还乐于奉献	177
+奋	594B	letter		2	6	好像她总是有些让人振奋的相关东西	177
+奏	594F	letter		2	19	奏鸣曲	177
+契	5951	letter		1	1	探究机器翻译如何才能契合译者的价值观和准则	492
+奕	5955	letter		1	1	钟欣奕	492
+奖	5956	letter		2	3	来奖励语法G	177
+套	5957	letter		5	145	一整套	295
+奚	595A	letter		1	1	奚	174
+奠	5960	letter		1	1	他的奠基性著作	177
+奥	5965	letter		2	39	奥夫堡出版社	177
+女	5973	letter		9	378	走到仙女们放衣服的地方	295
+奴	5974	letter		1	2	匈奴	174
+奶	5976	letter		2	20	并将之比喻为瑞士奶酪	177
+她	5979	letter		3	207	她在说这句话时将整个动词放在了第二位	177
+好	597D	letter		5	314	这好像不太好吧	295
+如	5982	letter		7	2591	世不復見如此人	307
+妈	5988	letter		3	31	妈妈	177
+妙	5999	letter		1	2	引领语言学家进入机器学习这一奇妙世界的	492
+妥	59A5	letter		1	2	妥协	177
+妨	59A8	letter		2	7	何妨	174
+妹	59B9	letter		2	18	姐妹	177
+妻	59BB	letter		3	14	题献给爱妻米哈	295
+姆	59C6	letter		4	64	即使是在乔姆斯基传统下发展起来的形式语言也没有无限长的句子	177
+姊	59CA	letter		1	2	是HPSG的姊妹理论	177
+始	59CB	letter		4	167	语法功能并不是构成理论的原始成分	177
+姐	59D0	letter		2	22	姐妹	177
+姑	59D1	letter		5	8	姑姑	177
+姓	59D3	letter		2	41	姓	177
+委	59D4	letter		2	20	重要的是侦探所知的属性与委托人要寻找的属性是一致的	177
+姜	59DC	letter		2	2	姜竹仪	513
+姝	59DD	letter		1	6	李姝姝	177
+姨	59E8	letter		2	2	姨丈	231
+姻	59FB	letter		2	8	永宁纳西族的阿注婚姻	513
+娀	5A00	letter		1	3	娀椀礀愀爀愀琀椀尀椀氀笀娀椀礀愀爀愀琀椀紀Ⰰ	307
+威	5A01	letter		2	37	而威尔士语	177
+娃	5A03	letter		1	17	俄罗斯套娃	177
+娅	5A05	letter		1	1	章舒娅	295
+娑	5A11	letter		2	4	摩娑	513
+娜	5A1C	letter		2	2	何撒娜	513
+娟	5A1F	letter		2	2	木艳娟	513
+娠	5A20	letter		1	1	湯娠湥摯Ɐ䐠䥏	307
+娱	5A31	letter		2	2	娱乐	177
+娶	5A36	letter		3	8	娶	177
+婆	5A46	letter		1	3	婆婆媽媽	165
+婚	5A5A	letter		4	17	试想你在自己姐妹的婚礼上被安排了找照片的任务	177
+婧	5A67	letter		1	2	叶婧婷	295
+婴	5A74	letter		1	1	婴幼儿的大脑限制	177
+婷	5A77	letter		1	2	叶婧婷	295
+媒	5A92	letter		2	8	王璐璐在中国传媒大学人文学院工作	177
+媲	5AB2	letter		1	1	那么机器译文就被认为已经能与人工翻译相媲美	492
+媽	5ABD	letter		1	2	婆婆媽媽	165
+嫁	5AC1	letter		3	7	便主动要求嫁给国王	295
+嫌	5ACC	letter		1	6	嫌疑犯	177
+嫩	5AE9	letter		1	1	达嫩	177
+嬀	5B00	letter		1	193	尀瀀愀爀攀渀挀椀琀攀嬀猀攀攀崀嬀崀笀䜀攀氀搀攀爀攀渀	307
+子	5B50	letter		12	2144	朱子語類	307
+孑	5B51	letter		1	1	孑	458
+孔	5B54	letter		2	11	孔子家語	307
+字	5B57	letter		7	214	字符串das	177
+存	5B58	letter		5	819	依存语法的理论与实践	241
+孙	5B59	letter		2	5	孙天心	295
+孝	5B5D	letter		1	1	葉尊孝	458
+孟	5B5F	letter		2	6	孟加拉语	177
+季	5B63	letter		2	2	邀请我参加2005年在卑尔根举办的挪威博士生秋季学校	177
+孤	5B64	letter		2	20	在允准整个句子的左孤立构式	177
+学	5B66	letter		10	1452	语言学领域里术语纷杂	177
+孩	5B69	letter		2	169	女孩儿	177
+孫	5B6B	letter		1	10	200多個子子孫孫前來祝壽	165
+孰	5B70	letter		2	5	中心语用不同配价模式现象无法分出词汇方法和短语方法孰优孰劣	177
+學	5B78	letter		1	4	學生	165
+宁	5B81	letter		3	25	永宁	513
+它	5B83	letter		3	1172	即它是一个句子	177
+宅	5B85	letter		1	1	剑道家的会员招募策略并不想指向老年人住宅区	177
+宇	5B87	letter		1	1	宇恵古奈宜	174
+守	5B88	letter		2	14	Chomsky在他早期的研究中没有严格遵守线性化的思路	177
+安	5B89	letter		8	61	西安	307
+宋	5B8B	letter		1	1	宋体	177
+完	5B8C	letter		4	478	用形式与意义的对儿来表述完整的句子	177
+宏	5B8F	letter		2	18	虽然可以借助宏	177
+宕	5B95	letter		1	1	这一术语的研究历程堪称跌宕起伏	492
+宗	5B97	letter		4	4	沙尔宗	295
+官	5B98	letter		3	41	是德语正字法的官方文件	177
+定	5B9A	letter		4	2053	肯定	295
+宛	5B9B	letter		2	6	例如立陶宛语	177
+宜	5B9C	letter		3	3	宇恵古奈宜	174
+宝	5B9D	letter		3	9	宝贝	177
+实	5B9E	letter		5	957	依存语法的理论与实践	241
+宠	5BA0	letter		1	3	你管你的宠物叫什么	177
+审	5BA1	letter		2	39	本书是语言科学出版社出版的通过公开评审的第一本书	177
+客	5BA2	letter		6	71	不用客气	295
+宣	5BA3	letter		2	16	我称这种观点为符号宣言	177
+室	5BA4	letter		3	43	老師不在課室裡	307
+宪	5BAA	letter		1	11	欧洲区域或少数民族语言宪章	492
+害	5BB3	letter		3	49	害怕老鼠	307
+宴	5BB4	letter		1	3	晚宴	519
+家	5BB6	letter		8	229	孔子家語	307
+容	5BB9	letter		5	653	的内容中介绍基本概念	177
+宽	5BBD	letter		2	14	那么就需要对施事做出更为宽泛的界定	177
+宾	5BBE	letter		2	690	中的宾格宾语einen	177
+宿	5BBF	letter		1	2	連宿處也	307
+寄	5BC4	letter		3	21	寄送	177
+密	5BC6	letter		3	45	即严密地论证观点以及严格地将之应用在语言事实上	177
+富	5BCC	letter		4	30	以及人类是否真有一套语言的内在机制这几个问题是富有争议的	177
+寓	5BD3	letter		1	2	一则寓言	492
+察	5BDF	letter		3	87	我们观察到上述测试存在一些问题	177
+寢	5BE2	letter		1	2	所居齋寢	307
+寫	5BEB	letter		2	5	寫這封信	307
+寸	5BF8	letter		2	2	寸	513
+对	5BF9	letter		6	2624	每个形态句法特征都对应于一个独立的句法中心语	177
+寺	5BFA	letter		3	4	寺庙	177
+寻	5BFB	letter		3	27	寻死	295
+导	5BFC	letter		2	404	移位必须由特征核查所允准这一思想导致了	177
+寿	5BFF	letter		2	2	寿司	224
+尀	5C00	letter		1	2884	尀琀攀砀琀挀椀琀攀猀笀嘀攀猀攀氀椀渀漀瘀愀	307
+封	5C01	letter		5	36	寫這封信	307
+尃	5C03	letter		1	1	대갃쐃딃숃尃尀	307
+射	5C04	letter		2	375	中心语的投射	177
+将	5C06	letter		4	1086	我们将在	177
+將	5C07	letter		1	2	將船撐至	307
+尊	5C0A	letter		2	4	葉尊孝	458
+小	5C0F	letter		9	679	两个小队	295
+少	5C11	letter		7	353	老翁便领着那两个少男女出来与耿去病见面	295
+尓	5C13	letter		1	3	夜麻尓可祢牟	174
+尔	5C14	letter		4	154	马尔康	295
+尖	5C16	letter		3	7	而且有时GPSG的支持者提出的批评更为尖锐	177
+尚	5C1A	letter		3	23	而且它们可以构建出语法尚无法分析的句子或者组配错误的结果	177
+尝	5C1D	letter		3	55	他在尝试什么	177
+尞	5C1E	letter		1	1	渀吀ⴂ挀栀椀ⴁ봀尞尀	307
+尠	5C20	letter		1	1	尠琀攀砀琀猀挀笀渀攀最紀ⴀ尀渀攀眀氀椀渀攀	307
+尤	5C24	letter		2	62	尤其是第	177
+尧	5C27	letter		2	2	袁尧柱	513
+就	5C31	letter		5	1435	问都没有问就	295
+尸	5C38	letter		1	4	尸	458
+尼	5C3C	letter		4	56	尼克松	312
+尽	5C3D	letter		3	181	想尽办法	295
+尾	5C3E	letter		3	23	狗尾草	295
+尿	5C3F	letter		1	1	那些后来鞋上有斑点的人既找不到树也不会尿成弧形	177
+局	5C40	letter		3	233	这种非局部的前置总是指向	177
+层	5C42	letter		2	475	并最终对语言数据有更深层次的理解	177
+居	5C45	letter		6	33	所居齋寢	307
+屈	5C48	letter		2	99	主语的单数或复数形式需要由相应的动词屈折形式来搭配	177
+届	5C4A	letter		1	1	第五届国际机器翻译大赛	492
+屋	5C4B	letter		5	17	如果把人放在屋子里	177
+屏	5C4F	letter		2	5	制作屏幕录像	177
+展	5C55	letter		2	395	展示词汇聚合的规律	177
+属	5C5E	letter		4	538	疑问结构属于一种特殊的代词化	177
+屠	5C60	letter		1	2	屠爱萍	177
+履	5C65	letter		1	1	译者可能会因为疏忽或未能履行对客户的注意义务而违反合同	492
+屬	5C6C	letter		3	4	附屬名言	560
+屯	5C6F	letter		1	1	五屯	174
+山	5C71	letter		6	19	翻山	295
+岁	5C81	letter		2	31	2岁6个月大	177
+岛	5C9B	letter		2	25	冰岛语	177
+岩	5CA9	letter		1	1	蒙岩	295
+岷	5CB7	letter		2	2	岷江	513
+岸	5CB8	letter		1	4	LFG是所谓的西海岸语言学的一个有机组成部分	177
+峡	5CE1	letter		1	2	作者引用了海峡萨利希语	177
+峰	5CF0	letter		3	5	石高峰	513
+崀	5D00	letter		1	193	尀瀀愀爀攀渀挀椀琀攀嬀猀攀攀崀嬀崀笀䜀攀氀搀攀爀攀渀	307
+崇	5D07	letter		2	5	而且在HPSG中不受推崇	177
+崛	5D1B	letter		1	1	尽管崛起势头强劲	492
+崩	5D29	letter		1	4	那么这个推导就会崩溃	177
+嵌	5D4C	letter		2	240	我们就可以将一个不太复杂的句子嵌套进来构成一个非常复杂的句子	177
+川	5DDD	letter		3	3	四川凉山州木里县屋脚乡	513
+州	5DDE	letter		6	20	蘇州	307
+工	5DE5	letter		3	685	工作	177
+左	5DE6	letter		4	153	中的定式动词构成框架的左边界	177
+巧	5DE7	letter		2	24	恰巧地	177
+巨	5DE8	letter		2	11	发展的价值提出过质疑的学者们都无法认识到这种方法的巨大潜力	177
+巫	5DEB	letter		1	2	Hrnglb世界是巫师创造的	177
+差	5DEE	letter		2	230	根据特定的参数来研究语言之间的差异已经成为语言研究的一个重要方向	177
+己	5DF1	letter		4	131	寫己封信	307
+已	5DF2	letter		5	322	成分序列和已知信息的标记之间存在矛盾	177
+巴	5DF4	letter		6	57	巴士	177
+巾	5DFE	letter		1	5	餐巾	177
+币	5E01	letter		1	2	银币	177
+市	5E02	letter		4	62	城市	177
+布	5E03	letter		5	148	空间位置分布	177
+帆	5E06	letter		1	1	赖云帆	295
+师	5E08	letter		4	64	大师与玛格丽特	177
+希	5E0C	letter		2	87	如果不希望语言仅仅是由一个个形式意义对儿构成的列表	177
+帕	5E15	letter		2	10	Kaplan先后供职于帕罗奥多的施乐	177
+帝	5E1D	letter		2	7	黃帝從而征之	307
+带	5E26	letter		4	553	动词只带一个论元成分	177
+師	5E2B	letter		2	5	我不是老師	307
+席	5E2D	letter		1	3	Kunze在东德的德国科学院任计算语言学主席	177
+帮	5E2E	letter		3	170	决定留下来帮助他	295
+常	5E38	letter		7	780	二是为什么说形式化的表述是非常重要的	177
+帽	5E3D	letter		3	10	帽	295
+幅	5E45	letter		2	23	限于篇幅	177
+幕	5E55	letter		3	9	制作屏幕录像	177
+干	5E72	letter		7	93	干木鸟	295
+平	5E73	letter		5	219	太平廣記	307
+年	5E74	letter		5	323	一年比一年	295
+并	5E76	letter		2	1942	这类中心语的假设并不是必要的	177
+幸	5E78	letter		2	6	在那里我目睹了一场不幸	177
+幺	5E7A	letter		1	1	幺	458
+幻	5E7B	letter		1	1	欧盟所谓基于人道主义的多语制不过只是幻想	492
+幼	5E7C	letter		3	4	林幼菁	295
+幽	5E7D	letter		2	4	花园幽径效应	177
+幾	5E7E	letter		2	2	連老郭都進進出出了好幾次	165
+广	5E7F	letter		2	58	广播公司	177
+庄	5E84	letter		1	3	村庄	177
+庆	5E86	letter		3	3	周庆瑜	513
+床	5E8A	letter		1	2	床	177
+序	5E8F	letter		2	648	这只适用于那些由有限词语序列构成的语言	177
+库	5E93	letter		3	267	也叫做语料库	177
+应	5E94	letter		2	1203	每个形态句法特征都对应于一个独立的句法中心语	177
+底	5E95	letter		2	64	法配置中首先与动词组合的这个特点被认为是德语句子的底层结构	177
+店	5E97	letter		3	4	其中某人在一个唱片店中看到有些特殊的唱片	177
+庙	5E99	letter		1	2	寺庙	177
+府	5E9C	letter		3	12	政府	177
+庞	5E9E	letter		2	6	可以构成的句子数量也可能是极其庞大的	177
+废	5E9F	letter		2	8	废除	177
+度	5EA6	letter		5	451	個士兵見到有隻老鼠日光日白喺條街度走黎走去	307
+座	5EA7	letter		2	14	人们也可以搭乘柏林运输公司的交通工具干爽地穿越这座城市	177
+庭	5EAD	letter		5	11	葉庭英	295
+康	5EB7	letter		5	12	马尔康	295
+庸	5EB8	letter		1	1	尽管机器翻译在上述情况下的作用毋庸置疑	492
+庹	5EB9	letter		1	1	一庹	295
+庾	5EBE	letter		1	2	庾子躬	307
+廈	5EC8	letter		1	2	廈門	307
+廉	5EC9	letter		2	10	威廉综合症	177
+廢	5EE2	letter		1	2	廢疾	307
+廣	5EE3	letter		1	9	太平廣記	307
+延	5EF6	letter		2	17	那么GB理论的所有问题都会延伸到最简方案的分析中	177
+廷	5EF7	letter		2	3	陳廷敬	458
+建	5EFA	letter		4	289	一样通过扩展的方式构建出又长又复杂的句子	177
+廿	5EFF	letter		1	1	廿	458
+开	5F00	letter		5	519	发现水缸盖被推开了	295
+异	5F02	letter		3	202	聊斋志异	295
+弃	5F03	letter		2	44	要么放弃用二元范畴特征来描述排序方面的限制	177
+弄	5F04	letter		2	8	弄伤	177
+弊	5F0A	letter		2	11	我将这种方法称为作弊的自底向上的方法	177
+式	5F0F	letter		6	2500	焦点調整形式	495
+弓	5F13	letter		2	4	弓	177
+引	5F15	letter		3	350	索引	177
+弗	5F17	letter		3	15	弗	307
+弘	5F18	letter		1	1	木霁弘	109
+弟	5F1F	letter		2	15	兄弟结点	177
+张	5F20	letter		6	67	张月琴	295
+弥	5F25	letter		1	1	来分析缺失成分信息弥散的理论	177
+弦	5F26	letter		1	4	一个有趣的例子是术语弦的表征	177
+弧	5F27	letter		1	6	那些后来鞋上有斑点的人既找不到树也不会尿成弧形	177
+弯	5F2F	letter		1	1	这样他们才能少走弯路	492
+弱	5F31	letter		2	39	弱重音的代词es	177
+張	5F35	letter		1	3	張玉書	458
+弹	5F39	letter		1	1	或者物体的弹道性能的知识	177
+强	5F3A	letter		2	182	但是不能过度强调的那样	177
+彌	5F4C	letter		1	1	枳彌波夜那祇	174
+归	5F52	letter		4	186	中关于语法的递归性	177
+当	5F53	letter		3	506	我们当然可以认为	177
+录	5F55	letter		5	62	精确的形式化理论可以用计算机程序可理解的方式记录下来	177
+彙	5F59	letter		1	3	攷正字彙	458
+彝	5F5D	letter		2	18	彝	513
+形	5F62	letter		9	1163	過去形	312
+彥	5F65	letter		2	2	陳彥伶	513
+彩	5F69	letter		2	5	动变构式语法很精彩的一点是其流动性	177
+彭	5F6D	letter		1	1	彭锋	295
+影	5F71	letter		5	135	而不会影响到其所在句子的可接受性	177
+役	5F79	letter		2	2	使役构式	177
+彻	5F7B	letter		2	2	并在三十岁时彻底变聋	177
+彼	5F7C	letter		2	16	它们在形式上彼此有联系	177
+往	5F80	letter		3	59	高频词语或固定搭配往往以复杂单位的形式储存在大脑中	177
+征	5F81	letter		5	1143	黃帝從而征之	307
+径	5F84	letter		2	51	路径下的特征描述	177
+待	5F85	letter		2	54	接待了几位可疑的男士	177
+很	5F88	letter		7	569	很自私	295
+律	5F8B	letter		2	58	展示词汇聚合的规律	177
+後	5F8C	letter		1	2	前前後後	165
+徐	5F90	letter		1	1	徐炀	303
+徒	5F92	letter		1	1	为徒	295
+得	5F97	letter		7	1160	舍不得	295
+從	5F9E	letter		3	6	黃帝從而征之	307
+御	5FA1	letter		1	4	御	241
+復	5FA9	letter		1	2	世不復見如此人	307
+循	5FAA	letter		2	85	这些规则的格式遵循	177
+微	5FAE	letter		3	42	微	307
+徴	5FB4	letter		1	3	方言の形態統語的特徴を調査する	461
+德	5FB7	letter		6	559	利用空间位置理论来分析德语这类语言中小句的空间位置	177
+徽	5FBD	letter		1	1	徽	174
+心	5FC3	letter		8	1113	虎狼之心	307
+忄	5FC4	letter		1	1	忄	458
+必	5FC5	letter		3	599	移位必须由特征核查所允准这一思想导致了	177
+忆	5FC6	letter		2	77	Leiss主张Miller不能采用其关于短时记忆的观点	177
+忌	5FCC	letter		1	1	其中包括一般规则和禁忌	492
+忍	5FCD	letter		2	5	如果允许一定的容忍度	177
+志	5FD7	letter		6	32	三國志	307
+忘	5FD8	letter		2	12	忘记	177
+忙	5FD9	letter		1	1	帮忙	177
+忠	5FE0	letter		2	25	忠诚	177
+忧	5FE7	letter		2	2	他过着无忧无虑的生活	177
+快	5FEB	letter		3	68	如有不一致的地方就会更快地显现出来	177
+念	5FF5	letter		2	177	的内容中介绍基本概念	177
+忽	5FFD	letter		2	41	疏忽的	177
+怀	6000	letter		3	241	怀怀猀琀愀最攀	307
+态	6001	letter		2	283	静态	177
+怎	600E	letter		4	63	我们应该怎么分析die	177
+怒	6012	letter		2	4	易怒的	177
+怕	6015	letter		5	33	害怕老鼠	307
+思	601D	letter		4	169	移位必须由特征核查所允准这一思想导致了	177
+急	6025	letter		3	3	因为无法观察到设定参数后语法之间的急剧变化	177
+性	6027	letter		2	1858	中关于语法的递归性	177
+怨	6028	letter		1	1	我们很少听到专业译者抱怨歧义	492
+怪	602A	letter		2	27	奇怪	177
+总	603B	letter		2	200	因为我们不可能总是有办法准确地判断出移位的成分	177
+恋	604B	letter		1	3	迷恋	177
+恐	6050	letter		3	7	恐	307
+恢	6062	letter		1	14	Karl还没有恢复	177
+恨	6068	letter		1	4	恨	177
+恩	6069	letter		2	2	施特恩费尔德和弗兰克	177
+恭	606D	letter		1	1	恭	458
+息	606F	letter		4	553	是指那些因语义或信息结构的原因而偏离常规的句子	177
+恰	6070	letter		2	32	恰巧地	177
+恳	6073	letter		1	2	我恳求学生们不要在读完之后直接放弃阅读他们的研究	177
+恵	6075	letter		1	1	宇恵古奈宜	174
+恶	6076	letter		1	3	善恶对错	492
+恼	607C	letter		2	5	惹恼	177
+悄	6084	letter		1	4	悄悄地	177
+悉	6089	letter		3	14	我再熟悉不过了	295
+悔	6094	letter		1	1	后悔	177
+悖	6096	letter		1	1	的一个有趣的悖论	177
+悠	60A0	letter		2	3	依存语法是本书介绍的历史最悠久的语法理论	177
+患	60A3	letter		2	5	溺之患	307
+悦	60A6	letter		2	6	愉悦	177
+您	60A8	letter		1	4	不一定与您给出的答案相同	492
+悬	60AC	letter		1	1	一种非标记方式来将附加语融入到短语构式中仍然是一个悬而未决的问题	177
+悲	60B2	letter		1	7	悲观的观点	177
+情	60C5	letter		6	456	議長は事情に通し	241
+惊	60CA	letter		2	20	非常吃惊	177
+惑	60D1	letter		4	12	了解更多有关基于移位的方法的问题与困惑	177
+惕	60D5	letter		1	1	这种差异提醒我们要警惕译后编辑者可能由于时间压力过大	492
+惠	60E0	letter		1	2	Sag于上世纪八十年代在斯坦福和帕罗奥多的惠普研究实验室开发出来的	177
+惡	60E1	letter		1	1	惡	174
+惧	60E7	letter		1	3	恐惧	177
+惨	60E8	letter		1	2	悲惨的	177
+惩	60E9	letter		2	3	来惩罚G	177
+惫	60EB	letter		1	2	使身体产生疲惫感	492
+惯	60EF	letter		2	27	一般的实践惯例就是将具有共同属性的词归为一类	177
+想	60F3	letter		6	440	想尽办法	295
+惹	60F9	letter		1	2	惹恼	177
+愀	6100	letter		1	6090	smallਠ氀愀渀最甀愀最攀	307
+愁	6101	letter		1	9	搀甀愀愁砀眀	307
+愂	6102	letter		1	3	搀愀㨀欀蠀愂爀ⴀ氀甀	307
+愃	6103	letter		1	1	尀琀攀砀琀椀琀笀렀愃紀	307
+愈	6108	letter		2	4	痊愈	177
+愉	6109	letter		2	2	愉悦	177
+意	610F	letter		3	1128	我表示十二分地满意	295
+愞	611E	letter		1	1	栀攀夀愞砀漀猀	307
+感	611F	letter		4	126	连词或者感叹词都不能归入副词	177
+愠	6120	letter		1	5	獩愠慮祬敺	307
+愧	6127	letter		1	1	还是羞愧	492
+愿	613F	letter		2	17	Volitional是意愿性	177
+慃	6143	letter		1	1	慍楲ⵥ慃潲楬敮倠湯絳	307
+慈	6148	letter		1	1	这些数据可出于科研或慈善目的被买卖或捐赠	492
+態	614B	letter		1	3	方言の形態統語的特徴を調査する	461
+慍	614D	letter		1	1	慍楲ⵥ慃潲楬敮倠湯絳	307
+慎	614E	letter		3	7	对于那些对天赋的语言知识持谨慎态度的人来说	177
+慕	6155	letter		2	5	慕尼黑	177
+慢	6162	letter		1	16	傲慢	177
+慣	6163	letter		1	2	從小慣的	458
+慤	6164	letter		1	1	慤慴愠摮挠摯	307
+慥	6165	letter		1	1	湉潤䔭牵灯慥	307
+慦	6166	letter		1	1	慦業祬	307
+慧	6167	letter		3	5	敮慧楴敶攠楸瑳湥楴污搠浯楡	307
+慨	6168	letter		1	1	桔獩椠汬獵牴瑡獥琠敨挠慨杮獥椠	307
+慬	616C	letter		1	1	癡楡慬汢	307
+慮	616E	letter		1	1	獩愠慮祬敺	307
+慰	6170	letter		1	1	我很欣慰本书已翻译完成	177
+慴	6174	letter		1	1	慤慴愠摮挠摯	307
+憎	618E	letter		1	2	Mary喜爱但是Sally憎恨的这个男人计算了我的税	177
+憾	61BE	letter		1	2	不过遗憾的是	177
+懂	61C2	letter		3	27	他花了一整天读这篇难懂的论文	177
+懋	61CB	letter		2	2	傅懋勣	513
+懸	61F8	letter		1	1	も手に入れるために一生懸命働かなけれは	520
+戀	6200	letter		1	1205	猀甀戀	307
+戁	6201	letter		1	1	琀Ā戁攀猀琀Ā渁	307
+戂	6202	letter		1	1	欀椀琀倀戂	307
+戈	6208	letter		1	1	芬兰--乌戈尔语族	177
+戏	620F	letter		2	15	戏剧	177
+成	6210	letter		5	2174	现成	295
+我	6211	letter		13	2929	我買書	307
+戒	6212	letter		1	2	戒指	177
+或	6216	letter		3	1221	其中我将重点介绍动词或形容词的分类标准	177
+战	6218	letter		3	41	你是为众人的利益而战	295
+戚	621A	letter		1	2	亲戚	177
+截	622A	letter		2	29	我们很难轻易地说截止到哪里是我们的语言可以接受的	177
+戴	6234	letter		1	15	新戴维森主义	177
+戶	6236	letter		2	9	三戶	165
+户	6237	letter		2	181	开发的TRALE系统拥有最多的用户	177
+房	623F	letter		4	63	盖房子	295
+所	6240	letter		5	2456	所居齋寢	307
+扁	6241	letter		1	5	像GPSG所提出的完全扁平的分析	177
+扇	6247	letter		1	5	的重复性解释是Max以前至少要打开每扇窗户一次	177
+手	624B	letter		7	147	以手板批殺之	307
+才	624D	letter		5	119	刚才	295
+扎	624E	letter		5	6	阿巴扎语	177
+扑	6251	letter		1	4	扑通	177
+打	6253	letter		5	208	打嗝	307
+扔	6254	letter		1	22	扔	177
+托	6258	letter		2	10	托马斯	177
+扣	6263	letter		1	1	John把球扣出了房间	177
+执	6267	letter		2	17	就被执行了	177
+扩	6269	letter		2	98	进行扩展	177
+扫	626B	letter		1	13	扫描设备	177
+扬	626C	letter		4	15	表扬	177
+扭	626D	letter		1	1	是一个听起来有点别扭的例子	177
+扮	626E	letter		1	5	这一锚位连接了主语和动词来表征这两个元素所扮演的重要语法角色	177
+扰	6270	letter		2	13	打扰	177
+扲	6272	letter		1	1	敶扲污渠来瑡牯	307
+批	6279	letter		3	56	以手板批殺之	307
+找	627E	letter		2	162	中已经找不到了	177
+承	627F	letter		5	171	承认	177
+技	6280	letter		2	253	那些对语言学理论在精确和技术层面上进一步发展的价值提出过质疑的学者们都无法认	177
+抄	6284	letter		1	1	部分学者认为这会助长抄袭行为	492
+把	628A	letter		4	184	把羊毛朝外面翻出来	295
+抑	6291	letter		2	34	短语结构语法无法描述被动式中主要论元受到了抑制的情况	177
+抓	6293	letter		2	3	抓住	177
+投	6295	letter		2	315	中心语的投射	177
+抖	6296	letter		1	1	颤抖	177
+抗	6297	letter		1	5	抗议	177
+折	6298	letter		2	104	主语的单数或复数形式需要由相应的动词屈折形式来搭配	177
+抛	629B	letter		1	7	为了追求语法的深层原则早就抛弃了大规模的语法片段	177
+抢	62A2	letter		1	4	抢劫	177
+护	62A4	letter		4	30	并且同步地进行维护	177
+报	62A5	letter		2	94	柏林日报	177
+披	62AB	letter		2	13	披萨	177
+抬	62AC	letter		2	2	抬	295
+抱	62B1	letter		4	8	抱朴子	307
+抹	62B9	letter		1	1	抹去元数据将改善翻译数据的匿名化	492
+押	62BC	letter		1	1	需要特定的押韵或韵律	492
+抽	62BD	letter		2	64	我们可以抽象出	177
+拃	62C3	letter		1	1	一拃	295
+担	62C5	letter		2	23	公担	177
+拆	62C6	letter		2	14	拆分	177
+拉	62C9	letter		4	102	拉丁语	177
+拌	62CC	letter		1	3	中语词杂拌	177
+拍	62CD	letter		2	4	有篇新闻报道说从一架飞机上拍到了一个巴西土著部落	177
+拒	62D2	letter		2	13	而且Marantz和Borer的新构建主义必须被拒绝接受	177
+拓	62D3	letter		2	4	许多人只提出了依存图和根据拓扑模型建立的一些线性化方法	177
+招	62DB	letter		3	7	果酱味招来了一群苍蝇	295
+拜	62DC	letter		1	1	水管工的拜访	177
+拟	62DF	letter		2	59	虚拟语气和不定式	177
+拥	62E5	letter		2	21	或者即将拥有某物的人	177
+拨	62E8	letter		3	5	用拨动开关来比喻参数的设置	177
+择	62E9	letter		2	402	选择	177
+括	62EC	letter		2	547	我们可以用方括号把它们很清楚地表示出来	177
+拭	62ED	letter		1	1	我们将拭目以待	177
+拯	62EF	letter		1	1	这样才有可能拯救	177
+拳	62F3	letter		1	2	拳	177
+拷	62F7	letter		1	20	句法对象的一部分被拷贝	177
+拼	62FC	letter		3	31	然后它就被拼读出来了	177
+拾	62FE	letter		1	5	拾	177
+拿	62FF	letter		3	24	拿例	177
+挀	6300	above	*	1	1	瘀椀愀挀́	307
+挀	6300	above	**	1	1	瘀椀愀挀́	307
+挀	6300	above	0301	1	1	瘀椀愀挀́	307
+挀	6300	letter		1	2771	挀甀爀爀攀渀琀	307
+持	6301	letter		2	239	保持	177
+挂	6302	letter		1	8	尀琀攀砀琀椀琀笀吀挂栀ⴀ紀	307
+指	6307	letter		4	1041	正如我们经常指出	177
+按	6309	letter		2	280	按照同样的方式	177
+挑	6311	letter		2	30	这些观点在之后的二十年间都没有受到挑战	177
+挛	631B	letter		1	2	痉挛	177
+挠	6320	letter		1	3	吠敨挠捹敬	307
+挤	6324	letter		1	1	政治局的成员一个接一个地被排挤出去	177
+挥	6325	letter		2	49	这种形式的抽象规则在很多不同的理论中发挥了重要的作用	177
+挨	6328	letter		1	2	挨着	177
+挪	632A	letter		2	16	挪威语	177
+挫	632B	letter		1	2	例外豁免性以及科学标准的一般方面时感受到的挫折	177
+振	632F	letter		3	4	振作	177
+捆	6346	letter		1	2	值用于捆绑填充语和空位共享的信息	177
+捉	6349	letter		2	36	我们无法捕捉到主动句和被动句之间的关系	177
+捐	6350	letter		2	2	捐	292
+捕	6355	letter		2	42	我们无法捕捉到主动句和被动句之间的关系	177
+损	635F	letter		2	23	她的心灵曾完好无损	177
+换	6362	letter		3	427	替换	177
+捧	6367	letter		1	1	过度吹捧机器翻译	492
+据	636E	letter		2	828	据此	177
+捯	636F	letter		1	1	捯畣牲摥愠牣獯	307
+捵	6375	letter		1	1	潣獮牴捵楴湯琠灹獥攠灸敲獳湩	307
+捷	6377	letter		2	10	捷克语	177
+捹	6379	letter		1	1	吠敨挠捹敬	307
+掀	6380	letter		1	1	掀	292
+授	6388	letter		2	40	教授	177
+掉	6389	letter		2	37	原则过滤掉那些没有将格指派到NP的结构	177
+掌	638C	letter		2	30	鼓掌	177
+排	6392	letter		2	239	并排除其他的分析	177
+掘	6398	letter		1	2	这些递归关系发掘出子集的成分以获得它们的特征	177
+掛	639B	letter		1	1	家家戶戶的門前都掛著青天白日滿地紅的國旗	165
+探	63A2	letter		2	60	本章旨在探讨两个问题	177
+接	63A5	letter		4	743	接下来的问题是	177
+控	63A7	letter		2	52	控制	177
+推	63A8	letter		3	264	发现水缸盖被推开了	295
+掩	63A9	letter		2	3	掩人耳目	177
+措	63AA	letter		2	10	如果我们允许这种补救措施	177
+描	63CF	letter		2	532	而后又被用于描写其他语言	177
+提	63D0	letter		2	1311	提出了图	177
+插	63D2	letter		2	101	我们需要将系词插入来确保哪个成分位于前场	177
+握	63E1	letter		2	29	紧-握	177
+揭	63ED	letter		2	4	句法就是用来揭示词汇组合的方式和话语的结构的	177
+援	63F4	letter		2	6	会援引相关的术语或者区分出每一条术语的不同用法	177
+揶	63F6	letter		1	1	儺波企箇輸揶	174
+搀	6400	letter		1	2153	愀琀琀攀猀琀攀搀	307
+搁	6401	letter		1	7	搁	307
+搂	6402	letter		1	2	洀吀搂吀	307
+搜	641C	letter		2	29	搜索与标注’过程的域内导向	177
+搞	641E	letter		1	2	为了搞清楚语法允准的结构到底属于哪个语法类首先需要建立结	177
+搠	6420	letter		1	1	敮慧楴敶攠楸瑳湥楴污搠浯楡	307
+搬	642C	letter		1	1	但并非照搬训练语料库的内容	492
+搭	642D	letter		2	30	高频词语或固定搭配往往以复杂单位的形式储存在大脑中	177
+携	643A	letter		2	8	即一种自身不携带意义却可以说明有意义成分的组合方式的代数规则	177
+摄	6444	letter		1	1	克林斯用摄像机记录整个过程	492
+摆	6446	letter		1	3	未分类的照片摆在你面前的时候	177
+摇	6447	letter		1	2	摇滚	177
+摒	6452	letter		1	3	该理论摒弃了最为普遍的参数原则	177
+摔	6454	letter		1	1	跑过谷仓的那匹马摔倒了	177
+摘	6458	letter		2	17	该图摘自	177
+摥	6465	letter		1	1	捯畣牲摥愠牣獯	307
+摧	6467	letter		1	1	摧毁	177
+摩	6469	letter		6	34	摩尔语	177
+摮	646E	letter		1	1	慤慴愠摮挠摯	307
+摯	646F	letter		1	3	慤慴愠摮挠摯	307
+摸	6478	letter		3	14	触摸	177
+撇	6487	letter		1	6	是否考虑到撇号	492
+撐	6490	letter		1	2	將船撐至	307
+撑	6491	letter		1	8	为了支撑这一假设	177
+撒	6492	letter		4	7	汤普森撒利希语	177
+播	64AD	letter		2	14	广播公司	177
+撰	64B0	letter		1	21	于是便有学者撰写如何	492
+擅	64C5	letter		1	3	免费在线机器翻译系统更擅长翻译散文	492
+操	64CD	letter		2	157	在一个组合操作中有一个特征被利用了	177
+擎	64CE	letter		2	81	有些网络的搜索引擎不允许使用带有	177
+擦	64E6	letter		3	4	擦痕	177
+擬	64EC	letter		1	1	名詞抱合と擬似名詞抱合の分析	461
+攀	6500	letter		1	10143	smallਠ氀愀渀最甀愀最攀	307
+攁	6501	letter		1	4	爁攀縀攁渀㴀椀	307
+攃	6503	letter		1	2	렀攃椀愀紀	307
+攝	651D	letter		1	1	也儘量不要躲在角落裡偷偷摸摸地拍攝	165
+攠	6520	letter		1	4	渀ᤀ攠洀愀	307
+支	652F	letter		5	330	支持	177
+收	6536	letter		3	68	收	295
+攷	6537	letter		1	1	攷正字彙	458
+改	6539	letter		2	184	改成完成时	177
+攻	653B	letter		1	6	攻击	177
+放	653E	letter		6	146	走到仙女们放衣服的地方	295
+政	653F	letter		2	56	政治变革	177
+故	6545	letter		3	36	事故	177
+效	6548	letter		2	124	我们才能使研究变得有效率	177
+敌	654C	letter		1	2	你发现他们敌意主要源自无法相互理解	492
+敏	654F	letter		2	12	由于句子副词像焦点敏感算子	177
+救	6551	letter		1	2	这样才有可能拯救	177
+教	6559	letter		7	149	教室裏	307
+敛	655B	letter		2	3	能够更快收敛这一事实与参数空间的质量有关	177
+敞	655E	letter		1	1	我们一直为你敞开大门	177
+敢	6562	letter		2	6	不敢相信	295
+散	6563	letter		2	11	来分析缺失成分信息弥散的理论	177
+敦	6566	letter		1	2	伦敦	177
+敨	6568	letter		1	2	吠敨挠捹敬	307
+敬	656C	letter		3	5	吠敨挠捹敬	307
+敮	656E	letter		1	2	慍楲ⵥ慃潲楬敮倠湯絳	307
+数	6570	letter		5	1277	数十万	295
+敲	6572	letter		2	5	潣獮牴捵楴湯琠灹獥攠灸敲獳湩	307
+整	6574	letter		5	461	瑡整灭⁴潴	307
+敶	6576	letter		1	2	敶扲污渠来瑡牯	307
+敺	657A	letter		1	1	獩愠慮祬敺	307
+文	6587	letter		8	1670	藝文類聚	307
+斋	658B	letter		1	1	聊斋志异	295
+斐	6590	letter		1	2	练斐	177
+斑	6591	letter		1	7	斑马线	177
+斗	6597	letter		2	3	一斗	295
+料	6599	letter		4	224	反而更能证明我们是按照规则来组织语言材料的	177
+斜	659C	letter		1	12	中斜体的词	177
+斡	65A1	letter		1	1	多羅斡	355
+斤	65A4	letter		4	4	斤	295
+斥	65A5	letter		2	4	但是人们会想为了驳斥一个给定的分析需要多少证据	177
+断	65AD	letter		2	124	加之语言本身也在不断地发展变化	177
+斯	65AF	letter		3	161	俄罗斯套娃	177
+新	65B0	letter		7	360	世說新語	307
+方	65B9	letter		9	1868	方言	312
+於	65BC	letter		2	8	賣鄭於秦	307
+施	65BD	letter		2	134	语义角色包括施事	177
+旁	65C1	letter		1	28	入口旁	177
+旅	65C5	letter		1	6	穿越城市旅行	177
+旋	65CB	letter		1	1	螺旋形荧光灯泡	492
+族	65CF	letter		6	87	藏族	295
+旗	65D7	letter		3	3	家家戶戶的門前都掛著青天白日滿地紅的國旗	165
+无	65E0	letter		5	613	也有学者认为我们有能力构建出无限长的句子	177
+既	65E2	letter		4	79	二親既	307
+日	65E5	letter		8	194	參軍見鼠白日行	307
+旦	65E6	letter		2	29	一旦一个完整的语段被用在与中心语的组合中	177
+旧	65E7	letter		1	12	中旧的	177
+旨	65E8	letter		2	21	本章旨在探讨两个问题	177
+早	65E9	letter		2	104	这些术语最早来源于对某些语言	177
+时	65F6	letter		7	848	本书在介绍新术语时	177
+旺	65FA	letter		3	3	赵德旺	513
+昀	6600	letter		1	1256	昀愀洀椀氀椀攀猀	307
+昂	6602	letter		2	8	和加利福尼亚湾区纽昂斯	177
+昆	6606	letter		2	3	和丽昆	513
+昌	660C	letter		4	5	南昌	307
+明	660E	letter		7	895	明月	307
+易	6613	letter		3	100	我们很难轻易地说截止到哪里是我们的语言可以接受的	177
+星	661F	letter		3	50	星期三	177
+映	6620	letter		2	86	这也说明了该结构反映了基本语序的事实	177
+春	6625	letter		3	3	村上春树	177
+昨	6628	letter		1	46	昨天	177
+昭	662D	letter		1	1	现在因为他极其易怒而在国际上臭名昭著	177
+是	662F	letter		10	7165	我不是老師	307
+显	663E	letter		2	277	对于一个明显形式化的方法来说	177
+時	6642	letter		3	7	看書的時候	165
+晋	664B	letter		1	1	晋	174
+晓	6653	letter		3	6	破晓	295
+晚	665A	letter		6	29	晚八点	177
+晦	6666	letter		1	1	那些晦涩的	177
+晨	6668	letter		1	3	曼海姆晨报	177
+普	666E	letter		4	238	人们普遍认为keine	177
+景	666F	letter		3	74	的情景是类似的	177
+晰	6670	letter		2	33	已经有了清晰的认识	177
+晴	6674	letter		1	1	欧洲晴雨表快讯	492
+智	667A	letter		2	54	如果它不依赖于读者的智力	177
+暂	6682	letter		3	13	我们暂不分析weil	177
+暈	6688	letter		1	1	暈	458
+暉	6689	letter		1	1	暉	458
+暑	6691	letter		1	1	暑期学校期间以及通过邮件跟我讨论过语言学的学者们	177
+暗	6697	letter		2	10	范畴语法分析的存在暗示了并列例子可以由MG推导出来	177
+暮	66AE	letter		1	1	夕暮れまて	520
+暴	66B4	letter		2	8	可以暴露出这种不充分的确切来源	177
+曰	66F0	letter		2	2	何必曰利	174
+曲	66F2	letter		3	18	奏鸣曲	177
+曳	66F3	letter		1	1	加曳我伊牟多祢牟	174
+更	66F4	letter		2	863	在中有更为详细的讨论	177
+曷	66F7	letter		1	1	曷	174
+書	66F8	letter		3	60	我買書	307
+曹	66F9	letter		1	1	我要感谢在早期的公开评审阶段提出宝贵意见的曹晓玉	177
+曼	66FC	letter		2	23	在当代罗曼语族的语言中需要区分那些可以替代名词短语的词和必须	177
+曾	66FE	letter		4	41	曾经	295
+替	66FF	letter		2	149	替换	177
+最	6700	above	*	1	2	最̀猁攀猀挀	307
+最	6700	above	**	1	2	最̀猁攀猀挀	307
+最	6700	above	0300	1	2	最̀猁攀猀挀	307
+最	6700	letter		6	2922	smallਠ氀愀渀最甀愀最攀	307
+朁	6701	letter		1	2	朁	307
+會	6703	letter		2	5	理會了	307
+月	6708	letter		6	83	日月出	307
+有	6709	letter		10	5883	沒有	307
+朋	670B	letter		1	12	男朋友	177
+服	670D	letter		4	95	走到仙女们放衣服的地方	295
+朗	6717	letter		2	4	朗读者	177
+望	671B	letter		3	84	如果不希望语言仅仅是由一个个形式意义对儿构成的列表	177
+朝	671D	letter		2	6	把羊毛朝外面翻出来	295
+期	671F	letter		5	258	所有的学生都在假期的时候看书	177
+木	6728	letter		8	43	干木鸟	295
+未	672A	letter		5	150	未	307
+末	672B	letter		5	84	末	307
+本	672C	letter		11	1279	五帝本紀	307
+术	672F	letter		3	386	术语索引	177
+朱	6731	letter		3	12	朱子語類	307
+朴	6734	letter		1	2	抱朴子	307
+朵	6735	letter		1	2	一朵紫色的花	177
+机	673A	letter		4	1421	阿兰另外给我买了一部手机	295
+杀	6740	letter		1	45	即将一个杀人犯的特质表示为一种可能或者猜测	177
+杂	6742	letter		5	423	复杂	295
+权	6743	letter		4	97	这种信息可以进行加权	177
+杆	6746	letter		1	4	Chomsky的光杆短语结构	177
+李	674E	letter		5	10	李鹏	312
+材	6750	letter		4	55	反而更能证明我们是按照规则来组织语言材料的	177
+村	6751	letter		4	14	二茶村	295
+杜	675C	letter		1	9	杜登德语语法	177
+束	675F	letter		4	296	因为每个句子必然要在某个节点结束	177
+杠	6760	letter		1	17	或者X-杠理论	177
+条	6761	letter		3	335	一条鱼	295
+来	6765	letter		9	2409	敶扲污渠来瑡牯	307
+杨	6768	letter		4	13	杨东方	295
+杩	6769	letter		1	1	桴獩䘠杩牵	307
+杮	676E	letter		1	1	桔獩椠汬獵牴瑡獥琠敨挠慨杮獥椠	307
+杯	676F	letter		1	6	她为我提供并做了一杯极好的浓咖啡	177
+杰	6770	letter		1	1	洪文杰	492
+東	6771	letter		3	3	東京	177
+杼	677C	letter		1	2	安杼加安我世牟	174
+松	677E	letter		4	18	尼克松	312
+板	677F	letter		4	24	以手板批殺之	307
+极	6781	letter		2	95	可以构成的句子数量也可能是极其庞大的	177
+构	6784	letter		2	3100	中的结构	177
+析	6790	letter		6	1877	利用空间位置理论来分析德语这类语言中小句的空间位置	177
+枕	6795	letter		2	3	枕	295
+林	6797	letter		4	42	儒林外史	307
+枚	679A	letter		2	17	而不是生成枚举	177
+果	679C	letter		3	1154	果酱味招来了一群苍蝇	295
+枝	679D	letter		2	3	中交叉的树枝是不被允许的	177
+枪	67AA	letter		1	3	那么枪杀对我们来说至少同样有趣	177
+枯	67AF	letter		2	2	稍微枯燥的方法是查找熟语词典	177
+枳	67B3	letter		1	1	枳彌波夜那祇	174
+架	67B6	letter		5	297	句子的框架结构	177
+柄	67C4	letter		1	4	这些名词被称作手柄	177
+柏	67CF	letter		5	33	柏尔青	295
+某	67D0	letter		4	360	这些术语最早来源于对某些语言	177
+染	67D3	letter		2	7	färbt染色	177
+柔	67D4	letter		1	1	柔然	174
+柜	67DC	letter		2	2	柜子	295
+查	67E5	letter		3	170	移位必须由特征核查所允准这一思想导致了	177
+柯	67EF	letter		2	2	塔城镇汝柯村	513
+柱	67F1	letter		4	8	共享数据和方法是学术研究的支柱之一	177
+査	67FB	letter		1	1	方言の形態統語的特徴を調査する	461
+柿	67FF	letter		1	11	西红柿	177
+栀	6800	letter		1	2322	吀栀攀	307
+栁	6801	letter		1	13	瘀Ā氁氀Ā栁Ⰰ	307
+栂	6802	letter		1	5	戀椀爀吀栂吀	307
+栅	6805	letter		1	12	D-结构就是由词库中的具体词形成的选择栅	177
+标	6807	letter		3	795	标准	295
+栋	680B	letter		1	2	研究者碰到了一栋古老的寺庙	177
+栏	680F	letter		2	2	带有一个特定价的元素被安排在元素周期表的同一个栏中	177
+树	6811	letter		2	563	树	177
+栠	6820	letter		1	1	桴瑡愠敲氠歩汥⁹潴栠癡	307
+校	6821	letter		3	59	学校	177
+样	6837	letter		6	1015	哪有这样的道理	295
+核	6838	letter		4	182	移位必须由特征核查所允准这一思想导致了	177
+根	6839	letter		3	265	一根	295
+格	683C	letter		4	996	格助詞	312
+栽	683D	letter		1	2	县内医用大麻的栽培	177
+框	6846	letter		2	259	以方框的形式表示了例	177
+案	6848	letter		2	399	Stabler的最简方案语法	177
+桌	684C	letter		2	22	既可以指桌子也可以指人	177
+桑	6851	letter		1	1	桑	458
+桔	6854	letter		1	1	桔獩椠汬獵牴瑡獥琠敨挠慨杮獥椠	307
+档	6863	letter		2	29	档案	177
+桥	6865	letter		1	10	桥	177
+桴	6874	letter		1	6	桴湥	307
+桶	6876	letter		1	9	桶	177
+梅	6885	letter		4	8	梅縣	307
+條	689D	letter		1	2	個士兵見到有隻老鼠日光日白喺條街度走黎走去	307
+梦	68A6	letter		1	12	做梦	177
+梨	68A8	letter		1	5	梨	492
+梭	68AD	letter		3	8	一个针对北梭托语	177
+梯	68AF	letter		2	3	住在我朋友修好的楼梯间中的猫	177
+械	68B0	letter		1	1	以辅助完成机械重复且单调乏味的工作	492
+检	68C0	letter		2	64	这些测试法并不是检验组成成分的必要条件	177
+棋	68CB	letter		1	1	在这些有关下棋的例子中	177
+棒	68D2	letter		3	9	太棒啦	177
+棕	68D5	letter		1	4	棕榈树	177
+棘	68D8	letter		2	3	但是棘手的问题是	177
+森	68EE	letter		2	19	汤普森撒利希语	177
+棵	68F5	letter		1	61	中的推导过程也可以表示为一棵树	177
+棺	68FA	letter		2	2	石棺葬	513
+椀	6900	letter		1	6006	昀愀洀椀氀椀攀猀	307
+椁	6901	letter		1	12	椁	307
+椂	6902	letter		1	2	瘀愀茀椂	307
+椃	6903	letter		1	2	椃礀ⴀ	307
+椅	6905	letter		2	14	长椅	177
+植	690D	letter		1	20	种植	177
+検	691C	letter		1	1	語分割の複雑さの検討	461
+椠	6920	letter		1	2	桔獩椠汬獵牴瑡獥琠敨挠慨杮獥椠	307
+椭	692D	letter		1	1	选择椭圆形	492
+楚	695A	letter		2	79	我们可以用方括号把它们很清楚地表示出来	177
+楞	695E	letter		2	2	奇楞	174
+楡	6961	letter		1	2	敮慧楴敶攠楸瑳湥楴污搠浯楡	307
+楬	696C	letter		1	1	慍楲ⵥ慃潲楬敮倠湯絳	307
+業	696D	letter		1	1	慦業祬	307
+楲	6972	letter		1	1	慍楲ⵥ慃潲楬敮倠湯絳	307
+楴	6974	letter		1	3	潣獮牴捵楴湯琠灹獥攠灸敲獳湩	307
+楷	6977	letter		1	3	中文类型用楷体表示	177
+楸	6978	letter		1	1	敮慧楴敶攠楸瑳湥楴污搠浯楡	307
+楼	697C	letter		5	16	楼下	177
+概	6982	letter		2	357	的内容中介绍基本概念	177
+榈	6988	letter		1	4	棕榈树	177
+榕	6995	letter		1	4	陈榕	177
+榜	699C	letter		1	1	并且这也是FCG经常所标榜的	177
+榷	69B7	letter		2	2	中以whose为关系小句的中心词值得商榷	177
+槃	69C3	letter		1	2	下面引述的涅槃乐队	177
+構	69CB	letter		2	2	構造統語論要説	177
+槽	69FD	letter		1	23	关系小句填充了论元槽的位置	177
+樀	6A00	letter		1	102	漀戀樀攀挀琀椀瘀攀	307
+樂	6A02	letter		2	4	快樂	165
+樓	6A13	letter		1	9	紅樓夢	307
+樞	6A1E	letter		1	1	唐廷樞	286
+模	6A21	letter		2	734	一定会有可以一遍一遍重复的模式	177
+横	6A2A	letter		2	8	没有横杠的X表示一个词汇项	177
+橙	6A59	letter		1	5	橙	177
+機	6A5F	letter		2	3	最機警與最偷偷摸摸的一種動物	165
+橱	6A71	letter		1	3	壁橱	177
+櫃	6AC3	letter		1	1	衣櫃	165
+欀	6B00	letter		1	459	䜀爀攀攀欀	307
+欁	6B01	letter		1	5	欁椀尀尀	307
+欠	6B20	letter		3	10	尀琀攀砀琀椀琀笀猀ᤀ欠愀紀	307
+次	6B21	letter		6	311	并且再次利用is	177
+欢	6B22	letter		2	102	喜欢	177
+欣	6B23	letter		2	3	我很欣慰本书已翻译完成	177
+欧	6B27	letter		3	191	欧洲-党代会	177
+欲	6B32	letter		2	6	欲了解更多有关复杂度的讨论	177
+欺	6B3A	letter		2	4	你太欺负人了	295
+款	6B3E	letter		3	16	语法学家可以向元规则中增加一个条款以表明	177
+歉	6B49	letter		1	2	我为这些例子感到抱歉	177
+歌	6B4C	letter		3	68	唱歌	307
+歡	6B61	letter		1	1	人人都喜歡受人稱贊	165
+止	6B62	letter		4	79	我们很难轻易地说截止到哪里是我们的语言可以接受的	177
+正	6B63	letter		4	650	我们真正需要回答的问题是	177
+此	6B64	letter		6	710	世不復見如此人	307
+步	6B65	letter		6	252	可以步行水上不	307
+武	6B66	letter		6	15	罗尔武	295
+歧	6B67	letter		4	63	我们就不会遇到伪歧义	177
+歩	6B69	letter		2	2	桴瑡愠敲氠歩汥⁹潴栠癡	307
+死	6B7B	letter		4	80	寻死	295
+殆	6B86	letter		1	1	相对优势就消失殆尽	492
+殊	6B8A	letter		2	131	疑问结构属于一种特殊的代词化	177
+残	6B8B	letter		1	9	这类没有残余移位的句子	177
+殴	6BB4	letter		1	1	殴打	177
+段	6BB5	letter		5	232	的阶段	177
+殺	6BBA	letter		1	2	以手板批殺之	307
+毁	6BC1	letter		1	6	毁坏	177
+毆	6BC6	letter		1	1	毆	165
+毋	6BCB	letter		2	14	毋	307
+毌	6BCC	letter		1	1	毌	458
+母	6BCD	letter		4	99	荒原狼第一次走进我们家向我姑母租房子时	177
+每	6BCF	letter		3	388	每个形态句法特征都对应于一个独立的句法中心语	177
+比	6BD4	letter		9	650	贏比賽	307
+毕	6BD5	letter		4	11	以后拥有MIT毕业的头衔已经不能保证能找到工作了	177
+毗	6BD7	letter		2	7	认为毗拉哈语	177
+毛	6BDB	letter		4	7	毛	307
+毫	6BEB	letter		2	17	毫无疑问	177
+毯	6BEF	letter		1	1	安静地坐在地毯上面	360
+氀	6C00	letter		1	3366	smallਠ氀愀渀最甀愀最攀	307
+氁	6C01	letter		1	9	瘀Ā氁氀Ā栁Ⰰ	307
+氂	6C02	letter		1	6	最吀氂ⴀ愀	307
+氏	6C0F	letter		2	5	顏氏家訓	307
+民	6C11	letter		6	86	江泽民	312
+气	6C14	letter		3	28	天气	295
+気	6C17	letter		1	8	病気	241
+氛	6C1B	letter		1	2	气氛	177
+氠	6C20	letter		1	2	氠紀Ⰰ	307
+氢	6C22	letter		1	3	价告诉我们要构成一个元素需要多少个氢原子	177
+氧	6C27	letter		2	4	氧原子是二价	177
+水	6C34	letter		8	135	可以步行水上不	307
+永	6C38	letter		5	27	性永远排在第一位	177
+汁	6C41	letter		1	17	果汁	177
+求	6C42	letter		3	220	便主动要求嫁给国王	295
+汇	6C47	letter		4	791	展示词汇聚合的规律	177
+汉	6C49	letter		3	66	土汉族	295
+汕	6C55	letter		1	2	汕頭	307
+汝	6C5D	letter		1	1	塔城镇汝柯村	513
+江	6C5F	letter		4	15	江泽民	312
+池	6C60	letter		2	25	池塘	177
+污	6C61	letter		2	3	敶扲污渠来瑡牯	307
+汢	6C62	letter		1	1	癡楡慬汢	307
+汤	6C64	letter		1	4	汤	177
+汥	6C65	letter		1	2	獡猠汯汥⁹	307
+汪	6C6A	letter		1	1	唐汪	174
+汬	6C6C	letter		1	1	桔獩椠汬獵牴瑡獥琠敨挠慨杮獥椠	307
+汯	6C6F	letter		1	1	獡猠汯汥⁹	307
+汰	6C70	letter		1	1	它迟早会淘汰所有不正确的语法	177
+汲	6C72	letter		1	1	畜汲ㅻ	307
+汽	6C7D	letter		3	21	汽车	295
+沃	6C83	letter		2	4	沃洛夫语	177
+沉	6C89	letter		3	10	低语与沉默	177
+沐	6C90	letter		1	1	沐浴	458
+沒	6C92	letter		1	85	沒有	307
+沙	6C99	letter		6	20	長沙	307
+沟	6C9F	letter		3	14	与他沟通时	177
+没	6CA1	letter		5	1011	问都没有问就	295
+沪	6CAA	letter		1	3	苏沪嘉	292
+沫	6CAB	letter		1	4	泡沫	177
+河	6CB3	letter		5	17	尼罗河	177
+油	6CB9	letter		2	8	奶油	177
+治	6CBB	letter		4	29	政治变革	177
+沽	6CBD	letter		2	4	泸沽湖	513
+沿	6CBF	letter		2	7	最简方案沿着这一思路	177
+泄	6CC4	letter		2	8	秘密被Pat泄漏了	177
+泉	6CC9	letter		5	7	不臨深泉	307
+法	6CD5	letter		8	3888	依存语法的理论与实践	241
+泛	6CDB	letter		2	48	那么就需要对施事做出更为宽泛的界定	177
+泡	6CE1	letter		2	22	灯泡	177
+波	6CE2	letter		6	51	Chomsky在波士顿的麻省理工大学提出来的	177
+注	6CE8	letter		4	339	莱比锡标注系统	177
+泰	6CF0	letter		3	14	泰迪	177
+泳	6CF3	letter		2	5	游泳	177
+泸	6CF8	letter		2	4	泸沽湖	513
+泼	6CFC	letter		1	2	萨哈泼丁语	177
+泽	6CFD	letter		3	5	江泽民	312
+洀	6D00	letter		1	1334	昀愀洀椀氀椀攀猀	307
+洁	6D01	letter		3	23	眀愀栀爀Ā洁	307
+洂	6D02	letter		1	6	戀吀爂琀琀吀洂愀渀	307
+洋	6D0B	letter		3	13	洋芋	295
+洒	6D12	letter		1	2	喷洒	177
+洗	6D17	letter		3	21	没洗的	177
+洛	6D1B	letter		3	22	沃洛夫语	177
+洞	6D1E	letter		4	9	充满了空洞	177
+洠	6D20	letter		1	1	洠攀搀椀挀椀渀攀	307
+津	6D25	letter		2	3	牛津英语词典	177
+洪	6D2A	letter		4	7	柏林洪堡大学	177
+洱	6D31	letter		2	2	洱海	513
+洲	6D32	letter		4	81	洲渚之類	307
+活	6D3B	letter		8	142	他过着无忧无虑的生活	177
+派	6D3E	letter		2	289	与派生	177
+流	6D41	letter		3	163	讲解将语流切分成一个个小单位的准则	177
+浅	6D45	letter		2	4	Shieber的著作对合一语法的介绍浅显易懂	177
+浇	6D47	letter		1	3	浇水	177
+测	6D4B	letter		2	430	我们可以构建起该分析下可预测的内容	177
+济	6D4E	letter		2	24	Chomsky将经济原则引入了理论	177
+浏	6D4F	letter		1	3	可能会浏览各个地方政府网站	492
+浑	6D51	letter		1	1	而不是对此浑然不知	492
+浓	6D53	letter		1	5	浓咖啡	177
+浦	6D66	letter		3	3	秋浦	513
+浮	6D6E	letter		2	5	浮	295
+浯	6D6F	letter		1	1	敮慧楴敶攠楸瑳湥楴污搠浯楡	307
+浴	6D74	letter		3	5	海水浴場裡	165
+海	6D77	letter		7	46	LFG是所谓的西海岸语言学的一个有机组成部分	177
+涅	6D85	letter		2	3	下面引述的涅槃乐队	177
+消	6D88	letter		2	68	消失	177
+涉	6D89	letter		2	107	并且还涉及了移外变形	177
+涌	6D8C	letter		1	4	以形式化为基础的理论不断涌现	177
+涛	6D9B	letter		2	3	刘海涛	177
+润	6DA6	letter		1	1	完成最后的润色	492
+涨	6DA8	letter		1	1	上涨	574
+涩	6DA9	letter		1	1	那些晦涩的	177
+液	6DB2	letter		1	1	我们想要将液体倒进容器	177
+涵	6DB5	letter		2	29	的辖域涵盖了mindestens	177
+淆	6DC6	letter		2	5	这种术语混淆的情况会让人产生误解	177
+淇	6DC7	letter		1	2	Max喜欢冰淇淋	177
+淋	6DCB	letter		2	4	Max喜欢冰淇淋	177
+淏	6DCF	letter		1	1	陳淏子	458
+淘	6DD8	letter		1	1	它迟早会淘汰所有不正确的语法	177
+淡	6DE1	letter		2	2	do除了涉及语义淡化	177
+淮	6DEE	letter		1	1	江淮	292
+深	6DF1	letter		3	158	不臨深泉	307
+混	6DF7	letter		2	34	我们将动词的词形变化与名词和形容词的词形变化的概念混在一起了	177
+添	6DFB	letter		2	22	上面添加限制	177
+渀	6E00	above	*	1	1	攀琀攀爀渀̀封尀	307
+渀	6E00	above	**	1	1	攀琀攀爀渀̀封尀	307
+渀	6E00	above	0300	1	1	攀琀攀爀渀̀封尀	307
+渀	6E00	letter		1	5524	smallਠ氀愀渀最甀愀最攀	307
+渁	6E01	letter		1	13	尀琀攀砀琀椀琀笀渀欀渁搀紀Ⰰ	307
+渂	6E02	letter		1	6	樀吀渂琀爀吀猂漂	307
+清	6E05	letter		4	129	清明节	295
+渊	6E0A	letter		1	8	深渊	177
+渎	6E0E	letter		1	1	沪渎	292
+渐	6E10	letter		2	19	我们所知道的关于人类语言处理的一切都指向一个渐进式处理	177
+渗	6E17	letter		1	6	渗透和最后绑定长距离依存信息	177
+渚	6E1A	letter		1	2	洲渚之類	307
+渠	6E20	letter		5	13	敶扲污渠来瑡牯	307
+温	6E29	letter		3	6	温度下降	177
+港	6E2F	letter		1	2	港口	177
+渴	6E34	letter		2	3	渴	177
+游	6E38	letter		3	17	西游记	295
+湉	6E49	letter		1	2	湉吠灹	307
+湖	6E56	letter		2	6	泸沽湖	513
+湘	6E58	letter		1	1	湘	174
+湛	6E5B	letter		1	2	让对方以为你的外语水平精湛	492
+湣	6E63	letter		1	1	湣瑳	307
+湥	6E65	letter		1	4	桴湥	307
+湩	6E69	letter		1	1	潣獮牴捵楴湯琠灹獥攠灸敲獳湩	307
+湯	6E6F	letter		1	3	慍楲ⵥ慃潲楬敮倠湯絳	307
+湾	6E7E	letter		2	2	和加利福尼亚湾区纽昂斯	177
+溃	6E83	letter		1	4	那么这个推导就会崩溃	177
+源	6E90	letter		4	241	这些术语最早来源于对某些语言	177
+準	6E96	letter		1	1	妻子和女兒說說笑笑地準備著晚飯	165
+溢	6EA2	letter		2	2	溢出	177
+溪	6EAA	letter		1	2	王小溪	177
+溫	6EAB	letter		1	2	溫州	307
+溯	6EAF	letter		2	13	对于这一问题的解释可追溯到	177
+溶	6EB6	letter		1	1	溶解	177
+溺	6EBA	letter		1	2	溺之患	307
+滇	6EC7	letter		2	2	滇	513
+滋	6ECB	letter		1	1	有些用户担心滋生与机器翻译相关的作弊行为	492
+滌	6ECC	letter		1	1	洗滌	458
+滑	6ED1	letter		1	3	平滑性	492
+滕	6ED5	letter		1	1	哈雷-维滕贝格	177
+滚	6EDA	letter		1	2	摇滚	177
+滞	6EDE	letter		1	1	都让监管措施无可避免地稍有滞后	492
+满	6EE1	letter		4	104	下面坐满了观众	295
+滤	6EE4	letter		2	13	过滤	177
+滴	6EF4	letter		2	37	使滴下	177
+滿	6EFF	letter		1	1	家家戶戶的門前都掛著青天白日滿地紅的國旗	165
+漀	6F00	letter		1	4070	瀀漀椀渀琀	307
+漂	6F02	letter		3	12	樀吀渂琀爀吀猂漂	307
+漃	6F03	letter		1	1	윀漃渀愀	307
+漆	6F06	letter		1	1	喷漆	177
+漏	6F0F	letter		2	18	Trijp的论述中还有一个逻辑漏洞	177
+演	6F14	letter		4	84	表演	177
+漢	6F22	letter		1	3	漢語拼音	458
+漫	6F2B	letter		1	1	语言学习是个漫长的过程	492
+漾	6F3E	letter		2	2	漾西	513
+潘	6F58	letter		3	3	允许中心语及其从属语的非连续排列好像打开了潘多拉的盒子	177
+潜	6F5C	letter		2	31	的价值提出过质疑的学者们都无法认识到这种方法的巨大潜力	177
+潣	6F63	letter		1	1	潣獮牴捵楴湯琠灹獥攠灸敲獳湩	307
+潤	6F64	letter		1	1	湉潤䔭牵灯慥	307
+潦	6F66	letter		1	1	潦	307
+潲	6F72	letter		1	1	慍楲ⵥ慃潲楬敮倠湯絳	307
+潴	6F74	letter		1	2	瑡整灭⁴潴	307
+澄	6F84	letter		1	1	澄清了他们的观点	177
+澡	6FA1	letter		2	2	他没洗澡	177
+澣	6FA3	letter		1	2	澣	458
+澳	6FB3	letter		1	1	澳大利亚	177
+激	6FC0	letter		2	133	刺激	177
+濄	6FC4	letter		1	1	叱濄	174
+濒	6FD2	letter		1	1	在超过6000种非濒危语言中	492
+濟	6FDF	letter		1	2	濟南	307
+瀀	7000	letter		1	1540	瀀愀瀀攀爀	307
+瀋	700B	letter		1	2	瀋陽	307
+灌	704C	letter		2	2	炸灌腸	231
+灣	7063	letter		1	1	晚灣	174
+火	706B	letter		6	17	火既	307
+灬	706C	letter		1	1	灬	458
+灭	706D	letter		2	4	瑡整灭⁴潴	307
+灯	706F	letter		3	21	湉潤䔭牵灯慥	307
+灵	7075	letter		3	29	灵魂	177
+灸	7078	letter		1	1	潣獮牴捵楴湯琠灹獥攠灸敲獳湩	307
+灹	7079	letter		1	2	湉吠灹	307
+灿	707F	letter		2	2	李霖灿	513
+炀	7080	letter		1	1	徐炀	303
+炳	70B3	letter		2	2	段炳昌	513
+炸	70B8	letter		3	6	爆炸	177
+点	70B9	letter		8	1247	点	295
+為	70BA	letter		2	2	胡為	174
+烂	70C2	letter		1	3	腐烂的	177
+烈	70C8	letter		3	19	这本书要强烈推荐给本科生和研究生	177
+烏	70CF	letter		1	1	烏	174
+烘	70D8	letter		1	1	表明面包是用烤箱烘焙的	492
+烟	70DF	letter		3	6	一斗烟的功夫	295
+烤	70E4	letter		2	25	烤	177
+烦	70E6	letter		2	3	我认为这是一种不必要的麻烦	177
+烧	70E7	letter		2	2	烧荒	295
+热	70ED	letter		4	16	由于天气太热	295
+烹	70F9	letter		1	1	烹饪	492
+焀	7100	letter		1	68	焀甀愀渀琀椀琀愀琀椀瘀攀	307
+焉	7109	letter		1	4	焉耆	174
+焙	7119	letter		1	1	表明面包是用烤箱烘焙的	492
+無	7121	letter		1	22	無	307
+焦	7126	letter		4	66	焦点調整形式	495
+然	7136	letter		6	751	既然	295
+煙	7159	letter		1	2	人煙處	307
+照	7167	letter		3	346	人照顧	307
+煩	7169	letter		1	4	麻煩	165
+煮	716E	letter		1	1	煮熟	492
+熊	718A	letter		1	8	北极熊	177
+熔	7194	letter		1	5	这里叫熔合	177
+熙	7199	letter		1	2	康熙字典	458
+熟	719F	letter		3	116	我再熟悉不过了	295
+燃	71C3	letter		2	2	燃烧	177
+燕	71D5	letter		2	2	赵燕珍	513
+燥	71E5	letter		2	3	保持干燥	177
+爀	7200	letter		1	3779	挀甀爀爀攀渀琀	307
+爁	7201	letter		1	15	尀琀攀砀琀椀琀笀搀Ā爁ⴀ紀	307
+爂	7202	letter		1	10	戀吀爂琀琀吀洂愀渀	307
+爆	7206	letter		2	6	爆炸	177
+爠	7220	letter		1	1	ᰀ爠攀琀甀爀渀ᴀ	307
+爪	722A	letter		1	1	爪哇语	177
+爬	722C	letter		2	9	如果假设习得过程是爬山	177
+爭	722D	letter		1	1	爭	461
+爱	7231	letter		5	101	爱称	295
+父	7236	letter		2	92	父在	307
+爷	7237	letter		1	4	我的爷爷每天都在他的烤箱里烤面包	492
+爸	7238	letter		2	28	爸爸	177
+爽	723D	letter		1	2	人们也可以搭乘柏林运输公司的交通工具干爽地穿越这座城市	177
+爾	723E	letter		1	2	奈爾	174
+片	7247	letter		5	156	这个片子中的25分19秒时这样说道	177
+版	7248	letter		2	246	奥夫堡出版社	177
+牌	724C	letter		1	3	假设你在一家生产大牌汽车的公司工作	492
+牙	7259	letter		2	104	这些作者通过匈牙利语中的一致现象	177
+牛	725B	letter		4	20	牛排	177
+牟	725F	letter		1	5	安杼加安我世牟	174
+牡	7261	letter		1	1	牡	307
+牢	7262	letter		2	2	我们需要牢记	177
+牣	7263	letter		1	1	捯畣牲摥愠牣獯	307
+牦	7266	letter		2	2	牦牛种	513
+牧	7267	letter		1	2	牧师	177
+物	7269	letter		4	390	它们并不指称人或者事物	177
+牯	726F	letter		1	1	敶扲污渠来瑡牯	307
+牲	7272	letter		1	1	捯畣牲摥愠牣獯	307
+牴	7274	letter		1	2	桔獩椠汬獵牴瑡獥琠敨挠慨杮獥椠	307
+牵	7275	letter		2	3	湉潤䔭牵灯慥	307
+特	7279	letter		6	1577	移位必须由特征核查所允准这一思想导致了	177
+犬	72AC	letter		1	1	犬	458
+犯	72AF	letter		2	49	即将一个杀人犯的特质表示为一种可能或者猜测	177
+状	72B6	letter		2	100	在定式动词前能否放置一组词被用来作为判断成分状态的明确标记	177
+犹	72B9	letter		2	4	犹太	177
+狂	72C2	letter		1	9	疯狂的	177
+狐	72D0	letter		1	1	老三又看见了一条鱼和一只狐狸	295
+狒	72D2	letter		1	2	第三段儿话里头狒的啥	174
+狗	72D7	letter		3	95	狗尾草	295
+狠	72E0	letter		2	4	他狠狠地欺骗了她	177
+独	72EC	letter		4	106	每个形态句法特征都对应于一个独立的句法中心语	177
+狭	72ED	letter		3	11	心胸狭窄	295
+狱	72F1	letter		1	1	地狱	177
+狸	72F8	letter		1	1	老三又看见了一条鱼和一只狐狸	295
+狻	72FB	letter		2	2	莫狻	513
+狼	72FC	letter		2	7	虎狼之心	307
+猀	7300	above	*	1	3	猀̀氁戀愀琀椀挀攀	307
+猀	7300	above	**	1	3	猀̀氁戀愀琀椀挀攀	307
+猀	7300	above	0300	1	3	猀̀氁戀愀琀椀挀攀	307
+猀	7300	letter		1	4942	猀甀戀	307
+猁	7301	letter		1	9	尀琀攀砀琀椀琀笀渀ጀ猁琀紀	307
+猂	7302	letter		1	8	樀吀渂琀爀吀猂漂	307
+猎	730E	letter		1	1	很多更关心语言本体的读者并不会过多涉猎讨论TAG形式性质的论文	177
+猕	7315	letter		1	2	和猕猴	177
+猛	731B	letter		1	1	猛击	177
+猜	731C	letter		2	24	即将一个杀人犯的特质表示为一种可能或者猜测	177
+猠	7320	letter		1	1	獡猠汯汥⁹	307
+猩	7329	letter		1	4	在大猩猩	177
+猫	732B	letter		3	27	你管你的猫叫什么	177
+献	732E	letter		5	157	题献给爱妻米哈	295
+猴	7334	letter		1	3	比如说猴子和老师这两个词条的联系在于二者都指向哺乳动物	177
+獡	7361	letter		1	1	獡猠汯汥⁹	307
+獥	7365	letter		1	3	桔獩椠汬獵牴瑡獥琠敨挠慨杮獥椠	307
+獩	7369	letter		1	4	獩愠慮祬敺	307
+獮	736E	letter		1	2	愀礀ⴀ尀琀攀砀琀猀挀笀渀洀稀紀ⴀ尀琀攀砀琀猀挀笀挀獮絴	307
+獯	736F	letter		1	1	捯畣牲摥愠牣獯	307
+獳	7373	letter		1	1	潣獮牴捵楴湯琠灹獥攠灸敲獳湩	307
+獵	7375	letter		1	1	桔獩椠汬獵牴瑡獥琠敨挠慨杮獥椠	307
+率	7387	letter		2	256	我们才能使研究变得有效率	177
+玉	7389	letter		2	3	我要感谢在早期的公开评审阶段提出宝贵意见的曹晓玉	177
+王	738B	letter		5	47	秦王	307
+玛	739B	letter		2	4	柏林和魏玛	177
+玩	73A9	letter		2	29	玩具	177
+环	73AF	letter		2	125	我们可以通过它们出现的句法环境来判别词类	177
+现	73B0	letter		5	1588	发现水缸盖被推开了	295
+玻	73BB	letter		1	2	玻璃	177
+珍	73CD	letter		4	5	陈珍	295
+班	73ED	letter		2	83	辅导班	177
+琀	7400	above	*	1	4	昀愀琀̀	307
+琀	7400	above	**	1	4	昀愀琀̀	307
+琀	7400	above	0300	1	4	昀愀琀̀	307
+琀	7400	letter		1	8084	挀甀爀爀攀渀琀	307
+琁	7401	letter		1	4	尀琀攀砀琀椀琀笀戀欀琁椀紀	307
+琂	7402	letter		1	3	尀琀攀砀琀椀琀笀搀愀茀琂愀渀紀	307
+球	7403	letter		3	71	球	177
+理	7406	letter		9	1949	依存语法的理论与实践	241
+琠	7420	letter		1	5	愀爀攀渀ᤀ琠	307
+琨	7428	letter		2	2	张琨	513
+琴	7434	letter		2	3	张月琴	295
+瑜	745C	letter		2	2	周庆瑜	513
+瑞	745E	letter		3	31	瑞士地区则经常能发现例	177
+瑡	7461	letter		1	4	敶扲污渠来瑡牯	307
+瑳	7473	letter		1	2	湣瑳	307
+璃	7483	letter		1	2	玻璃	177
+璐	7490	letter		1	10	我衷心感谢王璐璐为这本书所付出的努力	177
+環	74B0	letter		1	2	環境危機	588
+瓜	74DC	letter		4	8	他这个傻瓜	177
+瓦	74E6	letter		5	25	斯瓦希里语	177
+瓶	74F6	letter		3	13	瓶	295
+甀	7500	letter		1	1678	smallਠ氀愀渀最甀愀最攀	307
+甁	7501	letter		1	2	欀愀㜀甁尀尀	307
+甂	7502	letter		1	1	茀甂瀀Ā	307
+甘	7518	letter		3	3	甘肅	513
+甚	751A	letter		5	88	甚知名	307
+甜	751C	letter		1	3	打开机器翻译的甜瓜	492
+生	751F	letter		9	881	生有顯功	307
+甠	7520	letter		1	1	ᤁ甠	307
+甥	7525	letter		1	1	原来是我的外甥来了	295
+用	7528	letter		7	3230	不用客气	295
+甫	752B	letter		1	2	甫	458
+田	7530	letter		1	1	和田塞语	174
+由	7531	letter		5	830	由于天气太热	295
+甲	7532	letter		3	5	龙尔甲	295
+申	7533	letter		3	7	申请表	177
+电	7535	letter		7	70	电唁	312
+男	7537	letter		6	513	老翁便领着那两个少男女出来与耿去病见面	295
+画	753B	letter		2	32	请画出下列句子的句法树	177
+畅	7545	letter		2	17	刘畅	177
+界	754C	letter		6	235	界定语法功能	177
+畏	754F	letter		1	1	克服畏难心理	492
+留	7559	letter		3	59	决定留下来帮助他	295
+畜	755C	letter		1	1	畜汲ㅻ	307
+畣	7563	letter		1	1	捯畣牲摥愠牣獯	307
+略	7565	letter		3	201	除非有省略的情况	177
+番	756A	letter		3	8	西番	513
+異	7570	letter		1	4	生命は非常に異なっていた	520
+畴	7574	letter		4	708	的范畴系统的内容	177
+疇	7587	letter		1	1	疇	174
+疏	758F	letter		2	4	疏忽的	177
+疑	7591	letter		2	141	怀疑	177
+疗	7597	letter		2	8	该阅读Sternefeld和Richter所著的医疗报告	177
+疫	75AB	letter		2	3	免疫尝试以及科学标准的一般方面时感到的挫折	177
+疯	75AF	letter		2	11	疯疯癫癫	295
+疲	75B2	letter		1	3	使身体产生疲惫感	492
+疼	75BC	letter		1	2	头疼	177
+疾	75BE	letter		1	2	廢疾	307
+病	75C5	letter		3	22	病気	241
+症	75C7	letter		1	9	威廉综合症	177
+痉	75C9	letter		1	2	痉挛	177
+痊	75CA	letter		1	2	痊愈	177
+痕	75D5	letter		1	4	擦痕	177
+痛	75DB	letter		1	2	生想要永远解除那些由于糟糕的枕头而导致头疼的病人的痛苦所做的一种绝望的尝试	177
+痪	75EA	letter		1	1	英国国库为这个瘫痪的银行系统至少要留出2000亿英镑	177
+瘀	7600	letter		1	888	猀攀爀瘀攀猀	307
+瘠	7620	letter		1	1	资源匮乏的语言会愈加贫瘠	492
+瘦	7626	letter		1	2	瘦	177
+瘫	762B	letter		1	1	英国国库为这个瘫痪的银行系统至少要留出2000亿英镑	177
+癞	765E	letter		1	1	这只癞蛤蟆又大又丑	295
+癡	7661	letter		1	2	桴瑡愠敲氠歩汥⁹潴栠癡	307
+癫	766B	letter		1	2	疯疯癫癫	295
+登	767B	letter		2	13	杜登德语语法	177
+白	767D	letter		11	32	參軍見鼠白日行	307
+百	767E	letter		4	55	在过去的几百年间	177
+的	7684	letter		16	25973	依存语法的理论与实践	241
+皆	7686	letter		2	2	和哲学家皆热衷于了解人类语言习得的能力	177
+皇	7687	letter		2	3	皇家	177
+皮	76AE	letter		2	20	格罗皮乌斯博物馆	177
+盆	76C6	letter		1	3	盆罐	165
+盈	76C8	letter		1	1	如生产率和盈利能力	492
+益	76CA	letter		4	86	你是为众人的利益而战	295
+盍	76CD	letter		1	1	盍	174
+盏	76CF	letter		1	2	有盏灯坏了	492
+盐	76D0	letter		3	9	盐源	513
+监	76D1	letter		2	21	无监督的面向数据的句法分析	177
+盒	76D2	letter		1	51	最好的方法就是把它想象成一套盒子系统	177
+盖	76D6	letter		3	42	发现水缸盖被推开了	295
+盗	76D7	letter		1	1	盗贼归还了钱	177
+盘	76D8	letter		2	12	盘	177
+盛	76DB	letter		2	4	丰盛	519
+盟	76DF	letter		2	93	DELPH-IN联盟	177
+盥	76E5	letter		1	3	盥	458
+目	76EE	letter		3	469	目前	177
+盯	76EF	letter		1	1	两个星球居住者恶狠狠地盯着你	492
+盲	76F2	letter		2	3	我们还将看到简单地盲目测试只会得到一些无用的结果	177
+直	76F4	letter		2	306	凭直觉判定的理念既不能得出荒谬的结论	177
+相	76F8	letter		6	1469	不敢相信	295
+盾	76FE	letter		2	18	成分序列和已知信息的标记之间存在矛盾	177
+眀	7700	letter		1	712	漀瘀攀爀瘀椀攀眀	307
+省	7701	letter		4	147	除非有省略的情况	177
+眉	7709	letter		1	1	提升用户机器翻译素养迫在眉睫	492
+看	770B	letter		6	725	一個士兵看見一隻老鼠大白天在街上跑來跑去	307
+真	771F	letter		4	101	我们真正需要回答的问题是	177
+眼	773C	letter		2	29	借助眼动仪	177
+着	7740	letter		6	424	老翁便领着那两个少男女出来与耿去病见面	295
+睁	7741	letter		1	1	一些项目经理会睁一只眼闭一只眼	492
+睐	7750	letter		2	5	范畴语法备受逻辑学家和语义学家青睐	177
+睛	775B	letter		2	16	眼睛	177
+睡	7761	letter		1	153	睡觉	177
+督	7763	letter		3	14	无监督的面向数据的句法分析	177
+睫	776B	letter		1	1	提升用户机器翻译素养迫在眉睫	492
+睹	7779	letter		1	1	在那里我目睹了一场不幸	177
+瞄	7784	letter		1	1	前置和外置分别瞄定小句的最左边和最右边	177
+瞎	778E	letter		1	1	我们只是瞎编的	492
+瞩	77A9	letter		1	1	无疑备受瞩目	177
+瞳	77B3	letter		1	3	瞳孔放大	492
+瞻	77BB	letter		2	2	前瞻体	295
+矛	77DB	letter		2	18	成分序列和已知信息的标记之间存在矛盾	177
+矢	77E2	letter		1	7	矢量树邻接语法	177
+矣	77E3	letter		1	2	矣	307
+知	77E5	letter		8	569	知道這件事	307
+矩	77E9	letter		2	12	特征-值矩阵	177
+短	77ED	letter		4	1247	盒子中的词与短语	177
+石	77F3	letter		5	24	石刑	177
+砀	7800	letter		1	1835	攀砀椀猀琀攀渀琀椀愀氀猀	307
+码	7801	letter		3	88	码	295
+砂	7802	letter		1	1	倀砂夀爂	307
+研	7814	letter		6	428	一是为什么要研究句法	177
+砖	7816	letter		1	2	砖	177
+破	7834	letter		3	28	破晓	295
+砻	783B	letter		2	2	雅砻	513
+础	7840	letter		2	94	我们无法介绍基础逻辑知识的详细信息	177
+硕	7855	letter		2	2	原则与参数模型尤其硕果累累	177
+硬	786C	letter		1	8	以免刻意且生硬的表达	492
+确	786E	letter		4	644	但这是不正确的	177
+碍	788D	letter		2	18	Lisp表示以及安装细节就会带来阅读障碍	177
+碎	788E	letter		1	12	破碎的	177
+碑	7891	letter		1	1	我们认为Bod的文章在刺激贫乏论这个问题上是里程碑式的研究	177
+碰	78B0	letter		1	6	碰到	177
+碳	78B3	letter		1	1	Transformer神经网络大模型所产生的二氧化碳排放量	492
+碼	78BC	letter		1	1	鄭碼	458
+磅	78C5	letter		1	3	磅	177
+磨	78E8	letter		3	7	看电视来消磨一个晚上	177
+礀	7900	letter		1	937	琀礀瀀攀猀	307
+礁	7901	letter		1	5	搀Ā礁愀	307
+礂	7902	letter		1	1	戀夀氂倀礂夀	307
+礠	7920	letter		1	2	渀ⴀᤀ礠	307
+示	793A	letter		4	1314	我表示十二分地满意	295
+礼	793C	letter		3	7	试想你在自己姐妹的婚礼上被安排了找照片的任务	177
+社	793E	letter		7	101	奥夫堡出版社	177
+祇	7947	letter		1	1	枳彌波夜那祇	174
+祈	7948	letter		1	17	祈使语气	177
+祚	795A	letter		1	1	梅膺祚	458
+祛	795B	letter		1	1	旨在对翻译进行祛魅	492
+祝	795D	letter		1	1	200多個子子孫孫前來祝壽	165
+神	795E	letter		2	380	也有神经科学相关的研究可以证明	177
+祢	7962	letter		1	2	夜麻尓可祢牟	174
+票	7968	letter		2	3	票子	295
+祬	796C	letter		1	2	獩愠慮祬敺	307
+祸	7978	letter		1	4	车祸	177
+禁	7981	letter		2	21	语言学已经比19世纪的数学和支持Pullum的禁令有用的当代分子物理学更为先进了	177
+禄	7984	letter		1	1	例如他加禄语的主语概念应该与英语的主语概念是不同的	177
+福	798F	letter		3	17	福州	307
+禮	79AE	letter		1	1	多禮	174
+离	79BB	letter		2	216	是指那些因语义或信息结构的原因而偏离常规的句子	177
+秀	79C0	letter		2	9	Kroch指导了几篇优秀的博士论文	177
+私	79C1	letter		3	20	很自私	295
+秃	79C3	letter		1	5	秃的	177
+秋	79CB	letter		3	3	邀请我参加2005年在卑尔根举办的挪威博士生秋季学校	177
+种	79CD	letter		4	1560	那么必然需要某种过程	177
+科	79D1	letter		5	96	也有神经科学相关的研究可以证明	177
+秒	79D2	letter		1	15	这个片子中的25分19秒时这样说道	177
+秘	79D8	letter		2	8	秘书	177
+租	79DF	letter		2	6	出租车正在以步行的速度费力地前进	177
+秦	79E6	letter		2	7	賣鄭於秦	307
+积	79EF	letter		2	14	抽象微积分	177
+称	79F0	letter		5	507	爱称	295
+移	79FB	letter		3	579	移位必须由特征核查所允准这一思想导致了	177
+秽	79FD	letter		1	1	译前编辑应当避免文本出现有冒犯之意的粗言秽语	492
+稀	7A00	letter		4	80	愀渀愀氀礀稀攀	307
+稁	7A01	letter		1	1	搀Ā稁愀渀㴀ጀ	307
+稂	7A02	letter		1	1	洀夀稂栀	307
+程	7A0B	letter		4	513	那么必然需要某种过程	177
+稍	7A0D	letter		2	5	若将上述两句中的元素稍加重组	177
+税	7A0E	letter		2	5	税	177
+種	7A2E	letter		1	4	最機警與最偷偷摸摸的一種動物	165
+稯	7A2F	letter		1	1	ㄸ稯湥摯	307
+稱	7A31	letter		1	1	人人都喜歡受人稱贊	165
+稳	7A33	letter		1	9	原子与原子组合成分子具有不同程度的稳定性	177
+稼	7A3C	letter		1	1	庄稼	177
+稿	7A3F	letter		3	25	中找到由Bierwisch援引的法语手稿的德语译文	177
+穆	7A46	letter		1	2	穆林--帕塔语	177
+究	7A76	letter		6	430	一是为什么要研究句法	177
+穷	7A77	letter		1	12	穷人	177
+空	7A7A	letter		3	522	他发现水罐空了	295
+穿	7A7F	letter		3	9	人们也可以搭乘柏林运输公司的交通工具干爽地穿越这座城市	177
+突	7A81	letter		2	31	问题的重要性尤为突出	177
+窃	7A83	letter		1	2	剽窃	492
+窄	7A84	letter		2	4	心胸狭窄	295
+窈	7A88	letter		1	5	窈窕	165
+窕	7A95	letter		1	5	窈窕	165
+窗	7A97	letter		2	33	窗户	177
+窝	7A9D	letter		3	12	狗窝	177
+窥	7AA5	letter		1	1	涉及的认知过程难以窥知	492
+立	7ACB	letter		6	218	立言不	307
+站	7AD9	letter		2	46	中就站不住脚	177
+竞	7ADE	letter		1	3	这些宝贵的语言资产有利于控制翻译成本和提高竞争力	492
+竟	7ADF	letter		2	10	究竟	177
+章	7AE0	letter		5	595	章舒娅	295
+童	7AE5	letter		2	133	儿童通过他们能够接触到的语言输入来习得	177
+端	7AEF	letter		2	31	与前述和其他已知信息相关联的内容放在最左端	177
+竹	7AF9	letter		3	3	姜竹仪	513
+笀	7B00	letter		1	1806	尀琀攀砀琀挀椀琀攀猀笀嘀攀猀攀氀椀渀漀瘀愀	307
+笑	7B11	letter		3	101	笑	177
+笔	7B14	letter		4	6	粉笔	295
+符	7B26	letter		4	385	字符串das	177
+第	7B2C	letter		6	1287	第	295
+笼	7B3C	letter		1	2	除了以上非常笼统的描述方式	492
+筆	7B46	letter		2	27	鉛筆	307
+等	7B49	letter		5	280	等名词那样的指代	177
+筑	7B51	letter		1	2	建筑	177
+答	7B54	letter		2	85	我们真正需要回答的问题是	177
+策	7B56	letter		2	92	提出的词类决策树	177
+筛	7B5B	letter		1	3	然后基于某些质量标准进行筛选	492
+筷	7B77	letter		1	1	他拿着筷子吃饭	177
+筹	7B79	letter		2	3	还有两位员工受雇于统筹和排版工作	177
+签	7B7E	letter		2	47	中的规则像是贴有同样标签的空盒子	177
+简	7B80	letter		2	660	Stabler的最简方案语法	177
+箇	7B87	letter		1	1	儺波企箇輸揶	174
+算	7B97	letter		3	395	还不如死了算了	295
+管	7BA1	letter		4	234	尽管有这样的情况	177
+箭	7BAD	letter		1	23	和其他用特征标签标注的用箭头连接起来的结点	177
+箱	7BB1	letter		2	10	食品箱	177
+篇	7BC7	letter		3	88	这几篇文献	177
+簀	7C00	letter		1	9	尀椀氀笀䤀渀搀漀ⴀ䤀爀愀渀椀愀渀簀	307
+籍	7C4D	letter		2	15	和国籍	177
+米	7C73	letter		5	24	题献给爱妻米哈	295
+类	7C7B	letter		4	1285	这类中心语的假设并不是必要的	177
+粉	7C89	letter		2	5	粉笔	295
+粒	7C92	letter		1	3	如果要讨论更简单或颗粒度更小的实体	492
+粗	7C97	letter		2	6	简单的词性归类往往过于粗糙	177
+粘	7C98	letter		2	18	粘着语义学	177
+粟	7C9F	letter		1	1	粟特语	174
+粤	7CA4	letter		2	3	粤语	177
+粥	7CA5	letter		1	2	粥	177
+粮	7CAE	letter		1	9	粮食	177
+粹	7CB9	letter		2	14	我并不要求所有的语言学工作都是纯粹形式化的	177
+精	7CBE	letter		2	93	对语言结构的精确建模	177
+糊	7CCA	letter		2	18	而不是为了避免由特设的调整以及模糊的组成方式造成的不合格的结论	177
+糕	7CD5	letter		1	34	雪糕	177
+糙	7CD9	letter		1	1	简单的词性归类往往过于粗糙	177
+糟	7CDF	letter		1	3	的发明可能是由于与之同名的医生想要永远解除那些由于糟糕的枕头而导致头疼的病人的痛苦所做的一种绝望的尝试	177
+系	7CFB	letter		5	1592	这样可以方便读者将这些术语与其他文献中的术语联系起来	177
+紀	7D00	letter		1	1789	五帝本紀	307
+紁	7D01	letter		1	13	尀琀攀砀琀椀琀笀渀ጀ紁Ⰰ	307
+紂	7D02	letter		1	5	尀琀攀砀琀椀琀笀渀吀紂	307
+紃	7D03	letter		1	4	尀琀攀砀琀椀琀笀됀딃봃紃Ⰰ	307
+紅	7D05	letter		2	10	紅樓夢	307
+素	7D20	letter		5	319	尀琀攀砀琀椀琀笀猀ᤀ素Ⰰ	307
+索	7D22	letter		3	97	索引	177
+紧	7D27	letter		2	30	紧-握	177
+紫	7D2B	letter		1	4	紫色	177
+累	7D2F	letter		2	10	原则与参数模型尤其硕果累累	177
+細	7D30	letter		1	1	㐴㐴㤹細	307
+終	7D42	letter		2	4	終止形	560
+組	7D44	letter		1	1	は主に3つの問いに取り組む	461
+給	7D66	letter		1	1	給	220
+統	7D71	letter		3	5	構造統語論要説	177
+絳	7D73	letter		1	1	慍楲ⵥ慃潲楬敮倠湯絳	307
+絴	7D74	letter		1	1	礀ⴀ尀琀攀砀琀猀挀笀渀洀稀紀ⴀ尀琀攀砀琀猀挀笀挀獮絴	307
+經	7D93	letter		1	1	已經	487
+網	7DB2	letter		1	1	個個學生都有自己的網頁	165
+縀	7E00	letter		1	2	爁攀縀攁渀㴀椀	307
+縣	7E23	letter		1	2	梅縣	307
+縫	7E2B	letter		1	2	縫縫補補	165
+總	7E3D	letter		2	2	總管	513
+繁	7E41	letter		3	9	的情况下会选择更频繁地被点亮的灯泡	177
+纂	7E82	letter		2	9	前东德莱比锡工作的Helbig和Buscha开始编纂配价辞典	177
+纠	7EA0	letter		2	11	必须要有可以纠正参数设定过程中的错误决定的可能性	177
+红	7EA2	letter		3	33	红色的	177
+约	7EA6	letter		3	369	约翰	177
+级	7EA7	letter		2	198	次级组成成分是可以各自独立移位的	177
+纪	7EAA	letter		5	31	纪念	177
+纯	7EAF	letter		2	19	性一般是纯形式上的性质	177
+纲	7EB2	letter		1	1	多语教学大纲	492
+纳	7EB3	letter		4	89	词的不同形式也要纳入考察的范围	177
+纵	7EB5	letter		1	1	如果我们纵容这个观点	177
+纷	7EB7	letter		1	1	语言学领域里术语纷杂	177
+纸	7EB8	letter		2	16	报纸	177
+纽	7EBD	letter		2	4	和加利福尼亚湾区纽昂斯	177
+线	7EBF	letter		3	249	牵线	295
+练	7EC3	letter		2	276	参见练习	177
+组	7EC4	letter		4	948	在一个组合操作中有一个特征被利用了	177
+细	7EC6	letter		3	204	在中有更为详细的讨论	177
+织	7EC7	letter		3	38	反而更能证明我们是按照规则来组织语言材料的	177
+终	7EC8	letter		2	74	并最终对语言数据有更深层次的理解	177
+绌	7ECC	letter		1	1	但其功能与标准的商业级翻译记忆库工具一比较就相形见绌了	492
+绍	7ECD	letter		3	172	的内容中介绍基本概念	177
+绎	7ECE	letter		1	3	规则的右部对应于演绎推理	177
+经	7ECF	letter		5	914	曾经	295
+绑	7ED1	letter		1	11	UG包括非绑定的合并	177
+结	7ED3	letter		3	2959	结果	295
+绕	7ED5	letter		2	14	环绕	177
+给	7ED9	letter		3	700	阿兰另外给我买了一部手机	295
+络	7EDC	letter		2	206	可以在网络中搜索	177
+绝	7EDD	letter		2	32	下一个跨语言的定义绝不是一件小事	177
+绞	7EDE	letter		1	4	绞死-	177
+统	7EDF	letter		4	774	难以统一	177
+绥	7EE5	letter		1	1	绥德	174
+继	7EE7	letter		2	153	词与词可以一起构成词组并且这些词组可以继而构成句子	177
+绩	7EE9	letter		1	1	影响满意度和绩效	492
+绪	7EEA	letter		4	7	HPSG立足于索绪尔的符号论	177
+续	7EED	letter		2	202	持续	177
+绳	7EF3	letter		1	2	用跳绳跳的那种知识	177
+维	7EF4	letter		2	84	的英文维基百科条目	177
+综	7EFC	letter		2	31	综上所述	177
+绿	7EFF	letter		1	18	绿党	177
+缀	7F00	letter		2	35	其中就包括可分前缀fest	177
+缅	7F05	letter		1	2	缅因的法兰克福	177
+缓	7F13	letter		1	2	缓解	177
+编	7F16	letter		2	447	数和性这些属性不再按照范畴符号来进行编码	177
+缘	7F18	letter		4	21	将语言区分成常规区域和边缘区域	177
+缝	7F1D	letter		1	1	但是无缝界面和质量更高的输出可能会让终端用户认为	492
+缠	7F20	letter		1	4	我来解释无缠绕原则	177
+缩	7F29	letter		2	41	Schröder和Chirac没能就缩减农业补贴达成一致	177
+缸	7F38	letter		1	1	发现水缸盖被推开了	295
+缺	7F3A	letter		2	160	一个重要的目标就是可以使得研究者们在看到一种分析的缺点的同时也看到它的优点	177
+罐	7F50	letter		2	4	他发现水罐空了	295
+网	7F51	letter		2	259	他的系统可以在以下网址找到	177
+罒	7F52	letter		1	1	罒	458
+罕	7F55	letter		2	4	就必须假设一个意义极为罕见的空中心语	177
+罗	7F57	letter		3	56	罗尔武	295
+罚	7F5A	letter		2	6	来惩罚G	177
+罢	7F62	letter		1	6	罢工	177
+罪	7F6A	letter		2	9	罪犯	177
+置	7F6E	letter		2	951	利用空间位置理论来分析德语这类语言中小句的空间位置	177
+署	7F72	letter		2	3	本书的发表采用知识共享署名4	177
+羅	7F85	letter		1	1	多羅斡	355
+羊	7F8A	letter		2	2	把羊毛朝外面翻出来	295
+羌	7F8C	letter		2	19	纳西语动词的互动范畴和羌语支完全一致	513
+美	7F8E	letter		6	61	有美名	307
+羞	7F9E	letter		1	1	还是羞愧	492
+群	7FA4	letter		5	44	果酱味招来了一群苍蝇	295
+義	7FA9	letter		1	2	義大利	458
+羽	7FBD	letter		2	3	項羽本紀	307
+翁	7FC1	letter		3	3	老翁便领着那两个少男女出来与耿去病见面	295
+翠	7FE0	letter		1	1	翠绿的	177
+翰	7FF0	letter		1	1	约翰	177
+翻	7FFB	letter		4	1717	把羊毛朝外面翻出来	295
+老	8001	letter		8	77	我不是老師	307
+考	8003	letter		7	398	考试	295
+者	8005	letter		5	1425	不順者	307
+耆	8006	letter		1	1	焉耆	174
+而	800C	letter		7	1616	黃帝從而征之	307
+耍	800D	letter		1	2	玩耍	177
+耕	8015	letter		1	1	耕作	177
+耗	8017	letter		2	27	由于这一操作并不消耗任何特征	177
+耦	8026	letter		1	3	因为格并不总是非常可靠地与语法功能耦合在一起	177
+耳	8033	letter		2	44	日耳曼语言有虚指成分用来放在定式动词前的位置上	177
+耶	8036	letter		2	3	好耶	177
+耿	803F	letter		1	1	老翁便领着那两个少男女出来与耿去病见面	295
+聊	804A	letter		2	4	聊斋志异	295
+聋	804B	letter		1	2	的可能性是研究到一定年龄还没有接受过任何手语输入的聋儿	177
+职	804C	letter		2	32	Kaplan先后供职于帕罗奥多的施乐	177
+联	8054	letter		4	245	这样可以方便读者将这些术语与其他文献中的术语联系起来	177
+聘	8058	letter		1	2	有可能是受聘于公司的	492
+聚	805A	letter		5	21	藝文類聚	307
+聪	806A	letter		2	71	聪明的	177
+肅	8085	letter		2	2	甘肅	513
+肆	8086	letter		2	3	肆虐	177
+肉	8089	letter		3	12	肉	177
+肌	808C	letter		2	6	以及面部肌肉运动上都有问题	177
+肠	80A0	letter		1	4	香肠	177
+股	80A1	letter		1	1	还需要担心股价下跌的问题	492
+肥	80A5	letter		2	4	合肥	307
+肩	80A9	letter		2	2	我们都是站在巨人的肩膀上	177
+肯	80AF	letter		3	21	肯定	295
+育	80B2	letter		3	17	多理论的背景教育以及对于后代的培养	177
+肴	80B4	letter		1	1	再加上如果对常见菜肴有所了解的话	492
+肺	80BA	letter		1	1	它是决定肺	177
+胀	80C0	letter		1	9	功能中心语数量的膨胀	177
+胁	80C1	letter		1	1	和多语制受到威胁	492
+胃	80C3	letter		1	2	胃口	177
+背	80CC	letter		3	42	介绍有关语言习得假设的背景信息	177
+胖	80D6	letter		1	2	胖	177
+胜	80DC	letter		2	10	以至于个体的研究者不能胜任	177
+胡	80E1	letter		2	7	胡说	177
+胶	80F6	letter		1	3	16-毫米-胶片	177
+胸	80F8	letter		2	2	心胸狭窄	295
+能	80FD	letter		6	2476	功能中心语数量的膨胀	177
+脆	8106	letter		1	7	或者干脆失败了	177
+脏	810F	letter		1	1	心脏	177
+脑	8111	letter		2	63	如果认为这些复杂的句子被当作一个复杂的单位储存在大脑中	177
+脚	811A	letter		4	45	中就站不住脚	177
+脱	8131	letter		2	43	话题脱落	177
+脸	8138	letter		2	11	脸	177
+腊	814A	letter		2	7	希腊语	177
+腐	8150	letter		1	3	腐烂的	177
+腕	8155	letter		1	1	甚至导致手和手腕劳损	492
+腸	8178	letter		2	2	炸灌腸	231
+腿	817F	letter		1	1	谁点了火腿三明治	177
+膀	8180	letter		1	1	我们都是站在巨人的肩膀上	177
+膨	81A8	letter		1	9	功能中心语数量的膨胀	177
+膺	81BA	letter		1	1	梅膺祚	458
+臉	81C9	letter		2	5	他的臉很方	165
+臨	81E8	letter		2	3	不臨深泉	307
+自	81EA	letter		8	755	很自私	295
+臭	81ED	letter		1	2	现在因为他极其易怒而在国际上臭名昭著	177
+至	81F3	letter		5	236	將船撐至	307
+致	81F4	letter		5	552	移位必须由特征核查所允准这一思想导致了	177
+舅	8205	letter		4	22	你不该和舅舅动手	295
+與	8207	letter		1	1	最機警與最偷偷摸摸的一種動物	165
+興	8208	letter		1	15	高興	165
+舌	820C	letter		3	3	舌头	177
+舍	820D	letter		4	4	舍不得	295
+舒	8212	letter		3	4	章舒娅	295
+舞	821E	letter		1	33	跳舞	177
+航	822A	letter		2	5	提到了导航	177
+般	822C	letter		2	113	定式动词前的位置一般由	177
+舱	8231	letter		1	2	升舱	177
+船	8239	letter		4	16	將船撐至	307
+良	826F	letter		3	14	中那种是覆盖了从子结点到父结点的不同属性的界定良好的形式	177
+艰	8270	letter		1	1	历尽艰辛训练出定制化机器翻译系统	492
+色	8272	letter		4	237	每个娃娃都由一个套一个的不同颜色的更小的娃娃构成	177
+艳	8273	letter		2	2	木艳娟	513
+艹	8279	letter		1	2	艹	458
+艺	827A	letter		1	1	在这种艺术化语境中	177
+艾	827E	letter		2	4	艾努	174
+节	8282	letter		4	632	清明节	295
+芋	828B	letter		3	3	洋芋	295
+芬	82AC	letter		2	16	在分析芬兰语的时候	177
+芭	82AD	letter		2	2	芭蕉	513
+花	82B1	letter		4	47	花	177
+芽	82BD	letter		1	2	麦芽	177
+苍	82CD	letter		1	1	果酱味招来了一群苍蝇	295
+苏	82CF	letter		3	23	苏黎世	177
+苛	82DB	letter		1	2	诗歌和歌曲的翻译要求严苛	492
+若	82E5	letter		4	74	若就像对上面tree这个词所做的那样	177
+苦	82E6	letter		2	3	想要永远解除那些由于糟糕的枕头而导致头疼的病人的痛苦所做的一种绝望的尝试	177
+英	82F1	letter		7	581	葉庭英	295
+苹	82F9	letter		2	38	苹果	177
+茀	8300	letter		1	6	渀愀㴀琀茀ⴂ椀洀	307
+茁	8301	letter		1	1	渀攀㴀搀Ā茁琂ⴀ攀	307
+范	8303	letter		4	833	的范畴系统的内容	177
+茄	8304	letter		1	4	番茄	492
+茅	8305	letter		1	14	我茅買書	307
+茎	830E	letter		1	2	茎	177
+茨	8328	letter		2	2	康斯坦茨	177
+茶	8336	letter		5	6	茶堡话	295
+草	8349	letter		4	17	狗尾草	295
+荐	8350	letter		2	13	可以推荐给想深入了解的读者	177
+荒	8352	letter		2	5	烧荒	295
+荔	8354	letter		1	1	荔	447
+荣	8363	letter		2	2	语法理论的各个流派之间那种光荣孤立的主流趋势而言	177
+荧	8367	letter		1	1	螺旋形荧光灯泡	492
+药	836F	letter		2	9	药	177
+荷	8377	letter		2	69	有关荷兰语	177
+莉	8389	letter		1	2	林巧莉	177
+莫	83AB	letter		6	19	莫	307
+莱	83B1	letter		2	20	莱比锡标注系统	177
+获	83B7	letter		4	195	这样就使得原始位置是可获得的	177
+莺	83BA	letter		1	1	夜莺	295
+菁	83C1	letter		1	1	林幼菁	295
+菌	83CC	letter		3	3	刷把菌	295
+菜	83DC	letter		2	11	酸酸菜	295
+華	83EF	letter		2	2	中華民族	513
+菲	83F2	letter		1	1	而说菲律宾语的人既使用VOS语序	177
+萄	8404	letter		2	14	葡萄牙语	177
+萍	840D	letter		1	2	屠爱萍	177
+营	8425	letter		2	23	在不同的语言学阵营里有达成一致的地方	177
+萨	8428	letter		5	45	比萨饼	177
+萬	842C	letter		2	3	萬	513
+落	843D	letter		5	82	落下	177
+葉	8449	letter		3	4	葉庭英	295
+著	8457	letter		6	96	语言学著作中通常会省略短语结构规则	177
+葡	8461	letter		2	14	葡萄牙语	177
+董	8463	letter		1	1	董事会	177
+葬	846C	letter		2	2	石棺葬	513
+蒗	8497	letter		2	11	宁蒗	513
+蒙	8499	letter		3	5	蒙岩	295
+蓝	84DD	letter		2	8	一个小的蓝色的三角形	177
+蓬	84EC	letter		1	2	蓬勃发展的软件本地化行业的翻译人员发现	492
+蓮	84EE	letter		1	2	多多蓮花	165
+蔑	8511	letter		1	9	蔑	307
+蔡	8521	letter		2	2	蔡华	513
+蕉	8549	letter		2	2	芭蕉	513
+蕖	8556	letter		2	2	北蕖坝	513
+蕴	8574	letter		1	20	那么会看到全称量词对孩子的限制以及从NP而来的逻辑蕴涵	177
+薇	8587	letter		1	8	我还要感谢黄思思和孙薇薇	177
+薪	85AA	letter		1	1	即便薪酬降低	492
+薯	85AF	letter		1	2	John种植马铃薯	177
+藏	85CF	letter		3	21	大藏	295
+藝	85DD	letter		1	6	藝文類聚	307
+藩	85E9	letter		2	2	藩屬	513
+蘇	8607	letter		1	2	蘇州	307
+蘭	862D	letter		2	6	有什麼蘭麝	307
+虎	864E	letter		4	8	虎狼之心	307
+虐	8650	letter		1	1	肆虐	177
+虑	8651	letter		2	129	如果我们先不考虑语言处理的问题	177
+虔	8654	letter		1	2	虔诚的	177
+處	8655	letter		1	6	人煙處	307
+虚	865A	letter		3	100	虚位成分	177
+虞	865E	letter		1	1	虞和瑞	458
+虫	866B	letter		3	3	寄生虫们’正在被一个接一个地杀死	177
+虽	867D	letter		2	127	虽然心理语言学的实验显示	177
+蛋	86CB	letter		1	25	蛋糕	177
+蛛	86DB	letter		1	4	蜘蛛	177
+蛤	86E4	letter		1	1	这只癞蛤蟆又大又丑	295
+蜘	8718	letter		1	4	蜘蛛	177
+蝇	8747	letter		1	1	果酱味招来了一群苍蝇	295
+螂	8782	letter		1	2	蟑螂	177
+螃	8783	letter		1	2	螃蟹	177
+融	878D	letter		4	37	融化	177
+螺	87BA	letter		1	1	螺旋形荧光灯泡	492
+蟆	87C6	letter		1	1	这只癞蛤蟆又大又丑	295
+蟑	87D1	letter		1	2	蟑螂	177
+蟹	87F9	letter		1	2	螃蟹	177
+蠀	8800	letter		1	4	搀愀㨀欀蠀愂爀ⴀ氀甀	307
+蠢	8822	letter		1	2	蠢	177
+血	8840	letter		2	10	满嘴鲜血	295
+衅	8845	letter		1	1	该研究的作者提出了清晰但具有挑衅性的结论	492
+行	884C	letter		8	892	參軍見鼠白日行	307
+衍	884D	letter		2	4	或者以多种方式由典型双及物构式衍生而来	177
+衔	8854	letter		1	2	以后拥有MIT毕业的头衔已经不能保证能找到工作了	177
+街	8857	letter		2	9	一個士兵看見一隻老鼠大白天在街上跑來跑去	307
+衡	8861	letter		2	22	可以衡量转换所消耗的资源	177
+衢	8862	letter		1	1	衢州	292
+衣	8863	letter		5	35	走到仙女们放衣服的地方	295
+衤	8864	letter		1	1	衤	458
+补	8865	letter		2	252	补贴	177
+表	8868	letter		5	1673	我表示十二分地满意	295
+衷	8877	letter		2	6	提出了一个折衷的看法	177
+袁	8881	letter		2	2	袁尧柱	513
+袋	888B	letter		1	1	可以说是名副其实的口袋式机器翻译系统	492
+袖	8896	letter		2	2	德意志袖珍出版社	177
+被	88AB	letter		5	1756	发现水缸盖被推开了	295
+袭	88AD	letter		2	2	的所有子类型都承袭了约束条件	177
+裁	88C1	letter		2	38	动词的词汇项在原则上预先裁定了该词汇项可以出现的结构的集合	177
+裂	88C2	letter		1	5	分裂	177
+装	88C5	letter		2	75	一个大盒子装着整个句子	177
+裏	88CF	letter		2	9	教室裏	307
+裔	88D4	letter		1	1	如为识别疑犯而开发的人脸识别系统过度倾向于将少数族裔划分为罪犯	492
+裕	88D5	letter		1	4	东部裕固语	174
+補	88DC	letter		1	2	縫縫補補	165
+裝	88DD	letter		1	1	都穿著各種不同款式的泳裝	165
+裡	88E1	letter		2	4	老師不在課室裡	307
+裨	88E8	letter		1	2	对定制特定领域的机翻系统大有裨益	492
+裸	88F8	letter		1	3	裸露的	177
+複	8907	letter		1	1	語分割の複雑さの検討	461
+西	897F	letter		8	199	西安	307
+要	8981	letter		10	2153	便主动要求嫁给国王	295
+覆	8986	letter		2	25	本章所讨论的有关名词短语的短语结构语法覆盖了名词短语句法的大部分内容	177
+見	898B	letter		2	9	參軍見鼠白日行	307
+親	89AA	letter		1	2	二親既	307
+觀	89C0	letter		1	4	觀其志	307
+见	89C1	letter		4	1051	老三又看见了一条鱼和一只狐狸	295
+观	89C2	letter		5	380	下面坐满了观众	295
+规	89C4	letter		2	1371	展示词汇聚合的规律	177
+视	89C6	letter		4	104	有人视之为代词	177
+览	89C8	letter		2	4	是一本针对句法理论现状概览的令人叹为观止的既全面又深入的入门教材	177
+觉	89C9	letter		2	167	睡觉	177
+角	89D2	letter		3	228	从另一个角度来看	177
+解	89E3	letter		7	1034	讲解将语流切分成一个个小单位的准则	177
+触	89E6	letter		2	47	儿童通过他们能够接触到的语言输入来习得	177
+言	8A00	letter		10	2587	立言不	307
+訁	8A01	letter		1	1	訁	458
+討	8A0E	letter		1	1	語分割の複雑さの検討	461
+訓	8A13	letter		1	2	顏氏家訓	307
+記	8A18	letter		1	27	史記	307
+訥	8A25	letter		1	1	鴨勒額訥衣西	174
+許	8A31	letter		2	3	今夜可君之我許来益武	174
+詞	8A5E	letter		4	43	名詞	312
+試	8A66	letter		1	2	她試了試那件衣服	165
+詩	8A69	letter		1	2	他天天都讀一首詩	165
+詹	8A79	letter		3	3	詹卫东	177
+誉	8A89	letter		1	1	几乎不存在名誉受损等风险	492
+認	8A8D	letter		2	4	書上的字不可能個個都認識	165
+語	8A9E	letter		7	60	論語	307
+說	8AAA	letter		3	20	世說新語	307
+説	8AAC	letter		2	2	構造統語論要説	177
+誰	8AB0	letter		2	5	誰	174
+課	8AB2	letter		1	17	老師不在課室裡	307
+調	8ABF	letter		2	2	焦点調整形式	495
+談	8AC7	letter		1	2	講談社	106
+論	8AD6	letter		4	11	論語	307
+諸	8AF8	letter		1	1	ア諸語との言語学的研究と比較を支援する	461
+講	8B1B	letter		2	5	講嘢嘅人	487
+謝	8B1D	letter		1	1	謝	458
+識	8B58	letter		2	2	書上的字不可能個個都認識	165
+警	8B66	letter		4	15	昨天警察逮捕了语言学家	177
+譬	8B6C	letter		1	1	譬如主被动句之间的关系	177
+議	8B70	letter		1	2	議長は事情に通し	241
+讀	8B80	letter		1	2	他天天都讀一首詩	165
+讓	8B93	letter		1	1	讓我們的子子孫孫們還能依靠這個地球生活	165
+计	8BA1	letter		2	443	而不是像其他那些被精细设计的理论那样	177
+订	8BA2	letter		2	14	以及对基本假设的不断修订	177
+认	8BA4	letter		4	1009	我们认为David看见了	177
+讨	8BA8	letter		2	767	在中有更为详细的讨论	177
+让	8BA9	letter		3	146	让	177
+训	8BAD	letter		2	275	这一工作虽然是在HPSG框架下训练的	177
+议	8BAE	letter		2	169	只要我们对有争议的地方保持清醒的认识	177
+讯	8BAF	letter		1	2	机器翻译所依赖的信息与通讯技术	492
+记	8BB0	letter		6	417	西游记	295
+讲	8BB2	letter		4	115	讲解将语流切分成一个个小单位的准则	177
+讳	8BB3	letter		2	2	避讳	513
+讶	8BB6	letter		1	2	这相当令人惊讶	492
+许	8BB8	letter		4	419	一个形式化的理论可以为许多问题自动提供解决方案	177
+论	8BBA	letter		6	3233	依存语法的理论与实践	241
+讽	8BBD	letter		1	4	讽刺	177
+设	8BBE	letter		2	850	这类中心语的假设并不是必要的	177
+访	8BBF	letter		2	30	访问	177
+证	8BC1	letter		4	416	也有神经科学相关的研究可以证明	177
+评	8BC4	letter		3	347	对Chomsky的评论就是如此	177
+识	8BC6	letter		4	536	的知识有助于我们解释下面的德语句子	177
+诉	8BC9	letter		2	53	价告诉我们要构成一个元素需要多少个氢原子	177
+诊	8BCA	letter		2	6	对于自然语言的语法的合格性的系统诊断显然不能再由人工来解决	177
+词	8BCD	letter		5	6432	量词	295
+诏	8BCF	letter		2	2	南诏	513
+译	8BD1	letter		2	2806	译者	177
+试	8BD5	letter		3	230	考试	295
+诗	8BD7	letter		2	18	诗	177
+诚	8BDA	letter		2	22	虔诚的	177
+话	8BDD	letter		6	543	茶堡话	295
+诞	8BDE	letter		2	6	圣诞市场	177
+诠	8BE0	letter		2	2	可以假定在T上有一个强势的不可诠释的D特征	177
+询	8BE2	letter		2	4	并随后在图书馆可以查询到	177
+该	8BE5	letter		3	729	你不该和舅舅动手	295
+详	8BE6	letter		4	122	在中有更为详细的讨论	177
+语	8BED	letter		9	12616	依存语法的理论与实践	241
+误	8BEF	letter		4	270	而且它们可以构建出语法尚无法分析的句子或者组配错误的结果	177
+诱	8BF1	letter		1	1	唯一可能的办法是通过实验诱发他们产出可能会犯相关错误的话语	177
+说	8BF4	letter		7	1445	对于一个明显形式化的方法来说	177
+诵	8BF5	letter		2	8	背诵	519
+请	8BF7	letter		4	209	请看	177
+诸	8BF8	letter		2	73	我们也可以用一个代词来指代诸如das	177
+诺	8BFA	letter		2	28	本诺	177
+读	8BFB	letter		3	476	这样可以方便读者将这些术语与其他文献中的术语联系起来	177
+课	8BFE	letter		2	56	课程	177
+谁	8C01	letter		3	93	谁	177
+调	8C03	letter		2	134	而不是为了避免由特设的调整以及模糊的组成方式造成的不合格的结论	177
+谅	8C05	letter		1	1	请Sag见谅	177
+谈	8C08	letter		3	41	谈论	177
+谋	8C0B	letter		2	6	谋杀	177
+谎	8C0E	letter		1	6	说谎	177
+谓	8C13	letter		2	224	在所谓的制图方法中	177
+谚	8C1A	letter		1	1	从产生熟语的隐喻性改变的比喻和谚语性质概括出动物性	177
+谜	8C1C	letter		1	4	谜语	177
+谟	8C1F	letter		1	4	伊拉斯谟计划	492
+谢	8C22	letter		3	32	感谢Roland	177
+谣	8C23	letter		2	5	谣言	177
+谨	8C28	letter		2	8	对该书进行了严谨的评论	177
+谬	8C2C	letter		1	1	凭直觉判定的理念既不能得出荒谬的结论	177
+谭	8C2D	letter		1	1	机器翻译的发展让这一美好愿景不再是天方夜谭	492
+谱	8C31	letter		3	17	即在语言谱系分类上兼有两种语言集团的不同的特征	513
+谷	8C37	letter		2	42	谷仓	177
+豁	8C41	letter		1	2	例外豁免性以及科学标准的一般方面时感受到的挫折	177
+豆	8C46	letter		2	11	豌豆	177
+豈	8C48	letter		1	1	豈	174
+豌	8C4C	letter		1	8	豌豆	177
+象	8C61	letter		5	602	造成这一现象的部分原因是	177
+豪	8C6A	letter		2	5	豪萨语	177
+貌	8C8C	letter		2	11	貌似可以跟处理模型相容	177
+貓	8C93	letter		1	1	貓	165
+貝	8C9D	letter		1	1	貝	458
+財	8CA1	letter		1	1	財	458
+貢	8CA2	letter		1	1	ト語の形態統語論とその類型論的特徴の理解に貢献し	461
+買	8CB7	letter		1	55	我買書	307
+費	8CBB	letter		1	1	費	458
+賀	8CC0	letter		1	4	賀久古非牟等夜	174
+賃	8CC3	letter		1	2	賃	458
+賢	8CE2	letter		2	2	賢者亦樂此乎	174
+賣	8CE3	letter		1	2	賣鄭於秦	307
+賽	8CFD	letter		1	2	贏比賽	307
+贊	8D0A	letter		1	1	人人都喜歡受人稱贊	165
+贏	8D0F	letter		1	2	贏比賽	307
+贝	8D1D	letter		2	29	宝贝	177
+负	8D1F	letter		3	77	你太欺负人了	295
+贡	8D21	letter		4	68	不管是虚指成分还是反身代词都对句子的语义没有贡献	177
+财	8D22	letter		2	6	财政部	177
+责	8D23	letter		2	38	动词负责其所带论元的格	177
+败	8D25	letter		2	26	击败	177
+货	8D27	letter		1	6	货	177
+质	8D28	letter		2	272	理论在本质上是类似的	177
+贪	8D2A	letter		1	6	贪心性约束	177
+贫	8D2B	letter		2	23	G的理论在描述性工具方面与其他理论相比就会显得有些贫乏	177
+贬	8D2C	letter		2	3	贬义词	177
+购	8D2D	letter		2	15	购买者	177
+贯	8D2F	letter		1	10	连贯一致且正确	492
+贴	8D34	letter		2	18	补贴	177
+贵	8D35	letter		2	9	彩色的最贵	177
+费	8D39	letter		2	88	出租车正在以步行的速度费力地前进	177
+贼	8D3C	letter		1	2	贼	177
+赃	8D43	letter		1	1	她归还了赃物	177
+资	8D44	letter		2	120	资本	177
+赋	8D4B	letter		2	165	这个词的书写形式与其相应的语音形式被赋予了	177
+赏	8D4F	letter		1	1	或许能更好地理解和欣赏彼此的研究进展	177
+赔	8D54	letter		1	2	赔偿	177
+赖	8D56	letter		3	44	赖云帆	295
+赘	8D58	letter		1	1	入赘	295
+赛	8D5B	letter		2	4	赛	415
+赞	8D5E	letter		2	11	他明确赞成MP	177
+赠	8D60	letter		1	1	这些数据可出于科研或慈善目的被买卖或捐赠	492
+赢	8D62	letter		1	4	赢家	177
+赣	8D63	letter		1	1	赣	174
+赤	8D64	letter		1	1	他看见她赤身裸体	177
+赫	8D6B	letter		4	8	赫尔曼	177
+走	8D70	letter		9	68	個士兵見到有隻老鼠日光日白喺條街度走黎走去	307
+赵	8D75	letter		3	5	老没见赵老师露面	530
+赶	8D76	letter		1	1	因为他赶上了教授	177
+起	8D77	letter		3	401	然后他们能被一起核查	177
+趁	8D81	letter		1	1	趁着	295
+超	8D85	letter		2	39	但它也已经远远超越了这一层次	177
+越	8D8A	letter		2	144	人们也可以搭乘柏林运输公司的交通工具干爽地穿越这座城市	177
+趋	8D8B	letter		2	9	中表示趋向的介词短语通常要求其名词短语是第四格	177
+趣	8DA3	letter		2	92	有趣的是	177
+足	8DB3	letter		4	349	一个词语序列能否前置并不足以用来判断它是否是组成成分	177
+跃	8DC3	letter		2	11	我们有着活跃的互动与令人激动的进展	177
+跌	8DCC	letter		2	5	跑过谷仓的马跌倒了	177
+跑	8DD1	letter		4	34	一個士兵看見一隻老鼠大白天在街上跑來跑去	307
+距	8DDD	letter		2	131	长距离依存	177
+跟	8DDF	letter		4	304	走到跟前	307
+跨	8DE8	letter		2	64	下一个跨语言的定义绝不是一件小事	177
+路	8DEF	letter		4	89	让路	177
+跳	8DF3	letter		3	43	跳舞	177
+践	8DF5	letter		3	22	依存语法的理论与实践	241
+跻	8DFB	letter		1	1	这意味着许多学术研究团体难以跻身主要的欧洲语言领域	492
+踢	8E22	letter		1	30	我相信一匹马踢了你	177
+踩	8E29	letter		1	1	他踩着重步走出整洁的房子	492
+踪	8E2A	letter		2	5	见都被自动地输入到语言科学出版社的版本控制和错误跟踪系统中	177
+蹈	8E48	letter		2	2	女子舞蹈俱乐部的成员在黑暗的掩护下一个接一个地离开了地下室	177
+蹩	8E69	letter		1	1	而不是用蹩脚的英语费力地完成演讲和会议论文	492
+蹴	8E74	letter		1	1	国际化和多语言政策都不可能一蹴而就	492
+身	8EAB	letter		5	123	加之语言本身也在不断地发展变化	177
+躬	8EAC	letter		1	2	庾子躬	307
+躲	8EB2	letter		1	1	也儘量不要躲在角落裡偷偷摸摸地拍攝	165
+車	8ECA	letter		1	2	車	458
+軍	8ECD	letter		1	2	參軍見鼠白日行	307
+較	8F03	letter		1	1	ア諸語との言語学的研究と比較を支援する	461
+輸	8F38	letter		1	1	儺波企箇輸揶	174
+车	8F66	letter		3	113	汽车	295
+轨	8F68	letter		2	2	轨道	177
+转	8F6C	letter		3	339	中的简单规则转化为	177
+轮	8F6E	letter		2	12	还有可选的第二轮评审过程	177
+软	8F6F	letter		3	39	也不是分析自然语言整体的一个软件	177
+轴	8F74	letter		2	7	就可以推导出所谓的轴心图式	177
+轻	8F7B	letter		2	59	我们很难轻易地说截止到哪里是我们的语言可以接受的	177
+载	8F7D	letter		2	14	-装载	177
+较	8F83	letter		5	241	较大的语言单位可以由相对较小的单位构成	177
+辅	8F85	letter		2	33	辅导班	177
+辆	8F86	letter		2	15	一辆自行车从一个孩子那里被偷走了	177
+辈	8F88	letter		2	2	辈分	295
+辑	8F91	letter		2	435	的两个逻辑论元的位置上	177
+输	8F93	letter		2	304	儿童通过他们能够接触到的语言输入来习得	177
+辖	8F96	letter		2	121	管辖	177
+辙	8F99	letter		1	1	以确保不再重蹈覆辙	492
+辛	8F9B	letter		2	5	辛	458
+辜	8F9C	letter		2	3	看起来好像完全无辜	177
+辞	8F9E	letter		2	15	修辞的套路	177
+辟	8F9F	letter		1	1	技术虽然有助于开辟途径和增加收益	492
+辣	8FA3	letter		3	3	辣子	513
+辨	8FA8	letter		2	6	中提出的辨认附加语的标准并不充分	177
+辩	8FA9	letter		2	4	并在1997年成功通过答辩	177
+辭	8FAD	letter		2	5	陪辭	560
+辶	8FB6	letter		1	1	辶言	458
+边	8FB9	letter		7	243	中的定式动词构成框架的左边界	177
+辽	8FBD	letter		1	1	辽	174
+达	8FBE	letter		4	317	所有的语言表达都有意义	177
+迁	8FC1	letter		2	12	并且造成了对关系从句中的随迁	177
+迄	8FC4	letter		2	4	迄今为止我们只是考虑了包含两个并列项的并列式	177
+迅	8FC5	letter		2	6	迅速地	177
+过	8FC7	letter		6	1194	放过	295
+迈	8FC8	letter		2	4	迈克尔	177
+迎	8FCE	letter		2	7	欢迎	177
+运	8FD0	letter		2	236	柏林运输公司	177
+近	8FD1	letter		2	128	附近	177
+返	8FD4	letter		2	3	如果我们真的拒绝调整后的特征框架并且返回到以前使用的特征框架	177
+还	8FD8	letter		7	666	还不如死了算了	295
+这	8FD9	letter		6	5919	哪有这样的道理	295
+进	8FDB	letter		4	949	递进复句	295
+远	8FDC	letter		3	68	的一个与之关系较远的依存成分	177
+违	8FDD	letter		2	26	这些规则被违反时	177
+连	8FDE	letter		2	323	如有两组词语序列可以连在一起	177
+迟	8FDF	letter		2	7	而对于Z的这种需求被延迟了	177
+迥	8FE5	letter		1	1	即便这两个句子结构迥异	177
+迪	8FEA	letter		2	7	泰迪	177
+迫	8FEB	letter		2	11	Stabler被迫要假定	177
+迭	8FED	letter		2	7	表示任意的迭代次数	177
+述	8FF0	letter		2	656	二是为什么说形式化的表述是非常重要的	177
+迷	8FF7	letter		4	7	迷恋	177
+迹	8FF9	letter		2	198	语迹	177
+追	8FFD	letter		2	34	对于这一问题的解释可追溯到	177
+退	9000	letter		2	3	退学	177
+送	9001	letter		2	38	因为这个球被送给了这个男孩	177
+适	9002	letter		2	260	这样做并不合适	177
+逃	9003	letter		2	6	这种移位需要所谓的逃跑机制	177
+逅	9005	letter		1	1	邂逅	458
+逆	9006	letter		2	18	通过逆生法	177
+选	9009	letter		2	667	这些词的屈折形式是可选的	177
+逊	900A	letter		2	2	这是属于加勒比语族的亚马逊语	177
+透	900F	letter		2	21	渗透和最后绑定长距离依存信息	177
+逐	9010	letter		2	25	信息是逐步传递的	177
+递	9012	letter		3	130	递进复句	295
+途	9014	letter		2	30	在复杂对象内部的特征被核查的唯一途径是通过移位	177
+逗	9017	letter		2	5	由逗号分开的词或词的序列表示不同的域的对象	177
+這	9019	letter		3	9	寫這封信	307
+通	901A	letter		4	901	通し	241
+逛	901B	letter		1	1	他取了钱去逛街	177
+逝	901D	letter		2	5	逝世	312
+速	901F	letter		2	38	出租车正在以步行的速度费力地前进	177
+造	9020	letter		5	181	造成这一现象的部分原因是	177
+連	9023	letter		5	15	連宿處也	307
+逮	902E	letter		1	8	在描写词的用法时往往力有不逮	177
+進	9032	letter		1	3	進	165
+逻	903B	letter		2	66	的两个逻辑论元的位置上	177
+逼	903C	letter		1	2	逼迫	177
+遇	9047	letter		3	53	我们也会遇到一个词兼有两种属性的情况	177
+遊	904A	letter		2	10	遊記	307
+遍	904D	letter		2	209	一定会有可以一遍一遍重复的模式	177
+過	904E	letter		2	17	過	307
+道	9053	letter		8	339	知道這件事	307
+違	9055	letter		1	7	生活はまったく違っとったんし	520
+遗	9057	letter		2	15	不过遗憾的是	177
+遣	9063	letter		2	4	遣	174
+遥	9065	letter		1	1	他在离深渊一步之遥的地方站住了	177
+遭	906D	letter		1	9	这样的分析只能遭到反对	177
+遮	906E	letter		1	1	他的帽子遮住了眼睛	177
+遵	9075	letter		2	74	这些规则的格式遵循	177
+避	907F	letter		4	98	而不是为了避免由特设的调整以及模糊的组成方式造成的不合格的结论	177
+邀	9080	letter		1	5	我受邀参加了其中的三个工作坊	177
+邂	9082	letter		1	1	邂逅	458
+還	9084	letter		2	3	還	307
+邊	908A	letter		1	4	邊個	487
+那	90A3	letter		9	898	老翁便领着那两个少男女出来与耿去病见面	295
+邪	90AA	letter		1	1	Bieber曾经非常天真无邪	177
+邮	90AE	letter		2	10	Flickinger发给HPSG邮件列表的邮件	177
+邱	90B1	letter		2	2	邱富元	513
+邻	90BB	letter		2	154	相邻的	177
+郎	90CE	letter		1	1	太郎	312
+郑	90D1	letter		2	2	郑成杨	513
+部	90E8	letter		9	1020	阿兰另外给我买了一部手机	295
+郭	90ED	letter		3	3	郭大烈	513
+都	90FD	letter		9	1099	一向都	307
+鄂	9102	letter		1	2	鄂伦春	355
+鄭	912D	letter		2	5	鄭人	307
+酋	914B	letter		1	1	酋长	295
+酌	914C	letter		1	2	酌情优先使用主动语态或其他明确显示动作	492
+配	914D	letter		2	441	高频词语或固定搭配往往以复杂单位的形式储存在大脑中	177
+酒	9152	letter		2	19	酒	177
+酥	9165	letter		1	2	苹果酥	492
+酪	916A	letter		1	9	并将之比喻为瑞士奶酪	177
+酬	916C	letter		1	4	这并不意味着要降低译者的报酬	492
+酱	9171	letter		1	1	果酱味招来了一群苍蝇	295
+酵	9175	letter		2	2	酵	513
+酷	9177	letter		1	1	世界尽头与冷酷仙境	177
+酸	9178	letter		1	2	酸酸菜	295
+醉	9189	letter		2	4	喝醉的	177
+醒	9192	letter		2	9	只要我们对有争议的地方保持清醒的认识	177
+采	91C7	letter		2	166	即使我们假定要对代词采用狭义的界定	177
+釈	91C8	letter		1	1	形態統語的境界の解釈に与える影響	461
+释	91CA	letter		2	453	注释	177
+里	91CC	letter		9	526	三公里	295
+重	91CD	letter		4	772	二是为什么说形式化的表述是非常重要的	177
+野	91CE	letter		1	2	她也被叫做野孩	177
+量	91CF	letter		6	662	量词	295
+金	91D1	letter		3	30	我们是可以还是应该将我们的资金与其他合作者的资金一起用来解决区域性的	177
+釒	91D2	letter		1	1	釒	458
+釜	91DC	letter		1	1	釜	447
+鈀	9200	letter		1	1	鈀䄡尀尀	307
+鉛	925B	letter		1	26	鉛筆	307
+鉤	9264	letter		1	1	衣鉤	165
+鉴	9274	letter		2	16	和格鉴别式	177
+鐀	9400	letter		1	2	鐀딃봃	307
+鑰	9470	letter		1	1	鑰	458
+针	9488	letter		2	249	页针对	177
+钓	9493	letter		1	42	钓鱼	177
+钟	949F	letter		3	15	类型的应用都在几分钟内得到解答	177
+钢	94A2	letter		1	2	钢琴	177
+钥	94A5	letter		1	4	钥匙	177
+钦	94A6	letter		1	6	儿童会自发地将皮钦语规范化	177
+钱	94B1	letter		1	16	钱	177
+铁	94C1	letter		2	3	铁	177
+铃	94C3	letter		1	5	John种植马铃薯	177
+铭	94ED	letter		1	4	铭记	177
+银	94F6	letter		1	6	银币	177
+铺	94FA	letter		2	45	中有关名词短语平铺结构的假说	177
+链	94FE	letter		2	16	没有论元能够链接到主语上	177
+销	9500	letter		1	8	尤其涉及到传播范围更广泛的学术出版物和市场营销文案	492
+锁	9501	letter		1	6	这里锁定为第三人称	177
+锂	9502	letter		1	1	收发器使用的是锂电池	492
+锋	950B	letter		1	1	彭锋	295
+锐	9510	letter		2	4	而且有时GPSG的支持者提出的批评更为尖锐	177
+错	9519	letter		2	266	而且它们可以构建出语法尚无法分析的句子或者组配错误的结果	177
+锚	951A	letter		1	6	一般认为移位总是锚定限定语位置	177
+锡	9521	letter		2	6	莱比锡标注系统	177
+锤	9524	letter		2	2	锤击	177
+键	952E	letter		2	61	决定短语移动的关键因素是句子的信息结构	177
+镇	9547	letter		2	4	塔城镇汝柯村	513
+镐	9550	letter		1	2	镐	177
+镑	9551	letter		1	4	英镑	177
+镜	955C	letter		1	14	明镜周刊	177
+長	9577	letter		3	13	議長は事情に通し	241
+长	957F	letter		6	276	酋长	295
+門	9580	letter		2	3	廈門	307
+门	95E8	letter		4	58	专门	295
+闩	95E9	letter		1	2	门闩	177
+闪	95EA	letter		1	1	闪语族	177
+闭	95ED	letter		3	8	这大体上跟开放和封闭的词汇类型的区别有关	177
+问	95EE	letter		3	1095	问都没有问就	295
+闲	95F2	letter		1	4	空闲	177
+间	95F4	letter		4	627	利用空间位置理论来分析德语这类语言中小句的空间位置	177
+闷	95F7	letter		1	1	沉闷	519
+闹	95F9	letter		3	8	吵闹的	177
+闻	95FB	letter		2	17	每日新闻	177
+闽	95FD	letter		1	1	闽	174
+阅	9605	letter		4	120	请参阅第	177
+阐	9610	letter		2	25	并在下一节详细阐述一个给定词类的若干属性	177
+阝	961D	letter		1	1	阝	458
+队	961F	letter		3	20	两个小队	295
+阱	9631	letter		1	2	陷阱	177
+防	9632	letter		2	5	我们将思考如何防止我们的语法生成例	177
+阳	9633	letter		6	19	阳性和中性	177
+阴	9634	letter		2	12	阴性	177
+阵	9635	letter		2	24	在不同的语言学阵营里有达成一致的地方	177
+阶	9636	letter		2	60	的阶段	177
+阻	963B	letter		2	13	没有人能阻止我们将这一信息直接放进更大的盒子中	177
+阿	963F	letter		7	61	阿兰另外给我买了一部手机	295
+附	9644	letter		4	356	而有关论元和附加语的区别将在	177
+际	9645	letter		2	223	它们在这两个方面都没有实际的用处	177
+陈	9648	letter		2	31	陈珍	295
+陋	964B	letter		1	1	早期的自动化翻译似乎很简陋	492
+陌	964C	letter		1	2	甚至陌生人	492
+降	964D	letter		2	41	为了降低解释的难度	177
+限	9650	letter		2	919	这只适用于那些由有限词语序列构成的语言	177
+院	9662	letter		4	22	人民剧院	177
+除	9664	letter		2	373	并排除其他的分析	177
+险	9669	letter		2	43	保险公司	177
+陪	966A	letter		1	4	陪名詞	560
+陳	9673	letter		3	5	陳彥伶	513
+陵	9675	letter		1	2	毗陵	292
+陶	9676	letter		2	6	例如立陶宛语	177
+陷	9677	letter		2	25	讨论的转换生成语法在方法论上的缺陷	177
+陽	967D	letter		1	2	瀋陽	307
+隆	9686	letter		1	1	克隆	492
+随	968F	letter		3	94	随便	295
+隐	9690	letter		2	60	士兵是隐藏的杀人犯	177
+隔	9694	letter		2	14	发表的时间间隔	177
+隘	9698	letter		1	2	但这种看法本身对翻译的理解就很狭隘	492
+障	969C	letter		2	18	在GB和语障论	177
+隧	96A7	letter		1	8	格莱姆隧道	177
+隨	96A8	letter		1	1	阿隨	355
+隶	96B6	letter		1	1	HPSG隶属于西海岸语言学	177
+隻	96BB	letter		1	4	一個士兵看見一隻老鼠大白天在街上跑來跑去	307
+难	96BE	letter		3	140	难以统一	177
+雀	96C0	letter		1	1	从斯图加特来的那个参加斑胸草雀发展研讨会的男人	177
+雅	96C5	letter		4	14	优雅地	177
+集	96C6	letter		5	334	因为特征可以被集中	177
+雇	96C7	letter		2	18	没有一位受雇于出版商的校对人员能够发现这些错误与不一致的地方	177
+雑	96D1	letter		1	1	語分割の複雑さの検討	461
+雕	96D5	letter		1	2	他为她雕刻了一个玩具	177
+雙	96D9	letter		1	2	雙雙情人步入會場	165
+難	96E3	letter		1	1	在分析上遇見種種困難	165
+雨	96E8	letter		5	57	下雨	177
+雪	96EA	letter		2	14	雪糕	177
+雲	96F2	letter		1	1	張鵬雲	458
+零	96F6	letter		2	12	零形派生	177
+雷	96F7	letter		1	1	哈雷-维滕贝格	177
+雾	96FE	letter		1	1	作者不仅试图拨开翻译的迷雾	492
+需	9700	letter		2	962	需要说明的是	177
+霁	9701	letter		1	1	木霁弘	109
+震	9707	letter		1	2	但是同时我对价格感到震惊不已	177
+霍	970D	letter		1	2	霍安頔	177
+霖	9716	letter		2	2	李霖灿	513
+露	9732	letter		3	18	可以暴露出这种不充分的确切来源	177
+霹	9739	letter		1	1	霹靂	458
+靂	9742	letter		1	1	霹靂	458
+青	9752	letter		7	14	柏尔青	295
+靖	9756	letter		1	1	靖江	292
+静	9759	letter		5	18	静态	177
+非	975E	letter		6	763	非	307
+靠	9760	letter		3	32	依靠有限的语言输入而习得一门语言	177
+面	9762	letter		6	987	下面坐满了观众	295
+革	9769	letter		3	10	政治变革	177
+靴	9774	letter		1	7	靴子	177
+靼	977C	letter		1	3	维吾尔语和鞑靼语等低资源语言	492
+鞋	978B	letter		1	14	鞋	177
+鞍	978D	letter		1	3	装马鞍	177
+鞑	9791	letter		2	4	鞑子	355
+韦	97E6	letter		1	1	调查了韦氏英语词典	177
+韩	97E9	letter		2	18	如韩语和日语中	177
+音	97F3	letter		10	169	子音動詞	312
+韵	97F5	letter		5	12	韵律短语	177
+韶	97F6	letter		2	2	仰韶	513
+響	97FF	letter		1	1	形態統語的境界の解釈に与える影響	461
+頁	9801	letter		1	1	個個學生都有自己的網頁	165
+頃	9803	letter		1	7	若い頃はのう	520
+項	9805	letter		1	2	項羽本紀	307
+順	9806	letter		1	2	不順者	307
+須	9808	letter		1	1	阿須由利也	174
+頔	9814	letter		1	2	霍安頔	177
+頡	9821	letter		1	1	倉頡	458
+頭	982D	letter		3	8	汕頭	307
+額	984D	letter		1	3	好西額奴衣西	174
+顏	984F	letter		1	2	顏氏家訓	307
+願	9858	letter		1	1	他不願麻煩别人	165
+類	985E	letter		2	20	朱子語類	307
+顧	9867	letter		1	2	人照顧	307
+顯	986F	letter		1	2	生有顯功	307
+页	9875	letter		4	297	第22页	177
+顶	9876	letter		2	39	然后推导中的最顶层短语就再也不能被送到表层了	177
+项	9879	letter		2	493	没有横杠的X表示一个词汇项	177
+顺	987A	letter		2	137	Mann就有着不同的排列顺序	177
+须	987B	letter		2	446	移位必须由特征核查所允准这一思想导致了	177
+顾	987E	letter		2	12	顾名思义	177
+顿	987F	letter		3	11	Chomsky在波士顿的麻省理工大学提出来的	177
+颁	9881	letter		1	1	1886年首次颁布的	492
+预	9884	letter		2	161	我们可以构建起该分析下可预测的内容	177
+领	9886	letter		5	160	老翁便领着那两个少男女出来与耿去病见面	295
+颇	9887	letter		1	3	其庞大规模使得数据保护颇有难度	492
+颈	9888	letter		1	1	RBMT也受到知识瓶颈的制约	492
+频	9891	letter		2	57	高频词语或固定搭配往往以复杂单位的形式储存在大脑中	177
+颗	9897	letter		2	2	上面还有一颗小小的心	177
+题	9898	letter		3	1087	题献给爱妻米哈	295
+颜	989C	letter		1	13	每个娃娃都由一个套一个的不同颜色的更小的娃娃构成	177
+额	989D	letter		2	72	我们需要用到额外的标准	177
+颠	98A0	letter		2	3	这些规则将John和has的顺序颠倒	177
+颤	98A4	letter		1	1	颤抖	177
+風	98A8	letter		1	3	風雨	165
+飄	98C4	letter		1	1	飄悠	165
+风	98CE	letter		2	62	风暴	177
+飞	98DE	letter		2	12	起飞	177
+食	98DF	letter		2	46	粮食	177
+飠	98E0	letter		1	1	飠	458
+飯	98EF	letter		1	1	妻子和女兒說說笑笑地準備著晚飯	165
+飲	98F2	letter		1	5	飲	487
+餐	9910	letter		3	15	餐馆	177
+饒	9952	letter		1	1	饒	458
+饪	996A	letter		1	1	烹饪	492
+饭	996D	letter		2	17	做饭	177
+饮	996E	letter		1	9	饮料	177
+饰	9970	letter		1	93	而不是被修饰名词的真实属性	177
+饱	9971	letter		2	15	或配价饱和度	177
+饺	997A	letter		1	3	饺子	519
+饼	997C	letter		2	25	比萨饼	177
+饿	997F	letter		1	28	饿	177
+馆	9986	letter		2	12	格罗皮乌斯博物馆	177
+馈	9988	letter		1	10	老师对此给出反馈	492
+首	9996	letter		6	196	首先	177
+香	9999	letter		1	3	香肠	177
+馬	99AC	letter		1	3	馬虎	165
+駹	99F9	letter		2	2	冉駹	513
+騰	9A30	letter		1	1	鬧騰	165
+马	9A6C	letter		8	99	马尔康	295
+驱	9A71	letter		2	95	在中心语驱动的短语结构语法	177
+驳	9A73	letter		2	12	反驳	177
+驴	9A74	letter		1	10	驴子	177
+驶	9A76	letter		2	6	行驶	177
+驾	9A7E	letter		2	3	开始驾驶	177
+骂	9A82	letter		1	1	且因资源回收不善和对环境造成污染而久负骂名	492
+骄	9A84	letter		1	22	骄傲	177
+验	9A8C	letter		4	150	虽然心理语言学的实验显示	177
+骏	9A8F	letter		1	1	刘海涛和王佳骏	177
+骑	9A91	letter		1	4	骑行	177
+骗	9A97	letter		2	29	骗子	177
+骤	9AA4	letter		2	49	的步骤叫做	177
+骨	9AA8	letter		1	17	骨架	177
+骷	9AB7	letter		1	1	骷髏	458
+髏	9ACF	letter		1	1	骷髏	458
+體	9AD4	letter		1	2	繁體字	458
+高	9AD8	letter		6	347	高频词语或固定搭配往往以复杂单位的形式储存在大脑中	177
+髮	9AEE	letter		2	4	我的頭髮比他的長	165
+鬧	9B27	letter		1	1	鬧騰	165
+鬼	9B3C	letter		2	2	这个政府见鬼去吧	177
+魁	9B41	letter		1	2	北易洛魁语	177
+魂	9B42	letter		1	2	灵魂	177
+魅	9B45	letter		1	1	旨在对翻译进行祛魅	492
+魏	9B4F	letter		1	1	柏林和魏玛	177
+魔	9B54	letter		2	4	魔术师	177
+鱼	9C7C	letter		5	39	一条鱼	295
+鲁	9C81	letter		3	12	格鲁吉亚语	177
+鲜	9C9C	letter		3	8	满嘴鲜血	295
+鳥	9CE5	letter		1	2	鳥	165
+鴨	9D28	letter		1	2	鴨勒額訥衣西	174
+鵬	9D6C	letter		1	1	張鵬雲	458
+鸟	9E1F	letter		4	10	干木鸟	295
+鸡	9E21	letter		1	3	鸡肉	177
+鸣	9E23	letter		1	5	奏鸣曲	177
+鸭	9E2D	letter		1	6	鸭子	177
+鹉	9E49	letter		1	2	鹦鹉	177
+鹏	9E4F	letter		1	3	李鹏	312
+鹦	9E66	letter		1	2	鹦鹉	177
+麝	9E9D	letter		1	2	有什麼蘭麝	307
+麦	9EA6	letter		2	46	如丹麦语	177
+麻	9EBB	letter		6	20	Chomsky在波士顿的麻省理工大学提出来的	177
+麼	9EBC	letter		1	2	有什麼蘭麝	307
+麽	9EBD	letter		2	6	麽些	513
+黃	9EC3	letter		2	3	黃帝從而征之	307
+黄	9EC4	letter		2	8	黄油	177
+黎	9ECE	letter		2	13	個士兵見到有隻老鼠日光日白喺條街度走黎走去	307
+黏	9ECF	letter		1	2	SMT尤其不擅长处理黏着语和高度屈折性语言	492
+黑	9ED1	letter		4	20	黑塞	177
+默	9ED8	letter		3	21	低语与沉默	177
+黜	9EDC	letter		1	1	这一限制现在被废黜了	177
+點	9EDE	letter		1	3	點滴	165
+鼀	9F00	letter		1	1	鼀뤃	307
+鼓	9F13	letter		2	12	鼓掌	177
+鼠	9F20	letter		4	23	害怕老鼠	307
+鼻	9F3B	letter		1	1	我鼻子塞满了	492
+齊	9F4A	letter		3	5	齊傢	513
+齋	9F4B	letter		1	2	所居齋寢	307
+齐	9F50	letter		3	24	附加语和补足语都是齐全的	177
+龄	9F84	letter		1	12	他们调查了他们的年龄	177
+龙	9F99	letter		5	8	龙尔甲	295
+龚	9F9A	letter		1	2	龚勋	295
+龟	9F9F	letter		1	1	龟兹	174
+龷	9FB7	letter		1	1	龷	458
+ꓮ	A4EE	letter		1	2	AАΑᎪᗅᴀꓮ𐊠𝖠𝙰	176
+ꙋ	A64B	letter		1	2	ꙋ	399
+ꙗ	A657	letter		1	2	дѣꙗти	495
+ꜛ	A71B	letter		1	1	-ꜛra	315
+ꜜ	A71C	letter		13	184	ꜜ	98
+ꜝ	A71D	letter		4	433	n-ä-lꜝé-kú-shí-kí-kóṛ-í-	312
+Ꜣ	A722	letter		3	16	Ꜣ	97
+ꜣ	A723	letter		1	38	ꜣ	307
+Ꜥ	A724	letter		1	2	Ꜥ	173
+ꜥ	A725	letter		1	21	ꜥ	307
+ꜰ	A730	letter		1	1	up-ɪɴꜰ	560
+ꜱ	A731	letter		1	5	ꜱɢ	560
+ꝺ	A77A	letter		1	2	ꝺ	399
+ꞌ	A78C	letter		2	8601	ꞌbakkar	603
+ꭓ	AB53	letter		1	96	ꭓ	331
+ꭔ	AB54	letter		1	8	ꭔ	331
+ꭖ	AB56	letter		2	22	ꭖ	331
+ꭗ	AB57	above	*	1	1	doͅꭗ̄	363
+ꭗ	AB57	above	**	1	1	doͅꭗ̄	363
+ꭗ	AB57	above	0304	1	1	doͅꭗ̄	363
+ꭗ	AB57	below	*	1	1	ôͅọꭗ͓ə	363
+ꭗ	AB57	below	**	1	1	ôͅọꭗ͓ə	363
+ꭗ	AB57	below	0353	1	1	ôͅọꭗ͓ə	363
+ꭗ	AB57	letter		2	112	ꭗ	331
+ꭘ	AB58	letter		1	11	ꭘ	331
+ﬁ	FB01	letter		4	7	speciﬁc	141
+ﬂ	FB02	letter		1	1	reﬂexive	254
+ﰁ	FC01	letter		1	1	ﰁ渀欀愀	307
+𐊠	102A0	letter		1	2	AАΑᎪᗅᴀꓮ𐊠𝖠𝙰	176
+𗙷	17677	letter		1	1	𘁞𗙷	295
+𗡔	17854	letter		1	1	𗡔	295
+𗪘	17A98	letter		1	1	𗪘	295
+𗯩	17BE9	letter		1	1	𗯩	295
+𘁞	1805E	letter		1	2	𘁞𗙷	295
+𘃡	180E1	letter		1	1	𘃡	295
+𘎪	183AA	letter		1	1	𘎪	295
+𘓯	184EF	letter		1	2	𘓯	295
+𘘭	1862D	letter		1	1	𘘭	295
+𝖠	1D5A0	letter		1	2	AАΑᎪᗅᴀꓮ𐊠𝖠𝙰	176
+𝙰	1D670	letter		1	2	AАΑᎪᗅᴀꓮ𐊠𝖠𝙰	176

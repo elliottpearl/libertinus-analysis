@@ -168,10 +168,15 @@ Anchors that were curated one by one for the same reason. X is a feature of the 
 | halfway with O | ə's halfway rule with O in o's place | Ə above |
 | stems | halfway between the outer stems at half the letter's height | ŋ Ŋ; semibold U above; semibold italic N below, ʉ |
 | foot | the middle of the ink at y 6–30 | P below, ʎ |
-| ink | the middle of the ink's box | regular's superscript letters, above |
+| ink | the middle of the ink's box | regular's superscript letters, above; Ʋ; ʍ below; W above; ȴ ɭ below (with the curl or tail) |
+| shared stroke | the middle of the stroke that the two letters of a digraph share, the second from the left where a height crosses three or more (the median over 15 to 85 % of the height) | Œ œ ɶ above and below, Æ æ below |
+| outer feet | halfway between the outermost strokes at the baseline (V: its one vertex) | V W below |
+| vertex | the middle of the leftmost stroke at the baseline, where the arms meet; the tail does not count | italic y below |
+| lower bowl | the middle from the stem's right edge to the bowl's, between the baseline and 120 | β below |
+| as c | as far from the middle of the ink as the halfway rule puts c's | ʗ above |
 | advance | the middle of the advance width | the no-break space |
 
-Y that is not a reference: ʝ ƒ below take the metric candidate's own Y (their hooks end above the descender line); the superscripts have 175 above the letter's top, and one height, 805, for those without an ascender. Styles that a rule does not cover (regular L; ɻ in the semibold styles; U N ʉ elsewhere) have another stage's anchor, within 8 of the rule.
+Y that is not a reference: ʝ ƒ below take the metric candidate's own Y (their hooks end above the descender line), and so do ȴ ɭ, but semibold ɭ has its fixed Y (`tail_y`); the superscripts have 175 above the letter's top, and one height, 805, for those without an ascender. Styles that a rule does not cover (regular L; ɻ in the semibold styles; U N ʉ elsewhere) have another stage's anchor, within 8 of the rule.
 
 ### Dots: the dot lookup
 
@@ -248,8 +253,8 @@ These need an outline rule (stages 7b, 7b2 and 7c) or a curated anchor (`data/fo
 - letters that overhang their advance width, such as f and j, in every italic style (the lane midline comes from W);
 - the below-anchor of j, and of every letter whose descender curls left (f ſ ƒ ȷ ɟ ʄ ʝ): the counter apex of the hook (stage 7b2);
 - the above-anchor of j in every style: the hook pulls the bbox midpoint left of the stem, so the stem-axis rule sets X (section 3, central-stem letters). Its Y (and i's) is the candidate's, from the dot: only marks that skip the ccmp dotless swap (U+033F) attach to i or j, so the anchor must clear the dot;
-- Æ, whose top edge lies right of the glyph's midpoint: the above-anchor belongs where Ǣ and Ǽ put their accents, the below-anchor under the common stroke;
-- Œ and œ, whose anchors, above and below, belong on the stroke shared by the two letters, right of the midpoint;
+- Æ, whose top edge lies right of the glyph's midpoint: the above-anchor belongs where Ǣ and Ǽ put their accents (curated), the below-anchor under the common stroke (stage 7b2, as for æ);
+- Œ and œ, whose anchors, above and below, belong on the stroke shared by the two letters, right of the midpoint (stage 7b2, as for ɶ);
 - in semibold italic, the non-conforming glyphs listed in `ANCHOR-MODEL-HISTORY.md`, "Semibold italic" (D B X ȵ still open).
 
 ## 5. What the code implements

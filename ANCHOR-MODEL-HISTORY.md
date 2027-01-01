@@ -40,7 +40,13 @@ The other 136, and scripted anchors that disagree with them, were on `tex/curate
 - By hand: semibold ʀ above (as far left as regular), semibold italic D above and below (as far left as semibold and italic).
 - **Withdrawn: semibold italic ʐ above** (proposed 29 further left). The offset had been measured from a box that takes in the hook. Measured from the top bar, both italics are already on its middle (263 on 264, 217 on 217).
 
-Part 2 is on `tex/curated_part2_test_sheet.pdf` (open), before and after. Found while making it: the stroke shared by the letters of a digraph can be picked after all, as the second stroke from the left where a height crosses three or more; it gives Æ Œ œ ɶ within 7. The lower bowl of β, measured alike in every style, gives the upright anchors exactly and the italic ones 22 to 34 further left, in the comparison fonts' range. A rule from the top bar fails on italic z.
+**Part 2, parts A and B approved 2027-01-01 and in the patch** (`tex/curated_part2_test_sheet.pdf`, before and after): letter rules for 33 curated anchors and for scripted ones beside them, and regular t. 74 base anchors stay curated (part C of the sheet, not yet checked by eye).
+
+- **Visible changes.** ȴ ɭ below: under the middle of the letter with its curl or tail (41 to 68 and 39 to 52 to the right), no longer under l's stem; the comparison fonts centre on the whole letter or stand on both sides of its middle. ʗ above: as far right of the middle as c (regular 16 left, semibold 19 right). æ below: under the shared stroke (up to 16 right; 2 left in semibold). β below: under the lower bowl without the stem, measured alike in every style; the upright styles do not move, the italics go 34 and 22 left, into the comparison fonts' range. Regular t above: the metric candidate, 24 right, as in the other styles; ŧ ƫ ƭ ȶ ʈ ⱦ inherit it, and the accents of ṫ ẗ moved with it.
+- **Little or no change** (up to 7): Æ below, Œ œ ɶ, V W below, italic y below, W above, and what inherits from them.
+- **The digraphs:** the shared stroke can be picked after all, as the second stroke from the left where a height crosses three or more; it gives Æ Œ œ ɶ within 7 of the curated values.
+- **A cost, in the italics:** β's wide marks come nearer its stem. Gap in italic and semibold italic: diaeresis below 50 to 17 and 32 to 11, tilde below 41 to 8 and 42 to 21, inverted double arch 21 to 0 in both. The upright styles were already there, and the narrow marks keep o's gap (35 to 39).
+- A rule from the top bar was tried for z and fails in italic.
 
 Italic D above was averaged from accents since snapped to it, so its reason is circular, but the place is in the comparison fonts' range and agrees with the upright styles.
 

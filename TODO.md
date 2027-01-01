@@ -7,7 +7,7 @@ Every revision of this file updates both the section it concerns (the details) a
 ## At a glance
 
 Waiting for Elliott (a review or a decision):
-- **Curated anchors:** `tex/curated_part2_test_sheet.pdf`: 6 visible changes, and rules that change little, before and after ("Check the curated anchors").
+- **Curated anchors:** `tex/curated_part2_test_sheet.pdf`, part C: a check by eye of the 74 anchors that stay curated ("Check the curated anchors").
 - **References in the SFDs for copied letters:** which to use: exact copies (recommended: all), near copies, letters drawn differently in some styles, and semibold italic's widths ("Copies that could be references").
 - **Tone letters ˥–˩:** separate bars only, or joined contours too ("Add/reconcile Langscitinus changes").
 - **Missing glyphs:** the fat serifs of semibold ɑ ɒ ʊ ʠ (deferred) ("Missing glyphs, phase 2").
@@ -64,10 +64,8 @@ Curated anchors were made style by style and at different times, and some disagr
 
 ### Test sheet of the curated anchors (opened 2026-12-31)
 
-147 of the 283 curated anchors became rules (`ANCHOR-MODEL-HISTORY.md`, "Curated anchors made into rules"). The rest were on `tex/curated_check_test_sheet.pdf`; its part 1 is approved and in the patch (18 of 19 proposals; ʐ withdrawn), which leaves 108.
-- [ ] `tex/curated_part2_test_sheet.pdf`, part A, visible changes: ȴ ɭ æ β below, ʗ above, regular t above.
-- [ ] Part B, rules that change little: the digraphs (the shared stroke: Æ Œ œ ɶ), V W and italic y below (the vertex), W above. When approved, as letter rules in stage 7b2.
-- [ ] Part C, 74 anchors that would stay curated: not yet examined by eye.
+147 of the 283 curated anchors became rules (`ANCHOR-MODEL-HISTORY.md`, "Curated anchors made into rules"). The rest were on `tex/curated_check_test_sheet.pdf`; its part 1 is approved and in the patch (18 of 19 proposals; ʐ withdrawn), and parts A and B of `tex/curated_part2_test_sheet.pdf` since 2027-01-01, which leaves 74.
+- [ ] `tex/curated_part2_test_sheet.pdf`, part C, 74 anchors that stay curated: not yet examined by eye. The sheet's test fonts (`*-curatedpart2.otf`) can go once this is done.
 - [ ] Mark anchors (112 curated, not checked): many comments give a fixed height of the mark's foot or top; a table of heights with the mark-axis rule might replace them.
 
 ### Letters the stem-axis rule leaves to a human

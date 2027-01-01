@@ -854,9 +854,9 @@ A composed macron or acute now lands within 3 units of the precomposed one in re
 in italic the macron is 28 left and the acute 12 right.
 
 \paragraph{Below.}
-The below-anchor is curated in every style (471, 426, 510, 476), under the middle of the stroke shared by A and E.
+The below-anchor is set by a letter rule in every style (471, 421, 510, 469; stage 7b2), under the middle of the stroke shared by A and E.
 The designer's (549 in regular, italic and semibold italic, none in semibold) is about 75 units to the right of that stroke in regular and semibold italic, and more in italic.
-Œ and œ follow the same rule: their below-anchors are under the shared stroke in every style, in line with their above-anchors.
+Œ, œ and ɶ follow the same rule, above and below, and æ below.
 
 \newcommand{\aesample}{Æ\cgj\char"0304\ \ Æ\cgj\char"0301\ \ Æ\cgj\char"0300\ \ Æ\cgj\char"0302\ \ Æ\cgj\char"0323}
 \begin{center}
@@ -1540,9 +1540,9 @@ In IPA, Greek β is the voiced bilabial fricative, and β\char"031E\ (down tack,
 \smallskip
 In the original, β's below anchor was $(275, -114)$ in regular, copied unchanged to italic and semibold italic: at the baseline, but under the bbox midpoint, about 30 units nearer the stem than the bowl's centre, and in the italics not on the slant.
 β is Greek, so it is outside the Latin and IPA letters that get a metric candidate (stage 6), and the candidate would be wrong anyway: β descends, so it would put the mark at the descender, under the stem.
-The patch curates the below anchor (stage 7, 2026-11-19) at the baseline reference, under the centre of the lower bowl, as a mark sits under o:
-$(305, -110)$, $(290, -110)$, $(338, -110)$, $(356, -110)$ in regular, italic, semibold, semibold italic.
-There the narrow marks have o's clearance: the tacks, ring, vertical line, plus and minus, half rings, double vertical line and the extIPA arrows and angle have a gap of 36--43 to β, against 38--40 under o.
+The patch sets the below anchor by a letter rule (stage 7b2; curated until 2027-01-01) at the baseline reference, under the centre of the lower bowl, as a mark sits under o:
+$(305, -110)$, $(256, -110)$, $(338, -110)$, $(334, -110)$ in regular, italic, semibold, semibold italic.
+There the narrow marks have o's clearance: the tacks, ring, vertical line, plus and minus, half rings, double vertical line and the extIPA arrows and angle have a gap of 34--40 to β, against 35--43 under o.
 
 Open: a mark wide enough to reach left of the bowl meets the stem.
 \begin{center}
@@ -1550,17 +1550,16 @@ Open: a mark wide enough to reach left of the bowl meets the stem.
 \newcommand{\Bc}[2]{{\LibertinusSerifPatch#1\Large\char"03B2\char"#2}}
 \begin{tabular}{l l c c c c}
 	& & Regular & Italic & Semibold & Semibold italic \\ \hline
-	U+0324 & diaeresis below (breathy) & \Bc{\upshape\mdseries}{0324}~2 & \Bc{\itshape\mdseries}{0324}~26 & \Bc{\upshape\bfseries}{0324}~3 & \Bc{\itshape\bfseries}{0324}~26 \\
-	U+0330 & tilde below (creaky) & \Bc{\upshape\mdseries}{0330}~17 & \Bc{\itshape\mdseries}{0330}~41 & \Bc{\upshape\bfseries}{0330}~9 & \Bc{\itshape\bfseries}{0330}~41 \\
-	U+032B & inverted double arch below & \Bc{\upshape\mdseries}{032B}~3 & \Bc{\itshape\mdseries}{032B}~22 & \Bc{\upshape\bfseries}{032B}~3 & \Bc{\itshape\bfseries}{032B}~22 \\
-	U+034D & left right arrow below (extIPA) & \Bc{\upshape\mdseries}{034D}~4 & \Bc{\itshape\mdseries}{034D}~5 & \Bc{\upshape\bfseries}{034D}~4 & \Bc{\itshape\bfseries}{034D}~6 \\
+	U+0324 & diaeresis below (breathy) & \Bc{\upshape\mdseries}{0324}~23 & \Bc{\itshape\mdseries}{0324}~17 & \Bc{\upshape\bfseries}{0324}~10 & \Bc{\itshape\bfseries}{0324}~11 \\
+	U+0330 & tilde below (creaky) & \Bc{\upshape\mdseries}{0330}~17 & \Bc{\itshape\mdseries}{0330}~8 & \Bc{\upshape\bfseries}{0330}~9 & \Bc{\itshape\bfseries}{0330}~21 \\
+	U+032B & inverted double arch below & \Bc{\upshape\mdseries}{032B}~0 & \Bc{\itshape\mdseries}{032B}~0 & \Bc{\upshape\bfseries}{032B}~0 & \Bc{\itshape\bfseries}{032B}~0 \\
+	U+034D & left right arrow below (extIPA) & \Bc{\upshape\mdseries}{034D}~0 & \Bc{\itshape\mdseries}{034D}~0 & \Bc{\upshape\bfseries}{034D}~0 & \Bc{\itshape\bfseries}{034D}~0 \\
 \end{tabular}
 \end{center}
 The number is the gap in font units; 10 or less is a collision.
-The italic styles fare better because their stem slants away to the left below the baseline.
 Moving the anchor right would clear these marks but put the common ones off centre, and lowering it does not help until the mark is entirely below the stem (80--145 units lower), so the anchor stays.
 None of these combinations occurs in the books checked so far.
-Where one is needed, move the mark right by hand (\secref{sec:markat}): 30 units for the diaeresis below and 35 for the double arch in the roman styles, 15 for the tilde below in regular and 25 in semibold, 65 for the arrow in the roman styles and 40 in the italics give a gap of at least 30.
+Where one is needed, move the mark right by hand (\secref{sec:markat}): 10 to 20 units for the diaeresis below, 10 to 25 for the tilde below, 35 (italic 45) for the double arch and 60 to 75 for the arrow give a gap of at least 30.
 
 \subsection*{Moving a mark by hand}\label{sec:markat}
 

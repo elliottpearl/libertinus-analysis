@@ -4,6 +4,12 @@ Closed sections and decided items moved out of `TODO.md` (first on 2026-12-26), 
 
 # Closed sections
 
+## Curated anchors, parts A and B of the second sheet (closed 2027-01-01)
+
+- [x] Part A, visible changes: ȴ ɭ æ β below, ʗ above, regular t above.
+- [x] Part B, rules that change little: the digraphs (the shared stroke: Æ Œ œ ɶ), V W and italic y below (the vertex), W above.
+  - Decided: all as proposed (`tex/curated_part2_test_sheet.pdf`), as letter rules in stage 7b2; regular t takes the metric candidate. `ANCHOR-MODEL-HISTORY.md`, "Curated anchors made into rules". Part C is still in `TODO.md`.
+
 ## Repeated code (`AUDIT.md`, finding 9; closed 2026-12-31)
 
 - [x] One `data/fea/ccmp.fea` for the four styles, and one module, `accent_pairs.py`, for splitting a letter into its two accents and raising the upper one until the gap is wide enough. The patched fonts are unchanged.

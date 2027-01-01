@@ -12,11 +12,6 @@ anchors = {
         0x007A: {  # z
             0: (346, 645),  # above: on the middle of the top stroke, as the comparison fonts nearly do; the candidate is the middle of the whole letter (tex/accent_rest_test_sheet.pdf, 2026-12-30)
         },
-        0x03B2: { # β: below at the baseline reference under the lower bowl's centre (ink x range, y 0-120, right of the stem), not the
-                  # candidate's descender (-319) under the bbox midpoint: β̞ β̥ are the common combos, and narrow marks clear the stem
-                  # here with o's clearance; diaeresis below still meets the stem in the roman styles (report, "Beta and below marks"; 2026-11-19)
-            2: (290, -110),
-        },
         0x0044: { # D
             0: (471, 850),  # above: 23 left of the letter's middle, as the other styles (30, 26, 26), in the comparison fonts' range (tex/curated_check_test_sheet.pdf, 2026-12-31); set 2026-11-07
         },
@@ -28,19 +23,8 @@ anchors = {
                    # set after stage 8, which cannot fit d inside the italic ɖ; 2026-12-17)
             0: (440, 899),
         },
-        0x0079: { # y: below under the baseline vertex, along the slant, as regular; the designer's
-                  # (368, -107) is regular's tucked position, which only suits the dot of ỵ
-            2: (240, -319),
-        },
         0x00C6: { # Æ: above between the macron of Ǣ and the acute of Ǽ, which the designer's (615, 850) misses
             0: (674, 850),
-            2: (426, -110),  # 2026-12-25: under the stroke shared by A and E (de-slanted 449 at y 150), as in every style;
-                             # the designer's (549, -107) is regular's, copied without the slant (504 from 2026-11-18)
-        },
-        0x0152: { # Œ: below under the stroke shared by O and E (de-slanted 418), where the designer's above anchor
-                  # is in the other styles, not the candidate's midpoint (383) (2026-12-25)
-            0: (599, 850),  # over the same stroke; the designer's (575, 850) is 24 left
-            2: (395, -110),
         },
         0x01A2: { # Ƣ gha: as in Gentium Plus and Charis SIL (2026-11-18): below at the baseline, midway between the bowl's left
                   # edge and the descending stem; no mark collides (test sheet tex/gha_anchor_test_sheet.pdf)
@@ -50,11 +34,6 @@ anchors = {
         0x01A3: { # ƣ gha: as in Gentium Plus and Charis SIL (2026-11-18): below at the baseline, midway between the bowl's left
                   # edge and the descending stem; no mark collides (test sheet tex/gha_anchor_test_sheet.pdf)
             2: (263, -110),
-        },
-        0x0153: { # œ: above over the stroke shared by o and e (2026-11-07), as the designer's œ in the other styles
-                  # (regular 405 on 405, semibold 430 on 427, semibold italic 415 on 416); the designer's (480, 645) is æ's, 27 left
-            0: (507, 645),
-            2: (351, -110),  # under the same stroke (de-slanted 374), not the candidate's midpoint (329) (2026-12-25)
         },
         0x01B7: { # Ezh: below at -319 as in the other styles: at the candidate's -296 five marks overlap
             2: (236, -319),
@@ -79,19 +58,8 @@ anchors = {
         0x025A: { # ɚ schwa with hook
             0: (362, 645),  # above over the bowl: the centre of ɚ without its hook, which turns away from the marks (tex/hook_decisions_sheet.pdf, 2026-12-28)
         },
-        0x0234: { # ȴ l with curl
-            2: (91, -214),  # below: under the stem side of the tail, where l's stem would put it: l's own below anchor is under its curled foot (2026-12-27), which this letter does not have
-        },
-        0x026D: { # ɭ l with retroflex hook
-            2: (61, -287),  # below: under the stem side of the tail, where l's stem would put it: l's own below anchor is under its curled foot (2026-12-27), which this letter does not have
-            # above: not curated since 2026-12-31, inherited from l within 1
-        },
         0x026E: { # ɮ: below ʒ's below anchor (130) + the shift of the ezh (+77 at its bowl; redrawn, 77-106), as regular (2026-11-07)
             2: (207, -319),
-        },
-        0x0276: { # ɶ: above over the stroke shared by the o and the E, regular's method (2026-11-07)
-            0: (468, 645),
-            2: (308, -110),  # below under the stroke shared with the E, as regular (2026-11-07)
         },
         0x0280: { # ʀ: above as R: R's patched offset from the centre of its upper ink, scaled by the widths, regular's method (2026-11-07)
             0: (346, 645),

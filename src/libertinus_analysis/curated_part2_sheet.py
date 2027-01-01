@@ -1,6 +1,9 @@
 # curated_part2_sheet.py
 """
-Test sheet, open: before and after for part 2 of the check of the curated anchors (part 1: curated_check_sheet.py, a record).
+Parts A and B approved 2027-01-01 and in the patch; a record. Run again, it would compare the patch with itself.
+Part C is a list for a check by eye, still to be done on the PDF.
+
+Test sheet: before and after for part 2 of the check of the curated anchors (part 1: curated_check_sheet.py, a record).
 
 Part A: proposals that move a mark visibly. Part B: letter rules that would set curated anchors where they already are,
 within a few units; the digraphs are a family of their own. Part C: the curated anchors that would be left.
@@ -219,9 +222,11 @@ def write_sheet():
         print(char, SIDE[cls], rule, *(f"{_off(_ours(s), char, cls)}->{_off(_after(s), char, cls)} {_range(s, char, cls)}" for s in styles), sep="  ")
     print(f"curated {curated_count()}, left {stay}")
     intro = rf"""\section*{{Curated anchors, part 2: before and after}}
-\textbf{{Recommended:}} all of parts A and B. Of the {curated_count()} base anchors that are still curated, they would leave {stay}.
+\textbf{{Parts A and B approved 2027-01-01,}} as proposed. Part C has not been checked by eye yet.
 
-\textbf{{Part A}} has the proposals that you can see. \textbf{{Part B}} has rules that would put curated anchors where they already are, or within a few units. The digraphs have a rule of their own there, apart from the pointed letters. \textbf{{Part C}} has the anchors that would stay curated, for a check by eye.
+Of the {curated_count()} base anchors that are still curated, parts A and B leave {stay}.
+
+\textbf{{Part A}} has the changes that you can see. \textbf{{Part B}} has rules that would put curated anchors where they already are, or within a few units. The digraphs have a rule of their own there, apart from the pointed letters. \textbf{{Part C}} has the anchors that would stay curated, for a check by eye.
 
 \textcolor{{red}}{{Red line:}} the middle of the letter's ink, along the slant. Numbers: the macron's middle from that line, per 1000; minus is left. The comparison fonts are Brill (measured only), Gentium Plus, Junicode, Noto Serif, Pagella and STIX Two, as far as they have the letter, given as the lowest to the highest; a place more than 100 from all the others is left out.
 

@@ -18,11 +18,6 @@ anchors = {
         0x0052: {  # R
             0: (288, 850),  # above: 32 left of the letter's middle, as regular's; the comparison fonts have 24 to 74 left (tex/accent_rest_test_sheet.pdf, 2026-12-30)
         },
-        0x03B2: { # β: below at the baseline reference under the lower bowl's centre (ink x range, y 0-120, right of the stem), not the
-                  # candidate's descender (-319) under the bbox midpoint: β̞ β̥ are the common combos, and narrow marks clear the stem
-                  # here with o's clearance; diaeresis below still meets the stem in the roman styles (report, "Beta and below marks"; 2026-11-19)
-            2: (338, -110),
-        },
         0x0042: { # B: no designer anchors. Above at the centroid of the ink above y 330 (2026-11-06),
                   # where regular's designer B, P, R sit (within 4); the bbox midpoint (300) ignores the
                   # narrower upper bowl. Only semibold needs curation (all styles checked by eye, 2026-12-01): the
@@ -39,24 +34,11 @@ anchors = {
             0: (291, 850),  # above: the centroid of the ink above y 330, as B; no designer anchor, and the candidate (278) takes in
                             # the open side; regular's designer anchor is on it, and the candidate within 5 in the italics
         },
-        0x0056: {  # V: below at the vertex (tex/cap_anchors_test_sheet.pdf, 2026-12-29)
-            2: (312, -110),
-        },
         0x0061: {  # a
             2: (235, -110),  # below: 20 left of the letter's middle, as the comparison fonts' roman a (medians 19 left); the tail widens the letter to the right (tex/accent_rest_test_sheet.pdf, 2026-12-30)
         },
-        0x00C6: { # Æ: above between the macron of Ǣ and the acute of Ǽ, which the designer's (510, 850) misses;
-                  # below under the common stroke, not the candidate's midpoint (446)
+        0x00C6: { # Æ: above between the macron of Ǣ and the acute of Ǽ, which the designer's (510, 850) misses
             0: (555, 850),
-            2: (510, -110),
-        },
-        0x0152: { # Œ: below under the stroke shared by O and E (389-512), where the designer's above anchor
-                  # is too, not the candidate's midpoint (432) (2026-12-25)
-            2: (450, -110),
-        },
-        0x0153: { # œ: below under the stroke shared by o and e (428), as the designer's above anchor,
-                  # not the candidate's midpoint (402) (2026-12-25)
-            2: (428, -110),
         },
         0x01A2: { # Ƣ gha: as in Gentium Plus and Charis SIL (2026-11-18): below at the baseline, midway between the bowl's left
                   # edge and the descending stem; no mark collides (test sheet tex/gha_anchor_test_sheet.pdf)

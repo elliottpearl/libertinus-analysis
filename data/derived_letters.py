@@ -134,7 +134,7 @@ derived = {
     0x019D: (0x004E, (0, 2)),    # Ɲ N with left hook < N
     0x0255: (0x0063, (0,)),      # ɕ c with curl < c
     0x0256: (0x0064, (0, 2)),    # ɖ d with tail < d
-    0x026D: (0x006C, (0, 2)),    # ɭ l with retroflex hook < l
+    0x026D: (0x006C, (0, 2)),    # ɭ l with retroflex hook < l (below: stage 7b2's letter rule)
     0x0271: (0x006D, (0, 2)),    # ɱ m with hook < m
     0x0272: (0x006E, (0, 2)),    # ɲ n with left hook < n
     0x0273: (0x006E, (0, 2)),    # ɳ n with retroflex hook < n
@@ -153,7 +153,7 @@ derived = {
     0x01AB: (0x0074, (0, 2)),    # ƫ t with palatal hook < t
     0x01AE: (0x0054, (0, 2)),    # Ʈ T with retroflex hook < T
     0x0221: (0x0064, (0, 2)),    # ȡ d with curl < d
-    0x0234: (0x006C, (0, 2)),    # ȴ l with curl < l
+    0x0234: (0x006C, (0, 2)),    # ȴ l with curl < l (below: stage 7b2's letter rule)
     0x0235: (0x006E, (0, 2)),    # ȵ n with curl < n
     0x0236: (0x0074, (0, 2)),    # ȶ t with curl < t
     0x2C64: (0x0052, (0, 2)),    # Ɽ R with tail < R (stems match only in regular; elsewhere stage 6's candidate)
@@ -276,7 +276,7 @@ tail_y = {
     0x0273: {"regular": -274, "italic": -301, "semibold": -289, "semibold_italic": -301},  # ɳ
     0x0256: {"regular": -249, "semibold": -257, "semibold_italic": -253},  # ɖ
     0x0191: {"regular": -217},  # Ƒ
-    0x026D: {"semibold": -287},  # ɭ
+    0x026D: {"semibold": -287},  # ɭ: read by stage 7b2, which sets its X (font_patching_letterrules.py)
     0x0235: {"semibold": -179},  # ȵ
 }
 

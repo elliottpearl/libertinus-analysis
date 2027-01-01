@@ -14,13 +14,19 @@ A rule gives X, across the slant and carried at the style's declared slant to th
     stems          halfway between the two outer stems at half the letter's height (stem_middle, stage 7c): ŋ Ŋ, upright ʌ below, semibold U
                    above, semibold italic N below and ʉ
     foot           the middle of what stands on the baseline (y 6 to 30): P below, ʎ
-    ink            the middle of the ink's box: the superscript letters, Ʋ, ʍ below
+    ink            the middle of the ink's box: the superscript letters, Ʋ, ʍ below, W above, ȴ ɭ below (with curl or tail)
+    shared stroke  the middle of the stroke that the two letters of a digraph share: Æ below, Œ œ ɶ, æ below
+    outer feet     halfway between the outermost strokes at the baseline: W below; V's one vertex
+    vertex         the middle of the leftmost stroke at the baseline, where the arms meet: italic y below (not the tail)
+    lower bowl     the middle of the lower bowl, without the stem: β below
+    as c           as far from the middle of the ink as the halfway rule (stage 7c) puts c's: ʗ above
     peak, open to the left   C's peak rule (stage 7c) mirrored, O set against the right edge: Ɔ
     halfway with O ə's halfway rule (stage 7c) with O in o's place: Ə above
     advance        the middle of the advance width: the no-break space
 
 and a Y: a reference line of the style (ANCHOR_Y_REF_OPT), "metric" (the metric candidate's own Y: ʝ ƒ, whose
-hooks end above the descender line) or "superscript" (superscript_y).
+hooks end above the descender line), "tail" (the letter's fixed Y in tail_y, data/derived_letters.py, else the
+metric candidate's) or "superscript" (superscript_y).
 
 Unlike stages 7b and 7c, which move the X of an anchor that is there, this stage sets both coordinates and makes the
 anchor if there is none. A letter in RULES must not be curated for the same class and style (patch_data_check.py), and
@@ -30,7 +36,11 @@ A rule holds in the styles listed: where a style is missing, the letter's anchor
 been compared with the rule yet (TODO.md, "Check the curated anchors").
 """
 
+from statistics import median
+
 from fontTools.pens.boundsPen import BoundsPen
+
+from data.derived_letters import tail_y
 
 from .font_patching_inherit import (
     ensure_base_record_for_glyph,
@@ -40,7 +50,7 @@ from .font_patching_inherit import (
     intervals,
     set_anchor_in_baserec,
 )
-from .font_patching_roundedletters import CAP_O, _frame, _path, peak, stem_middle
+from .font_patching_roundedletters import CAP_O, _frame, _path, halfway, peak, stem_middle
 from .font_patching_stemaxis import stem_axis_x
 from .fontmetrics_helpers import ANCHOR_Y_REF_OPT, SHIFT_K, SLOPE, get_anchor_candidate
 
@@ -79,6 +89,17 @@ TABLE = [
     ("Ɔ", ABOVE, "peak, open to the left", "cap", ALL),
     ("Ɔ", BELOW, "peak, open to the left", "base", ALL),
     ("Ə", ABOVE, "halfway with O", "cap", ALL),
+
+    # Approved 2027-01-01 (tex/curated_part2_test_sheet.pdf)
+    ("ȴɭ", BELOW, "ink", "tail", ALL),
+    ("ʗ", ABOVE, "as c", "xh", ALL),
+    ("β", BELOW, "lower bowl", "base", ALL),
+    ("Œ", ABOVE, "shared stroke", "cap", ALL),
+    ("œɶ", ABOVE, "shared stroke", "xh", ALL),
+    ("ÆŒæœɶ", BELOW, "shared stroke", "base", ALL),
+    ("VW", BELOW, "outer feet", "base", ALL),
+    ("y", BELOW, "vertex", "desc", ITALICS),
+    ("W", ABOVE, "ink", "cap", ALL),
 
     ("P", BELOW, "foot", "base", ALL),
     ("ʎ", ABOVE, "foot", "asc", ALL),
@@ -158,6 +179,55 @@ def _with_o(ttfont, font_key, glyph_name, anchor_class, rule):
     return (o_middle + other) / 2
 
 
+def shared_stroke(segs, slope, low, high):
+    """The second stroke from the left, where a height crosses three or more: the median over 15 to 85 % of the
+    letter's height. None if there is no such height."""
+    found = []
+    for percent in range(15, 86):
+        strokes = intervals(segs, slope, low + (high - low) * percent / 100 + 0.3)
+        if len(strokes) >= 3:
+            found.append(sum(strokes[1]) / 2)
+    return median(found) if found else None
+
+
+def lower_bowl(segs, slope):
+    """β: the middle from the stem's right edge to the letter's, between the baseline and 120. None if there is no bowl."""
+    rows = [row for row in (intervals(segs, slope, y + 0.5) for y in range(120)) if len(row) >= 2]
+    return (median(row[0][1] for row in rows) + max(row[-1][1] for row in rows)) / 2 if rows else None
+
+
+def _ink_middle(glyphset, glyph_name, slope):
+    """The middle of the ink's box, across the slant."""
+    _, ymin, _, ymax = _bounds(glyphset, glyph_name)
+    return sum(_upright_box(glyph_segments(glyphset, glyph_name), slope, ymin, ymax - 1)) / 2
+
+
+def _outline_x(ttfont, font_key, glyph_name, rule):
+    """The X, sheared to the baseline, of the rules that read strokes or the ink's middle. None if not found."""
+    glyphset, slope = ttfont.getGlyphSet(), SLOPE[font_key]
+    segs = glyph_segments(glyphset, glyph_name)
+    if rule == "ink":
+        return _ink_middle(glyphset, glyph_name, slope)
+    if rule == "foot":
+        return sum(_upright_box(segs, slope, 6, 30)) / 2
+    if rule == "shared stroke":
+        _, ymin, _, ymax = _bounds(glyphset, glyph_name)
+        return shared_stroke(segs, slope, ymin, ymax)
+    if rule == "outer feet":
+        strokes = intervals(segs, slope, 10.5)
+        return (sum(strokes[0]) + sum(strokes[-1])) / 4 if strokes else None
+    if rule == "vertex":
+        strokes = intervals(segs, slope, 0.5)
+        return sum(strokes[0]) / 2 if strokes else None
+    if rule == "lower bowl":
+        return lower_bowl(segs, slope)
+    if rule == "as c":      # c's own anchor is set later, in stage 7c
+        c = ttfont.getBestCmap()[ord("c")]
+        c_target = halfway(ttfont, font_key, c) - _frame(ttfont, font_key)[1] * slope
+        return _ink_middle(glyphset, glyph_name, slope) + c_target - _ink_middle(glyphset, c, slope)
+    raise ValueError(f"unknown letter rule: {rule}")
+
+
 def superscript_y(top):
     """The above anchor's Y for a superscript letter with its top at this height."""
     lo, hi = SUPERSCRIPT_X_BAND
@@ -173,7 +243,9 @@ def rule_anchor(ttfont, font_key, cp, anchor_class):
 
     if y == "superscript":
         y = superscript_y(_bounds(glyphset, glyph_name)[3])
-    elif y == "metric":
+    elif y == "tail" and font_key in tail_y.get(cp, {}):
+        y = tail_y[cp][font_key]
+    elif y in ("metric", "tail"):
         entry = {"bbox": list(_bounds(glyphset, glyph_name)), "width": ttfont["hmtx"][glyph_name][0]}
         y = round(get_anchor_candidate(font_key, {"codepoint": {cp: entry}}, cp, str(anchor_class))[1])
     else:
@@ -190,9 +262,8 @@ def rule_anchor(ttfont, font_key, cp, anchor_class):
     elif rule == "advance":
         x = ttfont["hmtx"][glyph_name][0] / 2 + y * slope - k
     else:
-        _, ymin, _, ymax = _bounds(glyphset, glyph_name)
-        low, high = (6, 30) if rule == "foot" else (ymin, ymax - 1)
-        x = sum(_upright_box(glyph_segments(glyphset, glyph_name), slope, low, high)) / 2 + y * slope - k
+        x = _outline_x(ttfont, font_key, glyph_name, rule)
+        x = x and x + y * slope - k
     if x is None:
         raise ValueError(f"{font_key} {glyph_name}: no {rule} found")
     return round(x), y

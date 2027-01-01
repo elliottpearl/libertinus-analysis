@@ -24,36 +24,21 @@ anchors = {
         0x0061: {  # a
             2: (226, -110),  # below: 20 left of the letter's middle, as the comparison fonts' roman a (medians 19 left); the tail widens the letter to the right (tex/accent_rest_test_sheet.pdf, 2026-12-30)
         },
-        0x03B2: { # β: below at the baseline reference under the lower bowl's centre (ink x range, y 0-120, right of the stem), not the
-                  # candidate's descender (-319) under the bbox midpoint: β̞ β̥ are the common combos, and narrow marks clear the stem
-                  # here with o's clearance; diaeresis below still meets the stem in the roman styles (report, "Beta and below marks"; 2026-11-19)
-            2: (305, -110),
-        },
         0x0041: {  # A
             0: (361, 850),  # above the centre of the cut apex (x 334..389); the designer's 354 is left of it, the candidate 346 further left.
                             # Only regular needs curation: its apex is cut at an angle; the others' is symmetric, and the
                             # candidate is on it (within 6; tex/cap_anchors_test_sheet.pdf, 2026-12-29)
             2: (339, -110), # centre between the serif feet, 115.5 and 562.5; Ạ has 338; the designer's 308 is left of it
         },
-        0x0057: {  # W: below at the middle between the two vertices, along the slant (tex/cap_anchors_test_sheet.pdf, 2026-12-29)
-            2: (460, -110),
-        },
         0x0052: {  # R
             2: (276, -110),  # 25 left of the middle of the feet, as the comparison fonts' roman R (20 to 48 left, but Noto Serif 2) and our
                              # semibold's (28 left); the candidate is at the middle (tex/feet_below_test_sheet.pdf, 2026-12-27)
         },
         0x0074: {  # t
-            0: (139, 769),  # apex center; ascender clearance
             2: (175, -110),  # below: 12 right of the letter's middle, nearer the foot, as the comparison fonts (medians 17 and 11 right) (tex/accent_rest_test_sheet.pdf, 2026-12-30)
         },
         0x00C6: { # Æ: above between the macron of Ǣ and the acute of Ǽ, which the designer's (480, 850) misses
             0: (555, 850),
-            2: (471, -110),  # 2026-12-25: under the stroke shared by A and E (429-513), as in every style; the
-                             # designer's (549, -107) is 78 right of it
-        },
-        0x0152: { # Œ: below under the stroke shared by O and E (418-503), where the designer's above anchor
-                  # is too, not the candidate's midpoint (436) (2026-12-25)
-            2: (460, -110),
         },
         0x01A2: { # Ƣ gha: as in Gentium Plus and Charis SIL (2026-11-18): below at the baseline, midway between the bowl's left
                   # edge and the descending stem; no mark collides (test sheet tex/gha_anchor_test_sheet.pdf)
@@ -62,9 +47,6 @@ anchors = {
         0x01A3: { # ƣ gha: as in Gentium Plus and Charis SIL (2026-11-18): below at the baseline, midway between the bowl's left
                   # edge and the descending stem; no mark collides (test sheet tex/gha_anchor_test_sheet.pdf)
             2: (295, -110),
-        },
-        0x0153: {  # œ oe ligature
-            2: (408, -110),  # under the stroke shared by o and e
         },
         0x023F: {  # ȿ s-swash-tail
             2: (196, -283),  # ymin + meanline anchor
@@ -83,17 +65,9 @@ anchors = {
         0x026E: {  # ɮ lezh
             2: (275, -319),  # below ezh anchor
         },
-        0x0276: {  # ɶ OE ligature
-            0: (361, 645),  # center of lig band
-            2: (361, -110),
-        },
         0x0280: { # ʀ: above as R's: R's (269, 850) is 3 left of the centre of its upper ink (y > 330); ʀ's centre (y > 215) is 228,
                   # and 3 scaled by the widths (473/587) is 2 (2026-11-07; the designer's was a's (209, 645))
             0: (226, 645),
-        },
-        0x0297: { # ʗ: above as c's (242, 645), whose top it shares, plus the shift of the top (+10, crossings at y 300-400)
-                  # (2026-11-07; the designer's was a's (209, 645)). Only in regular: the other styles drew ʗ's top wider than c's
-            0: (252, 645),
         },
     },
 

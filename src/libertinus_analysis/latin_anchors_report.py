@@ -20,6 +20,7 @@ from fontTools.ttLib import TTFont
 
 from .font_context import FONTS
 from .font_patching_deleteanchors import load_deletions, load_keeps
+from .font_patching_letterrules import RULES
 
 OUT = Path("LATIN-ANCHORS.md")
 STYLES = ["regular", "italic", "semibold", "semibold_italic"]
@@ -46,6 +47,7 @@ OWNER = {
     "heuristic": "metric candidate (stage 6)",
     "curated": "curated (stage 7)",
     "stem": "stem-axis rule (stage 7b)",
+    "rule": "letter rule (stage 7b2)",
     "rounded": "rounded letter rule, or the peak rule for O C G Q and U below (stage 7c)",
     "derived": "inherited from its base letter (stage 8)",
     "precomposed": "inherited (stage 9)",
@@ -112,6 +114,8 @@ def _reason(st, glyph, cp, cls, owner):
         return (head or ("" if note else "no comment")), note
     if owner == "stem":
         return "X on the stem's axis", (f"the designer's was deleted: {dele[1]}" if dele else "")
+    if owner == "rule":
+        return f"X by the letter rule: {RULES[(cp, cls, st)][0]}", (f"the designer's was deleted: {dele[1]}" if dele else "")
     if owner == "rounded":
         return ("X by the peak rule" if cp in (0x4F, 0x43, 0x47, 0x51, 0x55) else "X by the rounded letter rule"), (f"the designer's was deleted: {dele[1]}" if dele else "")
     if keep:

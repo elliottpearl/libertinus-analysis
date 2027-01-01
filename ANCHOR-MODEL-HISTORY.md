@@ -24,6 +24,27 @@ The clearances (Y references, 170 and 190 for second marks, K) are medians over 
 
 ## Base anchors
 
+### Curated anchors made into rules (2026-12-31)
+
+283 base anchors were curated. For 147 the reason in the file could be computed, and they left the data files: 128 to the letter rules (stage 7b2) and 19 to the metric candidate (Ʊ ƣ, Ʋ until the "ink" rule later the same day, and semibold italic ư, curated only because stage 6 did not list them; regular Ƣ ʓ above). Tested against the curated values: the counter apex within 3 on all 36, the superscripts within 1 on 22, the stem's axis within 6 on 33, between the stems within 2 on 20, the foot within 1 on 9. No anchor moved more than 6, except superscript ᵞ, 7 lower, to the height of the other short superscripts. Letters that inherit moved with their base. `COMBO-COUNTS.md` did not change.
+
+Tried and not made into rules: the stroke shared by two letters (Æ Œ ɶ: a stem is there within 4, but the rule cannot tell which; œ's stroke is curved), the letter's extreme point (A V W), the middle of the top quarter (æ S z). ɰ's height is ɯ's of 2026-11-06; ɯ has been at the reference since 2026-12-27.
+
+The other 136, and scripted anchors that disagree with them, were on `tex/curated_check_test_sheet.pdf`.
+
+**Part 1 of that sheet, approved and in the patch the same day** (18 of 19 proposals, 50 anchors):
+
+- By letter rules: Ʋ above and below and ʍ below (ink), Ɔ (C's peak rule mirrored), Ə above (ə's halfway rule with O), upright ʌ below (between the arms), ɰ below at the baseline reference (its height was ɯ's of 2026-11-06).
+- Inherited (stage 8): ɠ below from ɡ, Ƶ from Z, ɚ below from ə. Italic and semibold italic ɚ and semibold italic Ƶ fit their base letter less well than `MIN_FIT` and are listed in `weak_fit` (`data/derived_letters.py`). ɚ's fit compares the outline on the below side only, so the hook does not count.
+- The metric candidate: ɜ and italic E below, ʙ above. For E the middle of its foot would be 8 to 14 left of the middle and its ink centroid about 30 left; neither was used.
+- By hand: semibold ʀ above (as far left as regular), semibold italic D above and below (as far left as semibold and italic).
+- **Withdrawn: semibold italic ʐ above** (proposed 29 further left). The offset had been measured from a box that takes in the hook. Measured from the top bar, both italics are already on its middle (263 on 264, 217 on 217).
+
+Part 2 is on `tex/curated_part2_test_sheet.pdf` (open), before and after. Found while making it: the stroke shared by the letters of a digraph can be picked after all, as the second stroke from the left where a height crosses three or more; it gives Æ Œ œ ɶ within 7. The lower bowl of β, measured alike in every style, gives the upright anchors exactly and the italic ones 22 to 34 further left, in the comparison fonts' range. A rule from the top bar fails on italic z.
+
+Italic D above was averaged from accents since snapped to it, so its reason is circular, but the place is in the comparison fonts' range and agrees with the upright styles.
+
+
 ### The rounded letter rule (proposed 2026-12-06, approved 2026-12-17)
 
 Approved as proposed on `tex/rounded_letter_rule_test_sheet.pdf`, named the rounded letter rule (one rule, two methods): the ink centroid for closed rounded letters, the halfway rule for open ones, no lean. It overrides the round rule of 2026-12-04 (`tex/round_rule_test_sheet.pdf`, kept as a record, marked overridden) and the counter axis of b d (2026-12-01), and decides p q above. Evidence, against the comparison fonts (Gentium Plus, TeX Gyre Pagella, STIX Two Text, Noto Serif, Junicode, Brill; Langscitinus is not a reference for anchoring): the ink centroid fits the closed letters best or tied (roman b d p q median 4, italic 11); on open letters it fails (median 21–45), as the eye completes the bowl, and the halfway point fits; the counters tilt, but the marks follow the slant, not the counter.

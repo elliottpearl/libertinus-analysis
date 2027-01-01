@@ -263,9 +263,10 @@ r below: on the stem's axis in every style, by the stem-axis rule (`ONE_FOOT`, s
 The designer's ì í î … have their accents snapped to ı's anchor in every style (ì in the roman styles only as far as î), and ĺ to l's (2026-12-27, ĺ outside semibold italic 2026-12-30, stage 9-; `tex/accent_shift_test_sheet.pdf`).
 
 - i j l: the stem-axis rule (stage 7b, `CENTRAL_STEM` in `font_patching_stemaxis.py`; j above only): X on the stem's axis, over designer and curated anchors. In the italics dotted i and j take the centre of the dot (`DOT_CENTRED`), and the below anchors of i ı l go under the middle of the curled foot (`CURL_FOOT`, 2026-12-27), as do those of ł ɫ ɬ ƚ ɨ; the accents of ị ḭ ḷ ḹ ḻ ḽ are snapped to it (stage 9-).
+- The counter apex of f and j is computed since 2026-12-31 (stage 7b2, `font_patching_letterrules.py`); it was curated.
 - f above: the counter apex, the highest point of the underside of the upper arch, right of the stem (2026-12-03, `tex/f_anchor_test_sheet.pdf`).
 - f below: in roman, the stem's midline (since 2026-12-31 by the same rule); in the italics, where f descends into a hook, the counter apex, the lowest point of the hook's upper edge, carried at the slant (2026-12-03). Why: the counter apex is the bottom of the cup the hook forms, 3–25 units from the hook's lowest ink point, so a mark there is centred under the lowest part of the letter, as a mark below o is centred under the bottom of the bowl; the stem's axis is about 80 to the right and the hook's tip about 90 to the left, so a mark centred on either would hang off one side of the hook. Every below mark goes there, the dot included (reconfirmed 2026-12-22, `tex/f_dot_below_test_sheet.pdf`).
-- ſ below in the italics: f's anchor (curated at its own counter apex, 13 and 18, 2026-12-22); ẜ ẝ inherit from ſ (stage 8). Its descender is f's; it had the metric candidate, 69 and 105 right of f.
+- ſ below in the italics: f's rule at its own counter apex (12 and 16; curated 2026-12-22, by the letter rule of stage 7b2 since 2026-12-31); ẜ ẝ inherit from ſ (stage 8). Its descender is f's; it had the metric candidate, 69 and 105 right of f.
 - j below (and ȷ ɟ ʄ ʝ ƒ): the counter apex, as italic f, in all four styles (2026-12-22, `tex/f_dot_below_test_sheet.pdf`); ɉ inherits from j, ǰ from ȷ. The designer's j was at the counter apex in italic, about halfway to the stem's axis in regular and semibold italic (semibold's a copy of regular's); halfway was compared and not chosen. Y −319, except ƒ outside regular (−255, −257) and ʝ (−252 to −262), whose hooks end higher.
 - t: not yet written.
 
@@ -293,11 +294,11 @@ The designer's ì í î … have their accents snapped to ı's anchor in every s
   - italic (305, 810)
   - semibold (162, 837)
   - semibold italic (186, 823)
-- below, all styles: curated (stage 7)
-  - regular (58, -319): below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, as italic f; was (109, -319) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
-  - italic (-11, -319): below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, as f; was (0, -319) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
-  - semibold (58, -319): below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, as italic f; was (109, -319) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
-  - semibold italic (24, -319): below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, plus 12 (K below), as f; was (67, -319) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
+- below, all styles: letter rule (stage 7b2). X by the letter rule: counter apex
+  - regular (58, -319)
+  - italic (-12, -319)
+  - semibold (56, -319)
+  - semibold italic (24, -319)
 
 **l**
 
@@ -314,17 +315,17 @@ The designer's ì í î … have their accents snapped to ı's anchor in every s
 
 **f**
 
-- above, all styles: curated (stage 7)
-  - regular (255, 885): above: the counter apex, the highest point of the underside of the upper arch, right of the stem, carried to the anchor's height at the style's slant; equals ḟ's dot (254); was (273, 885), the apex of the arch (tex/f_anchor_test_sheet.pdf, 2026-12-03)
-  - italic (451, 890): above: the counter apex, the highest point of the underside of the upper arch, right of the stem, carried to the anchor's height at the style's slant; was (346, 890), the candidate; ḟ's dot implies 407 (tex/f_anchor_test_sheet.pdf, 2026-12-03)
-  - semibold (268, 885): above: the counter apex, the highest point of the underside of the upper arch, right of the stem, carried to the anchor's height at the style's slant; equals ḟ's dot (266); was (226, 885), the candidate (tex/f_anchor_test_sheet.pdf, 2026-12-03)
-  - semibold italic (300, 890): above: the counter apex, the highest point of the underside of the upper arch, right of the stem, carried to the anchor's height at the style's slant, less K; was (216, 890), the candidate; ḟ's dot implies 275 (tex/f_anchor_test_sheet.pdf, 2026-12-03)
+- above, all styles: letter rule (stage 7b2). X by the letter rule: counter apex
+  - regular (254, 885)
+  - italic (449, 890)
+  - semibold (267, 885)
+  - semibold italic (301, 890)
 - below, regular, semibold: stem-axis rule (stage 7b). X on the stem's axis
   - regular (136, -110): the designer's was deleted: set by the stem-axis rule
   - semibold (154, -110)
-- below, italic, semibold italic: curated (stage 7)
-  - italic (8, -319): below: the counter apex, the lowest point of the lower hook's upper edge, left of the stem, carried to the anchor's height at the style's slant; was (30, -319), the counter apex upright (tex/f_anchor_test_sheet.pdf, 2026-12-03)
-  - semibold italic (14, -319): below: the counter apex, the lowest point of the lower hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, plus 12 (K below); was (62, -319) (tex/f_anchor_test_sheet.pdf, 2026-12-03)
+- below, italic, semibold italic: letter rule (stage 7b2). X by the letter rule: counter apex
+  - italic (8, -319)
+  - semibold italic (12, -319)
 
 **t**
 
@@ -568,20 +569,21 @@ No bowl-capital rule (an upper-ink-centroid rule for B D P R was declined on 202
 
 **D**
 
-- above, regular, semibold italic: designer. Not reviewed
+- above, regular: designer. Not reviewed
   - regular (306, 850)
-  - semibold italic (306, 850)
-- above, italic: curated (stage 7). Above (2026-11-07). The designer's (396, 850) is 70-80 left of the marks of Ď (467) and Ḋ (478) at y 850; the candidate (514, 850) rejected, 40 right of them. The upper-ink centroid (y > 330) is 490, and regular's designer D sits 22 left of its centroid, giving 468. X: mean of Ď, Ḋ, 468.
-  - italic (471, 850)
+- above, italic, semibold italic: curated (stage 7)
+  - italic (471, 850): above: 23 left of the letter's middle, as the other styles (30, 26, 26), in the comparison fonts' range (tex/curated_check_test_sheet.pdf, 2026-12-31); set 2026-11-07
+  - semibold italic (321, 850): above: 26 left of the letter's middle, as semibold (regular 30, italic 23), in the comparison fonts' range (tex/curated_check_test_sheet.pdf, 2026-12-31)
 - above, semibold: curated (stage 7). No designer anchors. Below 27 left of the bbox midpoint (352), as regular's designer anchor, since the stem side is the heavier; the comparison fonts put it 10 to 46 left (tex/accent_shift_test_sheet.pdf, 2026-12-26)
   - semibold (325, 850): above: 27 left of the letter's middle, as below; the comparison fonts have 2 to 32 left (tex/accent_rest_test_sheet.pdf, 2026-12-30)
-- below, regular, semibold italic: designer. Not reviewed
+- below, regular: designer. Not reviewed
   - regular (309, -110)
-  - semibold italic (279, -110)
 - below, italic: designer, Y snapped to the reference (stage 5). Not reviewed
   - italic (279, -110)
 - below, semibold: curated (stage 7). No designer anchors. Below 27 left of the bbox midpoint (352), as regular's designer anchor, since the stem side is the heavier; the comparison fonts put it 10 to 46 left (tex/accent_shift_test_sheet.pdf, 2026-12-26)
   - semibold (325, -110)
+- below, semibold italic: curated (stage 7)
+  - semibold italic (304, -110): below: 9 left of the letter's middle, as italic (11), in the comparison fonts' range (the same sheet)
 
 **P**
 
@@ -593,11 +595,11 @@ No bowl-capital rule (an upper-ink-centroid rule for B D P R was declined on 202
   - semibold (291, 850): above: the centroid of the ink above y 330, as B; no designer anchor, and the candidate (278) takes in the open side; regular's designer anchor is on it, and the candidate within 5 in the italics
 - above, semibold italic: metric candidate (stage 6). The designer's was deleted: right of the middle of the upper ink
   - semibold italic (284, 850)
-- below, all styles: curated (stage 7). Below at the middle of the foot, as F
+- below, all styles: letter rule (stage 7b2). X by the letter rule: foot
   - regular (154, -110)
-  - italic (121, -110)
+  - italic (122, -110)
   - semibold (165, -110)
-  - semibold italic (143, -110)
+  - semibold italic (142, -110)
 
 **R**
 
@@ -640,11 +642,11 @@ E above: the metric candidate in every style but regular, whose designer anchor 
   - semibold italic (292, 850)
 - above, semibold: metric candidate (stage 6). No designer anchor
   - semibold (283, 850)
-- below, regular, semibold italic: designer. Not reviewed
+- below, regular: designer. Not reviewed
   - regular (287, -110)
-  - semibold italic (279, -110)
-- below, italic: curated (stage 7). Below (2026-11-07). The designer's (269, -110) pulled left toward the evidence, at y -110: Ḙ 230, Ẹ 222, Ḛ 198 (mark centres, which the mark anchors reproduce), candidate 240 (mean 222). X: midway between the designer and that mean.
-  - italic (246, -110)
+- below, italic, semibold italic: metric candidate (stage 6). The designer's was deleted: off the letter's centre
+  - italic (240, -110)
+  - semibold italic (259, -110)
 - below, semibold: metric candidate (stage 6). No designer anchor
   - semibold (283, -110)
 
@@ -714,12 +716,10 @@ E above: the metric candidate in every style but regular, whose designer anchor 
 
 - above, regular: designer. Not reviewed
   - regular (151, 850)
-- above, italic: curated (stage 7). Above on the stem's axis (2026-11-07), not 75 right as the designer's (389, 850), where the designer centred the acute of Ĺ (10 right)
-  - italic (314, 850)
-- above, semibold: curated (stage 7). Above on the stem's axis (2026-11-07), where the designer centred the acute of Ĺ (8 left)
+- above, italic, semibold, semibold italic: letter rule (stage 7b2). X by the letter rule: stem
+  - italic (311, 850)
   - semibold (161, 850)
-- above, semibold italic: curated (stage 7). Above on the stem's axis, less K = 150 (2026-11-07), where the designer centred the acute of Ĺ (8 left)
-  - semibold italic (209, 850)
+  - semibold italic (205, 850)
 - below, regular: designer. Not reviewed
   - regular (262, -110)
 - below, italic, semibold italic: metric candidate (stage 6). The designer's was deleted: off the letter's centre
@@ -820,7 +820,7 @@ Y below: on its stem (stem-axis rule, stage 7b, approved 2026-12-26; `ANCHOR-MOD
   - italic (310, -110)
 - below, semibold: metric candidate (stage 6). No designer anchor
   - semibold (354, -110)
-- below, semibold italic: curated (stage 7). Below at the middle between the axes of the two stems, halfway up, across the slant, as italic N and nearly as regular and semibold N (5 and 6 left); the upper left serif, longer than in the other styles, puts the candidate 14 left (tex/feet_below_test_sheet.pdf, 2026-12-27)
+- below, semibold italic: letter rule (stage 7b2). X by the letter rule: stems
   - semibold italic (375, -110)
 
 **V**
@@ -939,8 +939,8 @@ U below: the peak rule, halfway between the letter's middle and its lowest point
   - regular (346, 850)
 - above, italic: metric candidate (stage 6). The designer's was deleted: off the letter's centre
   - italic (498, 850)
-- above, semibold: curated (stage 7)
-  - semibold (351, 850): above: on the middle between the stems, as in the other styles; the candidate is 12 left of it (tex/accent_last_test_sheet.pdf, 2026-12-30)
+- above, semibold: letter rule (stage 7b2). X by the letter rule: stems
+  - semibold (352, 850)
 - above, semibold italic: curated (stage 7). Above on the letter's axis, as italic V (2026-11-07): marks shaped with dot, macron, circumflex land on it (the midline between the stems); the designer's (346, 850), regular's, put them 30 left
   - semibold italic (376, 850)
 - below, all styles: rounded letter rule, or the peak rule for O C G Q and U below (stage 7c). X by the peak rule

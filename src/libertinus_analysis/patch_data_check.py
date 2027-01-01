@@ -7,7 +7,7 @@ It reads the released OTF, whose anchors are the SFD build's (run_check_sfd_buil
     - data/anchor_deletions.py: an entry of DELETE or KEEP that is not the designer's anchor at the recorded
       place, or that is in both (stage 1's own test, on a copy in memory);
     - data/fontanchors_human/{style}.py: an anchor that is not {class: (x, y)} with whole numbers, or a mark with
-      more than one class;
+      more than one class, or a base anchor that a letter rule sets too (stage 7b2);
     - data/precomposed_redraw.py: a letter or drawing the font lacks, a letter in PLACE and also in SHIFT or
       LEVEL in the style (LEVEL may go with SHIFT; FOOT may go with SHIFT, not with the others; NESTED_DOT with none; TOP with all but PLACE), or a SHIFT_AS
       entry for a letter that is not in SHIFT;
@@ -33,6 +33,7 @@ from .font_context import FONTS
 from .font_patching_anchors import load_human_anchors
 from .font_patching_deleteanchors import delete_bad_anchors
 from .font_patching_horns import ACCENTED
+from .font_patching_letterrules import RULES
 from .font_patching_mergeclasses import merge_anchor_classes
 from .font_source import STYLES
 
@@ -63,6 +64,8 @@ def _curated(style):
                 for cls, xy in classes.items():
                     if not isinstance(cls, int) or len(xy) != 2 or not all(isinstance(v, int) for v in xy):
                         problems.append(f"{label}: class {cls!r}: {xy!r}")
+                    elif group == "bases" and (key, cls, style) in RULES:
+                        problems.append(f"{label}: class {cls} is also set by a letter rule (font_patching_letterrules.py)")
     return problems
 
 

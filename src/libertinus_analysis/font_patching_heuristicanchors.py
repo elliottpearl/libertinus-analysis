@@ -38,6 +38,14 @@ from .font_patching_inherit import (
 BASE_GROUPS = ["BASE_LATIN", "BASE_IPA"]
 ANCHOR_CLASSES = {0: "above", 2: "below"}
 
+# Letters outside those groups that take the candidate too (2026-12-31): {codepoint: (classes, styles, None for all)}.
+# ư and its toned forms in semibold italic: stage 9 cannot inherit u's anchor there, since the bowl was redrawn (fit 75%).
+EXTRA_BASES = {
+    0x01B1: ((0, 2), None),  # Ʊ
+    0x01A3: ((0,), None),    # ƣ: below it is curated
+    **{cp: ((2,), ("semibold_italic",)) for cp in (0x01B0, 0x1EE9, 0x1EEB, 0x1EED, 0x1EEF)},  # ư ứ ừ ử ữ
+}
+
 def _is_canonically_decomposed(cp: int) -> bool:
     raw = unicodedata.decomposition(chr(cp))
     return bool(raw) and not raw.startswith("<")
@@ -61,7 +69,7 @@ def patch_anchors_heuristic(ttfont, font_key, lookup_index):
     cmap = ttfont.getBestCmap()
     glyphset = ttfont.getGlyphSet()
 
-    codepoints = sorted({cp for g in BASE_GROUPS for cp in unicode_groups[g]["items"]})
+    codepoints = sorted({cp for g in BASE_GROUPS for cp in unicode_groups[g]["items"]} | set(EXTRA_BASES))
     # The two fields get_anchor_candidate reads, from the patched font
     metrics = {"codepoint": {
         cp: {"bbox": list(get_glyph_bbox(glyphset, cmap[cp])), "width": ttfont["hmtx"][cmap[cp]][0]}
@@ -70,11 +78,13 @@ def patch_anchors_heuristic(ttfont, font_key, lookup_index):
 
     added = 0
     for cp in codepoints:
-        if cp not in cmap or _is_canonically_decomposed(cp):
+        classes, styles = EXTRA_BASES.get(cp, (tuple(ANCHOR_CLASSES), None))
+        if cp not in cmap or (cp not in EXTRA_BASES and _is_canonically_decomposed(cp)) or (styles and font_key not in styles):
             continue
         glyph_name = cmap[cp]
 
-        for anchor_class, anchor_name in ANCHOR_CLASSES.items():
+        for anchor_class in classes:
+            anchor_name = ANCHOR_CLASSES[anchor_class]
             baserec, _ = get_base_record_for_glyph(sub, glyph_name)
             if baserec is not None and get_anchor_from_baserec(baserec, anchor_class) is not None:
                 continue

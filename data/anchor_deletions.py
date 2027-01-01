@@ -65,6 +65,9 @@ DELETE = {
         "Eng": {2: ((353, -109), BASELINE_ON_DESCENDER)},  # Ŋ
         "uni024A": {2: ((350, -113), BASELINE_ON_DESCENDER)},  # Ɋ
         "uni2C6C": {2: ((204, -111), BASELINE_ON_DESCENDER)},  # ⱬ
+        "uni01A2": {0: ((359, 804), BELOW_CAPITAL)},  # Ƣ
+        "uni01A3": {0: ((356, 646), OFF_CENTRE)},  # ƣ
+        "uni025C": {2: ((184, -114), OFF_CENTRE)},  # ɜ
         "uni0194": {0: ((331, 805), BELOW_CAPITAL)},  # Ɣ
         "uni019C": {0: ((431, 801), BELOW_CAPITAL), 2: ((450, -108), OFF_CENTRE)},  # Ɯ
         "uni0263": {2: ((251, -277), OFF_REFERENCE)},  # ɣ
@@ -122,7 +125,7 @@ DELETE = {
         "uni0288": {2: ((196, -110), INHERITED)},  # ʈ
         "uni0290": {2: ((196, -110), INHERITED)},  # ʐ
         "uni0291": {2: ((196, -110), INHERITED)},  # ʑ
-        "uni0293": {2: ((196, -110), INHERITED)},  # ʓ
+        "uni0293": {0: ((209, 645), copied("a")), 2: ((196, -110), INHERITED)},  # ʓ
         "uni1E19": {0: ((231, 645), INHERITED)},  # ḙ
         "uni1E1B": {0: ((231, 645), INHERITED)},  # ḛ
         "uni1E2C": {0: ((146, 850), INHERITED)},  # Ḭ
@@ -152,7 +155,7 @@ DELETE = {
         "uni0295": {0: ((209, 645), copied("a"))},  # ʕ
         "uni0296": {0: ((209, 645), copied("a")), 2: ((196, -110), copied("a"))},  # ʖ
         "uni0297": {2: ((196, -110), copied("a"))},  # ʗ
-        "uni0299": {2: ((196, -110), copied("a"))},  # ʙ
+        "uni0299": {0: ((209, 645), copied("a")), 2: ((196, -110), copied("a"))},  # ʙ
         "uni029C": {0: ((209, 645), copied("a"))},  # ʜ
         "uni029D": {2: ((196, -110), copied("a"))},  # ʝ
         "uni029F": {2: ((196, -110), copied("a"))},  # ʟ
@@ -193,7 +196,7 @@ DELETE = {
         "ae": {2: ((327, -109), REGULAR_COPY)},  # æ
         "uni0237": {0: ((140, 645), REGULAR_COPY)},  # ȷ
         "H": {2: ((320, -107), OFF_CENTRE)},  # H
-        "E": {0: ((413, 850), OFF_CENTRE)},  # E
+        "E": {0: ((413, 850), OFF_CENTRE), 2: ((269, -107), OFF_CENTRE)},  # E
         "W": {0: ((610, 850), OFF_CENTRE), 2: ((439, -107), OFF_VERTEX)},  # W
         "P": {0: ((426, 850), "left of the middle of the upper ink")},  # P
         "A": {0: ((505, 850), OFF_VERTEX)},  # A
@@ -221,6 +224,8 @@ DELETE = {
         "w": {0: ((348, 646), REGULAR_COPY)},  # w
         "Eng": {0: ((346, 804), REGULAR_COPY), 2: ((364, -109), BASELINE_ON_DESCENDER)},  # Ŋ
         "uni0184": {0: ((267, 805), REGULAR_COPY)},  # Ƅ
+        "uni01A3": {0: ((336, 646), OFF_CENTRE)},  # ƣ
+        "uni025C": {2: ((184, -114), REGULAR_COPY)},  # ɜ
         "uni0194": {0: ((331, 805), REGULAR_COPY)},  # Ɣ
         "uni0199": {2: ((263, -107), REGULAR_COPY)},  # ƙ
         "uni01A2": {0: ((355, 804), REGULAR_COPY), 2: ((350, -113), REGULAR_COPY)},  # Ƣ: both 4 left of regular's
@@ -301,7 +306,7 @@ DELETE = {
         "iogonek": {0: ((132, 775), INHERITED)},  # į
         "uni1ECB": {0: ((132, 775), INHERITED)},  # ị
         "uni0237": {0: ((140, 645), REGULAR_COPY)},  # ȷ
-        "E": {0: ((273, 850), OFF_CENTRE)},  # E
+        "E": {0: ((273, 850), OFF_CENTRE), 2: ((279, -110), OFF_CENTRE)},  # E
         "l": {2: ((135, -110), REGULAR_COPY)},  # l
         "ae": {2: ((327, -109), REGULAR_COPY)},  # æ
         "d": {0: ((218, 645), ASCENDER)},  # d
@@ -311,6 +316,7 @@ DELETE = {
         "uni2C6A": {0: ((275, 646), ASCENDER)},  # ⱪ
         "eng": {2: ((265, -111), BASELINE_ON_DESCENDER)},  # ŋ
         "uni2C6C": {2: ((204, -111), BASELINE_ON_DESCENDER)},  # ⱬ
+        "uni01A3": {0: ((356, 646), REGULAR_COPY)},  # ƣ
         "uni0194": {0: ((331, 805), BELOW_CAPITAL)},  # Ɣ
         "uni019C": {0: ((431, 801), BELOW_CAPITAL), 2: ((450, -108), REGULAR_COPY)},  # Ɯ
         "i": {0: ((137, 795), DOT_CLEARANCE), 2: ((136, -110), OFF_STEM_AXIS)},  # i
@@ -350,7 +356,7 @@ DELETE = {
         "a": {0: ((379, 645), SLANT_NO_K), 2: ((196, -110), REGULAR_COPY)},  # a
         "s": {0: ((326, 645), SLANT_NO_K)},  # s
         "uni0279": {2: ((190, -114), TURNED)},  # ɹ
-        "uni025C": {0: ((194, 645), REGULAR_COPY)},  # ɜ: the candidate falls on the same place, by accident
+        "uni025C": {0: ((194, 645), REGULAR_COPY), 2: ((184, -114), REGULAR_COPY)},  # ɜ: above, the candidate falls on the same place, by accident
         "uni028A": {2: ((258, -114), REGULAR_COPY)},  # ʊ
         "I": {0: ((150, 850), STEM_AXIS)},  # I
         "dotlessi": {0: ((132, 645), STEM_AXIS), 2: ((139, -108), OFF_STEM_AXIS)},  # ı

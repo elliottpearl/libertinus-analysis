@@ -17,56 +17,20 @@ anchors = {
                   # here with o's clearance; diaeresis below still meets the stem in the roman styles (report, "Beta and below marks"; 2026-11-19)
             2: (290, -110),
         },
-        0x0044: { # D: above (2026-11-07). The designer's (396, 850) is 70-80 left of the marks of Ď (467) and Ḋ (478)
-                  # at y 850; the candidate (514, 850) rejected, 40 right of them. The upper-ink centroid (y > 330) is 490,
-                  # and regular's designer D sits 22 left of its centroid, giving 468. X: mean of Ď, Ḋ, 468.
-            0: (471, 850),
-        },
-        0x0045: { # E: below (2026-11-07). The designer's (269, -110) pulled left toward the evidence, at y -110:
-                  # Ḙ 230, Ẹ 222, Ḛ 198 (mark centres, which the mark anchors reproduce), candidate 240 (mean 222).
-                  # X: midway between the designer and that mean.
-            2: (246, -110),
-        },
-        0x0050: {  # P: below at the middle of the foot, as F
-            2: (121, -110),
+        0x0044: { # D
+            0: (471, 850),  # above: 23 left of the letter's middle, as the other styles (30, 26, 26), in the comparison fonts' range (tex/curated_check_test_sheet.pdf, 2026-12-31); set 2026-11-07
         },
         0x0048: { # H: above on the midline between the stems (2026-11-07). The designer's (481, 850), the same as V's,
                   # puts marks 23 left of it; the candidate (517) 13 right. Ĥ and Ḣ put theirs at 502-504
             0: (504, 850),
         },
-        0x004C: { # L: above on the stem's axis (2026-11-07), not 75 right as the designer's (389, 850), where the designer centred the acute of Ĺ (10 right)
-            0: (314, 850),
-        },
         0x0256: {  # ɖ: above Y = 890 + 9 (ascender 707, d 698); X is the rounded letter rule's (its own ink centroid,
                    # set after stage 8, which cannot fit d inside the italic ɖ; 2026-12-17)
             0: (440, 899),
         },
-        0x0066: { # f
-            0: (451, 890),  # above: the counter apex, the highest point of the underside of the upper arch, right of the stem, carried to the anchor's height at the style's slant; was (346, 890), the candidate; ḟ's dot implies 407 (tex/f_anchor_test_sheet.pdf, 2026-12-03)
-            2: (8, -319),  # below: the counter apex, the lowest point of the lower hook's upper edge, left of the stem, carried to the anchor's height at the style's slant; was (30, -319), the counter apex upright (tex/f_anchor_test_sheet.pdf, 2026-12-03)
-        },
-        0x017F: { # ſ long s: its descender is f's (f without the crossbar), so f's rule; ẜ ẝ inherit (stage 8)
-            2: (13, -319),  # below: the counter apex, the lowest point of the lower hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, as f; was stage 6's metric candidate, (82, -319), right of f's (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
-        },
-        0x029d: { # ʝ j with crossed tail
-            2: (2, -254),  # below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, as f; Y: its own, under the crossed tail; was (77, -254) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
-        },
-        0x025F: { # ɟ dotless j with stroke: below curated, not inherited from ȷ (stage 8's stem-midline shift does not follow the hook, and in the italics it lowered Y to clear a hook that descends deeper than ȷ's, as deep as f's)
-            2: (-9, -319),  # below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, as f; was (24, -358), inherited (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
-        },
-        0x0284: { # ʄ dotless j with stroke and hook
-            2: (-33, -319),  # below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, as f; was (61, -319) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
-        },
-        0x006a: { # j
-            2: (-11, -319),  # below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, as f; was (0, -319) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
-        },
         0x0079: { # y: below under the baseline vertex, along the slant, as regular; the designer's
                   # (368, -107) is regular's tucked position, which only suits the dot of ỵ
             2: (240, -319),
-        },
-        0x00A0: { # no-break space, base for a floating mark, width = 250
-            0: (262, 645), # x-height aspect; x = W/2 + Y tan 12
-            2: (102, -110),
         },
         0x00C6: { # Æ: above between the macron of Ǣ and the acute of Ǽ, which the designer's (615, 850) misses
             0: (674, 850),
@@ -78,49 +42,19 @@ anchors = {
             0: (599, 850),  # over the same stroke; the designer's (575, 850) is 24 left
             2: (395, -110),
         },
-        0x014B: { # ŋ eng: above and below on the counter's midline (de-slanted 267, y 100-300), carried to each anchor's
-                  # height at the slant, at the reference Y (2026-11-18). Above was (411, 645), n's anchor widened with
-                  # ŋ (2026-11-07); below was the candidate (177, -319), under the hook's lowest point
-            0: (404, 645),
-            2: (199, -319),
-        },
-        0x014A: { # Ŋ: above and below on the counter's midline (de-slanted 337, y 100-450), carried to each anchor's
-                  # height at the slant, at the reference Y (2026-11-18). Above was the candidate (495, 850); below the
-                  # designer's (364, -109), regular's, in the hook
-            0: (518, 850),
-            2: (270, -319),
-        },
         0x01A2: { # Ƣ gha: as in Gentium Plus and Charis SIL (2026-11-18): below at the baseline, midway between the bowl's left
                   # edge and the descending stem; no mark collides (test sheet tex/gha_anchor_test_sheet.pdf)
             2: (351, -110),
             # above: not curated since 2026-12-31, the candidate is the same
         },
-        0x01A3: { # ƣ gha: as in Gentium Plus and Charis SIL (2026-11-18): above at the centre of the whole
-                  # letter (the anchor-model candidate), below at the baseline, midway between the bowl's left
+        0x01A3: { # ƣ gha: as in Gentium Plus and Charis SIL (2026-11-18): below at the baseline, midway between the bowl's left
                   # edge and the descending stem; no mark collides (test sheet tex/gha_anchor_test_sheet.pdf)
-            0: (482, 645),
             2: (263, -110),
         },
         0x0153: { # œ: above over the stroke shared by o and e (2026-11-07), as the designer's œ in the other styles
                   # (regular 405 on 405, semibold 430 on 427, semibold italic 415 on 416); the designer's (480, 645) is æ's, 27 left
             0: (507, 645),
             2: (351, -110),  # under the same stroke (de-slanted 374), not the candidate's midpoint (329) (2026-12-25)
-        },
-        0x0192: { # f with hook (florin); no designer anchors, stem ~19 deg
-            0: (525, 890),  # mark axis 10 left of the apex centre (494) at the apex
-            2: (14, -257),  # below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, as f; Y: its own, where its shallower hook ends; was (35, -257) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
-        },
-        0x01B1: { # Upsilon
-            0: (513, 850), # italic lane
-            2: (310, -110), # italic lane
-        },
-        0x01B2: { # V hook
-            0: (506, 850), # italic lane
-            2: (302, -110), # italic lane
-        },
-        0x01B5: { # Z stroke
-            0: (489, 850), # italic lane
-            2: (286, -110), # italic lane
         },
         0x01B7: { # Ezh: below at -319 as in the other styles: at the candidate's -296 five marks overlap
             2: (236, -319),
@@ -133,9 +67,6 @@ anchors = {
         0x0290: { # ʐ: above on the midline of the top bar (63..371); the hook does not count
             0: (354, 645),
         },
-        0x0237: { # ȷ dotless j: above by the stem-axis rule (stage 7b)
-            2: (-11, -319),  # below: the counter apex, the lowest point of the hook's upper edge, left of the stem, carried to the anchor's height at the style's slant, as f; was (70, -281) (tex/f_dot_below_test_sheet.pdf, 2026-12-22)
-        },
         0x0188: { # ƈ c with hook: c's halfway rule on ƈ without its hook, over the bowl; the hook turns away from the
                   # marks, so Y is the x-height reference (tex/hook_decisions_sheet.pdf, 2026-12-28)
             0: (358, 645),
@@ -147,10 +78,6 @@ anchors = {
         },
         0x025A: { # ɚ schwa with hook
             0: (362, 645),  # above over the bowl: the centre of ɚ without its hook, which turns away from the marks (tex/hook_decisions_sheet.pdf, 2026-12-28)
-            2: (161, -110),  # below under the lowest point of the bowl, as ə (2026-11-07)
-        },
-        0x025C: { # ɜ reversed open e
-            2: (143, -110),  # below under the lowest point of the bowl, as ə (2026-11-07)
         },
         0x0234: { # ȴ l with curl
             2: (91, -214),  # below: under the stem side of the tail, where l's stem would put it: l's own below anchor is under its curled foot (2026-12-27), which this letter does not have
@@ -162,53 +89,21 @@ anchors = {
         0x026E: { # ɮ: below ʒ's below anchor (130) + the shift of the ezh (+77 at its bowl; redrawn, 77-106), as regular (2026-11-07)
             2: (207, -319),
         },
-        0x0270: { # ɰ turned m with long leg: under the middle stem (2026-11-06); width differs from ɯ, so not derived.
-                   # X = middle-stem centre + Y tan 12; Y = ɯ's candidate (same arches); no below mark collides
-            2: (362, -123),
-        },
         0x0276: { # ɶ: above over the stroke shared by the o and the E, regular's method (2026-11-07)
             0: (468, 645),
             2: (308, -110),  # below under the stroke shared with the E, as regular (2026-11-07)
         },
-        0x0279: { # ɹ: above over the stem top, regular's method (2026-11-07)
-            0: (275, 645),
-        },
-        0x027A: { # ɺ: above over the stem at the ascender reference, as regular (2026-11-07)
-            0: (456, 890),
-        },
-        0x027B: { # ɻ turned r with hook
-            0: (389, 645),  # above over the stem midline, as ɹ; not inherited (stem match 58%), the candidate (352) was 37 left (2026-11-07)
-        },
-        0x027C: { # ɼ r with long leg: below on the stem's axis, at the descender reference
-            2: (53, -319),
-        },
         0x0280: { # ʀ: above as R: R's patched offset from the centre of its upper ink, scaled by the widths, regular's method (2026-11-07)
             0: (346, 645),
         },
-        0x0283: { # ʃ: below under the stem, at the descender reference (2026-11-07)
-            2: (61, -319),
-        },
         0x028C: { # ʌ: below centre of the gap between the feet, as regular (2026-11-07)
             2: (210, -110),
-        },
-        0x028D: { # ʍ turned w: below centred on the middle foot, not the bbox midpoint
-            2: (361, -110),
-        },
-        0x028E: { # ʎ turned y: X at the centre of the turned V: midpoint of the feet's outer edges at the baseline (across the slant), carried at the slant to the anchor's height (2026-11-21; above unchanged, below was the candidate 231)
-            0: (442, 890),  # ascender reference
-            # below: not curated since 2026-12-31, the candidate is within 2
         },
         0x0294: { # glottal stop, top 672: above the capline
             0: (376, 867), # 850 + 27 - 10 (bowl overshoot); x = W/2 + Y tan 12
         },
         0x0295: { # pharyngeal, top 683: above the capline
             0: (379, 878), # 850 + 38 - 10 (bowl overshoot); x = W/2 + Y tan 12
-        },
-        0x0299: { # ʙ: above as B: B's patched offset from the centre of its upper ink, scaled by the widths, regular's method (2026-11-07)
-            0: (371, 645),
-        },
-        0x029F: { # ʟ: above over the stem, as L, regular's method (2026-11-07)
-            0: (277, 645),
         },
     },
     "marks": {
@@ -302,9 +197,5 @@ anchors = {
         },
     },
     "bases_by_name": {
-        "uni027F.desc": {  # ɿ with descender, U+E27F, added in stage 2 (2026-11-09): below under the stem's centre
-                            # (stem 109-181 at y -319) at the descender reference, as q; above is inherited from ɿ in stage 8
-            2: (145, -319),
-        },
     },
 }

@@ -46,6 +46,7 @@ Behavior:
 from collections import Counter
 
 from .font_patching_anchors import load_human_anchors
+from .font_patching_letterrules import rule_classes
 from .fontmetrics_extractor import get_glyph_bbox
 from .fontmetrics_helpers import ANCHOR_Y_REF_OPT, SHIFT_K, SLOPE, VERTICAL_THRESHOLDS_OPT, get_anchor_candidate
 from .fontmetrics_loader import load_fontmetrics
@@ -83,6 +84,10 @@ def load_derived_letters():
 def load_derived_y():
     """Return derived_y from data/derived_letters.py."""
     return __import__("data.derived_letters", fromlist=["derived_y"]).derived_y
+
+def load_weak_fit():
+    """Return weak_fit from data/derived_letters.py: letters that inherit below MIN_FIT, their shift checked by eye."""
+    return __import__("data.derived_letters", fromlist=["weak_fit"]).weak_fit
 
 def load_tail_y():
     """Return tail_y from data/derived_letters.py: a fixed below Y for some letters of stem_match."""
@@ -336,12 +341,12 @@ def inherited_anchor(ttfont, font_key, derived_glyph, base_glyph, base_xy, cls, 
 # ------------------------------------------------------------
 
 def curated_classes(font_key, glyph_name, cmap_reverse):
-    """Anchor classes curated for this glyph in data/fontanchors_human/."""
+    """Anchor classes set for this glyph itself: curated (data/fontanchors_human/) or by a letter rule (stage 7b2)."""
     human = load_human_anchors(font_key)
     classes = set(human.get("bases_by_name", {}).get(glyph_name, {}))
     cp = cmap_reverse.get(glyph_name)
     if cp is not None:
-        classes |= set(human.get("bases", {}).get(cp, {}))
+        classes |= set(human.get("bases", {}).get(cp, {})) | rule_classes(font_key, cp)
     return classes
 
 # ------------------------------------------------------------
@@ -357,7 +362,7 @@ def _patch_tail_letter(ttfont, font_key, sub, cp, derived_glyph, base_glyph, cla
     for cls in classes:
         name = CLASS_NAMES[cls]
         if cls in curated:
-            report.append(f"{label} {derived_glyph}: {name} anchor is curated; kept")
+            report.append(f"{label} {derived_glyph}: {name} anchor is curated or set by a letter rule; kept")
             continue
         base_xy = get_anchor_from_baserec(base_rec, cls) if base_rec else None
         if base_xy is None:
@@ -423,7 +428,7 @@ def patch_derived_anchors(ttfont, font_key, lookup_index, touched=None):
         for cls in classes:
             name = CLASS_NAMES[cls]
             if cls in curated:
-                report.append(f"{label} {derived_glyph}: {name} anchor is curated; kept")
+                report.append(f"{label} {derived_glyph}: {name} anchor is curated or set by a letter rule; kept")
                 continue
             base_xy = get_anchor_from_baserec(base_rec, cls) if base_rec else None
             if base_xy is None:
@@ -439,7 +444,7 @@ def patch_derived_anchors(ttfont, font_key, lookup_index, touched=None):
             else:
                 dx, match, scale = fit_base(ttfont, font_key, derived_glyph, base_glyph, cls, base_xy)
                 how = f"shift {dx:+d}" + (f", scale {scale:.3f}" if abs(scale - 1) > 1e-3 else "") + f" (fit {match:.0%})"
-                if match < MIN_FIT:
+                if match < MIN_FIT and font_key not in load_weak_fit().get((cp, cls), ()):
                     report.append(f"{label} {derived_glyph} < {base_glyph}: {name}: {how} below {MIN_FIT:.0%}; SKIPPED")
                     continue
 
@@ -465,7 +470,7 @@ def patch_derived_anchors(ttfont, font_key, lookup_index, touched=None):
         for cls, ys in by_class.items():
             name = CLASS_NAMES[cls]
             if cls in curated:
-                report.append(f"U+{cp:04X} {derived_glyph}: {name} anchor is curated; kept")
+                report.append(f"U+{cp:04X} {derived_glyph}: {name} anchor is curated or set by a letter rule; kept")
                 continue
             base_x, base_y = get_anchor_from_baserec(base_rec, cls)
             y = ys[font_key]

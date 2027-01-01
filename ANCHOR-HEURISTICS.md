@@ -155,6 +155,24 @@ In italic and semibold italic, curls move the optical centre, and the rule adapt
 
 **One-foot letters** (2026-12-31, `ONE_FOOT` in the same module; below only): r ɾ F, and f in the upright styles, take their below anchor on the axis of their stem by the same formula. Their stem is at the side, not in the middle, so the reason is another one: it is all that stands on the baseline. Not above, where the arm or the hook belongs to the letter too. Not p and q, whose marks go below the descender, under the middle of the letter (the metric candidate); nor P (curated at the middle of its foot, 5 to 10 right of the stem); nor italic f (counter apex).
 
+### Letter rules (stage 7b2, 2026-12-31)
+
+Anchors that were curated one by one for the same reason. X is a feature of the outline across the slant, carried at θ to the anchor's height, less K; Y is a reference line unless noted.
+
+| rule | X | letters |
+|---|---|---|
+| counter apex | the lowest point of a hook's upper edge (below), the highest of an arch's underside (above) | below j ȷ ɟ ʄ ʝ ƒ, italic f ſ; above f ƒ |
+| stem | the stem's axis, as for the central-stem letters | below ɼ ʃ, ɿ with descender; above L ʟ ɹ ɺ ɻ |
+| middle stem | the same, of the stem nearest the middle | ɰ below |
+| peak, open to the left | C's peak rule mirrored: O set against the letter's right edge | Ɔ |
+| halfway with O | ə's halfway rule with O in o's place | Ə above |
+| stems | halfway between the outer stems at half the letter's height | ŋ Ŋ; semibold U above; semibold italic N below, ʉ |
+| foot | the middle of the ink at y 6–30 | P below, ʎ |
+| ink | the middle of the ink's box | regular's superscript letters, above |
+| advance | the middle of the advance width | the no-break space |
+
+Y that is not a reference: ʝ ƒ below take the metric candidate's own Y (their hooks end above the descender line); the superscripts have 175 above the letter's top, and one height, 805, for those without an ascender. Styles that a rule does not cover (regular L; ɻ in the semibold styles; U N ʉ elsewhere) have another stage's anchor, within 8 of the rule.
+
 ### Dots: the dot lookup
 
 The dot above (U+0307), the vertical line above (U+030D) and the dot below (U+0323) on the letters of `data/dot_letters.py` are placed by a second mark-to-base lookup (stage 9b, `font_patching_dotanchors.py`), added to `mark` after the main one; for a base it lists, its anchor replaces the main lookup's (HarfBuzz applies lookups in order, and a later attachment replaces an earlier one), and a base it does not list, or lists without an anchor of that class, keeps the main lookup's. Its mark anchors are copies of the main lookup's. This restores the designer's dot convention: in every style the dot of ḃ ḋ ḣ is at the height of ȧ ṅ and the dot of ỵ at the height of ạ ṇ (ḟ ẛ ṫ are the exceptions, with the dot above the top).
@@ -225,10 +243,10 @@ U+0315 and U+031A add no width of their own. A chaining lookup in `mark` (`font_
 
 ## 4. Where candidates fail
 
-These need an outline rule (stages 7b and 7c) or a curated anchor (`data/fontanchors_human/{style}.py`):
+These need an outline rule (stages 7b, 7b2 and 7c) or a curated anchor (`data/fontanchors_human/{style}.py`):
 - asymmetric letterforms, where the geometric centre is not the optical one;
 - letters that overhang their advance width, such as f and j, in every italic style (the lane midline comes from W);
-- the below-anchor of j, and of every letter whose descender curls left (f ſ ƒ ȷ ɟ ʄ ʝ): the counter apex of the hook, curated;
+- the below-anchor of j, and of every letter whose descender curls left (f ſ ƒ ȷ ɟ ʄ ʝ): the counter apex of the hook (stage 7b2);
 - the above-anchor of j in every style: the hook pulls the bbox midpoint left of the stem, so the stem-axis rule sets X (section 3, central-stem letters). Its Y (and i's) is the candidate's, from the dot: only marks that skip the ccmp dotless swap (U+033F) attach to i or j, so the anchor must clear the dot;
 - Æ, whose top edge lies right of the glyph's midpoint: the above-anchor belongs where Ǣ and Ǽ put their accents, the below-anchor under the common stroke;
 - Œ and œ, whose anchors, above and below, belong on the stroke shared by the two letters, right of the midpoint;
@@ -245,6 +263,7 @@ The stages that compute candidates. The outline rules, the inheritance and the s
 - **Patch, stage 9b:** `font_patching_dotanchors.py` builds the dot lookup (section 3, "Dots"); `run_dot_lookup_sheet.py` tests every candidate.
 - **Patch, stage 6:** `font_patching_heuristicanchors.py` writes `get_anchor_candidate` (rounded) into the patched font for each Latin/IPA base that lacks an above- or below-anchor. Curated anchors overrule it; existing anchors are not moved.
 - **Patch, stage 7b:** after the curated anchors, `font_patching_stemaxis.py` moves the X of the central-stem letters onto the stem's axis (section 3), over designer and curated anchors alike.
+- **Patch, stage 7b2:** `font_patching_letterrules.py`, the letter rules (section 3), X and Y.
 - **Patch, stage 7c:** `font_patching_roundedletters.py`, the rounded letter rule and the peak rule, X only, in the same way.
 - **Fontmetrics tables:** `get_anchor_candidate` in `fontmetrics_helpers.py` gives the candidate (X, Y) for the a? and b? rows: Y from `get_aya` / `get_bya`, X from section 3 at that Y (bbox midpoint in roman, `W/2 + Y tan θ − K` in italic styles). The marks tables show each mark's anchor in the original and in the patched font, and no candidate.
 

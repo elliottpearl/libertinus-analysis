@@ -233,6 +233,9 @@ derived_y = {
     # reference); outline match 82-97%
     0x0260: (0x0261, {0: {
         "regular": 810, "italic": 827, "semibold": 823, "semibold_italic": 827,
+    }, 2: {
+        # below, X as ɡ, at its own height (2026-12-31, tex/curated_check_test_sheet.pdf)
+        "regular": -319, "italic": -286, "semibold": -284, "semibold_italic": -284,
     }}),
     # ɕ c with curl < c: below, Y is the anchor model's, under the curl
     0x0255: (0x0063, {2: {
@@ -251,6 +254,14 @@ derived_y = {
     0x027C: (0x0072, {0: {
         "regular": 645, "italic": 645, "semibold": 645, "semibold_italic": 645,
     }}),
+}
+
+# Letters that inherit although their fit is below MIN_FIT, because the shift was checked by eye: {(codepoint, class): styles}
+# (2026-12-31, tex/curated_check_test_sheet.pdf).
+weak_fit = {
+    (0x025A, 2): ("italic", "semibold_italic"),  # ɚ < ə: 68%, 60%
+    (0x01B5, 0): ("semibold_italic",),           # Ƶ < Z: 62%
+    (0x01B5, 2): ("semibold_italic",),           # 65%
 }
 
 # Letters of stem_match whose below anchor has a fixed Y instead of the metric candidate's: their tail is beside the mark,

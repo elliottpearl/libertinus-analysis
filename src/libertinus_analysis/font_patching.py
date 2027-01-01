@@ -22,6 +22,7 @@ Stages, in order (each is its own module):
      6. heuristic anchors             font_patching_heuristicanchors
      7. human-curated anchors         font_patching_anchors
         stem-axis rule (7b)           font_patching_stemaxis
+        letter rules (7b2)            font_patching_letterrules
         rounded letter rule (7c)      font_patching_roundedletters
      8. derived-letter inheritance    font_patching_derivedanchors
      9. precomposed inheritance       font_patching_precomposed_anchors
@@ -81,6 +82,7 @@ from .font_patching_gsub import patch_gsub_ccmp
 from .font_patching_glyphclasses import fix_glyph_classes
 from .font_patching_heuristicanchors import patch_anchors_heuristic
 from .font_patching_stemaxis import patch_stem_axis
+from .font_patching_letterrules import patch_letter_rules
 from .font_patching_roundedletters import patch_rounded_letters
 from .font_patching_corneranchors import patch_corner_anchors
 from .font_patching_aboveright import patch_above_right
@@ -124,6 +126,7 @@ DELETE_BAD_ANCHORS = False
 #   heuristic    stage 6's candidate
 #   curated      stage 7 (data/fontanchors_human/{style}.py), even where it equals the anchor before it
 #   stem         stage 7b, the stem-axis rule
+#   rule         stage 7b2, a letter rule (counter apex, stem, between the stems, foot, ink, advance), even where it equals the anchor before it
 #   rounded      stage 7c, the rounded letter rule (X), even where it equals the anchor before it
 #   corner       stage 7d, for U+031A (no audible release)
 #   above_right  stage 7e, for U+0315 and U+0358
@@ -351,6 +354,16 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset(), mar
     snapshots.append(("stem", _base_anchors(ttfont, lookup_index)))
 
     # ------------------------------------------------------------
+    # 7b2. Letter rules: the above and below anchors, X and Y, of
+    #      letters whose place a feature of the outline gives (counter
+    #      apex, stem, between the stems, foot, ink, advance)
+    # ------------------------------------------------------------
+    rule_set = set()
+    for line in patch_letter_rules(ttfont, font_key, lookup_index, touched=rule_set):
+        print(f"[{font_key}] {line}")
+    snapshots.append(("rule", _base_anchors(ttfont, lookup_index)))
+
+    # ------------------------------------------------------------
     # 7c. Rounded letter rule: o b d p q ɑ ꭤ ɒ (ink centroid) and
     #     c e ɔ ə ǝ ɘ (halfway rule) get their anchor X from it,
     #     over designer and curated anchors alike
@@ -435,7 +448,7 @@ def patch_font(font_key: str, output_path=None, extra_deletions=frozenset(), mar
         print(f"[{font_key}] {line}")
 
     PROVENANCE_DIR.mkdir(exist_ok=True)
-    owners = _owners(snapshots, {"curated": _curated_bases(font_key, cmap), "rounded": rounded_set, "corner": corner_set, "above_right": above_right_set, "derived": derived_set, "stacking": stacking_set, "attached": attached_set})
+    owners = _owners(snapshots, {"curated": _curated_bases(font_key, cmap), "rule": rule_set, "rounded": rounded_set, "corner": corner_set, "above_right": above_right_set, "derived": derived_set, "stacking": stacking_set, "attached": attached_set})
     # Every anchor stage 1 deleted must have been set again by some stage.
     for line in check_deletions(before_deletion, deleted, anchors_to_delete(font_key, DELETE_BAD_ANCHORS),
                                 _base_anchors(ttfont, lookup_index), owners, _curated_bases(font_key, cmap), cmap):

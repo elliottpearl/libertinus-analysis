@@ -404,7 +404,7 @@ The owner of the patched anchor, the stage that last set it, is shown in bold:
 	\item a or b in bold: the designer's anchor, kept by the patch (or snapped by stage 5 by up to 5 units to a reference line).
 	\item The $X$ of a or b and the $Y$ of a? or b? in bold: the designer's $X$, with $Y$ moved by stage 5 to the candidate's reference line (semibold's capitals to 850, and snaps within 5 units).
 	\item a? or b? in bold: the candidate (stage 6).
-	\item a! or b! in bold: a curated anchor (stage 7, and the stem-axis rule, stage 7b).
+	\item a! or b! in bold: a curated anchor (stage 7), or one set by a rule for the letter (stages 7b, 7b2 and 7c).
 	\item a! or b! with a tag, not bold: i, inherited from the base letter (stage 8 or 9);
 	n, semibold G's above anchor, from the \verb|top_punkt| merge (stage 1) and moved to 850;
 	h, the candidate of ʅ, which stage 2 redraws, so that the a? and b? cells (from the original outline) do not show it.
@@ -1255,7 +1255,7 @@ Both forms are established, and the patch keeps Libertinus's baseline \char"027F
 
 For users who want the descending form, the patched fonts add it at a Private Use Area code point, U+E27F (glyph \verb|uni027F.desc|), in all four styles.
 It is \char"027F's fishhook and stem continued down to q's descender serif, with \char"027F's advance width.
-The above-anchor is \char"027F's (stage 8); the below-anchor is curated, under the stem at the descender reference ($-319$).
+The above-anchor is \char"027F's (stage 8); the below-anchor is on the stem's axis (stage 7b2) at the descender reference ($-319$).
 
 \medskip
 \begin{tabular}{@{}ll@{}}
@@ -1450,7 +1450,7 @@ Two problems.
 	\item \textbf{f\char"0323\ in the italic styles.} Italic f descends, and the dot below needs to go under its hook.
 	The original italic anchor, $(222, -111)$, set the dot beside the stem at the baseline; the semibold italic one, $(132, -110)$, a copy of regular's, put the dot inside the descender.
 	Semibold f had no below anchor.
-	The patch curates the below anchor of f in every style (2026-12-03, \verb|f_anchor_test_sheet.pdf|): in the italics at the counter apex of the lower hook, at the descender reference ($(8, -319)$ and $(14, -319)$), and in the roman styles on the stem's midline at the baseline reference.
+	The patch sets the below anchor of f in every style (2026-12-03, \verb|f_anchor_test_sheet.pdf|): in the italics at the counter apex of the lower hook, at the descender reference ($(8, -319)$ and $(12, -319)$), and in the roman styles on the stem's midline at the baseline reference.
 	The dot itself is the precomposed letters' dot (\secref{sec:dots}), so f\char"0323\ and ṛ now have the same dot.
 \end{itemize}
 Every below mark, the dot included, goes under the hook (reconfirmed 2026-12-22 on \verb|f_dot_below_test_sheet.pdf|): Noto Serif, STIX Two and Brill do the same, and no comparison font places the dot apart from the other below marks.
@@ -2184,7 +2184,7 @@ letters & inherit & note \\
 ɝ ɚ ƥ ʠ ƭ & below & the hook rises into the above mark (ƥ ʠ ƭ above: fixed $Y$) \\
 Ƒ Ɲ ɕ ɖ ɭ ɱ ɲ ɳ ɻ ɽ ʂ ʆ ʈ ʐ ʑ ʓ ƫ Ʈ ȡ ȴ ȵ ȶ Ɽ Ⱨ ⱨ Ⱪ ⱪ Ɱ ỿ & both & tail at the bottom (stems) \\
 ɨ ɉ & below & above: their dotless forms, from ı ȷ \\
-ɮ {\LibertinusSerifPatch\char"E27F} (U+E27F) & above & below curated \\
+ɮ {\LibertinusSerifPatch\char"E27F} (U+E27F) & above & below on the stem's axis \\
 ʅ & above & below the candidate (redrawn in stage 2) \\
 ɩ ɟ ʄ & both & from ı, ȷ, and ʃ (Libertinus draws ʄ as ʃ with a bar) \\
 ɓ ʝ ɠ ɼ & ɓ both, the others above & fixed $Y$, $X$ from b, j, script ɡ, r \\
@@ -2265,7 +2265,7 @@ and currently no above-anchor is set for ģ.
 [For completeness of above-anchor coverage, the above-anchor could be set above the comma, at mark-to-mark clearance.]
 \item The horn characters Ơ ơ ư Ợ ợ ự (U+01A0, U+01A1, U+01B0, U+1EE2, U+1EE3, U+1EF1) do not have an above-anchor in any style 
 (1--12 IPA above-marks per style would collide with the horn).
-Ơ ơ ư do inherit a below-anchor, except semibold italic ư, whose below-anchor is curated (see the last item).
+Ơ ơ ư do inherit a below-anchor, except semibold italic ư, whose below-anchor is the metric candidate (see the last item).
 The capital u-horn characters do not have this above-mark--horn collision problem: Ư can and does inherit both 
 above and -below-anchors from U in all styles, and Ự inherits its above-anchor from U in all styles as well.
 \item ą (U+0105, latin small letter a with ogonek) semibold inherits its above-anchor from a in stage 9 with a shift measured by hand, because the fit (69\%) is bad.
@@ -2281,7 +2281,7 @@ These precomposed u-horn glyphs have slab serifs in semibold italic, unlike u, a
 that of the u-horn glyphs:
 {\itshape\bfseries u ư ứ ừ ử ữ}.
 But the stems of the u-horn glyphs are a good match for those of u.
-The below-anchors of these characters are curated at u's anchor, which turns out to work nicely (because of the stem matches), 
+The below-anchors of these characters are the metric candidate (stage 6), 3 units from u's anchor, 
 instead of hard-coding this edge case into stage 9.
 
 \verb|ư\cgj\char"0331\ ứ\cgj\char"0331\ ừ\cgj\char"0331\ ử\cgj\char"0331\ ữ\cgj\char"0331\ u\cgj\char"0331|
@@ -2290,7 +2290,7 @@ instead of hard-coding this edge case into stage 9.
 
 The grids show the IPA above-marks on the precomposed characters that inherit above and the below-marks on those that inherit below, 
 in the patched fonts only, ordered as the derived-letter grids, by base letter (A--Z, a--z, then by code point), then by code point.
-For completeness they include the characters whose anchor is curated instead of inherited (ư ứ ừ ử ữ).
+For completeness they include the characters whose anchor is the metric candidate instead of inherited (ư ứ ừ ử ữ).
 Samples and grid cells put the combining grapheme joiner (\verb|\cgj|) between the character and the mark, 
 so that the mark is positioned by the glyph's anchor and the shaper does not decompose and recompose the character.
 The exception is a character and mark that compose to one of the 24 precomposed characters with both an above- and a below-mark (e.g. Ç\,+\,acute $=$ Ḉ, ạ\,+\,circumflex $=$ ậ, Ơ\,+\,dot below $=$ Ợ):

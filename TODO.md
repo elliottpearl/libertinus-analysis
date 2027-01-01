@@ -7,12 +7,13 @@ Every revision of this file updates both the section it concerns (the details) a
 ## At a glance
 
 Waiting for Elliott (a review or a decision):
+- **Curated anchors:** `tex/curated_part2_test_sheet.pdf`: 6 visible changes, and rules that change little, before and after ("Check the curated anchors").
 - **References in the SFDs for copied letters:** which to use: exact copies (recommended: all), near copies, letters drawn differently in some styles, and semibold italic's widths ("Copies that could be references").
 - **Tone letters ˥–˩:** separate bars only, or joined contours too ("Add/reconcile Langscitinus changes").
 - **Missing glyphs:** the fat serifs of semibold ɑ ɒ ʊ ʠ (deferred) ("Missing glyphs, phase 2").
 
 Ready to work on:
-- **Curated anchors, A–Z and a–z:** start with m above in the italics, semibold italic's designer anchors far from the candidate, and the small leftovers ("Check the curated anchors").
+- **Curated anchors:** m above in the italics, ȵ above in semibold italic, and the small leftovers ("Check the curated anchors").
 - **Langscitinus:** contour tone marks, a few letters, and its anchor and kerning changes to check ("Add/reconcile Langscitinus changes").
 - **Shear of the italic marks:** the asymmetric marks ("Check the consistency of the shear").
 - **SFD references as a check of `fit_base`** ("Read the designer's accent offsets from the SFD references"); low priority.
@@ -61,6 +62,14 @@ Opened 2026-12-30. Elliott takes these scripts up separately; nothing here is de
 
 Curated anchors were made style by style and at different times, and some disagree between styles about where an anchor belongs. For each letter, compare the four styles' curated anchors (and the scripted ones they overrule) against the anchor model and the test sheets (`tex/curated_latin_test_sheet.pdf`), and make them agree, or note why they differ.
 
+### Test sheet of the curated anchors (opened 2026-12-31)
+
+147 of the 283 curated anchors became rules (`ANCHOR-MODEL-HISTORY.md`, "Curated anchors made into rules"). The rest were on `tex/curated_check_test_sheet.pdf`; its part 1 is approved and in the patch (18 of 19 proposals; ʐ withdrawn), which leaves 108.
+- [ ] `tex/curated_part2_test_sheet.pdf`, part A, visible changes: ȴ ɭ æ β below, ʗ above, regular t above.
+- [ ] Part B, rules that change little: the digraphs (the shared stroke: Æ Œ œ ɶ), V W and italic y below (the vertex), W above. When approved, as letter rules in stage 7b2.
+- [ ] Part C, 74 anchors that would stay curated: not yet examined by eye.
+- [ ] Mark anchors (112 curated, not checked): many comments give a fixed height of the mark's foot or top; a table of heights with the mark-axis rule might replace them.
+
 ### Letters the stem-axis rule leaves to a human
 
 (Report, "Stem-axis rule" under "Patch j regular, above-anchor".)
@@ -71,13 +80,12 @@ Curated anchors were made style by style and at different times, and some disagr
 ### Semibold italic designer anchors far from the candidate
 
 (`ANCHOR-MODEL-HISTORY.md`, "Semibold italic".) Curate one by one. These still have the designer's X (checked 2026-12-26 in `data/anchor_provenance/`); the others that were listed here are decided and archived.
-- [ ] Above: the bowl capitals D and B, 40 to 60 left of the candidate; ȵ (−63).
-- [ ] Below: D (55 off).
+- [ ] Above: B, 52 left of the candidate; ȵ (−63).
 
 ### Left over from the curated-anchor reviews of 2026-10-29 and 2026-11-07
 
 - [ ] Stem check of the derived letters (`DERIVED-LETTERS.md`, "Stem-midline check"), semibold italic: ɩ below is 44 right of its stem, more than i ı l (26 to 35); l and the letters on it above are 7 to 9 right, because stages 7b and 8 measure the stem differently. Neither has been looked into.
-- [ ] Semibold italic Ƶ U+01B5: above (312, 850) is italic's 462 − 150; the model gives (332, 873), because Ƶ's top is about 23 above the capline. Below (267, −110) matches the old bbox-centre slide; the model gives 299.
+- Semibold italic Ƶ: proposed on the test sheet.
 - [ ] Semibold italic below anchors without K below (−12): about 12 off (Y, listed here before, has the stem-axis rule since 2026-12-26). Invisible in practice, but adding 12 would make them consistent.
 
 ## Add/reconcile Langscitinus changes to patch: tone letters, contour tone marks, … (opened 2026-12-23)

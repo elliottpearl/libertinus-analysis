@@ -1997,6 +1997,7 @@ def _draft_anchors(ttfont, key, drafted):
     from .font_patching_derivedanchors import patch_derived_anchors
     from .font_patching_heuristicanchors import patch_anchors_heuristic
     from .font_patching_sortcoverage import sort_mark_to_base_coverage
+    from .font_patching_letterrules import patch_letter_rules
     from .font_patching_stemaxis import patch_stem_axis
     import contextlib
     import io
@@ -2025,6 +2026,8 @@ def _draft_anchors(ttfont, key, drafted):
         stages.append(("curated", _base_anchor_table(ttfont, lookup_index)))
         patch_stem_axis(ttfont, key, lookup_index)
         stages.append(("stem axis", _base_anchor_table(ttfont, lookup_index)))
+        patch_letter_rules(ttfont, key, lookup_index)
+        stages.append(("letter rule", _base_anchor_table(ttfont, lookup_index)))
         patch_derived_anchors(ttfont, key, lookup_index)
         stages.append(("inherited", _base_anchor_table(ttfont, lookup_index)))
         sort_mark_to_base_coverage(ttfont, lookup_index)

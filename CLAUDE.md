@@ -90,9 +90,10 @@ Stages, in order (modules are `font_patching_*.py` unless named in full). Each o
 | 3, 3b, 3c | `addmarks`, `semibold_marks`, `capaccents` | Adds missing combining marks; redraws semibold commas and U+031A, and makes semibold marks (tie bar, U+032C …) as heavy as their twins; heavier capital accents in the semibold styles |
 | 4 | `capmarks`, `markaxis` | `.cap` mark anchors from the precomposed capitals; the mark-axis rule |
 | 5 | `normalizeanchors` | Snaps designer anchor Y to the reference lines (capitals to 850) |
-| 6 | `heuristicanchors` | Metric candidate for each Latin/IPA base without an anchor; fills gaps only |
+| 6 | `heuristicanchors` | Metric candidate for each Latin/IPA base without an anchor, and the letters in `EXTRA_BASES`; fills gaps only |
 | 7 | (`data/fontanchors_human/{style}.py`) | Human-curated anchors; overwrite or create |
 | 7b | `stemaxis` | X on the stem's axis (i ı j l m I T Y …; below only, the one-foot letters r ɾ F and upright f) |
+| 7b2 | `letterrules` | X and Y of letters whose place a feature of the outline gives: counter apex (j ȷ f ſ ƒ ʄ …), stem (L ʟ ɹ ɺ ɼ ʃ …), between the stems (ŋ Ŋ …), foot (P ʎ), superscripts, no-break space |
 | 7c | `roundedletters` | X of rounded letters (o b d p q c e …, a above, s below), of n u above and roman v y (between the stems), and round capitals (peak rule: O C G Q, U below) |
 | 7d, 7e | `corneranchors`, `aboveright` | U+031A (no audible release) after the stops and m n ŋ, like ʰ; U+0315 on consonants and U+0358 on O o |
 | 8 | `derivedanchors` | Letters in `data/derived_letters.py` inherit their base letter's final anchor; never over a curated one |
@@ -111,7 +112,7 @@ Stages, in order (modules are `font_patching_*.py` unless named in full). Each o
 | 12 | `font_hinting.py` | Hints added or redrawn glyphs; repairs some of the release's hints |
 
 Rules when changing the patch:
-- **Fix a bad base anchor by deletion (stage 1) + candidate (stage 6)** wherever the candidate is right; curate only what the stages cannot get right. Remove from the file (do not comment out) a curated anchor that a stage reproduces within about 10 units; if the designer's anchor would then return, add it to `DELETE`. Delete a carelessly copied designer anchor even where the model gives the same place (decided 2026-12-31): the provenance must not credit the designer with an accident.
+- **Fix a bad base anchor by deletion (stage 1) + candidate (stage 6)** wherever the candidate is right, or by a letter rule (stage 7b2) where a feature of the outline gives the place; curate only what the stages cannot get right. Remove from the file (do not comment out) a curated anchor that a stage reproduces within about 10 units; if the designer's anchor would then return, add it to `DELETE`. Delete a carelessly copied designer anchor even where the model gives the same place (decided 2026-12-31): the provenance must not credit the designer with an accident.
 - In `data/anchor_deletions.py` each entry holds the designer's checked coordinates and a reason from the vocabulary at the top of the file: what is wrong with the anchor, or the later rule that sets it. Never record candidate coordinates. Why a curated anchor is right goes with it in `data/fontanchors_human/{style}.py`.
 - `DELETE_BAD_ANCHORS` in `font_patching.py` stays off: the audit's own list is unreviewed. `data/fontanchors_audit/` is regenerated; human decisions go in `DELETE` / `KEEP`.
 - Never compile `ccmp.fea` alone into a font that is to be used: feaLib replaces the whole GSUB. It also destroys GPOS and GDEF, which stage 10 saves and restores.
